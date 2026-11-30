@@ -2,7 +2,7 @@
 # Install an extracted single target only into a matching, new SDK directory.
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd -P)" || exit 1
 SDK="$(cat "$ROOT/config/sdk-target.txt")"
-TARGET="${1:-/mnt/storage_disk/projects/yrell-kanban/$SDK}"
+TARGET="${1:-/mnt/storage_disk/projects/git/yrell-kanban/$SDK}"
 [[ "$(basename "$TARGET")" == "$SDK" && ! -e "$TARGET" && ! -L "$TARGET" ]] || { echo 'Use a new directory named exactly '$SDK'; existing directories are not replaced.' >&2; exit 1; }
 python3 - "$ROOT" "$TARGET" <<'INNER'
 from pathlib import Path

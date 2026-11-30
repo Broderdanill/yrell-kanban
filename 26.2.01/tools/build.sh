@@ -22,7 +22,7 @@ for kind in "${kinds[@]}"; do
  if [[ "$kind" == library ]];then
   web="$p/bundle/src/main/webapp"
   previous_lock=""
-  for prior in 0.8.3 0.8.2 0.8.1 0.8.0;do
+  for prior in 0.8.4 0.8.3 0.8.2 0.8.1 0.8.0;do
    candidate="$ROOT/.sdk-build/$SDK_TARGET-$prior/library/lib/bundle/src/main/webapp/yarn.lock"
    if [[ -s "$candidate" && ! -L "$candidate" ]];then previous_lock="$candidate";break;fi
   done

@@ -9,7 +9,7 @@ import {timeout,takeUntil} from 'rxjs/operators';
 import {YrellKanbanDesignModel} from './yrell-kanban-design.model';
 import {RxRecordDefinitionCacheService} from './sdk-metadata';
 import {BoardArea,assertArea} from '../../../shared/board-area';
-import {NativeDraft,NativeField,MappingRole,roles,metadataFields,readNativeArea,draftFrom,roleAllowed,toggleRole,buildNativeArea,extraFieldAllowed,suggestNativeMapping,chooseNativePresentation,chooseNativeGrouping} from '../../../shared/native-mapping';
+import {parseGroupTargets,NativeDraft,NativeField,MappingRole,roles,metadataFields,readNativeArea,draftFrom,roleAllowed,toggleRole,buildNativeArea,extraFieldAllowed,suggestNativeMapping,chooseNativePresentation,chooseNativeGrouping} from '../../../shared/native-mapping';
 @Component({standalone:true,imports:[CommonModule],selector:'com-yrell-kanban-design',changeDetection:ChangeDetectionStrategy.OnPush,
  templateUrl:'./yrell-kanban-design.component.html',styleUrls:['./yrell-kanban-design.component.scss']})
 export class YrellKanbanDesignComponent implements OnInit,OnDestroy {
@@ -59,6 +59,9 @@ export class YrellKanbanDesignComponent implements OnInit,OnDestroy {
  setPresentation(k:'label'|'color'|'assignee'|'avatar',v:string){if(this.draft){try{chooseNativePresentation(this.draft,this.fields,k,v?Number(v):null);this.dirty=true;this.error='';}catch(e){this.error=String(e);}}}
  setLanguage(v:string){if(['sv','en'].includes(v))this.model.designSandbox.updateComponentProperties({...this.props,preferredLanguage:v});}
  nativeValues(id:number|null|undefined){return this.fields.find(f=>f.id===id)?.values??[];}
+ get characterGroupFields(){return this.fields.filter(f=>f.type==='CharacterFieldDefinition'&&this.draft?.fields.some(x=>x.id===f.id&&x.group));}
+ groupTargetsText(id:number){return (this.draft?.fields.find(f=>f.id===id)?.values??[]).map(v=>v.key+'|'+v.label).join('\n');}
+ setGroupTargets(id:number,event:Event){const input=event.target as HTMLTextAreaElement;const f=this.draft?.fields.find(x=>x.id===id&&x.group);if(!f||!this.characterGroupFields.some(x=>x.id===id))return;try{const values=parseGroupTargets(input.value);if(values.length)f.values=values;else delete f.values;this.dirty=true;this.error='';}catch(e){this.error=String(e);input.value=this.groupTargetsText(id);}}
  get mappedCount(){return this.draft?.fields.filter(f=>roles.some(r=>f[r])).length??0;}
  showMapped=true;
  get columnField(){return this.fields.find(f=>f.id===this.draft?.column);}

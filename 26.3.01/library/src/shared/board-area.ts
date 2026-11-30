@@ -6,7 +6,7 @@ import {KanbanConfiguration,KanbanValue,Field,assertConfig,assertAdditionalMoveF
 export interface AreaField {id:Field;label:string;group?:boolean;lane?:boolean;card?:boolean;filter?:boolean;write?:boolean;labelRole?:boolean;colorRole?:boolean;assignee?:boolean;avatar?:boolean;values?:KanbanValue[]}
 export interface BoardArea {areaKey:string;name:string;defaultBoard:KanbanConfiguration;fields:AreaField[];legacyKeys?:string[];defaultAppearance?:CardAppearance;linkTemplate?:string;allowLaneMove?:boolean;allowCreate?:boolean;allowEdit?:boolean;allowArchive?:boolean;requireBoardFilter?:boolean}
 export interface BoardFilter {field:Field;value:string;label?:string;qualification?:string}
-export interface BoardPreferences {schemaVersion:2;areaKey:string;boardKey:string;name:string;column:Field|null;lane:Field|null;columns:KanbanValue[];cards:Field[];filters:BoardFilter[];quickFilters:BoardFilter[];density:'compact'|'comfortable';hideEmptyLanes:boolean;move:boolean;appearance?:CardAppearance;aliases?:ColumnAlias[];wip?:WipLimit[];moveLane?:boolean;sort?:SortPreference;filterMode?:FilterMode;columnVisibility?:{column:string;mode:'session'|'hidden'}[]}
+export interface BoardPreferences {schemaVersion:2;areaKey:string;boardKey:string;name:string;column:Field|null;lane:Field|null;columns:KanbanValue[];cards:Field[];filters:BoardFilter[];quickFilters:BoardFilter[];density:'compact'|'comfortable';hideEmptyLanes:boolean;move:boolean;appearance?:CardAppearance;aliases?:ColumnAlias[];wip?:WipLimit[];moveLane?:boolean;sort?:SortPreference;filterMode?:FilterMode;columnVisibility?:{column:string;mode:'session'|'hidden'}[];viewLayout?:'kanban'|'circle'}
 const copy=<T>(v:T):T=>JSON.parse(JSON.stringify(v));
 export function areaField(a:BoardArea,id:Field|null){return a.fields.find(f=>f.id===id);}
 export function assertArea(a:any):asserts a is BoardArea{
@@ -45,6 +45,7 @@ export function fromLegacy(a:BoardArea,b:KanbanConfiguration):BoardPreferences{
 }
 export function assertPreferences(a:BoardArea,p:any):asserts p is BoardPreferences{
  if(!p||p.schemaVersion!==2||p.areaKey!==a.areaKey||typeof p.boardKey!=='string'||!/^[-A-Za-z0-9_.:]{1,120}$/.test(p.boardKey)||typeof p.name!=='string'||!p.name.trim()||p.name.length>120)throw Error('Invalid board identity');
+ if(p.viewLayout!==undefined&&(!['kanban','circle'].includes(p.viewLayout)||(p.viewLayout==='circle'&&p.column===null)))throw Error('Circle layout requires a grouping field');
  const f=areaField(a,p.column);if((p.column!==null&&!f?.group)||(p.lane!==null&&(!areaField(a,p.lane)?.lane||p.lane===p.column)))throw Error('Grouping not allowed in area');
  if(!Array.isArray(p.columns)||p.columns.length>100||p.columns.some((x:any)=>!x||typeof x.key!=='string'||typeof x.label!=='string'||!x.label.trim()||x.label.length>120||(x.value!==undefined&&(x.value!==null&&!['number','boolean','string'].includes(typeof x.value)||keyOf(x.value)!==x.key)))||new Set(p.columns.map((x:any)=>x.key)).size!==p.columns.length)throw Error('Invalid columns');
  if(f?.values?.length&&(p.columns.length!==f.values.length||p.columns.some((x:KanbanValue)=>!f.values!.some(v=>v.key===x.key))))throw Error('Columns must include the area values');

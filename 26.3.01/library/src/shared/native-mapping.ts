@@ -98,10 +98,17 @@ export function buildNativeArea(d:NativeDraft,metadata:NativeField[],existing:Bo
  if(d.requireBoardFilter)b.requireBoardFilter=true;else delete b.requireBoardFilter;
  if(d.link.trim())b.linkTemplate=d.link.trim();else delete b.linkTemplate;
  old.dataset={...old.dataset,...(d.nativeArForm?{recordIdField:1}:{}),recordDefinition:d.record,idFieldId:d.key,titleFieldId:d.title,pageSize:d.pageSize,maxRows:d.maxRows};if(d.qualification.trim())old.dataset.qualification=d.qualification;else delete old.dataset.qualification;
- old.grouping={column:d.column===null?null:{fieldId:d.column,values:clone(existing&&!d.refreshValues&&old.grouping.column?.fieldId===d.column?old.grouping.column.values:col?.values||[])},swimlane:lane?{fieldId:lane.id,values:clone(existing&&!d.refreshValues&&old.grouping.swimlane?.fieldId===lane.id?old.grouping.swimlane.values:lane.values||[])}:null};
+ old.grouping={column:d.column===null?null:{fieldId:d.column,values:clone(existing&&!d.refreshValues&&old.grouping.column?.fieldId===d.column&&find(d.column)?.type!=='CharacterFieldDefinition'?old.grouping.column.values:col?.values||[])},swimlane:lane?{fieldId:lane.id,values:clone(existing&&!d.refreshValues&&old.grouping.swimlane?.fieldId===lane.id?old.grouping.swimlane.values:lane.values||[])}:null};
  const oldBadges=existing?old.card.badges.filter(b=>fields.some(f=>f.id===b.fieldId&&f.card&&!f.avatar)):[];const extra=fields.filter(f=>f.card&&!f.avatar&&!existing?.fields.some(x=>x.id===f.id&&x.card)&&!oldBadges.some(b=>b.fieldId===f.id));old.card={...old.card,badges:[...oldBadges,...extra.map(f=>({fieldId:f.id,label:f.label}))].slice(0,8)};
  old.filters={searchFieldIds:[...new Set([d.key,d.title,...(existing?.defaultBoard.filters.searchFieldIds||[]).filter(x=>typeof x==='number'&&!!find(x))]) ]};
  old.readOnly=d.readOnly||!fields.some(f=>f.write&&(f.group||f.lane));old.move={enabled:!old.readOnly&&!!col?.write,type:!old.readOnly&&col?.write?'fieldUpdate':'none',fieldId:!old.readOnly&&col?.write?col.id:null};
  const moveExtra=nativeExtraUpdate(d,metadata);if(moveExtra)old.additionalMoveField=moveExtra;else delete old.additionalMoveField;
  assertArea(b);return b;
+}
+
+/** Developer-defined fixed targets for Character grouping fields, including groups with zero cards. */
+export function parseGroupTargets(raw:string):KanbanValue[]{
+ const lines=raw.split(/\r?\n/).filter(s=>s.trim());if(lines.length>100)throw Error('At most 100 configured grouping values');
+ const values=lines.map(line=>{const parts=line.split('|');if(parts.length>2)throw Error('Use value or value|label per line');const key=parts[0].trim(),label=(parts.length===2?parts[1].trim():key);if(!label||label.length>120||key.length>200)throw Error('Invalid grouping value or label');return {key,label,value:key===''?null:key};});
+ if(new Set(values.map(v=>v.key)).size!==values.length)throw Error('Duplicate grouping value');return values;
 }

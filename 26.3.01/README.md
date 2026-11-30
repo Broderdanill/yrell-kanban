@@ -1,6 +1,6 @@
-# Yrell Kanban 0.8.4 — dual SDK production-readiness candidate
+# Yrell Kanban 0.8.5 — dual SDK production-readiness candidate
 
-SDK targets 26.2.01 and 26.3.01. Same source, separately generated SDK builds. Actual SDK builds and live QA approval are required before production. See [release notes and acceptance gates](docs/RELEASE-0.8.4.md).
+SDK targets 26.2.01 and 26.3.01. Same source, separately generated SDK builds. Actual SDK builds and live QA approval are required before production. See [release notes and acceptance gates](docs/RELEASE-0.8.5.md).
 
 ## Install, build and deploy
 
@@ -78,3 +78,6 @@ See [release notes](docs/RELEASE-0.8.3.md) for text-only quick filters and toolb
 
 ## 0.8.4
 See [release notes](docs/RELEASE-0.8.4.md) for required board filters, query-before-pagination, audit columns and visibility.
+
+## 0.8.5
+See [release notes](docs/RELEASE-0.8.5.md) for per-board circle layout and synchronized horizontal scroll.
