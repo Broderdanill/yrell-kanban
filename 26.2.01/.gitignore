@@ -1,6 +1,5 @@
 .sdk-build/
 .sdk-project/
-release/
 node_modules/
 target/
 .angular/
