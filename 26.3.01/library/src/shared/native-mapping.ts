@@ -1,0 +1,107 @@
+import {linkFields,titleLength,validTitleLength} from './card-presentation';
+import {AreaField,BoardArea,assertArea,simpleArea} from './board-area';
+import {KanbanValue,keyOf,AdditionalMoveField} from './kanban-core';
+export const roles=['group','lane','card','filter','write','labelRole','colorRole','assignee','avatar'] as const;
+export type MappingRole=typeof roles[number];
+export interface NativeField {id:number;label:string;type:string;values:KanbanValue[];writable:boolean;scalar:boolean}
+export interface NativeDraft {record:string;nativeArForm?:boolean;areaKey:string;key:number|null;title:number|null;column:number|null;lane:number|null;fields:AreaField[];link:string;allowLaneMove:boolean;areaName:string;qualification:string;pageSize:number;maxRows:number;readOnly:boolean;allowCreate:boolean;allowEdit:boolean;allowArchive:boolean;requireBoardFilter?:boolean;refreshValues?:boolean;extraField?:number|null;extraValue?:string;extraNull?:boolean;titleMaxLength?:number;presentation?:Partial<Record<'label'|'color'|'assignee'|'avatar',number|null>>}
+const clone=<T>(v:T):T=>JSON.parse(JSON.stringify(v));
+export function metadataFields(def:any):NativeField[]{
+ const fs=def?.fieldDefinitions;if(!Array.isArray(fs))throw Error('Record definition did not return fieldDefinitions');
+ return fs.filter((f:any)=>f&&Number.isSafeInteger(Number(f.id))&&Number(f.id)>0&&typeof f.name==='string'&&f.name.trim()).map((f:any):NativeField=>{
+  const type=String(f.resourceType||'').split('.').pop()||'Unknown';
+  const scalar=/^(Character|Selection|Integer|Real|Decimal|Date|Time|DateTime|Boolean|Currency)FieldDefinition$/.test(type);
+  const writable=/^(Character|Selection|Integer|Real|Decimal|Boolean)FieldDefinition$/.test(type)&&String(f.fieldOption).toUpperCase()!=='SYSTEM'&&!f.fieldMapping&&!f.readOnly&&Number(f.id)!==1&&Number(f.id)!==379;
+  const values:KanbanValue[]=type==='SelectionFieldDefinition'&&f.optionNamesById&&typeof f.optionNamesById==='object'?Object.entries(f.optionNamesById).filter(([k,v])=>/^\d+$/.test(k)&&Number.isSafeInteger(Number(k))&&typeof v==='string'&&v.trim()).map(([k,v])=>({key:keyOf(Number(k)),label:String(v),value:Number(k)})):[];
+  return {id:Number(f.id),label:f.name,type,scalar,writable,values};
+ }).filter((f:NativeField,i:number,a:NativeField[])=>a.findIndex(x=>x.id===f.id)===i).sort((a:NativeField,b:NativeField)=>a.label.localeCompare(b.label)||a.id-b.id);
+}
+export function readNativeArea(raw:unknown):BoardArea|null{if(typeof raw!=='string'||!raw.trim())return null;const a=JSON.parse(raw);assertArea(a);return a;}
+export function draftFrom(record:string,props:any,existing:BoardArea|null):NativeDraft{
+ if(existing){const b=existing.defaultBoard;if(b.dataset.adapter!=='HELIX_RECORD'||b.dataset.recordDefinition!==record)throw Error('Existing area data source is locked. Add a new component and unique area key to use a different record.');return {record,nativeArForm:b.dataset.recordIdField===1,areaKey:existing.areaKey,key:Number(b.dataset.idFieldId),title:Number(b.dataset.titleFieldId),column:b.grouping.column?Number(b.grouping.column.fieldId):null,lane:b.grouping.swimlane?Number(b.grouping.swimlane.fieldId):null,fields:clone(existing.fields),titleMaxLength:existing.defaultAppearance?.titleMaxLength,link:existing.linkTemplate||'',allowLaneMove:!!existing.allowLaneMove,areaName:existing.name,qualification:b.dataset.qualification||'',pageSize:b.dataset.pageSize,maxRows:b.dataset.maxRows,readOnly:b.readOnly,allowCreate:existing.allowCreate!==false,allowEdit:existing.allowEdit!==false,allowArchive:existing.allowArchive===true,requireBoardFilter:existing.requireBoardFilter===true,...(b.additionalMoveField?{extraField:Number(b.additionalMoveField.field),extraValue:String(b.additionalMoveField.value??''),extraNull:b.additionalMoveField.value===null}:{})};}
+ const num=(x:any)=>Number.isSafeInteger(Number(x))&&Number(x)>0?Number(x):null;
+ const key=num(props.keyField),title=num(props.titleField),column=num(props.columnField);
+ if(record&&props.areaKey&&key&&title&&(column||props.fieldMap)){const a=simpleArea(props.areaKey,record,String(key),String(title),String(column??''),props.fieldMap||'',props.columnValues||'');return {...draftFrom(record,{},a),link:props.cardLinkTemplate||'',allowLaneMove:String(props.allowLaneMove)==='true'};}
+ return {record,nativeArForm:!!props.arFormName,areaKey:String(props.areaKey||''),key,title,column,lane:null,fields:[],titleMaxLength:titleLength(),link:String(props.cardLinkTemplate||''),allowLaneMove:String(props.allowLaneMove)==='true',areaName:String(props.areaKey||''),qualification:'',pageSize:100,maxRows:500,readOnly:false,allowCreate:true,allowEdit:true,allowArchive:false};
+}
+export function roleAllowed(field:NativeField,role:MappingRole):boolean{if(role==='write')return field.writable;if(role==='avatar')return field.type==='CharacterFieldDefinition';return field.scalar;}
+export function toggleRole(d:NativeDraft,field:NativeField,role:MappingRole,enabled:boolean):void{
+ if(enabled&&!roleAllowed(field,role))throw Error('Role is not supported for this field');
+ let f=d.fields.find(x=>x.id===field.id);if(!f){if(!enabled)return;f={id:field.id,label:field.label};if(field.values.length)f.values=clone(field.values);d.fields.push(f);}
+ f[role]=enabled;
+ if(!enabled&&!roles.some(r=>f![r])&&f.id!==d.column&&f.id!==d.lane)d.fields=d.fields.filter(x=>x!==f);
+}
+/** Suggestions only for an unmapped new record; no implicit write permission. */
+export function suggestNativeMapping(d:NativeDraft,metadata:NativeField[]):boolean{
+ if(d.key!==null||d.title!==null||d.column!==null||d.lane!==null||d.fields.length)return false;
+ const field=(id:number,type?:string)=>metadata.find(f=>f.id===id&&f.scalar&&(!type||f.type===type));
+ const key=field(1,'CharacterFieldDefinition')??field(379,'CharacterFieldDefinition');
+ const title=field(8,'CharacterFieldDefinition');const status=field(7,'SelectionFieldDefinition');
+ if(key)d.key=key.id;if(title)d.title=title.id;
+ if(status){d.column=status.id;toggleRole(d,status,'group',true);toggleRole(d,status,'filter',true);toggleRole(d,status,'colorRole',true);d.presentation={...d.presentation,color:status.id};}
+ const assignee=field(4,'CharacterFieldDefinition');if(assignee){toggleRole(d,assignee,'assignee',true);toggleRole(d,assignee,'filter',true);d.presentation={...d.presentation,assignee:assignee.id};}
+ return !!(key||title||status||assignee);
+}
+/** Choosing a presentation field explicitly enables its corresponding role only. */
+export function chooseNativePresentation(d:NativeDraft,metadata:NativeField[],key:'label'|'color'|'assignee'|'avatar',id:number|null):void{
+ const role:MappingRole=({label:'labelRole',color:'colorRole',assignee:'assignee',avatar:'avatar'} as const)[key];
+ if(id!==null){const f=metadata.find(x=>x.id===id);if(!f||!roleAllowed(f,role))throw Error('Unsupported presentation field');toggleRole(d,f,role,true);}
+ d.presentation={...d.presentation,[key]:id};
+}
+/** Selecting a default grouping grants the matching read role, never a write role. */
+export function chooseNativeGrouping(d:NativeDraft,metadata:NativeField[],which:'column'|'lane',id:number|null):void{
+ if(id!==null){const f=metadata.find(x=>x.id===id);if(!f||!f.scalar)throw Error('Unsupported grouping field');if(d[which==='column'?'lane':'column']===id)throw Error('Column and swimlane must be different');toggleRole(d,f,which==='column'?'group':'lane',true);}
+ d[which]=id;
+}
+export function extraFieldAllowed(d:NativeDraft,f:NativeField):boolean{
+ return f.writable&&![1,2,3,5,6,379,d.key,d.column,d.lane].includes(f.id)&&!d.fields.some(x=>x.id===f.id&&(x.group||x.lane));
+}
+export function nativeExtraUpdate(d:NativeDraft,metadata:NativeField[]):AdditionalMoveField|undefined{
+ if(d.extraField==null)return undefined;
+ const f=metadata.find(x=>x.id===d.extraField);if(!f||!extraFieldAllowed(d,f))throw Error('Additional move field is missing, not writable or used for grouping');
+ if(d.extraNull)return {field:f.id,value:null};
+ const raw=d.extraValue??'';let value:string|number|boolean=raw;
+ switch(f.type){
+ case 'SelectionFieldDefinition':{const choice=f.values.find(v=>v.key===raw);if(!choice||typeof choice.value!=='number')throw Error('Select a valid additional field value');value=choice.value;break;}
+ case 'IntegerFieldDefinition':case 'RealFieldDefinition':case 'DecimalFieldDefinition':{
+ if(!/^[+-]?(?:\d+(?:\.\d*)?|\.\d+)$/.test(raw.trim()))throw Error('Enter a numeric additional field value');value=Number(raw);if(!Number.isFinite(value)||(f.type==='IntegerFieldDefinition'&&!Number.isSafeInteger(value)))throw Error('Invalid numeric additional field value');break;}
+ case 'BooleanFieldDefinition':if(raw!=='true'&&raw!=='false')throw Error('Select true or false');value=raw==='true';break;
+ case 'CharacterFieldDefinition':break;
+ default:throw Error('Unsupported additional field type');
+ }
+ return {field:f.id,value};
+}
+export function buildNativeArea(d:NativeDraft,metadata:NativeField[],existing:BoardArea|null):BoardArea{
+ if(d.nativeArForm&&!metadata.some(f=>f.id===1&&f.scalar&&f.type==='CharacterFieldDefinition'))throw Error('AR form requires Character Request ID (field 1) in native metadata');
+ if(!d.record||!d.key||!d.title)throw Error('Select record, card ID and title field');
+ const find=(id:number|null)=>metadata.find(f=>f.id===id);
+ for(const id of [d.key,d.title,...(d.column?[d.column]:[]),...(d.lane?[d.lane]:[])])if(!find(id)?.scalar)throw Error('Mapped field is unavailable: '+id);
+ if(existing&&(existing.areaKey!==d.areaKey||existing.defaultBoard.dataset.recordDefinition!==d.record||existing.defaultBoard.dataset.adapter!=='HELIX_RECORD'))throw Error('Existing area identity and source cannot be changed here');
+ const fields=clone(d.fields);for(const id of linkFields(d.link,true)){const m=find(Number(id));if(!m?.scalar)throw Error('URL field unavailable or not scalar: '+id);if(!fields.some(f=>f.id===id))fields.push({id:m.id,label:m.label});}if(d.refreshValues){for(const f of fields){const m=find(Number(f.id));if(m?.type==='SelectionFieldDefinition'&&m.values.length)f.values=clone(m.values);}}if(fields.some(f=>typeof f.id!=='number'||!find(f.id)))throw Error('A configured field is missing from metadata. Review the existing configuration.');
+ const ensure=(id:number,role:'group'|'lane')=>{let f=fields.find(x=>x.id===id);const m=find(id)!;if(!f){f={id,label:m.label,values:clone(m.values)};fields.push(f);}f[role]=true;return f;};
+ const col=d.column?ensure(d.column,'group'):null;if(col&&(!existing||d.refreshValues)&&!(col.values?.length)&&find(d.column)!.values.length)col.values=clone(find(d.column)!.values);if(d.lane!==null&&d.lane===d.column)throw Error('Column and swimlane must be different');const lane=d.lane?ensure(d.lane,'lane'):null;
+ for(const f of fields){const m=find(Number(f.id))!;for(const r of roles)if(f[r]&&!roleAllowed(m,r)){
+  // Preserve existing developer configuration on legacy fields; never grant a new unsupported role.
+  if(!existing?.fields.find(x=>x.id===f.id)?.[r])throw Error('Unsupported '+r+' role: '+f.label);
+ }if(f.write&&!f.group&&!f.lane)throw Error('Write requires a column or swimlane role: '+f.label);}
+ if(!Number.isInteger(d.pageSize)||d.pageSize<1||d.pageSize>100||!Number.isInteger(d.maxRows)||d.maxRows<1||d.maxRows>500)throw Error('Invalid page or row limit');
+ if(typeof d.qualification!=='string'||d.qualification.length>10000)throw Error('Invalid base qualification');
+ const b=existing?clone(existing):simpleArea(d.areaKey,d.record,String(d.key),String(d.title),String(d.column??''),'','');
+ const old=b.defaultBoard, oldAppearance=b.defaultAppearance;
+ const appearance={label:oldAppearance?.label??null,color:oldAppearance?.color??null,assignee:oldAppearance?.assignee??null,avatar:oldAppearance?.avatar??null,...oldAppearance};
+ for(const [k,r] of [['label','labelRole'],['color','colorRole'],['assignee','assignee'],['avatar','avatar']] as const){if(d.presentation&&Object.prototype.hasOwnProperty.call(d.presentation,k)){const id=d.presentation[k]??null;if(id!==null&&!fields.some(f=>f.id===id&&f[r]))throw Error('Presentation field not allowed: '+k);appearance[k]=id;}else if(!(existing?.defaultAppearance&&oldAppearance?.[k]===null)&&!fields.some(f=>f.id===appearance[k]&&f[r]))appearance[k]=fields.find(f=>f[r])?.id??null;}
+ if(d.titleMaxLength!==undefined&&!validTitleLength(d.titleMaxLength))throw Error('Card title length must be 0 or 10–2000');
+ if(d.titleMaxLength!==undefined)appearance.titleMaxLength=d.titleMaxLength;
+ if(oldAppearance?.color!==appearance.color)delete appearance.colors;
+ b.fields=fields;b.defaultAppearance=appearance;b.allowLaneMove=d.allowLaneMove;b.name=d.areaName.trim()||d.areaKey;if(!existing)b.defaultBoard.name=b.name.slice(0,120);
+ if(existing?.allowCreate!==undefined||d.allowCreate===false)b.allowCreate=d.allowCreate;if(existing?.allowEdit!==undefined||d.allowEdit===false)b.allowEdit=d.allowEdit;if(existing?.allowArchive!==undefined||d.allowArchive===true)b.allowArchive=d.allowArchive;
+ if(d.requireBoardFilter)b.requireBoardFilter=true;else delete b.requireBoardFilter;
+ if(d.link.trim())b.linkTemplate=d.link.trim();else delete b.linkTemplate;
+ old.dataset={...old.dataset,...(d.nativeArForm?{recordIdField:1}:{}),recordDefinition:d.record,idFieldId:d.key,titleFieldId:d.title,pageSize:d.pageSize,maxRows:d.maxRows};if(d.qualification.trim())old.dataset.qualification=d.qualification;else delete old.dataset.qualification;
+ old.grouping={column:d.column===null?null:{fieldId:d.column,values:clone(existing&&!d.refreshValues&&old.grouping.column?.fieldId===d.column?old.grouping.column.values:col?.values||[])},swimlane:lane?{fieldId:lane.id,values:clone(existing&&!d.refreshValues&&old.grouping.swimlane?.fieldId===lane.id?old.grouping.swimlane.values:lane.values||[])}:null};
+ const oldBadges=existing?old.card.badges.filter(b=>fields.some(f=>f.id===b.fieldId&&f.card&&!f.avatar)):[];const extra=fields.filter(f=>f.card&&!f.avatar&&!existing?.fields.some(x=>x.id===f.id&&x.card)&&!oldBadges.some(b=>b.fieldId===f.id));old.card={...old.card,badges:[...oldBadges,...extra.map(f=>({fieldId:f.id,label:f.label}))].slice(0,8)};
+ old.filters={searchFieldIds:[...new Set([d.key,d.title,...(existing?.defaultBoard.filters.searchFieldIds||[]).filter(x=>typeof x==='number'&&!!find(x))]) ]};
+ old.readOnly=d.readOnly||!fields.some(f=>f.write&&(f.group||f.lane));old.move={enabled:!old.readOnly&&!!col?.write,type:!old.readOnly&&col?.write?'fieldUpdate':'none',fieldId:!old.readOnly&&col?.write?col.id:null};
+ const moveExtra=nativeExtraUpdate(d,metadata);if(moveExtra)old.additionalMoveField=moveExtra;else delete old.additionalMoveField;
+ assertArea(b);return b;
+}

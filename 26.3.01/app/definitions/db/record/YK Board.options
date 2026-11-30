@@ -1,0 +1,4 @@
+IgnoreRuleExecution=false
+DuplicateDataActionType=MERGE
+Name=com.yrell.kanban\:YK Board
+ImportOrder=0

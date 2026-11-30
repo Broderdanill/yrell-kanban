@@ -1,0 +1,83 @@
+[
+  {
+    "Integration Key": "INT-01",
+    "Name": "Kundsynk från CRM",
+    "Run State": "OK",
+    "Environment": "PROD",
+    "System": "CRM",
+    "Failures": 0,
+    "Owner Team": "Integration"
+  },
+  {
+    "Integration Key": "INT-02",
+    "Name": "ERP orderflöde",
+    "Run State": "WARNING",
+    "Environment": "PROD",
+    "System": "ERP",
+    "Failures": 2,
+    "Owner Team": "Integration"
+  },
+  {
+    "Integration Key": "INT-03",
+    "Name": "Databasbackup",
+    "Run State": "RUNNING",
+    "Environment": "TEST",
+    "System": "Postgres",
+    "Failures": 0,
+    "Owner Team": "Operations"
+  },
+  {
+    "Integration Key": "INT-04",
+    "Name": "AD användarsynk",
+    "Run State": "FAILED",
+    "Environment": "PROD",
+    "System": "LDAP",
+    "Failures": 6,
+    "Owner Team": "Platform"
+  },
+  {
+    "Integration Key": "INT-05",
+    "Name": "Mailutskick",
+    "Run State": "OK",
+    "Environment": "TEST",
+    "System": "SMTP",
+    "Failures": 0,
+    "Owner Team": "Operations"
+  },
+  {
+    "Integration Key": "INT-06",
+    "Name": "Datamigrering",
+    "Run State": "QUEUED",
+    "Environment": "DEV",
+    "System": "ETL",
+    "Failures": 0,
+    "Owner Team": "Integration"
+  },
+  {
+    "Integration Key": "INT-07",
+    "Name": "Loggexport",
+    "Run State": "RUNNING",
+    "Environment": "PROD",
+    "System": "Elastic",
+    "Failures": 0,
+    "Owner Team": "Platform"
+  },
+  {
+    "Integration Key": "INT-08",
+    "Name": "Bilageimport",
+    "Run State": "WARNING",
+    "Environment": "TEST",
+    "System": "Helix",
+    "Failures": 1,
+    "Owner Team": "Operations"
+  },
+  {
+    "Integration Key": "INT-09",
+    "Name": "Rapportuppdatering",
+    "Run State": "OK",
+    "Environment": "DEV",
+    "System": "MSSQL",
+    "Failures": 0,
+    "Owner Team": "Platform"
+  }
+]

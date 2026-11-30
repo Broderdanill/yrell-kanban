@@ -1,0 +1,84 @@
+begin schema data
+   name           : com.yrell.kanban:YK Demo Integration
+   data-mapping   : <?xml version="1.0" encoding="utf-8"?><arDocMapping xmlns="urn:remedy:schemas:ars" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" version="1.0">  
+   data-mapping   :   <element name="entryList">        <formMapping>            <form foreignKeyId="1" formName="com.yrell.kanban:YK Demo Integration" mapType="embedded" p
+   data-mapping   : rimaryKeyId="1"/>            <element name="entryItem">                <element dataType="string" name="f1_Display_ID">                    <fieldMappin
+   data-mapping   : g arFieldId="1"/>                </element>                <element dataType="string" name="f2_Created_By">                    <fieldMapping arFieldId=
+   data-mapping   : "2"/>                </element>                <element dataType="dateTime" name="f3_Created_Date">                    <fieldMapping arFieldId="3"/>  
+   data-mapping   :               </element>                <element dataType="string" name="f4_Assignee">                    <fieldMapping arFieldId="4"/>                
+   data-mapping   : </element>                <element dataType="string" name="f5_Modified_By">                    <fieldMapping arFieldId="5"/>                </element>
+   data-mapping   :                 <element dataType="dateTime" name="f6_Modified_Date">                    <fieldMapping arFieldId="6"/>                </element>       
+   data-mapping   :          <element dataType="string" name="f7_Status">                    <fieldMapping arFieldId="7"/>                </element>                <elemen
+   data-mapping   : t dataType="string" name="f8_Description">                    <fieldMapping arFieldId="8"/>                </element>                <element dataType=
+   data-mapping   : "string" name="f16_Notifier_Listening">                    <fieldMapping arFieldId="16"/>                </element>                <element dataType="s
+   data-mapping   : tring" name="f379__ID">                    <fieldMapping arFieldId="379"/>                </element>                <element dataType="string" name="f5
+   data-mapping   : 36870_13_Integration_Key">                    <fieldMapping arFieldId="536870913"/>                </element>                <element dataType="string"
+   data-mapping   :  name="f536870_14_Name">                    <fieldMapping arFieldId="536870914"/>                </element>                <element dataType="string" n
+   data-mapping   : ame="f536870_15_Run_State">                    <fieldMapping arFieldId="536870915"/>                </element>                <element dataType="string
+   data-mapping   : " name="f536870_16_Environment">                    <fieldMapping arFieldId="536870916"/>                </element>                <element dataType="s
+   data-mapping   : tring" name="f536870_17_System">                    <fieldMapping arFieldId="536870917"/>                </element>                <element dataType="i
+   data-mapping   : nt" name="f536870_18_Failures">                    <fieldMapping arFieldId="536870918"/>                </element>                <element dataType="st
+   data-mapping   : ring" name="f536870_19_Owner_Team">                    <fieldMapping arFieldId="536870919"/>                </element>            </element>        </
+   data-mapping   : formMapping>    </element></arDocMapping>
+   data           : <?xml version="1.0" encoding="utf-8"?><entryList xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">    <
+   data           : entryItem>        <f1_Display_ID>000000000000001</f1_Display_ID>        <f2_Created_By>Demo</f2_Created_By>        <f3_Created_Date>2026-11-16T11:40:00
+   data           : +00:00</f3_Created_Date>        <f4_Assignee xsi:nil="true"/>        <f5_Modified_By>Demo</f5_Modified_By>        <f6_Modified_Date>2026-11-16T11:40:00
+   data           : +00:00</f6_Modified_Date>        <f7_Status>New</f7_Status>        <f8_Description>YK Demo Integration demonstration</f8_Description>        <f16_Notif
+   data           : ier_Listening>Not Listening</f16_Notifier_Listening>        <f379__ID>AGGGKMHBBIEMGFIPAAOCNNBHMAFLGKHM</f379__ID>        <f536870_13_Integration_Key>INT
+   data           : -01</f536870_13_Integration_Key>        <f536870_14_Name>Kundsynk från CRM</f536870_14_Name>        <f536870_15_Run_State>OK</f536870_15_Run_State>    
+   data           :     <f536870_16_Environment>PROD</f536870_16_Environment>        <f536870_17_System>CRM</f536870_17_System>        <f536870_18_Failures>0</f536870_18_Fa
+   data           : ilures>        <f536870_19_Owner_Team>Integration</f536870_19_Owner_Team>    </entryItem>    <entryItem>        <f1_Display_ID>000000000000002</f1_Dis
+   data           : play_ID>        <f2_Created_By>Demo</f2_Created_By>        <f3_Created_Date>2026-11-16T11:40:00+00:00</f3_Created_Date>        <f4_Assignee xsi:nil="tr
+   data           : ue"/>        <f5_Modified_By>Demo</f5_Modified_By>        <f6_Modified_Date>2026-11-16T11:40:00+00:00</f6_Modified_Date>        <f7_Status>New</f7_Stat
+   data           : us>        <f8_Description>YK Demo Integration demonstration</f8_Description>        <f16_Notifier_Listening>Not Listening</f16_Notifier_Listening>    
+   data           :     <f379__ID>AGGGFEMMLKNJBNHMPOBBFKOHPPOEJOPN</f379__ID>        <f536870_13_Integration_Key>INT-02</f536870_13_Integration_Key>        <f536870_14_Name
+   data           : >ERP orderflöde</f536870_14_Name>        <f536870_15_Run_State>WARNING</f536870_15_Run_State>        <f536870_16_Environment>PROD</f536870_16_Environmen
+   data           : t>        <f536870_17_System>ERP</f536870_17_System>        <f536870_18_Failures>2</f536870_18_Failures>        <f536870_19_Owner_Team>Integration</f53
+   data           : 6870_19_Owner_Team>    </entryItem>    <entryItem>        <f1_Display_ID>000000000000003</f1_Display_ID>        <f2_Created_By>Demo</f2_Created_By>  
+   data           :       <f3_Created_Date>2026-11-16T11:40:00+00:00</f3_Created_Date>        <f4_Assignee xsi:nil="true"/>        <f5_Modified_By>Demo</f5_Modified_By>   
+   data           :      <f6_Modified_Date>2026-11-16T11:40:00+00:00</f6_Modified_Date>        <f7_Status>New</f7_Status>        <f8_Description>YK Demo Integration demonst
+   data           : ration</f8_Description>        <f16_Notifier_Listening>Not Listening</f16_Notifier_Listening>        <f379__ID>AGGGACDBDGMPMJFEJPIBDGOJBOHIECFD</f379__I
+   data           : D>        <f536870_13_Integration_Key>INT-03</f536870_13_Integration_Key>        <f536870_14_Name>Databasbackup</f536870_14_Name>        <f536870_15_Ru
+   data           : n_State>RUNNING</f536870_15_Run_State>        <f536870_16_Environment>TEST</f536870_16_Environment>        <f536870_17_System>Postgres</f536870_17_Syste
+   data           : m>        <f536870_18_Failures>0</f536870_18_Failures>        <f536870_19_Owner_Team>Operations</f536870_19_Owner_Team>    </entryItem>    <entryItem>
+   data           :         <f1_Display_ID>000000000000004</f1_Display_ID>        <f2_Created_By>Demo</f2_Created_By>        <f3_Created_Date>2026-11-16T11:40:00+00:00</f3
+   data           : _Created_Date>        <f4_Assignee xsi:nil="true"/>        <f5_Modified_By>Demo</f5_Modified_By>        <f6_Modified_Date>2026-11-16T11:40:00+00:00</f6
+   data           : _Modified_Date>        <f7_Status>New</f7_Status>        <f8_Description>YK Demo Integration demonstration</f8_Description>        <f16_Notifier_Listen
+   data           : ing>Not Listening</f16_Notifier_Listening>        <f379__ID>AGGGPDCBAGILDJNEOOAIFDAKFLMGOGGE</f379__ID>        <f536870_13_Integration_Key>INT-04</f5368
+   data           : 70_13_Integration_Key>        <f536870_14_Name>AD användarsynk</f536870_14_Name>        <f536870_15_Run_State>FAILED</f536870_15_Run_State>        <f53
+   data           : 6870_16_Environment>PROD</f536870_16_Environment>        <f536870_17_System>LDAP</f536870_17_System>        <f536870_18_Failures>6</f536870_18_Failures>
+   data           :         <f536870_19_Owner_Team>Platform</f536870_19_Owner_Team>    </entryItem>    <entryItem>        <f1_Display_ID>000000000000005</f1_Display_ID> 
+   data           :        <f2_Created_By>Demo</f2_Created_By>        <f3_Created_Date>2026-11-16T11:40:00+00:00</f3_Created_Date>        <f4_Assignee xsi:nil="true"/>    
+   data           :     <f5_Modified_By>Demo</f5_Modified_By>        <f6_Modified_Date>2026-11-16T11:40:00+00:00</f6_Modified_Date>        <f7_Status>New</f7_Status>      
+   data           :   <f8_Description>YK Demo Integration demonstration</f8_Description>        <f16_Notifier_Listening>Not Listening</f16_Notifier_Listening>        <f379_
+   data           : _ID>AGGGGCNGOFABGODKEMCJBEGJDGAMMCDO</f379__ID>        <f536870_13_Integration_Key>INT-05</f536870_13_Integration_Key>        <f536870_14_Name>Mailutski
+   data           : ck</f536870_14_Name>        <f536870_15_Run_State>OK</f536870_15_Run_State>        <f536870_16_Environment>TEST</f536870_16_Environment>        <f53687
+   data           : 0_17_System>SMTP</f536870_17_System>        <f536870_18_Failures>0</f536870_18_Failures>        <f536870_19_Owner_Team>Operations</f536870_19_Owner_Team
+   data           : >    </entryItem>    <entryItem>        <f1_Display_ID>000000000000006</f1_Display_ID>        <f2_Created_By>Demo</f2_Created_By>        <f3_Created_
+   data           : Date>2026-11-16T11:40:00+00:00</f3_Created_Date>        <f4_Assignee xsi:nil="true"/>        <f5_Modified_By>Demo</f5_Modified_By>        <f6_Modified_
+   data           : Date>2026-11-16T11:40:00+00:00</f6_Modified_Date>        <f7_Status>New</f7_Status>        <f8_Description>YK Demo Integration demonstration</f8_Descrip
+   data           : tion>        <f16_Notifier_Listening>Not Listening</f16_Notifier_Listening>        <f379__ID>AGGGIICGMCCAOIMCBABJAMBOFKGGAIBI</f379__ID>        <f53687
+   data           : 0_13_Integration_Key>INT-06</f536870_13_Integration_Key>        <f536870_14_Name>Datamigrering</f536870_14_Name>        <f536870_15_Run_State>QUEUED</f5
+   data           : 36870_15_Run_State>        <f536870_16_Environment>DEV</f536870_16_Environment>        <f536870_17_System>ETL</f536870_17_System>        <f536870_18_Fa
+   data           : ilures>0</f536870_18_Failures>        <f536870_19_Owner_Team>Integration</f536870_19_Owner_Team>    </entryItem>    <entryItem>        <f1_Display_ID>
+   data           : 000000000000007</f1_Display_ID>        <f2_Created_By>Demo</f2_Created_By>        <f3_Created_Date>2026-11-16T11:40:00+00:00</f3_Created_Date>        <
+   data           : f4_Assignee xsi:nil="true"/>        <f5_Modified_By>Demo</f5_Modified_By>        <f6_Modified_Date>2026-11-16T11:40:00+00:00</f6_Modified_Date>        
+   data           : <f7_Status>New</f7_Status>        <f8_Description>YK Demo Integration demonstration</f8_Description>        <f16_Notifier_Listening>Not Listening</f16_N
+   data           : otifier_Listening>        <f379__ID>AGGGFLANJAOOMHIIDHEOKOIJAKOGGIHL</f379__ID>        <f536870_13_Integration_Key>INT-07</f536870_13_Integration_Key> 
+   data           :        <f536870_14_Name>Loggexport</f536870_14_Name>        <f536870_15_Run_State>RUNNING</f536870_15_Run_State>        <f536870_16_Environment>PROD</f5
+   data           : 36870_16_Environment>        <f536870_17_System>Elastic</f536870_17_System>        <f536870_18_Failures>0</f536870_18_Failures>        <f536870_19_Owne
+   data           : r_Team>Platform</f536870_19_Owner_Team>    </entryItem>    <entryItem>        <f1_Display_ID>000000000000008</f1_Display_ID>        <f2_Created_By>Dem
+   data           : o</f2_Created_By>        <f3_Created_Date>2026-11-16T11:40:00+00:00</f3_Created_Date>        <f4_Assignee xsi:nil="true"/>        <f5_Modified_By>Demo<
+   data           : /f5_Modified_By>        <f6_Modified_Date>2026-11-16T11:40:00+00:00</f6_Modified_Date>        <f7_Status>New</f7_Status>        <f8_Description>YK Demo
+   data           :  Integration demonstration</f8_Description>        <f16_Notifier_Listening>Not Listening</f16_Notifier_Listening>        <f379__ID>AGGGOEOJEIBDMHEEOBIDM
+   data           : MCPADKBHNOB</f379__ID>        <f536870_13_Integration_Key>INT-08</f536870_13_Integration_Key>        <f536870_14_Name>Bilageimport</f536870_14_Name>   
+   data           :      <f536870_15_Run_State>WARNING</f536870_15_Run_State>        <f536870_16_Environment>TEST</f536870_16_Environment>        <f536870_17_System>Helix</
+   data           : f536870_17_System>        <f536870_18_Failures>1</f536870_18_Failures>        <f536870_19_Owner_Team>Operations</f536870_19_Owner_Team>    </entryItem>
+   data           :     <entryItem>        <f1_Display_ID>000000000000009</f1_Display_ID>        <f2_Created_By>Demo</f2_Created_By>        <f3_Created_Date>2026-11-16T11
+   data           : :40:00+00:00</f3_Created_Date>        <f4_Assignee xsi:nil="true"/>        <f5_Modified_By>Demo</f5_Modified_By>        <f6_Modified_Date>2026-11-16T11
+   data           : :40:00+00:00</f6_Modified_Date>        <f7_Status>New</f7_Status>        <f8_Description>YK Demo Integration demonstration</f8_Description>        <f16
+   data           : _Notifier_Listening>Not Listening</f16_Notifier_Listening>        <f379__ID>AGGGEOBNECMLHGCKNIJOAAFLEOAPMOOP</f379__ID>        <f536870_13_Integration_K
+   data           : ey>INT-09</f536870_13_Integration_Key>        <f536870_14_Name>Rapportuppdatering</f536870_14_Name>        <f536870_15_Run_State>OK</f536870_15_Run_Stat
+   data           : e>        <f536870_16_Environment>DEV</f536870_16_Environment>        <f536870_17_System>MSSQL</f536870_17_System>        <f536870_18_Failures>0</f5368
+   data           : 70_18_Failures>        <f536870_19_Owner_Team>Platform</f536870_19_Owner_Team>    </entryItem></entryList>
+end

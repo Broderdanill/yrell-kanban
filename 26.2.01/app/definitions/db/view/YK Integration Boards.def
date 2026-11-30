@@ -1,0 +1,121 @@
+begin view definition
+   name           : com.yrell.kanban:YK Integration Boards
+   definition     : {
+   definition     :   "version": null,
+   definition     :   "lastUpdateTime": 1793780000000,
+   definition     :   "lastChangedBy": "ARSERVER",
+   definition     :   "owner": "com.yrell",
+   definition     :   "name": "com.yrell.kanban:YK Integration Boards",
+   definition     :   "tags": null,
+   definition     :   "description": "Scoped Kanban board area: Integrationer",
+   definition     :   "overlayGroupId": "1",
+   definition     :   "scope": "BUNDLE",
+   definition     :   "internal": false,
+   definition     :   "guid": "3c6a0ea6-504d-5c58-a77e-a7c5531f0c07",
+   definition     :   "inputParams": [
+   definition     :     {
+   definition     :       "name": "boardKey"
+   definition     :     }
+   definition     :   ],
+   definition     :   "outputParams": [],
+   definition     :   "permissions": [
+   definition     :     {
+   definition     :       "ownerId": {
+   definition     :         "value": 0,
+   definition     :         "type": "GROUP",
+   definition     :         "name": "Public"
+   definition     :       },
+   definition     :       "type": "VISIBLE"
+   definition     :     }
+   definition     :   ],
+   definition     :   "localizableStringsByComponentId": null,
+   definition     :   "overlayDescriptor": {
+   definition     :     "parentOverlayGroupId": null
+   definition     :   },
+   definition     :   "allowOverlay": false,
+   definition     :   "type": "REGULAR",
+   definition     :   "styles": null,
+   definition     :   "targetViewDefinitionName": null,
+   definition     :   "targetExtensionContainerGuid": null,
+   definition     :   "componentDefinitions": [
+   definition     :     {
+   definition     :       "resourceType": "com.bmc.arsys.rx.services.view.domain.ContainerViewComponentDefinition",
+   definition     :       "lastUpdateTime": 1793358664036,
+   definition     :       "lastChangedBy": "ARSERVER",
+   definition     :       "owner": "com.yrell",
+   definition     :       "name": "f0e4179e-17be-5574-9265-20ae21db2928",
+   definition     :       "tags": null,
+   definition     :       "description": null,
+   definition     :       "overlayGroupId": "1",
+   definition     :       "internal": false,
+   definition     :       "guid": "f0e4179e-17be-5574-9265-20ae21db2928",
+   definition     :       "type": "rx-container",
+   definition     :       "propertiesByName": {
+   definition     :         "availableOnDevices": "[\"desktop\",\"tablet\",\"mobile\"]",
+   definition     :         "rowWrap": "md",
+   definition     :         "columnCount": "12",
+   definition     :         "hidden": "0",
+   definition     :         "collapsible": "false",
+   definition     :         "styles": ""
+   definition     :       },
+   definition     :       "permissions": [
+   definition     :         {
+   definition     :           "ownerId": {
+   definition     :             "value": 0,
+   definition     :             "type": "GROUP",
+   definition     :             "name": "Public"
+   definition     :           },
+   definition     :           "type": "VISIBLE"
+   definition     :         }
+   definition     :       ],
+   definition     :       "layout": "{\"outlets\":[{\"name\":\"DEFAULT\",\"columns\":[{\"children\":[\"7b47f435-1874-5860-9bd7-3cbd9d40d72b\"]}]}]}",
+   definition     :       "componentDefinitions": [
+   definition     :         {
+   definition     :           "resourceType": "com.bmc.arsys.rx.services.view.domain.ContainerViewComponentDefinition",
+   definition     :           "lastUpdateTime": 1793358664036,
+   definition     :           "lastChangedBy": "ARSERVER",
+   definition     :           "owner": "com.yrell",
+   definition     :           "name": "Yrell Kanban Board",
+   definition     :           "tags": null,
+   definition     :           "description": "Native configured Kanban, explicit authenticated SDK save and action sinks for card navigation.",
+   definition     :           "overlayGroupId": "1",
+   definition     :           "internal": false,
+   definition     :           "guid": "7b47f435-1874-5860-9bd7-3cbd9d40d72b",
+   definition     :           "type": "com-yrell-kanban-board",
+   definition     :           "propertiesByName": {
+   definition     :             "name": "Yrell Kanban Board",
+   definition     :             "boardKey": "DEMO-INTEGRATIONS",
+   definition     :             "boardRecordDefinitionName": "com.yrell.kanban:YK Board",
+   definition     :             "personalRecordDefinitionName": "com.yrell.kanban:YK User Preferences",
+   definition     :             "templateRecordDefinitionName": "com.yrell.kanban:YK Board Template",
+   definition     :             "preferredLanguage": "sv",
+   definition     :             "selectedRecordId": "",
+   definition     :             "lastMoveStatus": "idle",
+   definition     :             "errorText": "",
+   definition     :             "availableOnDevices": "[\"desktop\",\"tablet\",\"mobile\"]",
+   definition     :             "hidden": "0",
+   definition     :             "styles": "",
+   definition     :             "areaJson": "{\"areaKey\":\"DEMO.INTEGRATIONS\",\"name\":\"Integrationer\",\"defaultBoard\":{\"schemaVersion\":1,\"boardKey\":\"DEMO-INTEGRATIONS\",\"name\":\"Integrationer – körstatus\",\"templateKey\":\"OPERATIONS\",\"dataset\":{\"adapter\":\"HELIX_RECORD\",\"recordDefinition\":\"com.yrell.kanban:YK Demo Integration\",\"idFieldId\":536870913,\"titleFieldId\":536870914,\"pageSize\":100,\"maxRows\":500},\"grouping\":{\"column\":{\"fieldId\":536870915,\"values\":[{\"key\":\"QUEUED\",\"label\":\"Queued\"},{\"key\":\"RUNNING\",\"label\":\"Running\"},{\"key\":\"OK\",\"label\":\"Ok\"},{\"key\":\"WARNING\",\"label\":\"Warning\"},{\"key\":\"FAILED\",\"label\":\"Failed\"}]},\"swimlane\":{\"fieldId\":536870916,\"values\":[{\"key\":\"PROD\",\"label\":\"PROD\"},{\"key\":\"TEST\",\"label\":\"TEST\"},{\"key\":\"DEV\",\"label\":\"DEV\"}]}},\"card\":{\"badges\":[{\"fieldId\":536870917,\"label\":\"System\"},{\"fieldId\":536870918,\"label\":\"Failures\"},{\"fieldId\":536870919,\"label\":\"Owner Team\"}]},\"layout\":{\"density\":\"compact\",\"cardClickable\":true},\"move\":{\"enabled\":false,\"type\":\"none\",\"fieldId\":null},\"filters\":{\"searchFieldIds\":[536870913,536870914]},\"readOnly\":true},\"fields\":[{\"id\":536870915,\"label\":\"Körstatus\",\"group\":true,\"lane\":true,\"filter\":true,\"card\":true,\"write\":false,\"values\":[{\"key\":\"QUEUED\",\"label\":\"Queued\"},{\"key\":\"RUNNING\",\"label\":\"Running\"},{\"key\":\"OK\",\"label\":\"Ok\"},{\"key\":\"WARNING\",\"label\":\"Warning\"},{\"key\":\"FAILED\",\"label\":\"Failed\"}],\"labelRole\":true,\"colorRole\":true,\"assignee\":false},{\"id\":536870916,\"label\":\"Miljö\",\"group\":true,\"lane\":true,\"filter\":true,\"card\":true,\"write\":false,\"values\":[{\"key\":\"PROD\",\"label\":\"PROD\"},{\"key\":\"TEST\",\"label\":\"TEST\"},{\"key\":\"DEV\",\"label\":\"DEV\"}],\"labelRole\":false,\"colorRole\":false,\"assignee\":false},{\"id\":536870917,\"label\":\"System\",\"group\":true,\"lane\":true,\"filter\":true,\"card\":true,\"write\":false,\"labelRole\":true,\"colorRole\":true,\"assignee\":false},{\"id\":536870918,\"label\":\"Fel\",\"group\":true,\"lane\":true,\"filter\":true,\"card\":true,\"write\":false,\"labelRole\":false,\"colorRole\":false,\"assignee\":false},{\"id\":536870919,\"label\":\"Ansvarigt team\",\"group\":true,\"lane\":true,\"filter\":true,\"card\":true,\"write\":false,\"labelRole\":false,\"colorRole\":false,\"assignee\":true}],\"legacyKeys\":[\"DEMO-INTEGRATIONS\"],\"defaultAppearance\":{\"label\":536870917,\"color\":536870915,\"assignee\":536870919,\"avatar\":null,\"colors\":[{\"value\":\"FAILED\",\"color\":\"#c9372c\"},{\"value\":\"WARNING\",\"color\":\"#b65c02\"},{\"value\":\"OK\",\"color\":\"#21804b\"},{\"value\":\"RUNNING\",\"color\":\"#0c66e4\"},{\"value\":\"QUEUED\",\"color\":\"#626f86\"}],\"showLink\":true},\"allowLaneMove\":false,\"linkTemplate\":\"/helix/index.html#/com.yrell.kanban/view/com.yrell.kanban:YK%20Demo%20Integration%20Edit?RecordId={recordId}\",\"allowArchive\":true}",
+   definition     :             "displayMode": "catalogue",
+   definition     :             "linkedBoardKey": "${view.inputParams.boardKey}",
+   definition     :             "boardUrlTemplate": "/helix/index.html#/com.yrell.kanban/view/com.yrell.kanban:YK%20Integration%20Boards?boardKey={boardKey}"
+   definition     :           },
+   definition     :           "permissions": [
+   definition     :             {
+   definition     :               "ownerId": {
+   definition     :                 "value": 0,
+   definition     :                 "type": "GROUP",
+   definition     :                 "name": "Public"
+   definition     :               },
+   definition     :               "type": "VISIBLE"
+   definition     :             }
+   definition     :           ],
+   definition     :           "layout": null,
+   definition     :           "componentDefinitions": []
+   definition     :         }
+   definition     :       ]
+   definition     :     }
+   definition     :   ],
+   definition     :   "layout": "{\"outlets\":[{\"name\":\"DEFAULT\",\"columns\":[{\"children\":[\"f0e4179e-17be-5574-9265-20ae21db2928\"]}]}]}"
+   definition     : }
+end

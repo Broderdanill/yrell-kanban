@@ -1,0 +1,105 @@
+begin schema data
+   name           : com.yrell.kanban:YK Demo Service Request
+   data-mapping   : <?xml version="1.0" encoding="utf-8"?><arDocMapping xmlns="urn:remedy:schemas:ars" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" version="1.0">  
+   data-mapping   :   <element name="entryList">        <formMapping>            <form foreignKeyId="1" formName="com.yrell.kanban:YK Demo Service Request" mapType="embedde
+   data-mapping   : d" primaryKeyId="1"/>            <element name="entryItem">                <element dataType="string" name="f1_Display_ID">                    <fieldMa
+   data-mapping   : pping arFieldId="1"/>                </element>                <element dataType="string" name="f2_Created_By">                    <fieldMapping arFiel
+   data-mapping   : dId="2"/>                </element>                <element dataType="dateTime" name="f3_Created_Date">                    <fieldMapping arFieldId="3"/
+   data-mapping   : >                </element>                <element dataType="string" name="f4_Assignee">                    <fieldMapping arFieldId="4"/>            
+   data-mapping   :     </element>                <element dataType="string" name="f5_Modified_By">                    <fieldMapping arFieldId="5"/>                </eleme
+   data-mapping   : nt>                <element dataType="dateTime" name="f6_Modified_Date">                    <fieldMapping arFieldId="6"/>                </element>   
+   data-mapping   :              <element dataType="string" name="f7_Status">                    <fieldMapping arFieldId="7"/>                </element>                <el
+   data-mapping   : ement dataType="string" name="f8_Description">                    <fieldMapping arFieldId="8"/>                </element>                <element dataT
+   data-mapping   : ype="string" name="f16_Notifier_Listening">                    <fieldMapping arFieldId="16"/>                </element>                <element dataTyp
+   data-mapping   : e="string" name="f379__ID">                    <fieldMapping arFieldId="379"/>                </element>                <element dataType="string" name
+   data-mapping   : ="f536870_13_Request_Number">                    <fieldMapping arFieldId="536870913"/>                </element>                <element dataType="stri
+   data-mapping   : ng" name="f536870_14_Subject">                    <fieldMapping arFieldId="536870914"/>                </element>                <element dataType="str
+   data-mapping   : ing" name="f536870_15_Queue">                    <fieldMapping arFieldId="536870915"/>                </element>                <element dataType="stri
+   data-mapping   : ng" name="f536870_16_Severity">                    <fieldMapping arFieldId="536870916"/>                </element>                <element dataType="st
+   data-mapping   : ring" name="f536870_17_Phase">                    <fieldMapping arFieldId="536870917"/>                </element>                <element dataType="str
+   data-mapping   : ing" name="f536870_18_Requester">                    <fieldMapping arFieldId="536870918"/>                </element>                <element dataType="
+   data-mapping   : int" name="f536870_19_SLA_Hours">                    <fieldMapping arFieldId="536870919"/>                </element>            </element>        </fo
+   data-mapping   : rmMapping>    </element></arDocMapping>
+   data           : <?xml version="1.0" encoding="utf-8"?><entryList xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">    <
+   data           : entryItem>        <f1_Display_ID>000000000000001</f1_Display_ID>        <f2_Created_By>Demo</f2_Created_By>        <f3_Created_Date>2026-11-16T11:40:00
+   data           : +00:00</f3_Created_Date>        <f4_Assignee xsi:nil="true"/>        <f5_Modified_By>Demo</f5_Modified_By>        <f6_Modified_Date>2026-11-16T11:40:00
+   data           : +00:00</f6_Modified_Date>        <f7_Status>New</f7_Status>        <f8_Description>YK Demo Service Request demonstration</f8_Description>        <f16_N
+   data           : otifier_Listening>Not Listening</f16_Notifier_Listening>        <f379__ID>AGGGLPIFDHNNIFPOPMMKDOIHFCKFKPNF</f379__ID>        <f536870_13_Request_Number>
+   data           : SR-2001</f536870_13_Request_Number>        <f536870_14_Subject>Lägg till systembehörighet</f536870_14_Subject>        <f536870_15_Queue>Service Desk</f5
+   data           : 36870_15_Queue>        <f536870_16_Severity>NORMAL</f536870_16_Severity>        <f536870_17_Phase>NEW</f536870_17_Phase>        <f536870_18_Requester>T
+   data           : aylor</f536870_18_Requester>        <f536870_19_SLA_Hours>24</f536870_19_SLA_Hours>    </entryItem>    <entryItem>        <f1_Display_ID>0000000000000
+   data           : 02</f1_Display_ID>        <f2_Created_By>Demo</f2_Created_By>        <f3_Created_Date>2026-11-16T11:40:00+00:00</f3_Created_Date>        <f4_Assignee x
+   data           : si:nil="true"/>        <f5_Modified_By>Demo</f5_Modified_By>        <f6_Modified_Date>2026-11-16T11:40:00+00:00</f6_Modified_Date>        <f7_Status>Ne
+   data           : w</f7_Status>        <f8_Description>YK Demo Service Request demonstration</f8_Description>        <f16_Notifier_Listening>Not Listening</f16_Notifier_L
+   data           : istening>        <f379__ID>AGGGCNOKJBFFKGABDKOKFKEIGDPAABEO</f379__ID>        <f536870_13_Request_Number>SR-2002</f536870_13_Request_Number>        <f5
+   data           : 36870_14_Subject>Ny integrationsnyckel</f536870_14_Subject>        <f536870_15_Queue>Integration</f536870_15_Queue>        <f536870_16_Severity>HIGH</f5
+   data           : 36870_16_Severity>        <f536870_17_Phase>ASSIGNED</f536870_17_Phase>        <f536870_18_Requester>Morgan</f536870_18_Requester>        <f536870_19_S
+   data           : LA_Hours>8</f536870_19_SLA_Hours>    </entryItem>    <entryItem>        <f1_Display_ID>000000000000003</f1_Display_ID>        <f2_Created_By>Demo</f2_
+   data           : Created_By>        <f3_Created_Date>2026-11-16T11:40:00+00:00</f3_Created_Date>        <f4_Assignee xsi:nil="true"/>        <f5_Modified_By>Demo</f5_Mo
+   data           : dified_By>        <f6_Modified_Date>2026-11-16T11:40:00+00:00</f6_Modified_Date>        <f7_Status>New</f7_Status>        <f8_Description>YK Demo Servi
+   data           : ce Request demonstration</f8_Description>        <f16_Notifier_Listening>Not Listening</f16_Notifier_Listening>        <f379__ID>AGGGEMFBJKCJINAIKHPKMPK
+   data           : CKGOEMMNN</f379__ID>        <f536870_13_Request_Number>SR-2003</f536870_13_Request_Number>        <f536870_14_Subject>Beställ testmiljö</f536870_14_Subj
+   data           : ect>        <f536870_15_Queue>Infrastructure</f536870_15_Queue>        <f536870_16_Severity>NORMAL</f536870_16_Severity>        <f536870_17_Phase>WAITI
+   data           : NG</f536870_17_Phase>        <f536870_18_Requester>Charlie</f536870_18_Requester>        <f536870_19_SLA_Hours>48</f536870_19_SLA_Hours>    </entryItem
+   data           : >    <entryItem>        <f1_Display_ID>000000000000004</f1_Display_ID>        <f2_Created_By>Demo</f2_Created_By>        <f3_Created_Date>2026-11-16T1
+   data           : 1:40:00+00:00</f3_Created_Date>        <f4_Assignee xsi:nil="true"/>        <f5_Modified_By>Demo</f5_Modified_By>        <f6_Modified_Date>2026-11-16T1
+   data           : 1:40:00+00:00</f6_Modified_Date>        <f7_Status>New</f7_Status>        <f8_Description>YK Demo Service Request demonstration</f8_Description>       
+   data           :  <f16_Notifier_Listening>Not Listening</f16_Notifier_Listening>        <f379__ID>AGGGKFCDGCKKLJMFLCOOFJOPNMLBGCJC</f379__ID>        <f536870_13_Request_
+   data           : Number>SR-2004</f536870_13_Request_Number>        <f536870_14_Subject>Uppdatera certifikat</f536870_14_Subject>        <f536870_15_Queue>Infrastructure<
+   data           : /f536870_15_Queue>        <f536870_16_Severity>CRITICAL</f536870_16_Severity>        <f536870_17_Phase>IN_PROGRESS</f536870_17_Phase>        <f536870_1
+   data           : 8_Requester>Taylor</f536870_18_Requester>        <f536870_19_SLA_Hours>4</f536870_19_SLA_Hours>    </entryItem>    <entryItem>        <f1_Display_ID>0
+   data           : 00000000000005</f1_Display_ID>        <f2_Created_By>Demo</f2_Created_By>        <f3_Created_Date>2026-11-16T11:40:00+00:00</f3_Created_Date>        <f
+   data           : 4_Assignee xsi:nil="true"/>        <f5_Modified_By>Demo</f5_Modified_By>        <f6_Modified_Date>2026-11-16T11:40:00+00:00</f6_Modified_Date>        <
+   data           : f7_Status>New</f7_Status>        <f8_Description>YK Demo Service Request demonstration</f8_Description>        <f16_Notifier_Listening>Not Listening</f1
+   data           : 6_Notifier_Listening>        <f379__ID>AGGGEOADAONOJLACKEAJIGIHHKDEDIFA</f379__ID>        <f536870_13_Request_Number>SR-2005</f536870_13_Request_Number>
+   data           :         <f536870_14_Subject>Ändra rapportbehörighet</f536870_14_Subject>        <f536870_15_Queue>Service Desk</f536870_15_Queue>        <f536870_16_Se
+   data           : verity>LOW</f536870_16_Severity>        <f536870_17_Phase>DONE</f536870_17_Phase>        <f536870_18_Requester>Morgan</f536870_18_Requester>        <f5
+   data           : 36870_19_SLA_Hours>72</f536870_19_SLA_Hours>    </entryItem>    <entryItem>        <f1_Display_ID>000000000000006</f1_Display_ID>        <f2_Created_B
+   data           : y>Demo</f2_Created_By>        <f3_Created_Date>2026-11-16T11:40:00+00:00</f3_Created_Date>        <f4_Assignee xsi:nil="true"/>        <f5_Modified_By>
+   data           : Demo</f5_Modified_By>        <f6_Modified_Date>2026-11-16T11:40:00+00:00</f6_Modified_Date>        <f7_Status>New</f7_Status>        <f8_Description>YK
+   data           :  Demo Service Request demonstration</f8_Description>        <f16_Notifier_Listening>Not Listening</f16_Notifier_Listening>        <f379__ID>AGGGCDEJEEMF
+   data           : HOPHJOJOIOMBHKBHBIMP</f379__ID>        <f536870_13_Request_Number>SR-2006</f536870_13_Request_Number>        <f536870_14_Subject>Starta om integration</
+   data           : f536870_14_Subject>        <f536870_15_Queue>Integration</f536870_15_Queue>        <f536870_16_Severity>HIGH</f536870_16_Severity>        <f536870_17_P
+   data           : hase>IN_PROGRESS</f536870_17_Phase>        <f536870_18_Requester>Charlie</f536870_18_Requester>        <f536870_19_SLA_Hours>8</f536870_19_SLA_Hours>  
+   data           :   </entryItem>    <entryItem>        <f1_Display_ID>000000000000007</f1_Display_ID>        <f2_Created_By>Demo</f2_Created_By>        <f3_Created_Date
+   data           : >2026-11-16T11:40:00+00:00</f3_Created_Date>        <f4_Assignee xsi:nil="true"/>        <f5_Modified_By>Demo</f5_Modified_By>        <f6_Modified_Date
+   data           : >2026-11-16T11:40:00+00:00</f6_Modified_Date>        <f7_Status>New</f7_Status>        <f8_Description>YK Demo Service Request demonstration</f8_Descrip
+   data           : tion>        <f16_Notifier_Listening>Not Listening</f16_Notifier_Listening>        <f379__ID>AGGGICKBICDDJNHBCDJBKIINNCAKHHJH</f379__ID>        <f53687
+   data           : 0_13_Request_Number>SR-2007</f536870_13_Request_Number>        <f536870_14_Subject>Fråga om logghantering</f536870_14_Subject>        <f536870_15_Queue>
+   data           : Service Desk</f536870_15_Queue>        <f536870_16_Severity>LOW</f536870_16_Severity>        <f536870_17_Phase>NEW</f536870_17_Phase>        <f536870_1
+   data           : 8_Requester>Taylor</f536870_18_Requester>        <f536870_19_SLA_Hours>72</f536870_19_SLA_Hours>    </entryItem>    <entryItem>        <f1_Display_ID>
+   data           : 000000000000008</f1_Display_ID>        <f2_Created_By>Demo</f2_Created_By>        <f3_Created_Date>2026-11-16T11:40:00+00:00</f3_Created_Date>        <
+   data           : f4_Assignee xsi:nil="true"/>        <f5_Modified_By>Demo</f5_Modified_By>        <f6_Modified_Date>2026-11-16T11:40:00+00:00</f6_Modified_Date>        
+   data           : <f7_Status>New</f7_Status>        <f8_Description>YK Demo Service Request demonstration</f8_Description>        <f16_Notifier_Listening>Not Listening</f
+   data           : 16_Notifier_Listening>        <f379__ID>AGGGHNEGCKBGLIJCFBNFDJLBFOOCLDDD</f379__ID>        <f536870_13_Request_Number>SR-2008</f536870_13_Request_Number
+   data           : >        <f536870_14_Subject>Provisionera användare</f536870_14_Subject>        <f536870_15_Queue>Service Desk</f536870_15_Queue>        <f536870_16_Se
+   data           : verity>NORMAL</f536870_16_Severity>        <f536870_17_Phase>ASSIGNED</f536870_17_Phase>        <f536870_18_Requester>Morgan</f536870_18_Requester>    
+   data           :     <f536870_19_SLA_Hours>24</f536870_19_SLA_Hours>    </entryItem>    <entryItem>        <f1_Display_ID>000000000000009</f1_Display_ID>        <f2_Cr
+   data           : eated_By>Demo</f2_Created_By>        <f3_Created_Date>2026-11-16T11:40:00+00:00</f3_Created_Date>        <f4_Assignee xsi:nil="true"/>        <f5_Modif
+   data           : ied_By>Demo</f5_Modified_By>        <f6_Modified_Date>2026-11-16T11:40:00+00:00</f6_Modified_Date>        <f7_Status>New</f7_Status>        <f8_Descrip
+   data           : tion>YK Demo Service Request demonstration</f8_Description>        <f16_Notifier_Listening>Not Listening</f16_Notifier_Listening>        <f379__ID>AGGGI
+   data           : ALKLMFCJHFOBOKBMGFHJEFEPGME</f379__ID>        <f536870_13_Request_Number>SR-2009</f536870_13_Request_Number>        <f536870_14_Subject>Undersök nätverk
+   data           : slatens</f536870_14_Subject>        <f536870_15_Queue>Infrastructure</f536870_15_Queue>        <f536870_16_Severity>HIGH</f536870_16_Severity>        <
+   data           : f536870_17_Phase>WAITING</f536870_17_Phase>        <f536870_18_Requester>Charlie</f536870_18_Requester>        <f536870_19_SLA_Hours>16</f536870_19_SLA_
+   data           : Hours>    </entryItem>    <entryItem>        <f1_Display_ID>000000000000010</f1_Display_ID>        <f2_Created_By>Demo</f2_Created_By>        <f3_Cre
+   data           : ated_Date>2026-11-16T11:40:00+00:00</f3_Created_Date>        <f4_Assignee xsi:nil="true"/>        <f5_Modified_By>Demo</f5_Modified_By>        <f6_Modi
+   data           : fied_Date>2026-11-16T11:40:00+00:00</f6_Modified_Date>        <f7_Status>New</f7_Status>        <f8_Description>YK Demo Service Request demonstration</f
+   data           : 8_Description>        <f16_Notifier_Listening>Not Listening</f16_Notifier_Listening>        <f379__ID>AGGGNLOHJHPEAGHECFFJGJLDKHEMIHGJ</f379__ID>      
+   data           :   <f536870_13_Request_Number>SR-2010</f536870_13_Request_Number>        <f536870_14_Subject>Migrera testdatabas</f536870_14_Subject>        <f536870_15_
+   data           : Queue>Infrastructure</f536870_15_Queue>        <f536870_16_Severity>NORMAL</f536870_16_Severity>        <f536870_17_Phase>IN_PROGRESS</f536870_17_Phase>
+   data           :         <f536870_18_Requester>Taylor</f536870_18_Requester>        <f536870_19_SLA_Hours>48</f536870_19_SLA_Hours>    </entryItem>    <entryItem>    
+   data           :     <f1_Display_ID>000000000000011</f1_Display_ID>        <f2_Created_By>Demo</f2_Created_By>        <f3_Created_Date>2026-11-16T11:40:00+00:00</f3_Crea
+   data           : ted_Date>        <f4_Assignee xsi:nil="true"/>        <f5_Modified_By>Demo</f5_Modified_By>        <f6_Modified_Date>2026-11-16T11:40:00+00:00</f6_Modi
+   data           : fied_Date>        <f7_Status>New</f7_Status>        <f8_Description>YK Demo Service Request demonstration</f8_Description>        <f16_Notifier_Listeni
+   data           : ng>Not Listening</f16_Notifier_Listening>        <f379__ID>AGGGDKGNABIGLACDHHPGMGOECNOJBPOF</f379__ID>        <f536870_13_Request_Number>SR-2011</f53687
+   data           : 0_13_Request_Number>        <f536870_14_Subject>Konfigurera webhook</f536870_14_Subject>        <f536870_15_Queue>Integration</f536870_15_Queue>       
+   data           :  <f536870_16_Severity>NORMAL</f536870_16_Severity>        <f536870_17_Phase>NEW</f536870_17_Phase>        <f536870_18_Requester>Morgan</f536870_18_Reque
+   data           : ster>        <f536870_19_SLA_Hours>24</f536870_19_SLA_Hours>    </entryItem>    <entryItem>        <f1_Display_ID>000000000000012</f1_Display_ID>    
+   data           :     <f2_Created_By>Demo</f2_Created_By>        <f3_Created_Date>2026-11-16T11:40:00+00:00</f3_Created_Date>        <f4_Assignee xsi:nil="true"/>       
+   data           :  <f5_Modified_By>Demo</f5_Modified_By>        <f6_Modified_Date>2026-11-16T11:40:00+00:00</f6_Modified_Date>        <f7_Status>New</f7_Status>        <
+   data           : f8_Description>YK Demo Service Request demonstration</f8_Description>        <f16_Notifier_Listening>Not Listening</f16_Notifier_Listening>        <f379
+   data           : __ID>AGGGFMLPLILBEKCIFPFAOHJCDPJLJIFA</f379__ID>        <f536870_13_Request_Number>SR-2012</f536870_13_Request_Number>        <f536870_14_Subject>Verifi
+   data           : era API-version</f536870_14_Subject>        <f536870_15_Queue>Integration</f536870_15_Queue>        <f536870_16_Severity>LOW</f536870_16_Severity>     
+   data           :    <f536870_17_Phase>DONE</f536870_17_Phase>        <f536870_18_Requester>Charlie</f536870_18_Requester>        <f536870_19_SLA_Hours>72</f536870_19_SLA
+   data           : _Hours>    </entryItem></entryList>
+end

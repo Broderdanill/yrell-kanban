@@ -1,0 +1,34 @@
+[
+  {
+    "Template Key": "CLASSIC",
+    "Name": "Classic Kanban",
+    "Purpose": "Status-based work management",
+    "Template JSON": "{\"templateKey\":\"CLASSIC\",\"layout\":{\"density\":\"comfortable\",\"showBadges\":[\"Priority\",\"Owner\"],\"cardClickable\":true},\"search\":{\"enabled\":true},\"filters\":{\"enabled\":true},\"wip\":{\"enabled\":true,\"mode\":\"warning\"},\"swimlanes\":{\"collapsible\":true}}",
+    "Sort Order": 1,
+    "Enabled": "Y"
+  },
+  {
+    "Template Key": "WORKLOAD",
+    "Name": "Workload / Assignment",
+    "Purpose": "Queues and team assignment",
+    "Template JSON": "{\"templateKey\":\"WORKLOAD\",\"layout\":{\"density\":\"comfortable\",\"showBadges\":[\"Priority\",\"Team\"],\"cardClickable\":true},\"search\":{\"enabled\":true},\"filters\":{\"enabled\":true},\"wip\":{\"enabled\":true,\"mode\":\"warning\"},\"swimlanes\":{\"collapsible\":true}}",
+    "Sort Order": 2,
+    "Enabled": "Y"
+  },
+  {
+    "Template Key": "OPERATIONS",
+    "Name": "Operations / Monitoring",
+    "Purpose": "Technical state and environment",
+    "Template JSON": "{\"templateKey\":\"OPERATIONS\",\"layout\":{\"density\":\"compact\",\"showBadges\":[\"System\",\"Failures\"],\"cardClickable\":true},\"search\":{\"enabled\":true},\"filters\":{\"enabled\":true},\"wip\":{\"enabled\":true,\"mode\":\"warning\"},\"swimlanes\":{\"collapsible\":true}}",
+    "Sort Order": 3,
+    "Enabled": "Y"
+  },
+  {
+    "Template Key": "COMPACT",
+    "Name": "Compact / Simple",
+    "Purpose": "Minimal tasks and short cards",
+    "Template JSON": "{\"templateKey\":\"COMPACT\",\"layout\":{\"density\":\"compact\",\"showBadges\":[\"Priority\"],\"cardClickable\":true},\"search\":{\"enabled\":true},\"filters\":{\"enabled\":true},\"wip\":{\"enabled\":true,\"mode\":\"warning\"},\"swimlanes\":{\"collapsible\":true}}",
+    "Sort Order": 4,
+    "Enabled": "Y"
+  }
+]

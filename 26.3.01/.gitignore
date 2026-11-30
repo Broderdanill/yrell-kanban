@@ -1,0 +1,13 @@
+.sdk-build/
+.sdk-project/
+release/
+node_modules/
+target/
+.angular/
+dist/
+*.log
+.env
+.env.*
+*.local
+__pycache__/
+diagnostics/

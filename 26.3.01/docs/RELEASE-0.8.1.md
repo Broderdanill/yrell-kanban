@@ -1,0 +1,15 @@
+# Yrell Kanban 0.8.1
+
+- Card link template: `{id}`, `{recordId}`, `{requestId}` (native field 1), `{field:123}`; REST area JSON supports `{field:property.path}` when explicitly mapped. Native designer offers an append-field selector. Missing/non-scalar data disables the link; values percent-encoded, authority static, only HTTP(S). No user-owned URL template or write role added. Selection fields use stored values. ID link opens in a new tab, title retains native selection.
+- Board fills available host/viewport height with a single scroll area and sticky column headings; single lane stretches. Host must allow component growth. Live Helix layout still requires verification.
+- Both SDK targets use Node 22.23.2 (26.2.01 deviation validated by user on 0.8.0). Includes explicit AspectJ 1.16.1 pin for both SDKs and Jest DOM 6.9.1 for 26.2.01. No SDK, Maven cache, Git, or data schema changes.
+- A new versioned SDK build directory is generated. Preserve known working yarn.lock files separately; no claim of reproducible dependency resolution without actual lockfiles.
+
+- Card titles default to 120 characters including a final ellipsis; choose 0 (unlimited) or 10–2000. Area default in View Designer and board-specific override in Card appearance; existing boards without an explicit limit inherit the area. Full text remains available via tooltip and search.
+
+- Board and quick filters now support optional custom display labels and native server qualifications. Qualification editor supports a constrained grammar (allowed numeric field IDs or unambiguous mapped labels, comparison operators, LIKE, AND/OR/NOT, parentheses, numeric/string values, $USER$ and $NULL$). Server evaluates under the current user's SDK session; base qualification is always AND-combined. Quick qualification results intersect the base rows; WIP counts retain base selection. Arbitrary functions, escapes, field-to-field comparisons and REST qualifications are not supported. Filters remain limited to developer-enabled filter fields. Existing value-based filters and remembered selections remain compatible.
+- Search field clear button resets only the search string and restores input focus.
+
+Qualification values are normalized to numeric field IDs before storage; saved qualification filters are checked against the server before a board is saved. Existing field/value filters retain their previous semantics. Qualification filters are always joined with AND, and OR can be used inside each expression. Label is optional for field/value filters and required for qualifications. On failed qualification queries, rows are cleared; the board remains editable if permitted. Older library versions do not understand qualification-filter records; do not downgrade without removing new filters or restoring prior board data.
+
+If the matching 0.8.0 build contains a yarn.lock, the new library build reuses it as a starting point when no new lock exists. This is not a frozen-lockfile guarantee; BMC may update workspace manifests. Old builds and ZIPs are retained by the combined installer.

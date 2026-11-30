@@ -1,0 +1,37 @@
+#!/usr/bin/env bash
+ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd -P)" || exit 1
+for f in "$ROOT/install.sh" "$ROOT"/tools/*.sh;do bash -n "$f" || exit 1;done
+python3 "$ROOT/tests/test_package.py" || exit 1
+python3 "$ROOT/tests/test_hotfix.py" || exit 1
+python3 "$ROOT/tests/test_production.py" || exit 1
+# Use the official SDK installed TypeScript if available; otherwise a local tsc.
+source "$ROOT/tools/common.sh" || exit 1
+TSC="$(project_path library)/bundle/src/main/webapp/node_modules/.bin/tsc"
+if [[ ! -x "$TSC" ]];then
+ for candidate in "$ROOT"/.sdk-build/"$SDK_TARGET"-*/library/lib/bundle/src/main/webapp/node_modules/.bin/tsc;do
+  if [[ -x "$candidate" ]];then TSC="$candidate";fi
+ done
+fi
+if [[ ! -x "$TSC" ]];then TSC="$(command -v tsc)";fi
+if [[ -z "$TSC" ]];then echo '[YK] No local TypeScript compiler. Build library first, then rerun test.sh.';exit 1;fi
+TMP="$(mktemp -d)" || exit 1
+trap 'rm -rf -- "$TMP"' EXIT
+"$TSC" --strict --target ES2022 --module commonjs --lib ES2022,DOM --outDir "$TMP" "$ROOT"/library/src/shared/*.ts || exit 1
+node "$ROOT/tests/core.test.cjs" "$TMP" "$ROOT" || exit 1
+node "$ROOT/tests/move-theme.test.cjs" "$TMP" "$ROOT" || exit 1
+node "$ROOT/tests/personal-storage.test.cjs" "$TMP" "$ROOT" || exit 1
+node "$ROOT/tests/default-storage.test.cjs" "$TMP" "$ROOT" || exit 1
+node "$ROOT/tests/area.test.cjs" "$TMP" "$ROOT" || exit 1
+node "$ROOT/tests/presentation.test.cjs" "$TMP" "$ROOT" || exit 1
+node "$ROOT/tests/native-mapping.test.cjs" "$TMP" "$ROOT" || exit 1
+node "$ROOT/tests/ar-mapping.test.cjs" "$TMP" "$ROOT" || exit 1
+node "$ROOT/tests/regression060.test.cjs" "$TMP" "$ROOT" || exit 1
+node "$ROOT/tests/ungrouped.test.cjs" "$TMP" "$ROOT" || exit 1
+node "$ROOT/tests/sdk-resolver.test.cjs" "$TSC" "$ROOT" || exit 1
+
+# Local structural compile against small mock SDK shapes, not a proprietary SDK build.
+mapfile -d '' sources < <(find "$ROOT/library/src" -name '*.ts' -print0)
+"$TSC" --strict --target ES2022 --module commonjs --lib ES2022,DOM --experimentalDecorators --rootDir "$ROOT/library/src" --outDir "$TMP/component" "$ROOT/tests/sdk-shape-stubs.d.ts" "${sources[@]}" || exit 1
+echo "[YK] Runtime and designer TypeScript structural check PASS (mock SDK shapes)"
+
+node "$ROOT/tests/runtime-state.test.cjs" "$TMP/component" "$ROOT" || exit 1

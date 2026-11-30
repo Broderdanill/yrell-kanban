@@ -1,0 +1,10 @@
+/** Personal presentation only. Never authorizes or selects a record outside the current catalogue. */
+export interface PersonalBoards {favorites:string[];recent:string[];selectedBoardKey?:string}
+export const emptyPersonal=():PersonalBoards=>({favorites:[],recent:[]});
+const keys=(value:unknown):string[]=>Array.isArray(value)?[...new Set(value.filter((v):v is string=>typeof v==='string'&&v.length>0&&v.length<=200))].slice(0,100):[];
+export function readPersonal(raw:string|null):PersonalBoards{try{const v=JSON.parse(raw||'null');return {favorites:keys(v?.favorites),recent:keys(v?.recent).slice(0,20),...(typeof v?.selectedBoardKey==='string'&&v.selectedBoardKey.length<=200?{selectedBoardKey:v.selectedBoardKey}:{})};}catch{return emptyPersonal();}}
+export function personalKey(user:unknown,store:unknown,area:unknown):string|null{if(![user,store,area].every(v=>typeof v==='string'&&v.trim()&&v.length<=250&&!v.includes('${')))return null;return 'yk:personal:v1:'+JSON.stringify([user,store,area]);}
+export function toggleFavorite(p:PersonalBoards,key:string):PersonalBoards{return {...p,favorites:p.favorites.includes(key)?p.favorites.filter(k=>k!==key):[key,...p.favorites].slice(0,100)};}
+export function visitBoard(p:PersonalBoards,key:string):PersonalBoards{return {...p,recent:[key,...p.recent.filter(k=>k!==key)].slice(0,20)};}
+export function catalogueOrder<T extends {key:string;name:string}>(items:T[],p:PersonalBoards,tab:'all'|'favorites'|'recent',query:string,locale:string):T[]{const q=query.trim().toLocaleLowerCase(locale);const matches=items.filter(b=>(!q||[b.name,b.key].some(v=>v.toLocaleLowerCase(locale).includes(q)))&&(tab==='all'||(tab==='favorites'?p.favorites:p.recent).includes(b.key)));return matches.sort((a,b)=>tab==='recent'?p.recent.indexOf(a.key)-p.recent.indexOf(b.key):a.name.localeCompare(b.name,locale,{numeric:true,sensitivity:'base'})||a.key.localeCompare(b.key));}
+export function refreshSeconds(raw:unknown):number{const n=Number(raw);return [30,60,120,300].includes(n)?n:0;}

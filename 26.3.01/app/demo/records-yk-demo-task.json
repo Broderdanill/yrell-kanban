@@ -1,0 +1,146 @@
+[
+  {
+    "Task Key": "YK-101",
+    "Summary": "Förbättra inloggning",
+    "Stage": "BACKLOG",
+    "Team": "Platform",
+    "Priority": "HIGH",
+    "Owner": "Alex",
+    "Points": 5
+  },
+  {
+    "Task Key": "YK-102",
+    "Summary": "Skapa datakatalog",
+    "Stage": "TODO",
+    "Team": "Integration",
+    "Priority": "MEDIUM",
+    "Owner": "Robin",
+    "Points": 3
+  },
+  {
+    "Task Key": "YK-103",
+    "Summary": "Optimera sökning",
+    "Stage": "IN_PROGRESS",
+    "Team": "Platform",
+    "Priority": "HIGH",
+    "Owner": "Sam",
+    "Points": 8
+  },
+  {
+    "Task Key": "YK-104",
+    "Summary": "Testa backupåterställning",
+    "Stage": "REVIEW",
+    "Team": "Operations",
+    "Priority": "MEDIUM",
+    "Owner": "Kim",
+    "Points": 3
+  },
+  {
+    "Task Key": "YK-105",
+    "Summary": "Uppdatera dokumentation",
+    "Stage": "DONE",
+    "Team": "Platform",
+    "Priority": "LOW",
+    "Owner": "Alex",
+    "Points": 2
+  },
+  {
+    "Task Key": "YK-106",
+    "Summary": "Hantera notifieringar",
+    "Stage": "TODO",
+    "Team": "Operations",
+    "Priority": "HIGH",
+    "Owner": "Kim",
+    "Points": 5
+  },
+  {
+    "Task Key": "YK-107",
+    "Summary": "Tillgänglighetstesta UI",
+    "Stage": "IN_PROGRESS",
+    "Team": "UX",
+    "Priority": "MEDIUM",
+    "Owner": "Sam",
+    "Points": 5
+  },
+  {
+    "Task Key": "YK-108",
+    "Summary": "API-felsökning",
+    "Stage": "BACKLOG",
+    "Team": "Integration",
+    "Priority": "HIGH",
+    "Owner": "Robin",
+    "Points": 3
+  },
+  {
+    "Task Key": "YK-109",
+    "Summary": "Bygg dashboard",
+    "Stage": "REVIEW",
+    "Team": "UX",
+    "Priority": "LOW",
+    "Owner": "Alex",
+    "Points": 5
+  },
+  {
+    "Task Key": "YK-110",
+    "Summary": "Städa gamla konfigurationer",
+    "Stage": "DONE",
+    "Team": "Operations",
+    "Priority": "LOW",
+    "Owner": "Kim",
+    "Points": 2
+  },
+  {
+    "Task Key": "YK-111",
+    "Summary": "Automatisk fältmappning",
+    "Stage": "TODO",
+    "Team": "Integration",
+    "Priority": "HIGH",
+    "Owner": "Robin",
+    "Points": 8
+  },
+  {
+    "Task Key": "YK-112",
+    "Summary": "Regressionstest 26.2",
+    "Stage": "IN_PROGRESS",
+    "Team": "Platform",
+    "Priority": "HIGH",
+    "Owner": "Sam",
+    "Points": 5
+  },
+  {
+    "Task Key": "YK-113",
+    "Summary": "Säkerhetsgranska ACL",
+    "Stage": "REVIEW",
+    "Team": "Platform",
+    "Priority": "HIGH",
+    "Owner": "Alex",
+    "Points": 3
+  },
+  {
+    "Task Key": "YK-114",
+    "Summary": "Uppdatera ikonbibliotek",
+    "Stage": "BACKLOG",
+    "Team": "UX",
+    "Priority": "LOW",
+    "Owner": "Kim",
+    "Points": 2
+  },
+  {
+    "Task Key": "YK-115",
+    "Summary": "Validera record-data",
+    "Stage": "TODO",
+    "Team": "Operations",
+    "Priority": "MEDIUM",
+    "Owner": "Sam",
+    "Points": 5
+  },
+  {
+    "Task Key": "YK-116",
+    "Summary": "Bygg exportmall",
+    "Stage": "DONE",
+    "Team": "Integration",
+    "Priority": "MEDIUM",
+    "Owner": "Robin",
+    "Points": 3
+  }
+]

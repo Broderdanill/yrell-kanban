@@ -1,0 +1,25 @@
+# 0.7.0 — Personal Board Experience
+
+Baseline: 0.6.4. Both bundle versions advance to 0.7.0; all test application source files and demo data are unchanged. Upgrade excludes seed files. No Git operations.
+
+## Runtime
+- Catalogue: All boards, Favorites and Recent (latest opened first, max 20). Search by name or hidden key in all tabs. Separate accessible star button does not navigate. Unavailable boards are not shown in personal lists. Up to 100 favorites.
+- The component retains quick filter identities, collapsed lane keys and My work state when leaving/reopening a board in the same component lifetime (up to 50 boards). Search is intentionally cleared. State is reset on scope/config changes. No card rows, search text, tokens or filters persisted to browser storage.
+- Optional personalUserKey expression: bind to the actual authenticated user's stable identifier from the host view data dictionary. Only then are favorite/recent board keys persisted in origin-local browser storage, partitioned by user, storage definition and area. Without a bound key, memory only. This is convenience state, NOT a security boundary; shared-browser local storage is inspectable, not encrypted, not synchronized across browsers. Leave the property empty in shared/kiosk or sensitive deployments. Clear browser site data to remove persisted keys. No user identity is guessed or read from browser tokens. For server-side/cross-device preferences use a future native permissions-backed record implementation.
+- Optional currentAssigneeValue expression: bind to the raw value matching the configured assignee field, e.g. login ID or person key (not necessarily the same value as personalUserKey). My work appears only when a valid value and mapped assignee field exist. This condition is AND-ed with all existing board/quick filters; it never expands the base selection or changes WIP base. No hardcoded SDK current-user expression: select the available context in the actual designer. Demo fields still contain fictional owners; no expression automatically added to demos.
+- View menu: minimum card/column width 190/230/300 px; maximum grouped column width fluid/340/440 px. Ungrouped cards flow within the chosen width and have a 440 px upper cap. Runtime-only preferences. Board scrolling uses a bounded scroll surface with sticky column headings; responsive height estimates may need adjustment in embedded views.
+- Fullscreen uses native browser Fullscreen API. Direct-link copy uses Clipboard API, then legacy copy for HTTP where possible; direct link remains available if blocked. No custom URL router.
+- Auto refresh is off by default. Optional 30/60/120/300 seconds; refreshes catalogue plus current board using existing refresh path, skips hidden tab/component, pending loads, mutations, settings, drag, move menu and errors. Does not auto retry failures; user can refresh manually. Timer cancelled on scope change or destroy. State retained for same board; scroll position is not guaranteed after refresh.
+- Card layout preview uses first loaded row, draft field mappings and color rules; avatar preview uses initials. Real avatars remain in runtime cards. Preview absent if no rows loaded.
+
+## Acceptance in Helix 26.3.01
+1. Build library using real SDK; verify Angular template and SCSS compile. Upgrade library and app; confirm all existing boards/records remain.
+2. Catalogue: star two boards, check favorites, open both and verify recent order. Search by name/key. Archive a board and verify it is absent. Verify keyboard activation of star does not open row.
+3. Bind personalUserKey to actual user identity; verify reload persistence, then sign in as another user and verify separation. Unbound or storage-disabled remains memory only. No permissions granted by local storage.
+4. Bind currentAssigneeValue to actual raw owner value. Check My work with AND and OR-per-field quick filters; counts and WIP must respect base. Clear filters. Check without binding: button hidden.
+5. Toggle quick filter and collapse lanes, leave/reopen board, check restoration; reorder/remove a quick filter and ensure identity matching; change scope and ensure state cleared.
+6. Verify headers on long board and horizontal scroll, narrow/normal/wide and max widths, full screen + Esc, dark mode, embedded view, mobile. Check direct-link copy on HTTP and HTTPS (fallback link if browser blocks).
+7. Enable 30s refresh; edit settings, drag a card, hide tab, navigate away, and ensure no competing refresh. Confirm errors stop periodic attempts. Verify selected board/filter retained after refresh.
+8. Card preview: change label, color, assignee and extra fields, cancel and confirm no stored change. Verify native mapping editor still loads.
+
+Offline tests use mock SDK and do not prove real SDK compilation, Angular template binding, browser rendering, native expression availability, or real Helix permissions. Server-side user preferences, cross-device sync, manual ranking, external avatar lookup, and server-side filtering remain separate future work.

@@ -1,0 +1,40 @@
+import type {BoardArea,BoardFilter} from './board-area';
+// Intentionally constrained Helix qualification grammar. Never concatenate unchecked user input.
+export function compileQualification(area:BoardArea,raw:string):string{
+ if(area.defaultBoard.dataset.adapter!=='HELIX_RECORD')throw Error('Qualifications require a native Helix data source');
+ if(typeof raw!=='string'||!raw.trim()||raw.length>400||/[\x00-\x08\x0b\x0c\x0e-\x1f\x7f\\]/.test(raw))throw Error('Invalid qualification (max 400 characters; no control characters or escapes)');
+ const tokens:string[]=[];const lex=/\s*('(?:[^'"\\]| )+'|"[^"\\]*"|\$USER\$|\$NULL\$|>=|<=|!=|<>|=|>|<|\(|\)|-?\d+(?:\.\d+)?|AND\b|OR\b|NOT\b|LIKE\b)/iy;
+ let pos=0;const text=raw.trim();while(pos<text.length){lex.lastIndex=pos;const m=lex.exec(text);if(!m)throw Error('Unsupported qualification syntax near '+text.slice(pos,pos+24));if(/[\r\n\t]/.test(m[1]))throw Error('Line breaks and tabs are not allowed inside literals');tokens.push(m[1]);pos=lex.lastIndex;if(tokens.length>100)throw Error('Qualification too complex');}
+ let i=0;const peek=()=>tokens[i]?.toUpperCase();const take=()=>tokens[i++];
+ const atom=(depth:number):string=>{if(depth>12)throw Error('Qualification nesting limit');if(peek()==='NOT'){take();return 'NOT '+atom(depth+1);}if(peek()==='('){take();const e=expr(depth+1);if(take()!==')')throw Error('Missing closing parenthesis');return '('+e+')';}
+ const field=take();if(!field?.startsWith("'"))throw Error('Expected a quoted filter field name or ID');const name=field.slice(1,-1);const fields=area.fields.filter(f=>f.filter&&typeof f.id==='number'&&(/^[0-9]+$/.test(name)?String(f.id)===name:f.label.toLowerCase()===name.toLowerCase()));if(fields.length!==1)throw Error('Qualification field not allowed or ambiguous: '+name);
+ let op=take()?.toUpperCase();if(op==='NOT'&&peek()==='LIKE'){take();op='NOT LIKE';}if(!['=','!=','<>','>','<','>=','<=','LIKE','NOT LIKE'].includes(op))throw Error('Expected a comparison operator');if(op==='<>')op='!=';
+ const v=take();if(!v||!(/^"[^"\\]*"$/.test(v)||/^-?\d+(?:\.\d+)?$/.test(v)||/^\$(USER|NULL)\$$/i.test(v)))throw Error('Expected a quoted value, number, $USER$ or $NULL$');return "'"+fields[0].id+"' "+op+' '+(v.startsWith('$')?v.toUpperCase():v);};
+ const and=(d:number):string=>{let v=atom(d);while(peek()==='AND'){take();v+=' AND '+atom(d);}return v;};
+ const expr=(d:number):string=>{let v=and(d);while(peek()==='OR'){take();v+=' OR '+and(d);}return v;};
+ const result=expr(0);if(i!==tokens.length)throw Error('Unexpected qualification token');if(result.length>400)throw Error('Normalized qualification exceeds 400 characters');return result;
+}
+export function filterIdentity(f:BoardFilter):string{return f.qualification!==undefined?'Q:'+f.qualification:JSON.stringify([f.field,f.value]);}
+export function combinedQualification(area:BoardArea,base:string|undefined,filters:BoardFilter[]):string{
+ const custom=filters.filter(f=>f.qualification!==undefined).map(f=>compileQualification(area,f.qualification!));
+ if(!custom.length)return base||'';
+ return [...(base?.trim()?[base]:[]),...custom].map(q=>'('+q+')').join(' AND ');
+}
+
+/** Native simple board filters must narrow the query before pagination/row limits. */
+export function boardQualification(area:BoardArea,base:string|undefined,filters:BoardFilter[],mode:'all'|'anyPerField'='all'):string{
+ if(area.defaultBoard.dataset.adapter!=='HELIX_RECORD')return combinedQualification(area,base,filters);
+ const groups=new Map<number,string[]>(),clauses:string[]=[];
+ for(const f of filters){if(f.qualification!==undefined){clauses.push(compileQualification(area,f.qualification));continue;}
+  const field=area.fields.find(x=>x.id===f.field&&x.filter);if(!field||typeof field.id!=='number'||typeof f.value!=='string')throw Error('Filter field not allowed');
+  if(/["\\\x00-\x1f\x7f]/.test(f.value))throw Error('Use a supported qualification for filter values containing quotes or escapes');
+  const v=field.values?.find(x=>x.key===f.value)?.value;
+  const literal=f.value===''?'$NULL$':typeof v==='number'?String(v):typeof v==='boolean'?(v?'1':'0'):'"'+f.value+'"';
+  const expr="'"+field.id+"' = "+literal;
+  if(mode==='all')clauses.push(expr);else{const group=groups.get(field.id)||[];group.push(expr);groups.set(field.id,group);}
+ }
+ for(const group of groups.values())clauses.push(group.length>1?'('+group.join(' OR ')+')':group[0]);
+ return [...(base?.trim()?[base]:[]),...clauses].map(q=>'('+q+')').join(' AND ')||'';
+}
+export function needsBoardFilter(area:BoardArea|null,p:BoardPreferencesLike|undefined):boolean{return !!area?.requireBoardFilter&&!p?.filters.length;}
+type BoardPreferencesLike={filters:BoardFilter[]};

@@ -1,0 +1,82 @@
+<section class="yk-map">
+ <header><strong>Yrell Kanban</strong><button type="button" (click)="expanded=!expanded">{{expanded?'Hide data mapping':'Show data mapping'}}</button></header>
+ <div class="grid setup-grid"><label>Display mode <select aria-label="Board display mode" (change)="setDisplayMode($event)"><option value="selector" [selected]="!mappingProps.displayMode||mappingProps.displayMode==='selector'">Board selector</option><option value="catalogue" [selected]="mappingProps.displayMode==='catalogue'">Board catalogue</option><option value="single" [selected]="mappingProps.displayMode==='single'">Single board</option></select></label><label>Language<select [value]="props.preferredLanguage||'sv'" (change)="setLanguage($any($event.target).value)"><option value="sv">Svenska</option><option value="en">English</option></select></label></div>
+ <p *ngIf="mappingProps.displayMode==='single' && mappingProps.boardRecordDefinitionName">Set the exact board key in Component properties, or bind a view input.</p>
+ <p *ngIf="!expanded && error" class="error" role="alert">{{error}}</p><p *ngIf="!expanded">Data mapping is hidden. Select Show data mapping to edit.</p>
+ <ng-container *ngIf="expanded">
+  <p *ngIf="message" role="status">{{message}}</p><p *ngIf="error" class="error" role="alert">{{error}}</p><p *ngIf="loading">Loading record fields…</p>
+  <section *ngIf="canStartAr" class="area-options"><h4>AR System Form (native session · preview)</h4><p>Enter the exact Developer Studio form name. Uses Helix record services only, never AR-JWT. Verify read and write permissions in your environment.</p><div class="source"><input aria-label="AR form name" [value]="arForm" (input)="arForm=$any($event.target).value" placeholder="HPD:Help Desk"><button type="button" (click)="startAr()" [disabled]="loading">Load form fields</button><button *ngIf="props.arFormName" type="button" (click)="clearAr()" [disabled]="loading">Clear form</button></div></section>
+  <div *ngIf="existing && existing.defaultBoard.dataset.adapter==='REST' && !loading" class="area-options">
+  <h4>Additional field on move (optional)</h4><p>Enter the flat REST payload property. Blank field disables the feature. REST currently supports column moves only.</p>
+  <div class="grid"><label>Field / payload property<input [value]="advancedField" (input)="advancedField=$any($event.target).value;advancedDirty=true" placeholder="Kanban Action"></label>
+   <label>Value type<select [value]="advancedType" (change)="advancedType=$any($event.target).value;advancedDirty=true"><option value="string">Text</option><option value="number">Number</option><option value="boolean">Boolean</option><option value="null">NULL</option></select></label>
+   <label *ngIf="advancedType!=='null'">Fixed value<input [value]="advancedValue" (input)="advancedValue=$any($event.target).value;advancedDirty=true"></label></div>
+  <footer><span>{{advancedDirty?'Unsaved move field changes':'Move field configuration'}}</span><button type="button" (click)="applyAdvancedExtra()">Apply move field</button></footer>
+ </div>
+ <div *ngIf="draft as d" class="native-mapping">
+   <div class="source"><div><h3>1. Record mapping</h3><small *ngIf="d.nativeArForm">AR System Form · native session · Request ID (1)</small><strong>{{d.record}}</strong></div><button type="button" (click)="discardDraft()" [disabled]="loading">Reload / discard draft</button></div>
+   <section class="storage-choice"><div class="source"><strong>{{storageLabel}}</strong><div class="storage-buttons"><button type="button" (click)="changeStorage('builtin')" [disabled]="loading || builtInStorage">Use built-in storage</button><button type="button" (click)="changeStorage('single')" [disabled]="loading || (!mappingProps.boardRecordDefinitionName && mappingProps.displayMode==='single')">Single board without storage</button></div></div><p>For shared boards, select a custom storage record with your application's permissions in Component properties. Changing storage does not migrate data. Storage choice is applied together with the mapping.</p></section>
+   <p *ngIf="storageWarning" [class.error]="storageInvalid" role="status">{{storageWarning}}</p>
+   <p *ngIf="personalWarning" [class.error]="personalInvalid" role="status">{{personalWarning}}</p>
+   <div class="grid" *ngIf="!loading && fields.length">
+    <label>Area key (auto-generated for new areas)<input [value]="d.areaKey" (input)="setText('areaKey',$event)" [disabled]="!!existing"></label>
+    <label>Area display name<input [value]="d.areaName" (input)="setText('areaName',$event)"></label>
+    <label>Card ID<select (change)="select('key',$event)"><option value="" [selected]="d.key==null">Select field</option><option *ngFor="let f of scalarFields" [value]="f.id" [selected]="d.key===f.id">{{f.label}} ({{f.id}})</option></select></label>
+    <label>Card title<select (change)="select('title',$event)"><option value="" [selected]="d.title==null">Select field</option><option *ngFor="let f of scalarFields" [value]="f.id" [selected]="d.title===f.id">{{f.label}} ({{f.id}})</option></select></label>
+    <label>Default columns<select (change)="select('column',$event)"><option value="" [selected]="d.column==null">No column grouping</option><option *ngFor="let f of scalarFields" [value]="f.id" [selected]="d.column===f.id">{{f.label}} ({{f.id}})</option></select></label>
+    <label>Default swimlane<select (change)="select('lane',$event)"><option value="" [selected]="d.lane==null">None</option><option *ngFor="let f of scalarFields" [value]="f.id" [selected]="d.lane===f.id">{{f.label}} ({{f.id}})</option></select></label>
+    <div class="full" *ngIf="nativeValues(d.column).length || nativeValues(d.lane).length"><p>Selection values from record metadata</p><div *ngIf="nativeValues(d.column).length">Columns: <span class="value-chip" *ngFor="let v of nativeValues(d.column)">{{v.label}}</span></div><div *ngIf="nativeValues(d.lane).length">Swimlanes: <span class="value-chip" *ngFor="let v of nativeValues(d.lane)">{{v.label}}</span></div></div><div class="full"><label>Card link template<input [value]="d.link" (input)="setText('link',$event)" placeholder="/item?id={recordId}"></label><label>Insert field placeholder<select (change)="appendLinkField($any($event.target).value); $any($event.target).value=''"><option value="">Select field to append…</option><option *ngFor="let f of scalarFields" [value]="f.id">{{f.label}} ({{f.id}})</option></select></label><p class="mapping-hint">Use <code>&#123;id&#125;</code> (card ID), <code>&#123;recordId&#125;</code> (internal ID), <code>&#123;requestId&#125;</code> (field 1), or <code>&#123;field:536870913&#125;</code>. URL fields are read automatically; values are encoded. Missing values disable the link. Relative paths and HTTP(S) links open in a new tab.</p></div>
+   </div>
+   <section *ngIf="!loading && fields.length" class="basic-section">
+    <h3>2. Card appearance</h3><p>Choose fields directly. The corresponding display role is enabled automatically.</p>
+    <label>Default card title length<input type="number" min="0" max="2000" step="1" [value]="d.titleMaxLength ?? 120" (input)="setLimit('titleMaxLength',$event)"><small>120 by default; 0 = full title, or 10–2000 characters. Board settings can override this.</small></label>
+    <div class="grid"><label *ngFor="let p of presentationRoles">{{p.label}}<select [value]="presentationValue(p.key)" (change)="setPresentation(p.key,$any($event.target).value)"><option value="">None</option><option *ngFor="let f of presentationFields(p.role)" [value]="f.id">{{f.label}}</option></select></label></div>
+   </section>
+   <section *ngIf="!loading && fields.length" class="basic-section">
+    <h3>3. Card movement</h3><p>Explicitly enable moves for the selected grouping fields. Helix field permissions still apply.</p>
+    <label class="check"><input type="checkbox" [checked]="d.readOnly" (change)="setFlag('readOnly',$event)">Force read-only source</label>
+    <label class="check" *ngIf="columnField as f"><input type="checkbox" [checked]="checked(f,'write') && !d.readOnly" [disabled]="d.readOnly||(!f.writable&&!checked(f,'write'))" (change)="setGroupingWrite('column',$any($event.target).checked)">Allow moving between columns ({{f.label}})</label>
+    <label class="check" *ngIf="laneField as f"><input type="checkbox" [checked]="d.allowLaneMove && checked(f,'write') && !d.readOnly" [disabled]="d.readOnly||(!f.writable&&!checked(f,'write'))" (change)="setGroupingWrite('lane',$any($event.target).checked)">Allow moving between swimlanes ({{f.label}})</label>
+    <p *ngIf="!d.column&&!d.lane">No grouping selected. Cards are displayed without move targets.</p>
+    <p *ngIf="!mappingProps.boardRecordDefinitionName">Standalone test: choose Board selector, or Single board with key {{defaultBoardKey}}. Select board storage for user-created boards.</p>
+   </section>
+   <details *ngIf="!loading && fields.length" class="area-options"><summary>Filters and extra card fields</summary>
+    <p>Choose fields users may filter on or see on cards. Filter definitions themselves are configured on each board.</p>
+    <div class="grid"><section *ngFor="let r of easyRoles"><label>{{r.label}}<select [attr.aria-label]="r.label" (change)="setEasyRole(r.role,$any($event.target).value,true);$any($event.target).value=''" ><option value="">Add field…</option><option *ngFor="let f of availableRoleFields(r.role)" [value]="f.id">{{f.label}}</option></select></label>
+    <div class="mapped-chips"><span *ngFor="let f of easyRoleFields(r.role)" class="mapped-chip">{{f.label}} <button type="button" [attr.aria-label]="'Remove '+f.label" (click)="setEasyRole(r.role,f.id,false)">×</button></span></div></section></div>
+   </details>
+   <details *ngIf="!loading && fields.length" class="area-options"><summary>Area policy and source query</summary><div class="grid">
+    <label class="full">Base qualification (developer only)<input [value]="d.qualification" (input)="setText('qualification',$event)" placeholder="Optional fixed Helix qualification"></label>
+    <label>Page size (1–100)<input type="number" min="1" max="100" [value]="d.pageSize" (input)="setLimit('pageSize',$event)"></label><label>Maximum rows (1–500)<input type="number" min="1" max="500" [value]="d.maxRows" (input)="setLimit('maxRows',$event)"></label>
+    <label class="check"><input type="checkbox" [checked]="d.requireBoardFilter===true" (change)="setFlag('requireBoardFilter',$event)">Require a board filter before loading cards</label><p>Users can save a board without a filter. Data loading is blocked until a board filter is configured. Use with editable stored boards.</p>
+    <label class="check"><input type="checkbox" [checked]="d.allowCreate" (change)="setFlag('allowCreate',$event)">Allow creating boards</label>
+    <label class="check"><input type="checkbox" [checked]="d.allowEdit" (change)="setFlag('allowEdit',$event)">Allow editing boards</label>
+    <label class="check"><input type="checkbox" [checked]="d.allowArchive" (change)="setFlag('allowArchive',$event)">Allow archiving boards</label>
+    <label class="check full" *ngIf="existing"><input type="checkbox" [checked]="d.refreshValues===true" (change)="setFlag('refreshValues',$event)">Replace selection value mappings with current metadata</label>
+   </div><p>Changing allowed fields or selection values can make saved board layouts incompatible. Export affected board records before changing an existing area. Actual permissions are enforced by Helix.</p></details>
+   <details *ngIf="!loading && fields.length" class="area-options"><summary>Additional field on move (optional)</summary>
+    <p>Writes one fixed value in the same update as the column or swimlane. Application workflow handles any further actions. Leave disabled to retain normal moves.</p>
+    <div class="grid"><label>Additional field<select [value]="d.extraField??''" (change)="setExtraField($any($event.target).value)"><option value="" [selected]="d.extraField==null">Disabled</option><option *ngFor="let f of extraFields" [value]="f.id" [selected]="d.extraField===f.id">{{f.label}} ({{f.id}})</option></select></label>
+    <ng-container *ngIf="selectedExtra as f"><label class="check"><input type="checkbox" [checked]="d.extraNull===true" (change)="setExtraNull($any($event.target).checked)">Clear field (NULL)</label>
+    <label *ngIf="!d.extraNull">Fixed value
+     <select *ngIf="f.type==='SelectionFieldDefinition'" [value]="d.extraValue??''" (change)="setExtraValue($any($event.target).value)"><option value="" [selected]="!d.extraValue">Select value</option><option *ngFor="let v of f.values" [value]="v.key" [selected]="d.extraValue===v.key">{{v.label}}</option></select>
+     <select *ngIf="f.type==='BooleanFieldDefinition'" [value]="d.extraValue??''" (change)="setExtraValue($any($event.target).value)"><option value="">Select value</option><option value="true">True</option><option value="false">False</option></select>
+     <input *ngIf="f.type!=='SelectionFieldDefinition' && f.type!=='BooleanFieldDefinition'" [value]="d.extraValue??''" (input)="setExtraValue($any($event.target).value)">
+    </label></ng-container></div><p>Use a dedicated writable field, not an ID or grouping field. Helix field permissions and workflow still apply.</p>
+   </details>
+   <details *ngIf="!loading && fields.length" class="roles area-options">
+    <summary>Advanced: allowed board fields</summary><p>Choose the roles a board user may use. Write is opt-in and still requires Helix permissions. Selection values are taken from metadata for newly mapped fields.</p>
+    <label class="check"><input type="checkbox" [checked]="showMapped" (change)="showMapped=$any($event.target).checked">Show mapped fields only ({{mappedCount}}) — search to find other fields</label><input aria-label="Find field" placeholder="Search by field name or ID" [value]="search" (input)="search=$any($event.target).value">
+    <div class="scroll"><table><thead><tr><th>Field</th><th *ngFor="let r of roles">{{roleLabels[r]}}</th></tr></thead><tbody><tr *ngFor="let f of filteredFields"><td>{{f.label}} <small>{{f.id}} · {{f.type}}</small></td><td *ngFor="let r of roles"><input type="checkbox" [attr.aria-label]="f.label+' '+roleLabels[r]" [checked]="checked(f,r)" [disabled]="!allowed(f,r)" (change)="toggle(f,r,$event)"></td></tr></tbody></table></div>
+   </details>
+   <p *ngIf="!loading && fields.length && error" class="error">{{error}}</p>
+   <footer *ngIf="!loading && fields.length" class="mapping-footer"><div class="mapping-status" aria-live="polite"><strong *ngIf="mappingReady">Configuration valid</strong><strong *ngIf="!mappingReady">Configuration needs attention</strong><ul *ngIf="!mappingReady"><li *ngFor="let issue of mappingErrors">{{issue}}</li></ul><small>{{dirty?'Unapplied mapping changes':'Mapping draft'}} · Apply, then save the Helix view.</small></div><button type="button" (click)="apply()" [disabled]="!mappingReady||loading||storageInvalid||personalInvalid">Apply mapping</button></footer>
+  </div>
+ </ng-container>
+ <details class="area-options"><summary>Area theme / branding</summary>
+  <p>Applies to the entire component and all boards in this area. Empty settings follow the native Helix theme. Existing field-based card colors take precedence over the default edge.</p>
+  <div class="grid"><label *ngFor="let opt of themeOptions">{{opt.label}}<span class="theme-control"><input type="color" [attr.aria-label]="opt.label" [value]="themeValue(opt.key,opt.fallback)" (change)="setThemeColor(opt.key,$any($event.target).value)"><input class="hex" [attr.aria-label]="opt.label+' HEX'" [value]="props[opt.key]||''" placeholder="Default" (change)="setThemeColor(opt.key,$any($event.target).value.trim())"><button type="button" (click)="setThemeColor(opt.key,'')">Reset</button></span></label></div>
+  <div class="theme-preview" [ngStyle]="themePreview"><header><strong>Board preview</strong><span class="theme-primary">+ Create board</span></header><div class="theme-filter-preview"><span>Quick filter</span><span class="active">Selected filter</span></div><div class="theme-track">IN PROGRESS<div class="theme-card"><strong>YK-101</strong><p>Example card</p></div></div></div>
+  <p>Save the view to persist these colors. Test branded colors in both light and dark mode.</p><button type="button" (click)="resetTheme()">Reset all theme colors</button>
+ </details>
+</section>

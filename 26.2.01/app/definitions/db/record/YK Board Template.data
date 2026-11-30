@@ -1,0 +1,55 @@
+begin schema data
+   name           : com.yrell.kanban:YK Board Template
+   data-mapping   : <?xml version="1.0" encoding="utf-8"?><arDocMapping xmlns="urn:remedy:schemas:ars" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" version="1.0">  
+   data-mapping   :   <element name="entryList">        <formMapping>            <form foreignKeyId="1" formName="com.yrell.kanban:YK Board Template" mapType="embedded" pri
+   data-mapping   : maryKeyId="1"/>            <element name="entryItem">                <element dataType="string" name="f1_Display_ID">                    <fieldMapping 
+   data-mapping   : arFieldId="1"/>                </element>                <element dataType="string" name="f2_Created_By">                    <fieldMapping arFieldId="2
+   data-mapping   : "/>                </element>                <element dataType="dateTime" name="f3_Created_Date">                    <fieldMapping arFieldId="3"/>    
+   data-mapping   :             </element>                <element dataType="string" name="f4_Assignee">                    <fieldMapping arFieldId="4"/>                </
+   data-mapping   : element>                <element dataType="string" name="f5_Modified_By">                    <fieldMapping arFieldId="5"/>                </element>  
+   data-mapping   :               <element dataType="dateTime" name="f6_Modified_Date">                    <fieldMapping arFieldId="6"/>                </element>         
+   data-mapping   :        <element dataType="string" name="f7_Status">                    <fieldMapping arFieldId="7"/>                </element>                <element 
+   data-mapping   : dataType="string" name="f8_Description">                    <fieldMapping arFieldId="8"/>                </element>                <element dataType="s
+   data-mapping   : tring" name="f16_Notifier_Listening">                    <fieldMapping arFieldId="16"/>                </element>                <element dataType="str
+   data-mapping   : ing" name="f379__ID">                    <fieldMapping arFieldId="379"/>                </element>                <element dataType="string" name="f536
+   data-mapping   : 870_13_Template_Key">                    <fieldMapping arFieldId="536870913"/>                </element>                <element dataType="string" name
+   data-mapping   : ="f536870_14_Name">                    <fieldMapping arFieldId="536870914"/>                </element>                <element dataType="string" name="
+   data-mapping   : f536870_15_Purpose">                    <fieldMapping arFieldId="536870915"/>                </element>                <element dataType="string" name=
+   data-mapping   : "f536870_16_Template_JSON">                    <fieldMapping arFieldId="536870916"/>                </element>                <element dataType="int" n
+   data-mapping   : ame="f536870_17_Sort_Order">                    <fieldMapping arFieldId="536870917"/>                </element>                <element dataType="strin
+   data-mapping   : g" name="f536870_18_Enabled">                    <fieldMapping arFieldId="536870918"/>                </element>            </element>        </formMa
+   data-mapping   : pping>    </element></arDocMapping>
+   data           : <?xml version="1.0" encoding="utf-8"?><entryList xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">    <
+   data           : entryItem>        <f1_Display_ID>000000000000001</f1_Display_ID>        <f2_Created_By>Demo</f2_Created_By>        <f3_Created_Date>2026-11-16T11:40:00
+   data           : +00:00</f3_Created_Date>        <f4_Assignee xsi:nil="true"/>        <f5_Modified_By>Demo</f5_Modified_By>        <f6_Modified_Date>2026-11-16T11:40:00
+   data           : +00:00</f6_Modified_Date>        <f7_Status>New</f7_Status>        <f8_Description>YK Board Template demonstration</f8_Description>        <f16_Notifie
+   data           : r_Listening>Not Listening</f16_Notifier_Listening>        <f379__ID>AGGGHOFHMIFHKDDOIDDIJBADPNKLHLLI</f379__ID>        <f536870_13_Template_Key>CLASSIC<
+   data           : /f536870_13_Template_Key>        <f536870_14_Name>Classic Kanban</f536870_14_Name>        <f536870_15_Purpose>Status-based work management</f536870_15_P
+   data           : urpose>        <f536870_16_Template_JSON>{"templateKey":"CLASSIC","layout":{"density":"comfortable","showBadges":["Priority","Owner"],"cardClickable":tru
+   data           : e},"search":{"enabled":true},"filters":{"enabled":true},"wip":{"enabled":true,"mode":"warning"},"swimlanes":{"collapsible":true}}</f536870_16_Template_JSO
+   data           : N>        <f536870_17_Sort_Order>1</f536870_17_Sort_Order>        <f536870_18_Enabled>Y</f536870_18_Enabled>    </entryItem>    <entryItem>        <f
+   data           : 1_Display_ID>000000000000002</f1_Display_ID>        <f2_Created_By>Demo</f2_Created_By>        <f3_Created_Date>2026-11-16T11:40:00+00:00</f3_Created_Da
+   data           : te>        <f4_Assignee xsi:nil="true"/>        <f5_Modified_By>Demo</f5_Modified_By>        <f6_Modified_Date>2026-11-16T11:40:00+00:00</f6_Modified_D
+   data           : ate>        <f7_Status>New</f7_Status>        <f8_Description>YK Board Template demonstration</f8_Description>        <f16_Notifier_Listening>Not Liste
+   data           : ning</f16_Notifier_Listening>        <f379__ID>AGGGKCJHJLHFMEGOMPNKLFFOCIOEDMNO</f379__ID>        <f536870_13_Template_Key>WORKLOAD</f536870_13_Template
+   data           : _Key>        <f536870_14_Name>Workload / Assignment</f536870_14_Name>        <f536870_15_Purpose>Queues and team assignment</f536870_15_Purpose>       
+   data           :  <f536870_16_Template_JSON>{"templateKey":"WORKLOAD","layout":{"density":"comfortable","showBadges":["Priority","Team"],"cardClickable":true},"search":{"e
+   data           : nabled":true},"filters":{"enabled":true},"wip":{"enabled":true,"mode":"warning"},"swimlanes":{"collapsible":true}}</f536870_16_Template_JSON>        <f53
+   data           : 6870_17_Sort_Order>2</f536870_17_Sort_Order>        <f536870_18_Enabled>Y</f536870_18_Enabled>    </entryItem>    <entryItem>        <f1_Display_ID>00
+   data           : 0000000000003</f1_Display_ID>        <f2_Created_By>Demo</f2_Created_By>        <f3_Created_Date>2026-11-16T11:40:00+00:00</f3_Created_Date>        <f4
+   data           : _Assignee xsi:nil="true"/>        <f5_Modified_By>Demo</f5_Modified_By>        <f6_Modified_Date>2026-11-16T11:40:00+00:00</f6_Modified_Date>        <f
+   data           : 7_Status>New</f7_Status>        <f8_Description>YK Board Template demonstration</f8_Description>        <f16_Notifier_Listening>Not Listening</f16_Notif
+   data           : ier_Listening>        <f379__ID>AGGGAKAGCBPHICFGNCNOHNHLJDDJJDAD</f379__ID>        <f536870_13_Template_Key>OPERATIONS</f536870_13_Template_Key>       
+   data           :  <f536870_14_Name>Operations / Monitoring</f536870_14_Name>        <f536870_15_Purpose>Technical state and environment</f536870_15_Purpose>        <f536
+   data           : 870_16_Template_JSON>{"templateKey":"OPERATIONS","layout":{"density":"compact","showBadges":["System","Failures"],"cardClickable":true},"search":{"enabled
+   data           : ":true},"filters":{"enabled":true},"wip":{"enabled":true,"mode":"warning"},"swimlanes":{"collapsible":true}}</f536870_16_Template_JSON>        <f536870_1
+   data           : 7_Sort_Order>3</f536870_17_Sort_Order>        <f536870_18_Enabled>Y</f536870_18_Enabled>    </entryItem>    <entryItem>        <f1_Display_ID>00000000
+   data           : 0000004</f1_Display_ID>        <f2_Created_By>Demo</f2_Created_By>        <f3_Created_Date>2026-11-16T11:40:00+00:00</f3_Created_Date>        <f4_Assig
+   data           : nee xsi:nil="true"/>        <f5_Modified_By>Demo</f5_Modified_By>        <f6_Modified_Date>2026-11-16T11:40:00+00:00</f6_Modified_Date>        <f7_Stat
+   data           : us>New</f7_Status>        <f8_Description>YK Board Template demonstration</f8_Description>        <f16_Notifier_Listening>Not Listening</f16_Notifier_Li
+   data           : stening>        <f379__ID>AGGGAPNLINNJDPEFEMJOOKJHHOJJOBOB</f379__ID>        <f536870_13_Template_Key>COMPACT</f536870_13_Template_Key>        <f536870
+   data           : _14_Name>Compact / Simple</f536870_14_Name>        <f536870_15_Purpose>Minimal tasks and short cards</f536870_15_Purpose>        <f536870_16_Template_JS
+   data           : ON>{"templateKey":"COMPACT","layout":{"density":"compact","showBadges":["Priority"],"cardClickable":true},"search":{"enabled":true},"filters":{"enabled":t
+   data           : rue},"wip":{"enabled":true,"mode":"warning"},"swimlanes":{"collapsible":true}}</f536870_16_Template_JSON>        <f536870_17_Sort_Order>4</f536870_17_Sor
+   data           : t_Order>        <f536870_18_Enabled>Y</f536870_18_Enabled>    </entryItem></entryList>
+end

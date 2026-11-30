@@ -1,0 +1,94 @@
+{
+  "schemaVersion": 1,
+  "boardKey": "DEMO-TASK-STATUS",
+  "name": "Arbetsuppgifter \u2013 status",
+  "templateKey": "CLASSIC",
+  "dataset": {
+    "adapter": "HELIX_RECORD",
+    "recordDefinition": "com.yrell.kanban:YK Demo Task",
+    "idFieldId": 536870913,
+    "titleFieldId": 536870914,
+    "pageSize": 100,
+    "maxRows": 500
+  },
+  "grouping": {
+    "column": {
+      "fieldId": 536870915,
+      "values": [
+        {
+          "key": "BACKLOG",
+          "label": "Backlog"
+        },
+        {
+          "key": "TODO",
+          "label": "Todo"
+        },
+        {
+          "key": "IN_PROGRESS",
+          "label": "In Progress"
+        },
+        {
+          "key": "REVIEW",
+          "label": "Review"
+        },
+        {
+          "key": "DONE",
+          "label": "Done"
+        }
+      ]
+    },
+    "swimlane": {
+      "fieldId": 536870916,
+      "values": [
+        {
+          "key": "Platform",
+          "label": "Platform"
+        },
+        {
+          "key": "Integration",
+          "label": "Integration"
+        },
+        {
+          "key": "Operations",
+          "label": "Operations"
+        },
+        {
+          "key": "UX",
+          "label": "UX"
+        }
+      ]
+    }
+  },
+  "card": {
+    "badges": [
+      {
+        "fieldId": 536870917,
+        "label": "Priority"
+      },
+      {
+        "fieldId": 536870918,
+        "label": "Owner"
+      },
+      {
+        "fieldId": 536870919,
+        "label": "Points"
+      }
+    ]
+  },
+  "layout": {
+    "density": "comfortable",
+    "cardClickable": true
+  },
+  "move": {
+    "enabled": true,
+    "type": "fieldUpdate",
+    "fieldId": 536870915
+  },
+  "filters": {
+    "searchFieldIds": [
+      536870913,
+      536870914
+    ]
+  },
+  "readOnly": false
+}

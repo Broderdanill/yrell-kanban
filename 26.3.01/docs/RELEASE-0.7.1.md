@@ -1,0 +1,33 @@
+# 0.7.1 — Server-backed personal preferences
+
+Baseline 0.7.0. Both bundles advance to 0.7.1. Existing five record definitions, seed records and their GUIDs are unchanged. One new app-owned record definition, one container reference group and a `personalRecordDefinitionName` property in three existing demo views are added. No preferences are seeded/exported. No Git operations.
+
+## Storage boundaries
+
+- Shared layout, filters, card mapping, columns, WIP and board name remain in YK Board. Card business data stays in its own source records. A favorite never changes the board or source record.
+- The new `com.yrell.kanban:YK User Preferences` stores a versioned JSON document for each actual submitter and encoded combination of board storage definition and area key. `personalRecordDefinitionName` is optional, selected with the native record picker. The library does not reference the demo record name. Demo views are configured automatically.
+- Stored: favorite board keys (max 100), recent board keys (max 20), width, max width, auto refresh, and per-board quick filter identities, collapsed lane values and My work selection (up to 50 boards). Filter/lane values are bounded; preference payload is limited to 120000 characters by the client. No card datasets, tokens, avatar images, search strings, arbitrary user credentials or business record copies. Preferences cannot grant board access.
+- No record created on view load; create on first meaningful change. Native RxRecordInstanceDataPageService reads, RxRecordInstanceService creates/updates, using the active Helix session. Query is `'2' = $USER$ AND '536870913' = "<encoded scope>"`. No owner supplied by the client. Native `$USER$` evaluation in the datapage qualification and field 2 default must be verified on the actual 26.3.01 server.
+- Changes in this component are queued serially; each reads latest record, changes the relevant preference, verifies the prior value before save and reads back confirmation. Favorite UI updates on confirmation. A timeout or conflict shows a warning and blocks further preference writes until explicit reload. Board access remains available; other view changes while blocked are temporary. No automatic retry or browser fallback in server mode. Writes are not atomic CAS; two simultaneous tabs/devices can still race. A duplicate (e.g. first create race) is rejected rather than arbitrarily selected. For production add a unique composite index on Created By and Preference Scope using the actual native designer, after checking field length/index support. No guessed index serialization is shipped. Do not delete duplicates without checking their contents. Administrator can reconcile them manually.
+- Existing components without a server storage mapping retain legacy memory/local behavior. Browser storage is never used in server mode. No automatic local-to-server migration: previous 0.7.0 in-memory favorites cannot be recovered, and local favorites may belong to shared profiles; reselect them after upgrade. Existing local keys are not deleted.
+
+## Record contract and security
+
+| Field | ID | Type | Notes |
+|---|---:|---|---|
+| Display ID | 1 | Character | system ID; Submitter VIEW only (row access) |
+| Created By | 2 | Character | default `$USER$`, Submitter VIEW; client never writes this |
+| Description | 8 | Character | required, Submitter VIEW; submit allowed |
+| ID | 379 | Character | system GUID; Submitter VIEW |
+| Preference Scope | 536870913 | Character | 500 chars; Submitter VIEW; submit allowed |
+| Preference JSON | 536870917 | Character | long text, Submitter CHANGE; submit allowed |
+
+The new source definition derives core fields and object structure from the deployed demo record export. Payload, scope and record ID fields have no Public or Assignee access; only implicit Submitter permissions. Do not add Public to the record ID/Display ID or payload fields. The app-owned record definition retains the existing bundle's record-level permission baseline; actual access for ordinary users depends on your bundle and native permissions. Grant the necessary application role record-level visibility/creation as required without weakening field/row security. Confirm submitter identity is server-derived and cannot be altered or spoofed by normal users. Check Submitter mode and licensing for modify access. Administrators can bypass normal RLS by design. The client qualification is not an ACL. The record contract check in the designer is not an authorization audit. For more information see BMC documentation: Controlling access to requests by using implicit groups: Row-level security; Defining default permissions; Record definition concepts. Do not enable production use until these runtime checks pass.
+
+## Acceptance in actual Helix 26.3.01
+
+1. Back up and deploy both bundles; check the new record definition exists, no data is imported, previous board definitions and rows preserved. In View Designer verify the three preference record mappings.
+2. Open catalogue as an ordinary user A. Confirm no preference record created on load. Mark a favorite; wait until saving indicator disappears; confirm exactly one row with Created By=A, correct scope and versioned JSON. Verify default `$USER$` and datapage qualification are evaluated by Helix. Reload browser, sign out/in and open from another browser; favorite remains. Test recent, card width, maximum width, auto refresh, quick filters, My work (if mapped), collapsed lanes. Verify independent area state. No search text retained.
+3. Repeat as distinct ordinary user B. B cannot see A's record, payload or favorite, even through a direct native record GET, unqualified search or crafted write to A's ID. B cannot create a row with A as Created By or modify Created By/Scope after creation. A cannot see/change B. If any test fails, disable preference storage and correct native permissions before using the feature. Do not test security only as administrator.
+4. Force denied/failed preference read/write. Catalogue/cards remain accessible; warning appears; star disabled, no silent local fallback; reload after resolving issue. Two concurrent edits and duplicate initial create: verify conflict handling, no automatic retry. Confirm user preference data excluded from deployment/export. Backup restore should restore preference records as ordinary business data.
+5. Run all previous board, card movement, deep link, designer, native Settings and light/dark acceptance tests. Real Maven, SDK Angular template compilation, import of the new definition and two-user runtime ACL tests have NOT been performed in the development environment.

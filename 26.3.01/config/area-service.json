@@ -1,0 +1,211 @@
+{
+  "areaKey": "DEMO.SERVICE",
+  "name": "Serviceärenden",
+  "defaultBoard": {
+    "schemaVersion": 1,
+    "boardKey": "DEMO-SERVICE",
+    "name": "Serviceärenden – kö",
+    "templateKey": "COMPACT",
+    "dataset": {
+      "adapter": "HELIX_RECORD",
+      "recordDefinition": "com.yrell.kanban:YK Demo Service Request",
+      "idFieldId": 536870913,
+      "titleFieldId": 536870914,
+      "pageSize": 100,
+      "maxRows": 500
+    },
+    "grouping": {
+      "column": {
+        "fieldId": 536870915,
+        "values": [
+          {
+            "key": "Service Desk",
+            "label": "Service Desk"
+          },
+          {
+            "key": "Infrastructure",
+            "label": "Infrastructure"
+          },
+          {
+            "key": "Integration",
+            "label": "Integration"
+          }
+        ]
+      },
+      "swimlane": {
+        "fieldId": 536870916,
+        "values": [
+          {
+            "key": "CRITICAL",
+            "label": "CRITICAL"
+          },
+          {
+            "key": "HIGH",
+            "label": "HIGH"
+          },
+          {
+            "key": "NORMAL",
+            "label": "NORMAL"
+          },
+          {
+            "key": "LOW",
+            "label": "LOW"
+          }
+        ]
+      }
+    },
+    "card": {
+      "badges": [
+        {
+          "fieldId": 536870917,
+          "label": "Phase"
+        },
+        {
+          "fieldId": 536870916,
+          "label": "Severity"
+        },
+        {
+          "fieldId": 536870919,
+          "label": "SLA Hours"
+        }
+      ]
+    },
+    "layout": {
+      "density": "compact",
+      "cardClickable": true
+    },
+    "move": {
+      "enabled": true,
+      "type": "fieldUpdate",
+      "fieldId": 536870915
+    },
+    "filters": {
+      "searchFieldIds": [
+        536870913,
+        536870914
+      ]
+    },
+    "readOnly": false
+  },
+  "fields": [
+    {
+      "id": 536870915,
+      "label": "Kö",
+      "group": true,
+      "lane": true,
+      "filter": true,
+      "card": true,
+      "write": true,
+      "values": [
+        {
+          "key": "Service Desk",
+          "label": "Service Desk"
+        },
+        {
+          "key": "Infrastructure",
+          "label": "Infrastructure"
+        },
+        {
+          "key": "Integration",
+          "label": "Integration"
+        }
+      ],
+      "labelRole": false,
+      "colorRole": false,
+      "assignee": false
+    },
+    {
+      "id": 536870916,
+      "label": "Allvarlighetsgrad",
+      "group": true,
+      "lane": true,
+      "filter": true,
+      "card": true,
+      "write": false,
+      "values": [
+        {
+          "key": "CRITICAL",
+          "label": "CRITICAL"
+        },
+        {
+          "key": "HIGH",
+          "label": "HIGH"
+        },
+        {
+          "key": "NORMAL",
+          "label": "NORMAL"
+        },
+        {
+          "key": "LOW",
+          "label": "LOW"
+        }
+      ],
+      "labelRole": true,
+      "colorRole": true,
+      "assignee": false
+    },
+    {
+      "id": 536870917,
+      "label": "Fas",
+      "group": true,
+      "lane": true,
+      "filter": true,
+      "card": true,
+      "write": false,
+      "labelRole": true,
+      "colorRole": true,
+      "assignee": false
+    },
+    {
+      "id": 536870919,
+      "label": "SLA (h)",
+      "group": true,
+      "lane": true,
+      "filter": true,
+      "card": true,
+      "write": false,
+      "labelRole": false,
+      "colorRole": false,
+      "assignee": false
+    },
+    {
+      "id": 536870918,
+      "label": "Requester",
+      "card": true,
+      "filter": true,
+      "assignee": false,
+      "labelRole": true
+    }
+  ],
+  "legacyKeys": [
+    "DEMO-SERVICE"
+  ],
+  "defaultAppearance": {
+    "label": 536870917,
+    "color": 536870916,
+    "assignee": null,
+    "avatar": null,
+    "colors": [
+      {
+        "value": "CRITICAL",
+        "color": "#ae2e24"
+      },
+      {
+        "value": "HIGH",
+        "color": "#c9372c"
+      },
+      {
+        "value": "NORMAL",
+        "color": "#0c66e4"
+      },
+      {
+        "value": "LOW",
+        "color": "#21804b"
+      }
+    ],
+    "showLink": true
+  },
+  "allowLaneMove": false,
+  "linkTemplate": "/helix/index.html#/com.yrell.kanban/view/com.yrell.kanban:YK%20Demo%20Service%20Request%20Edit?RecordId={recordId}",
+  "allowArchive": true
+}
