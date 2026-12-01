@@ -1,6 +1,6 @@
 // Offline structural checks only. These are not BMC SDK typings or an Angular template compiler.
 declare module '@angular/common' {export class CommonModule {}}
-declare module '@angular/core' {export function Component(x:any):ClassDecorator;export function NgModule(x?:any):ClassDecorator;export function Input():PropertyDecorator;export enum ChangeDetectionStrategy{OnPush}export class ChangeDetectorRef{markForCheck():void}export class Injector{} export class ElementRef<T>{nativeElement:T} export interface OnInit{ngOnInit():void}export interface OnDestroy{ngOnDestroy():void}}
+declare module '@angular/core' {export function Component(x:any):ClassDecorator;export function NgModule(x?:any):ClassDecorator;export function Input():PropertyDecorator;export function ViewChild(x:any):any;export enum ChangeDetectionStrategy{OnPush}export class ChangeDetectorRef{markForCheck():void}export class Injector{} export class ElementRef<T>{nativeElement:T} export interface OnInit{ngOnInit():void}export interface OnDestroy{ngOnDestroy():void}}
 declare module 'rxjs' {export interface Observable<T>{pipe(...ops:any[]):Observable<T>;subscribe(f:(v:T)=>void):any}export function firstValueFrom<T>(x:Observable<T>):Promise<T>}
 declare module 'rxjs/operators' {export function takeUntil(x:any):any;export function timeout(x:number):any;}
 declare module '@helix/platform/shared/api' {export interface IDataPageParams{}}

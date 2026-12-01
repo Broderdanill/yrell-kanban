@@ -1,6 +1,8 @@
-# Yrell Kanban 0.8.5 — dual SDK production-readiness candidate
+# Yrell Kanban 0.8.9 — dual SDK production-readiness candidate
 
-SDK targets 26.2.01 and 26.3.01. Same source, separately generated SDK builds. Actual SDK builds and live QA approval are required before production. See [release notes and acceptance gates](docs/RELEASE-0.8.5.md).
+Current release: [0.8.9 Explicit columns and compact toolbar](docs/RELEASE-0.8.9.md). Older release notes describe retired features.
+
+SDK targets 26.2.01 and 26.3.01. Same source, separately generated SDK builds. Actual SDK builds and live QA approval are required before production. See [release notes and acceptance gates](docs/RELEASE-0.8.9.md).
 
 ## Install, build and deploy
 
@@ -12,11 +14,11 @@ bash tools/test.sh
 bash tools/build.sh --library
 ```
 
-After matching server version has been verified and backup taken, `bash tools/deploy.sh --library --first-deploy --reactor` if absent, or `bash tools/deploy.sh --library --upgrade --reactor` for an existing library. Use `HELIX_URL` and `HELIX_USERNAME` to specify the real target; password prompted only for deployment. `--all` includes optional demo app, not required in production. Generated artifacts: `release/<target>/0.8.3/`. To build the other target, enter the sibling SDK directory. Each target must pass its own actual SDK and QA acceptance. No server version autodetection.
+After matching server version has been verified and backup taken, `bash tools/deploy.sh --library --first-deploy --reactor` if absent, or `bash tools/deploy.sh --library --upgrade --reactor` for an existing library. Use `HELIX_URL` and `HELIX_USERNAME` to specify the real target; password prompted only for deployment. `--all` includes optional demo app, not required in production. Generated artifacts: `release/<target>/0.8.9/`. To build the other target, enter the sibling SDK directory. Each target must pass its own actual SDK and QA acceptance. No server version autodetection.
 
 ## Native mapping designer
 
-Choose a Record definition using the Helix definition picker in Component properties. For AR forms, leave the regular record picker empty and enter the exact form name on the design surface; click **Load form fields**. Select card ID, title, optional column and optional swimlane by field name and assign allowed roles in the searchable field matrix. Apply mapping, then save the view normally. The editor writes the existing Area JSON schema internally; existing grouped board records require no migration; ungrouped records use a null column. Existing native Area JSON is read back into the editor. AR System Forms (preview) use the same native metadata and record services, with explicit Request ID (1). Legacy AR REST areas are blocked; create a new native area. REST remains in advanced JSON. Existing area identity/source is locked; create a new area to change the source. Record permissions are enforced by Helix, not by the UI. For record metadata, the build verifies public SDK exports using local TypeScript; the real SDK compile and browser designer behavior remain acceptance gates. No new metadata request is made at runtime by the native mapping feature.
+Choose a Record definition using the Helix definition picker in Component properties. For AR forms, leave the regular record picker empty and enter the exact form name on the design surface; click **Load form fields**. Select card ID, title, optional column and optional swimlane by field name and assign allowed roles in the searchable field matrix. Apply mapping, then save the view normally. The editor writes the existing Area JSON schema internally; existing grouped board records require no migration; ungrouped records use a null column. Existing native Area JSON is read back into the editor. AR System Forms (preview) use the same native metadata and record services, with explicit Request ID (1). Legacy AR REST areas are blocked; create a new native area.  Existing area identity/source is locked; create a new area to change the source. Record permissions are enforced by Helix, not by the UI. For record metadata, the build verifies public SDK exports using local TypeScript; the real SDK compile and browser designer behavior remain acceptance gates. No new metadata request is made at runtime by the native mapping feature.
 
 ## Runtime
 
@@ -24,7 +26,7 @@ Three scoped demo views: Uppgifter (two existing boards), Serviceärenden, Integ
 
 ## Tests and limitations
 
-`tools/test.sh` exercises the pure TS core/adapters/area rules, source definitions, installer and trace, plus structural TS check with mock SDK declarations. Real Angular template compilation, actual target SDK types, native board create/save, importer, native Settings gear, native AR session and RLS behavior and live external REST must be verified on the sandbox. No actual Maven build or server deploy has been performed in this environment. No claim of production readiness. See `docs/CONFIGURATION.md` and `docs/ACCEPTANCE.md`.
+`tools/test.sh` exercises the pure TS core/adapters/area rules, source definitions, installer and trace, plus structural TS check with mock SDK declarations. Real Angular template compilation, actual target SDK types, native board create/save, importer, native Settings gear, native AR session and RLS behavior and native form behavior must be verified on the sandbox. No actual Maven build or server deploy has been performed in this environment. No claim of production readiness. See `docs/CONFIGURATION.md` and `docs/ACCEPTANCE.md`.
 
 ## Design references
 
@@ -64,7 +66,7 @@ See [release 0.7.5](docs/RELEASE-0.7.5.md) for the two library-owned records, gu
 
 ## 0.7.6: Native AR Forms (preview)
 
-See [release 0.7.6](docs/RELEASE-0.7.6.md). Direct AR REST is disabled; native AR is a sandbox preview until two-user server acceptance is complete.
+See [release 0.7.6](docs/RELEASE-0.7.6.md). Generic REST and legacy AR REST are removed; native AR is a sandbox preview until two-user server acceptance is complete.
 
 ## 0.8.1 features
 
@@ -80,4 +82,10 @@ See [release notes](docs/RELEASE-0.8.3.md) for text-only quick filters and toolb
 See [release notes](docs/RELEASE-0.8.4.md) for required board filters, query-before-pagination, audit columns and visibility.
 
 ## 0.8.5
-See [release notes](docs/RELEASE-0.8.5.md) for per-board circle layout and synchronized horizontal scroll.
+See [release notes](docs/RELEASE-0.8.5.md) for historical changes and synchronized horizontal scroll. The alternate layout was retired in 0.8.8.
+
+## 0.8.7
+See [release notes](docs/RELEASE-0.8.7.md) for native-only sources and simplified grouping. Earlier navigation and context features remain.
+
+## 0.8.9
+Explicit columns, reliable empty drop targets and compact toolbar. Legacy layout settings are ignored on read and removed on explicit board save. See [release notes](docs/RELEASE-0.8.9.md).

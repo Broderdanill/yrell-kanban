@@ -22,7 +22,7 @@ node "$ROOT/tests/move-theme.test.cjs" "$TMP" "$ROOT" || exit 1
 node "$ROOT/tests/personal-storage.test.cjs" "$TMP" "$ROOT" || exit 1
 node "$ROOT/tests/default-storage.test.cjs" "$TMP" "$ROOT" || exit 1
 node "$ROOT/tests/area.test.cjs" "$TMP" "$ROOT" || exit 1
-node "$ROOT/tests/circle.test.cjs" "$TMP" "$ROOT" || exit 1
+node "$ROOT/tests/context-navigation.test.cjs" "$TMP" "$ROOT" || exit 1
 node "$ROOT/tests/presentation.test.cjs" "$TMP" "$ROOT" || exit 1
 node "$ROOT/tests/native-mapping.test.cjs" "$TMP" "$ROOT" || exit 1
 node "$ROOT/tests/ar-mapping.test.cjs" "$TMP" "$ROOT" || exit 1

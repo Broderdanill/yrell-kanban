@@ -13,7 +13,7 @@ class Checks(unittest.TestCase):
   self.assertIn('themeFields.map',(base/'design/yrell-kanban-design.component.ts').read_text())
   self.assertIn('setThemeColor',design)
   self.assertIn('Additional field on move (optional)',design)
-  self.assertIn('applyAdvancedExtra()',design)
+  self.assertNotIn('applyAdvancedExtra()',design);self.assertNotIn('Configured grouping targets',design)
   self.assertIn('[ngStyle]="areaThemeStyles"',runtime)
   self.assertIn('[class.yk-branded]="hasAreaTheme"',runtime)
  def test_native_mapping_visible_and_progressive(self):
@@ -21,7 +21,7 @@ class Checks(unittest.TestCase):
   ts=(base/'yrell-kanban-design.component.ts').read_text();html=(base/'yrell-kanban-design.component.html').read_text();model=(base/'yrell-kanban-design.model.ts').read_text()
   self.assertIn('expanded=true',ts);self.assertIn('suggestNativeMapping(this.draft!',ts)
   self.assertIn('chooseNativePresentation(this.draft',ts);self.assertIn('setGroupingWrite',html)
-  self.assertLess(html.index('1. Record mapping'),html.index('Area theme / branding'))
+  self.assertLess(html.index('1. Data source and field mapping'),html.index('Area theme / branding'))
   self.assertLess(html.index('2. Card appearance'),html.index('Advanced: allowed board fields'))
   self.assertIn('setEasyRole(r.role',html);self.assertLess(model.index("label:'Data source'"),model.index("label:'Board area'"))
  def test_records(self):
@@ -97,16 +97,16 @@ class Checks(unittest.TestCase):
    self.assertEqual(d['inputParams'],[{'name':'boardKey'}]);props=d['componentDefinitions'][0]['componentDefinitions'][0]['propertiesByName'];self.assertEqual(props['linkedBoardKey'],'${view.inputParams.boardKey}');self.assertEqual(props['boardUrlTemplate'],'/helix/index.html#/com.yrell.kanban/view/com.yrell.kanban:'+view.replace(' ','%20')+'?boardKey={boardKey}')
  def test_quick_filter_toolbar_value_only(self):
   template=(ROOT/'library/src/view-components/yrell-kanban/runtime/yrell-kanban.component.html').read_text()
-  toolbar=template.split('<div class="yk-toolbar"',1)[1].split('<details',1)[0]
+  toolbar=template.split('<div class="yk-toolbar"',1)[1].split('<p class="yk-error"',1)[0]
   self.assertIn('{{filterValueLabel(f)}}',toolbar);self.assertNotIn('{{filterLabel(f)}}',toolbar)
   self.assertIn('[title]="filterLabel(f)"',toolbar);self.assertIn('[attr.aria-label]="filterLabel(f)"',toolbar)
   self.assertIn('clearFilters()',toolbar);self.assertIn('clearSearch()',toolbar)
  def test_quick_filter_text_only_and_centered(self):
   base=ROOT/'library/src/view-components/yrell-kanban'
   template=(base/'runtime/yrell-kanban.component.html').read_text();css=(base/'runtime/yrell-kanban.component.scss').read_text();design=(base/'design/yrell-kanban-design.component.scss').read_text()
-  toolbar=template.split('<div class="yk-toolbar"',1)[1].split('<details',1)[0]
+  toolbar=template.split('<div class="yk-toolbar"',1)[1].split('<p class="yk-error"',1)[0]
   self.assertNotIn('yk-filter-check',template+css);self.assertNotIn('✓',toolbar)
-  buttons=re.findall(r'<button[^>]*class="yk-filter"[^>]*>(.*?)</button>',toolbar,re.S);self.assertEqual(len(buttons),2);self.assertEqual(buttons,['{{filterValueLabel(f)}}',"{{tr('Mina uppgifter','My work')}}"])
+  buttons=re.findall(r'<button[^>]*class="yk-filter"[^>]*>(.*?)</button>',toolbar,re.S);self.assertEqual(len(buttons),2);self.assertCountEqual(buttons,['{{filterValueLabel(f)}}',"{{tr('Mina uppgifter','My work')}}"])
   self.assertIn('[attr.aria-pressed]="activeQuick.has(i)"',toolbar);self.assertIn('[attr.aria-pressed]="mine"',toolbar)
   style=re.search(r'\.yk-root \.yk-filter\{([^}]+)\}',css).group(1)
   for rule in ('justify-content:center','text-align:center','padding:5px 12px','font-weight:500'):self.assertIn(rule,style)

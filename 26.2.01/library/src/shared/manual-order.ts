@@ -1,7 +1,7 @@
 import {KanbanConfiguration,fieldValue,keyOf} from './kanban-core';
 export type ManualOrder=[string,string[]][];
 export function orderCell(b:KanbanConfiguration,lane:string,column:string):string{return JSON.stringify([b.dataset.recordDefinition,b.grouping.column?.fieldId??null,b.grouping.swimlane?.fieldId??null,lane,column]);}
-export function rowIdentity(b:KanbanConfiguration,row:any):string{return keyOf(fieldValue(row,b.dataset.recordIdField??(b.dataset.adapter==='HELIX_RECORD'?379:b.dataset.idFieldId)));}
+export function rowIdentity(b:KanbanConfiguration,row:any):string{return keyOf(fieldValue(row,b.dataset.recordIdField??379));}
 /** Limit persisted presentation data; never use it to fetch or authorize records. */
 export function decodeOrder(raw:unknown):ManualOrder{if(!Array.isArray(raw))return [];const out:ManualOrder=[];let remaining=500;for(const x of raw){if(!Array.isArray(x)||typeof x[0]!=='string'||x[0].length>1000||out.some(e=>e[0]===x[0])||!Array.isArray(x[1]))continue;const ids=[...new Set<string>(x[1].filter((id:unknown):id is string=>typeof id==='string'&&id.length>0&&id.length<=500))].slice(0,remaining);if(ids.length>1){out.push([x[0],ids]);remaining-=ids.length;}if(remaining<2)break;}return out;}
 /** Reorder only known identities in their existing slots. New/unranked rows retain base-sort slots. */

@@ -3,19 +3,19 @@ import {sortableFields,SortPreference,FilterMode} from './board-projection';
 import {CardAppearance,emptyAppearance,validColor,cardLink,linkFields,validTitleLength} from './card-presentation';
 import {ColumnAlias,WipLimit,assertLayout} from './board-layout';
 import {KanbanConfiguration,KanbanValue,Field,assertConfig,assertAdditionalMoveField,keyOf,fieldValue,groupValues,fieldsFor} from './kanban-core';
-export interface AreaField {id:Field;label:string;group?:boolean;lane?:boolean;card?:boolean;filter?:boolean;write?:boolean;labelRole?:boolean;colorRole?:boolean;assignee?:boolean;avatar?:boolean;values?:KanbanValue[]}
+export interface AreaField {id:Field;label:string;group?:boolean;lane?:boolean;card?:boolean;filter?:boolean;write?:boolean;labelRole?:boolean;colorRole?:boolean;assignee?:boolean;avatar?:boolean;values?:KanbanValue[];groupLabelField?:Field;numeric?:boolean;boolean?:boolean;integer?:boolean}
 export interface BoardArea {areaKey:string;name:string;defaultBoard:KanbanConfiguration;fields:AreaField[];legacyKeys?:string[];defaultAppearance?:CardAppearance;linkTemplate?:string;allowLaneMove?:boolean;allowCreate?:boolean;allowEdit?:boolean;allowArchive?:boolean;requireBoardFilter?:boolean}
 export interface BoardFilter {field:Field;value:string;label?:string;qualification?:string}
-export interface BoardPreferences {schemaVersion:2;areaKey:string;boardKey:string;name:string;column:Field|null;lane:Field|null;columns:KanbanValue[];cards:Field[];filters:BoardFilter[];quickFilters:BoardFilter[];density:'compact'|'comfortable';hideEmptyLanes:boolean;move:boolean;appearance?:CardAppearance;aliases?:ColumnAlias[];wip?:WipLimit[];moveLane?:boolean;sort?:SortPreference;filterMode?:FilterMode;columnVisibility?:{column:string;mode:'session'|'hidden'}[];viewLayout?:'kanban'|'circle'}
+export interface BoardPreferences {schemaVersion:2;areaKey:string;boardKey:string;name:string;column:Field|null;lane:Field|null;columns:KanbanValue[];cards:Field[];filters:BoardFilter[];quickFilters:BoardFilter[];density:'compact'|'comfortable';hideEmptyLanes:boolean;move:boolean;appearance?:CardAppearance;aliases?:ColumnAlias[];wip?:WipLimit[];moveLane?:boolean;sort?:SortPreference;filterMode?:FilterMode;columnVisibility?:{column:string;mode:'session'|'hidden'}[]}
 const copy=<T>(v:T):T=>JSON.parse(JSON.stringify(v));
 export function areaField(a:BoardArea,id:Field|null){return a.fields.find(f=>f.id===id);}
 export function assertArea(a:any):asserts a is BoardArea{
  if(!a||typeof a.areaKey!=='string'||!/^[-A-Za-z0-9_.:]{1,80}$/.test(a.areaKey)||typeof a.name!=='string'||!a.name.trim()||!Array.isArray(a.fields)||a.fields.length>40)throw Error('Invalid board area');
  assertConfig(a.defaultBoard);const native=a.defaultBoard.dataset.adapter==='HELIX_RECORD';
  if(a.fields.some((f:any)=>!f||typeof f.label!=='string'||!f.label.trim()||(native?(!Number.isSafeInteger(f.id)||f.id<=0):(typeof f.id!=='string'||!f.id.trim()||f.id.split('.').some((x:string)=>['__proto__','constructor','prototype'].includes(x))))||['group','lane','card','filter','write','labelRole','colorRole','assignee','avatar'].some(k=>f[k]!==undefined&&typeof f[k]!=='boolean'))||new Set(a.fields.map((f:any)=>f.id)).size!==a.fields.length)throw Error('Invalid area fields');
- assertAdditionalMoveField(a.defaultBoard,a.fields.filter((f:AreaField)=>f.group||f.lane).map((f:AreaField)=>f.id));
+ assertAdditionalMoveField(a.defaultBoard,a.fields.flatMap((f:AreaField)=>[...(f.group||f.lane?[f.id]:[]),...(f.groupLabelField===undefined?[]:[f.groupLabelField])]));
  if(a.legacyKeys!==undefined&&(!Array.isArray(a.legacyKeys)||a.legacyKeys.some((x:any)=>typeof x!=='string')))throw Error('Invalid legacy keys');
- for(const f of a.fields){if(f.values!==undefined){const v=f.values;if(!Array.isArray(v)||v.length>100||v.some((x:KanbanValue)=>!x||typeof x.key!=='string'||typeof x.label!=='string'||(x.value!==undefined&&(x.value!==null&&!['string','number','boolean'].includes(typeof x.value)||keyOf(x.value)!==x.key)))||new Set(v.map(x=>x.key)).size!==v.length)throw Error('Invalid area values');}}
+ for(const f of a.fields){if(['numeric','integer','boolean'].some(k=>(f as any)[k]!==undefined&&typeof (f as any)[k]!=='boolean'))throw Error('Invalid field type flag');if(f.groupLabelField!==undefined&&(!native||(!f.group&&!f.lane)||f.groupLabelField===f.id||!areaField(a,f.groupLabelField)))throw Error('Invalid grouping label field');if(f.values!==undefined){const v=f.values;if(!Array.isArray(v)||v.length>100||v.some((x:KanbanValue)=>!x||typeof x.key!=='string'||typeof x.label!=='string'||(x.value!==undefined&&(x.value!==null&&!['string','number','boolean'].includes(typeof x.value)||keyOf(x.value)!==x.key)))||new Set(v.map(x=>x.key)).size!==v.length)throw Error('Invalid area values');}}
  if(a.requireBoardFilter&& !native)throw Error('Required board filters need a native Helix data source');
  if(a.defaultAppearance!==undefined)assertAppearance(a,a.defaultAppearance);
  if(a.linkTemplate!==undefined){
@@ -36,19 +36,19 @@ export function assertAppearance(a:BoardArea,p:any):asserts p is CardAppearance{
  if(p.colors!==undefined&&(!Array.isArray(p.colors)||p.colors.length>100||p.colors.some((x:any)=>!x||typeof x.value!=='string'||x.value.length>200||!validColor(x.color))||new Set(p.colors.map((x:any)=>x.value)).size!==p.colors.length))throw Error('Invalid card colors');
 }
 export function resolvedAppearance(a:BoardArea,p?:BoardPreferences):CardAppearance{return copy(p?.appearance??a.defaultAppearance??emptyAppearance());}
-export function canMoveLane(a:BoardArea,p:BoardPreferences):boolean{return !!a.allowLaneMove&&p.lane!==null&&a.defaultBoard.dataset.adapter!=='REST'&&canWrite(a,p.lane);}
-export function canWrite(a:BoardArea,id:Field|null):boolean{const b=a.defaultBoard;return !b.readOnly&&!!areaField(a,id)?.write&&(b.dataset.adapter!=='REST'||(b.move.enabled&&id===b.move.fieldId));}
+export function canMoveLane(a:BoardArea,p:BoardPreferences):boolean{return !!a.allowLaneMove&&p.lane!==null&&canWrite(a,p.lane);}
+export function canWrite(a:BoardArea,id:Field|null):boolean{const b=a.defaultBoard;return !b.readOnly&&!!areaField(a,id)?.write;}
 export function fromLegacy(a:BoardArea,b:KanbanConfiguration):BoardPreferences{
  assertConfig(b);const col=areaField(a,b.grouping.column?.fieldId??null);if(b.grouping.column&&!col?.group)throw Error('Column not allowed in area');
  const lane=b.grouping.swimlane?.fieldId??null;
- return {schemaVersion:2,areaKey:a.areaKey,boardKey:b.boardKey,name:b.name,column:col?.id??null,lane:lane!==col?.id&&areaField(a,lane)?.lane?lane:null,columns:copy(col?.values?.length?col.values:b.grouping.column?.values??[]),cards:[...new Set(b.card.badges.filter(x=>areaField(a,x.fieldId)?.card&&!areaField(a,x.fieldId)?.avatar).map(x=>x.fieldId))].slice(0,8),filters:[],quickFilters:[],density:b.layout?.density||'comfortable',hideEmptyLanes:true,move:b.move.enabled&&canWrite(a,col?.id??null)};
+ return {schemaVersion:2,areaKey:a.areaKey,boardKey:b.boardKey,name:b.name,column:col?.id??null,lane:lane!==col?.id&&areaField(a,lane)?.lane?lane:null,columns:copy(b.grouping.column?.values??[]),cards:[...new Set(b.card.badges.filter(x=>areaField(a,x.fieldId)?.card&&!areaField(a,x.fieldId)?.avatar).map(x=>x.fieldId))].slice(0,8),filters:[],quickFilters:[],density:b.layout?.density||'comfortable',hideEmptyLanes:true,move:b.move.enabled&&canWrite(a,col?.id??null)};
 }
 export function assertPreferences(a:BoardArea,p:any):asserts p is BoardPreferences{
  if(!p||p.schemaVersion!==2||p.areaKey!==a.areaKey||typeof p.boardKey!=='string'||!/^[-A-Za-z0-9_.:]{1,120}$/.test(p.boardKey)||typeof p.name!=='string'||!p.name.trim()||p.name.length>120)throw Error('Invalid board identity');
- if(p.viewLayout!==undefined&&(!['kanban','circle'].includes(p.viewLayout)||(p.viewLayout==='circle'&&p.column===null)))throw Error('Circle layout requires a grouping field');
  const f=areaField(a,p.column);if((p.column!==null&&!f?.group)||(p.lane!==null&&(!areaField(a,p.lane)?.lane||p.lane===p.column)))throw Error('Grouping not allowed in area');
  if(!Array.isArray(p.columns)||p.columns.length>100||p.columns.some((x:any)=>!x||typeof x.key!=='string'||typeof x.label!=='string'||!x.label.trim()||x.label.length>120||(x.value!==undefined&&(x.value!==null&&!['number','boolean','string'].includes(typeof x.value)||keyOf(x.value)!==x.key)))||new Set(p.columns.map((x:any)=>x.key)).size!==p.columns.length)throw Error('Invalid columns');
- if(f?.values?.length&&(p.columns.length!==f.values.length||p.columns.some((x:KanbanValue)=>!f.values!.some(v=>v.key===x.key))))throw Error('Columns must include the area values');
+ if(f?.values?.length&&p.columns.some((x:KanbanValue)=>!f.values!.some(v=>v.key===x.key)))throw Error('Column value not allowed in area');
+ if(f&&!f.values?.length&&(f.numeric||f.boolean))for(const v of p.columns){if(explicitColumn(v.key,v.label,f).key!==v.key)throw Error('Column value has the wrong native type');}
  if(p.column===null&&(p.columns.length||p.move||p.aliases?.length||p.wip?.length))throw Error('Ungrouped board cannot have column mappings or moves');
  if(!Array.isArray(p.cards)||p.cards.length>8||new Set(p.cards).size!==p.cards.length||p.cards.some((x:Field)=>!areaField(a,x)?.card))throw Error('Card fields not allowed');
  for(const list of [p.filters,p.quickFilters]){if(!Array.isArray(list)||list.length>12)throw Error('Filter not allowed');for(const x of list){if(!x||(x.label!==undefined&&(typeof x.label!=='string'||!x.label.trim()||x.label.length>80)))throw Error('Invalid filter label');if(x.qualification!==undefined){if(x.field!==0||x.value!==''||!x.label)throw Error('Invalid qualification filter');compileQualification(a,x.qualification);}else if(!areaField(a,x.field)?.filter||typeof x.value!=='string'||x.value.length>200)throw Error('Filter not allowed');}}
@@ -63,11 +63,11 @@ export function assertPreferences(a:BoardArea,p:any):asserts p is BoardPreferenc
 }
 export function effectiveBoard(a:BoardArea,p:BoardPreferences):KanbanConfiguration{
  assertPreferences(a,p);const b=copy(a.defaultBoard);const f=areaField(a,p.column);const l=areaField(a,p.lane);const appearance=resolvedAppearance(a,p);
- const values=p.columns.map(x=>{const configured=f?.values?.find(v=>v.key===x.key);return {...x,value:configured?configured.value:x.value};});
- const c:KanbanConfiguration={...b,boardKey:p.boardKey,name:p.name,grouping:{column:p.column===null?null:{fieldId:p.column,values},swimlane:l?{fieldId:l.id,values:copy(l.values||[])}:null},card:{badges:p.cards.filter(id=>!areaField(a,id)?.avatar).map(id=>({fieldId:id,label:areaField(a,id)!.label}))},layout:{...b.layout,density:p.density},laneMoveEnabled:!!p.moveLane&&canMoveLane(a,p),move:{enabled:p.move&&canWrite(a,p.column),type:p.move?'fieldUpdate':'none',fieldId:p.move?p.column:null},filters:{searchFieldIds:b.filters.searchFieldIds},additionalFields:[...new Set([...a.fields.filter(f=>!f.avatar||appearance.avatar===f.id||f.group||f.lane||f.filter||f.colorRole||f.labelRole||f.assignee).map(f=>f.id),...linkFields(a.linkTemplate,b.dataset.adapter==='HELIX_RECORD')])]};assertConfig(c);return c;
+ const values=p.columns.map(x=>{const configured=f?.values?.find(v=>v.key===x.key);return {...x,value:configured?.value!==undefined?configured.value:f&&!f.values?.length&&(f.numeric||f.boolean)?explicitColumn(x.key,x.label,f).value:x.value!==undefined?x.value:f?explicitColumn(x.key,x.label,f).value:x.key};});
+ const c:KanbanConfiguration={...b,boardKey:p.boardKey,name:p.name,grouping:{column:p.column===null?null:{fieldId:p.column,values,...(f?.groupLabelField===undefined?{}:{labelFieldId:f.groupLabelField,labelFieldValues:copy(areaField(a,f.groupLabelField)?.values||[])})},swimlane:l?{fieldId:l.id,values:copy(l.values||[]),...(l.groupLabelField===undefined?{}:{labelFieldId:l.groupLabelField,labelFieldValues:copy(areaField(a,l.groupLabelField)?.values||[])})}:null},card:{badges:p.cards.filter(id=>!areaField(a,id)?.avatar).map(id=>({fieldId:id,label:areaField(a,id)!.label}))},layout:{...b.layout,density:p.density},laneMoveEnabled:!!p.moveLane&&canMoveLane(a,p),move:{enabled:p.move&&canWrite(a,p.column),type:p.move?'fieldUpdate':'none',fieldId:p.move?p.column:null},filters:{searchFieldIds:b.filters.searchFieldIds},additionalFields:[...new Set([...a.fields.filter(f=>!f.avatar||appearance.avatar===f.id||f.group||f.lane||f.filter||f.colorRole||f.labelRole||f.assignee).map(f=>f.id),...linkFields(a.linkTemplate,b.dataset.adapter==='HELIX_RECORD')])]};assertConfig(c);return c;
 }
 export function matchesFilters(row:any,filters:BoardFilter[]):boolean{return filters.every(f=>keyOf(fieldValue(row,f.field))===f.value);}
-export function columnChoices(a:BoardArea,id:Field,rows:any[]):KanbanValue[]{const f=areaField(a,id);if(!f?.group)return [];return f.values?.length?copy(f.values):groupValues(rows,{fieldId:id,values:[]});}
+export function columnChoices(a:BoardArea,id:Field,rows:any[]):KanbanValue[]{const f=areaField(a,id);if(!f?.group)return [];return f.values?.length?copy(f.values):groupValues(rows.filter(r=>fieldValue(r,id)!==undefined),{fieldId:id,values:[]});}
 export function simpleArea(key:string,record:string,id:string,title:string,column:string,map:string,values:string):BoardArea{
  const num=(v:string)=>{const n=Number(v.trim());if(!Number.isSafeInteger(n)||n<=0)throw Error('Field ID must be a positive number: '+v);return n;};
  const col=column.trim()?num(column):null;const fields:AreaField[]=map.split(/\r?\n|;/).filter(s=>s.trim()).map(s=>{const [id,label,flags='card,filter,lane,group']=s.split('|').map(x=>x.trim());const roles=flags.split(',').map(x=>x.trim());if(!label||roles.some(r=>!['group','lane','card','filter','write','label','color','assignee','avatar'].includes(r)))throw Error('Invalid field mapping: '+s);return {id:num(id),label,group:roles.includes('group'),lane:roles.includes('lane'),card:roles.includes('card'),filter:roles.includes('filter'),write:roles.includes('write'),labelRole:roles.includes('label'),colorRole:roles.includes('color'),assignee:roles.includes('assignee'),avatar:roles.includes('avatar')};});
@@ -85,6 +85,8 @@ export function simpleArea(key:string,record:string,id:string,title:string,colum
 export function reconcilePreferences(a:BoardArea,input:BoardPreferences):{pref:BoardPreferences;adjusted:boolean}{
  const p=copy(input);let adjusted=false;
  if(!p||p.schemaVersion!==2||p.areaKey!==a.areaKey)throw Error('Invalid board identity');
+ // Retire the obsolete layout preference without changing persisted records on read.
+ if(Object.prototype.hasOwnProperty.call(p,'viewLayout')){delete (p as BoardPreferences & {viewLayout?:unknown}).viewLayout;adjusted=true;}
  // Revoked write permissions must take effect immediately without making the whole board invisible.
  if(p.move===true&&!canWrite(a,p.column)){p.move=false;adjusted=true;}
  if(p.moveLane===true&&!canMoveLane(a,p)){p.moveLane=false;adjusted=true;}
@@ -93,12 +95,22 @@ export function reconcilePreferences(a:BoardArea,input:BoardPreferences):{pref:B
  // do not touch filters, which could otherwise widen the scope of the board.
  if(f?.group&&f.values?.length&&Array.isArray(p.columns)){
   if(p.columns.some(c=>!c||typeof c.key!=='string'||typeof c.label!=='string')||new Set(p.columns.map(c=>c.key)).size!==p.columns.length)throw Error('Invalid stored columns');
-  const allowed=new Set(f.values.map(v=>v.key));const old=new Set(p.columns.map(v=>v.key));
-  if(p.columns.length!==f.values.length||p.columns.some(v=>!allowed.has(v.key))){
-   p.columns=[...p.columns.filter(v=>allowed.has(v.key)),...f.values.filter(v=>!old.has(v.key))];
+  const allowed=new Set(f.values.map(v=>v.key));
+  if(p.columns.some(v=>!allowed.has(v.key))){
+   p.columns=p.columns.filter(v=>allowed.has(v.key));
    if(Array.isArray(p.aliases))p.aliases=p.aliases.filter(v=>v&&allowed.has(v.source)&&allowed.has(v.target));
    if(Array.isArray(p.wip))p.wip=p.wip.filter(v=>v&&allowed.has(v.column));if(Array.isArray(p.columnVisibility))p.columnVisibility=p.columnVisibility.filter(v=>v&&allowed.has(v.column));adjusted=true;
   }
  }
  assertPreferences(a,p);return {pref:p,adjusted};
+}
+
+/** Explicit board column: preserve native value type and never infer from a currently visible row. */
+export function explicitColumn(raw:string,label:string,f:AreaField):KanbanValue{
+ const configured=f.values?.find(v=>v.key===raw);if(f.values?.length){if(!configured)throw Error('Select an allowed column value');return {...configured,label:label.trim()||configured.label};}
+ let value:string|number|boolean|null=raw;
+ if(raw==='')value=null;
+ else if(f.numeric){if(!/^[+-]?(?:\d+(?:\.\d*)?|\.\d+)$/.test(raw.trim()))throw Error('Enter a numeric column value');value=Number(raw);if(!Number.isFinite(value)||(f.integer&&!Number.isSafeInteger(value)))throw Error('Invalid numeric column value');}
+ else if(f.boolean){if(!['true','false'].includes(raw))throw Error('Enter true or false');value=raw==='true';}
+ const key=keyOf(value);const name=label.trim()||key||'—';if(key.length>200||name.length>120)throw Error('Column value or name too long');return {key,label:name,value};
 }

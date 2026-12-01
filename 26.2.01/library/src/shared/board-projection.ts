@@ -25,8 +25,9 @@ export interface Projection {allColumns:KanbanValue[];base:any[];filtered:any[];
 export function projectBoard(rows:any[],board:KanbanConfiguration|null,p:BoardPreferences|undefined,query:string,activeQuick:Set<number>,locale:string,mine?:BoardFilter,qualificationIds?:Set<string>,manualOrder?:ManualOrder,sessionCards?:ReadonlySet<string>):Projection{
  const out:Projection={base:[],filtered:[],allColumns:[],columns:[],lanes:[],counts:new Map(),wip:new Map(),cells:new Map(),laneCounts:new Map()};if(!board)return out;
  const mode=p?.filterMode??'all';const q=query.trim().toLocaleLowerCase(locale);const quick=p?.quickFilters.filter((_,i)=>activeQuick.has(i))||[];
- out.base=p?rows.filter(r=>matchesBoardFilters(r,p.filters,mode)):rows;
- const hasCustom=quick.some(f=>f.qualification!==undefined);const identity=board.dataset.recordIdField??(board.dataset.adapter==='HELIX_RECORD'?379:board.dataset.idFieldId);
+ out.base=(p?rows.filter(r=>matchesBoardFilters(r,p.filters,mode)):rows).filter(r=>[board.grouping.column,board.grouping.swimlane].every(g=>!g||g.labelFieldId===undefined||fieldValue(r,g.fieldId)!==undefined));
+ const configured=board.grouping.column; if(configured){const keys=new Set(configured.values.map(v=>v.key));out.base=out.base.filter(r=>fieldValue(r,configured.fieldId)!==undefined&&keys.has(columnKey(r,board)));}
+ const hasCustom=quick.some(f=>f.qualification!==undefined);const identity=board.dataset.recordIdField??379;
  out.filtered=sortRows(out.base.filter(r=>(!hasCustom||!!qualificationIds?.has(keyOf(fieldValue(r,identity))))&&(!mine||matchesBoardFilters(r,[mine]))&&matchesBoardFilters(r,quick,mode)&&(!q||board.filters.searchFieldIds.some(f=>keyOf(fieldValue(r,f)).toLocaleLowerCase(locale).includes(q)))),p?.sort,locale);
  const col=board.grouping.column,lane=board.grouping.swimlane;const colKey=(r:any)=>col?mappedKey(columnKey(r,board),p?.aliases):UNGROUPED_COLUMN;const laneKey=(r:any)=>lane?keyOf(fieldValue(r,lane.fieldId)):'__ALL__';
  out.allColumns=col?visualColumns(out.base,col,p?.aliases):[{key:UNGROUPED_COLUMN,label:''}];out.columns=out.allColumns.filter(c=>columnVisibility(p,c.key)!=='hidden');

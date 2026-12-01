@@ -9,6 +9,8 @@ export class YrellKanbanRegistrationModule {
   registry.register({type:'com-yrell-kanban-board',name:'Yrell Kanban Board',group:'Yrell Kanban',icon:'wall',
    component:YrellKanbanComponent,designComponent:YrellKanbanDesignComponent,designComponentModel:YrellKanbanDesignModel,
    properties:[...(['name','areaJson','areaKey','sourceRecord','arFormName','keyField','titleField','columnField','fieldMap','columnValues','cardLinkTemplate','allowLaneMove','boardJson','boardKey','boardRecordDefinitionName','templateRecordDefinitionName','preferredLanguage','themePrimary','themeBoard','themeColumn','themeCard','themeCardEdge','themeFilter','themeFilterActive','displayMode','selectedBoardKey','personalRecordDefinitionName','selectedRecordId','lastMoveStatus','errorText'] as const).map(name=>({name,type:ViewComponentPropertyType.String,enableExpressionEvaluation:false})),
+    ...Array.from({length:8},(_,i)=>i+1).flatMap(i=>[{name:'contextName'+i,type:ViewComponentPropertyType.String,enableExpressionEvaluation:false},{name:'contextValue'+i,type:ViewComponentPropertyType.String,enableExpressionEvaluation:true}]),
+    {name:'themeButton',type:ViewComponentPropertyType.String,enableExpressionEvaluation:false},
     {name:'personalUserKey',type:ViewComponentPropertyType.String,enableExpressionEvaluation:true},
     {name:'currentAssigneeValue',type:ViewComponentPropertyType.String,enableExpressionEvaluation:true},
     {name:'linkedBoardKey',type:ViewComponentPropertyType.String,enableExpressionEvaluation:true},

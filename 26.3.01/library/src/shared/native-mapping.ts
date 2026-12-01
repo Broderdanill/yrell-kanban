@@ -1,10 +1,10 @@
 import {linkFields,titleLength,validTitleLength} from './card-presentation';
-import {AreaField,BoardArea,assertArea,simpleArea} from './board-area';
+import {AreaField,BoardArea,assertArea,simpleArea,explicitColumn} from './board-area';
 import {KanbanValue,keyOf,AdditionalMoveField} from './kanban-core';
 export const roles=['group','lane','card','filter','write','labelRole','colorRole','assignee','avatar'] as const;
 export type MappingRole=typeof roles[number];
 export interface NativeField {id:number;label:string;type:string;values:KanbanValue[];writable:boolean;scalar:boolean}
-export interface NativeDraft {record:string;nativeArForm?:boolean;areaKey:string;key:number|null;title:number|null;column:number|null;lane:number|null;fields:AreaField[];link:string;allowLaneMove:boolean;areaName:string;qualification:string;pageSize:number;maxRows:number;readOnly:boolean;allowCreate:boolean;allowEdit:boolean;allowArchive:boolean;requireBoardFilter?:boolean;refreshValues?:boolean;extraField?:number|null;extraValue?:string;extraNull?:boolean;titleMaxLength?:number;presentation?:Partial<Record<'label'|'color'|'assignee'|'avatar',number|null>>}
+export interface NativeDraft {record:string;nativeArForm?:boolean;areaKey:string;key:number|null;title:number|null;column:number|null;lane:number|null;fields:AreaField[];link:string;allowLaneMove:boolean;areaName:string;qualification:string;pageSize:number;maxRows:number;readOnly:boolean;allowCreate:boolean;allowEdit:boolean;allowArchive:boolean;requireBoardFilter?:boolean;refreshValues?:boolean;defaultColumnsText?:string;extraField?:number|null;extraValue?:string;extraNull?:boolean;titleMaxLength?:number;presentation?:Partial<Record<'label'|'color'|'assignee'|'avatar',number|null>>}
 const clone=<T>(v:T):T=>JSON.parse(JSON.stringify(v));
 export function metadataFields(def:any):NativeField[]{
  const fs=def?.fieldDefinitions;if(!Array.isArray(fs))throw Error('Record definition did not return fieldDefinitions');
@@ -29,7 +29,7 @@ export function toggleRole(d:NativeDraft,field:NativeField,role:MappingRole,enab
  if(enabled&&!roleAllowed(field,role))throw Error('Role is not supported for this field');
  let f=d.fields.find(x=>x.id===field.id);if(!f){if(!enabled)return;f={id:field.id,label:field.label};if(field.values.length)f.values=clone(field.values);d.fields.push(f);}
  f[role]=enabled;
- if(!enabled&&!roles.some(r=>f![r])&&f.id!==d.column&&f.id!==d.lane)d.fields=d.fields.filter(x=>x!==f);
+ if(!enabled&&!roles.some(r=>f![r])&&f.id!==d.column&&f.id!==d.lane){if(!d.fields.some(x=>x.groupLabelField===f!.id))d.fields=d.fields.filter(x=>x!==f);}if(!f.group&&!f.lane)delete f.groupLabelField;
 }
 /** Suggestions only for an unmapped new record; no implicit write permission. */
 export function suggestNativeMapping(d:NativeDraft,metadata:NativeField[]):boolean{
@@ -50,11 +50,12 @@ export function chooseNativePresentation(d:NativeDraft,metadata:NativeField[],ke
 }
 /** Selecting a default grouping grants the matching read role, never a write role. */
 export function chooseNativeGrouping(d:NativeDraft,metadata:NativeField[],which:'column'|'lane',id:number|null):void{
+ if(which==='column'&&d.column!==id)delete d.defaultColumnsText;
  if(id!==null){const f=metadata.find(x=>x.id===id);if(!f||!f.scalar)throw Error('Unsupported grouping field');if(d[which==='column'?'lane':'column']===id)throw Error('Column and swimlane must be different');toggleRole(d,f,which==='column'?'group':'lane',true);}
  d[which]=id;
 }
 export function extraFieldAllowed(d:NativeDraft,f:NativeField):boolean{
- return f.writable&&![1,2,3,5,6,379,d.key,d.column,d.lane].includes(f.id)&&!d.fields.some(x=>x.id===f.id&&(x.group||x.lane));
+ return f.writable&&![1,2,3,5,6,379,d.key,d.column,d.lane].includes(f.id)&&!d.fields.some(x=>(x.id===f.id&&(x.group||x.lane))||x.groupLabelField===f.id);
 }
 export function nativeExtraUpdate(d:NativeDraft,metadata:NativeField[]):AdditionalMoveField|undefined{
  if(d.extraField==null)return undefined;
@@ -77,10 +78,10 @@ export function buildNativeArea(d:NativeDraft,metadata:NativeField[],existing:Bo
  const find=(id:number|null)=>metadata.find(f=>f.id===id);
  for(const id of [d.key,d.title,...(d.column?[d.column]:[]),...(d.lane?[d.lane]:[])])if(!find(id)?.scalar)throw Error('Mapped field is unavailable: '+id);
  if(existing&&(existing.areaKey!==d.areaKey||existing.defaultBoard.dataset.recordDefinition!==d.record||existing.defaultBoard.dataset.adapter!=='HELIX_RECORD'))throw Error('Existing area identity and source cannot be changed here');
- const fields=clone(d.fields);for(const id of linkFields(d.link,true)){const m=find(Number(id));if(!m?.scalar)throw Error('URL field unavailable or not scalar: '+id);if(!fields.some(f=>f.id===id))fields.push({id:m.id,label:m.label});}if(d.refreshValues){for(const f of fields){const m=find(Number(f.id));if(m?.type==='SelectionFieldDefinition'&&m.values.length)f.values=clone(m.values);}}if(fields.some(f=>typeof f.id!=='number'||!find(f.id)))throw Error('A configured field is missing from metadata. Review the existing configuration.');
+ const fields=clone(d.fields);for(const f of fields){const m=find(Number(f.id));if((f.group||f.lane)&&m&&m.type!=='SelectionFieldDefinition')delete f.values;}for(const f of [...fields]){if(f.groupLabelField===undefined)continue;const m=find(Number(f.groupLabelField));if(!m||!['CharacterFieldDefinition','SelectionFieldDefinition'].includes(m.type)||m.id===f.id||(!f.group&&!f.lane))throw Error('Grouping label must be a separate Character or Selection field');if(!fields.some(x=>x.id===m.id))fields.push({id:m.id,label:m.label,...(m.values.length?{values:clone(m.values)}:{})});}for(const id of linkFields(d.link,true)){const m=find(Number(id));if(!m?.scalar)throw Error('URL field unavailable or not scalar: '+id);if(!fields.some(f=>f.id===id))fields.push({id:m.id,label:m.label});}if(d.refreshValues){for(const f of fields){const m=find(Number(f.id));if(m?.type==='SelectionFieldDefinition'&&m.values.length)f.values=clone(m.values);}}if(fields.some(f=>typeof f.id!=='number'||!find(f.id)))throw Error('A configured field is missing from metadata. Review the existing configuration.');
  const ensure=(id:number,role:'group'|'lane')=>{let f=fields.find(x=>x.id===id);const m=find(id)!;if(!f){f={id,label:m.label,values:clone(m.values)};fields.push(f);}f[role]=true;return f;};
- const col=d.column?ensure(d.column,'group'):null;if(col&&(!existing||d.refreshValues)&&!(col.values?.length)&&find(d.column)!.values.length)col.values=clone(find(d.column)!.values);if(d.lane!==null&&d.lane===d.column)throw Error('Column and swimlane must be different');const lane=d.lane?ensure(d.lane,'lane'):null;
- for(const f of fields){const m=find(Number(f.id))!;for(const r of roles)if(f[r]&&!roleAllowed(m,r)){
+ const col=d.column?ensure(d.column,'group'):null;if(col&&find(d.column)?.type==='SelectionFieldDefinition'&&(!existing||d.refreshValues||!col.values?.length)&&find(d.column)!.values.length)col.values=clone(find(d.column)!.values);if(d.lane!==null&&d.lane===d.column)throw Error('Column and swimlane must be different');const lane=d.lane?ensure(d.lane,'lane'):null;if(lane&&find(Number(lane.id))?.type==='SelectionFieldDefinition'&&!lane.values?.length)lane.values=clone(find(Number(lane.id))!.values);
+ for(const f of fields){const m=find(Number(f.id))!;if(/^(Integer|Real|Decimal|Selection|Currency)FieldDefinition$/.test(m.type))f.numeric=true;else delete f.numeric;if(m.type==='BooleanFieldDefinition')f.boolean=true;else delete f.boolean;if(m.type==='IntegerFieldDefinition')f.integer=true;else delete f.integer;for(const r of roles)if(f[r]&&!roleAllowed(m,r)){
   // Preserve existing developer configuration on legacy fields; never grant a new unsupported role.
   if(!existing?.fields.find(x=>x.id===f.id)?.[r])throw Error('Unsupported '+r+' role: '+f.label);
  }if(f.write&&!f.group&&!f.lane)throw Error('Write requires a column or swimlane role: '+f.label);}
@@ -98,7 +99,7 @@ export function buildNativeArea(d:NativeDraft,metadata:NativeField[],existing:Bo
  if(d.requireBoardFilter)b.requireBoardFilter=true;else delete b.requireBoardFilter;
  if(d.link.trim())b.linkTemplate=d.link.trim();else delete b.linkTemplate;
  old.dataset={...old.dataset,...(d.nativeArForm?{recordIdField:1}:{}),recordDefinition:d.record,idFieldId:d.key,titleFieldId:d.title,pageSize:d.pageSize,maxRows:d.maxRows};if(d.qualification.trim())old.dataset.qualification=d.qualification;else delete old.dataset.qualification;
- old.grouping={column:d.column===null?null:{fieldId:d.column,values:clone(existing&&!d.refreshValues&&old.grouping.column?.fieldId===d.column&&find(d.column)?.type!=='CharacterFieldDefinition'?old.grouping.column.values:col?.values||[])},swimlane:lane?{fieldId:lane.id,values:clone(existing&&!d.refreshValues&&old.grouping.swimlane?.fieldId===lane.id?old.grouping.swimlane.values:lane.values||[])}:null};
+ old.grouping={column:d.column===null?null:{fieldId:d.column,...(col?.groupLabelField===undefined?{}:{labelFieldId:col.groupLabelField,labelFieldValues:clone(find(Number(col.groupLabelField))?.values||[])}),values:defaultColumnValues(d,col,existing)},swimlane:lane?{fieldId:lane.id,...(lane.groupLabelField===undefined?{}:{labelFieldId:lane.groupLabelField,labelFieldValues:clone(find(Number(lane.groupLabelField))?.values||[])}),values:clone(find(Number(lane.id))?.type==='SelectionFieldDefinition'?lane.values||[]:[])}:null};
  const oldBadges=existing?old.card.badges.filter(b=>fields.some(f=>f.id===b.fieldId&&f.card&&!f.avatar)):[];const extra=fields.filter(f=>f.card&&!f.avatar&&!existing?.fields.some(x=>x.id===f.id&&x.card)&&!oldBadges.some(b=>b.fieldId===f.id));old.card={...old.card,badges:[...oldBadges,...extra.map(f=>({fieldId:f.id,label:f.label}))].slice(0,8)};
  old.filters={searchFieldIds:[...new Set([d.key,d.title,...(existing?.defaultBoard.filters.searchFieldIds||[]).filter(x=>typeof x==='number'&&!!find(x))]) ]};
  old.readOnly=d.readOnly||!fields.some(f=>f.write&&(f.group||f.lane));old.move={enabled:!old.readOnly&&!!col?.write,type:!old.readOnly&&col?.write?'fieldUpdate':'none',fieldId:!old.readOnly&&col?.write?col.id:null};
@@ -106,9 +107,8 @@ export function buildNativeArea(d:NativeDraft,metadata:NativeField[],existing:Bo
  assertArea(b);return b;
 }
 
-/** Developer-defined fixed targets for Character grouping fields, including groups with zero cards. */
-export function parseGroupTargets(raw:string):KanbanValue[]{
- const lines=raw.split(/\r?\n/).filter(s=>s.trim());if(lines.length>100)throw Error('At most 100 configured grouping values');
- const values=lines.map(line=>{const parts=line.split('|');if(parts.length>2)throw Error('Use value or value|label per line');const key=parts[0].trim(),label=(parts.length===2?parts[1].trim():key);if(!label||label.length>120||key.length>200)throw Error('Invalid grouping value or label');return {key,label,value:key===''?null:key};});
- if(new Set(values.map(v=>v.key)).size!==values.length)throw Error('Duplicate grouping value');return values;
+
+export function defaultColumnValues(d:NativeDraft,f:AreaField|null,existing:BoardArea|null):KanbanValue[]{
+ if(!f)return [];if(d.defaultColumnsText===undefined){const old=existing?.defaultBoard.grouping.column;if(old?.fieldId===f.id&&!d.refreshValues){if(f.values?.length)return clone(old.values.filter(v=>f.values!.some(x=>x.key===v.key)));return clone(old.values);}return clone(f.values||[]);}
+ const entries=d.defaultColumnsText.split(/\r?\n/).filter(v=>v.trim()).map(line=>{const [raw,...label]=line.split('|');return explicitColumn(raw.trim(),label.join('|'),f);});if(entries.length>100||new Set(entries.map(v=>v.key)).size!==entries.length)throw Error('Duplicate or too many default columns');return entries;
 }
