@@ -1,0 +1,55 @@
+import csv,json,re,unittest,xml.etree.ElementTree as ET,os,tempfile,shutil,subprocess
+from pathlib import Path
+ROOT=Path(__file__).resolve().parents[1];DEMO=ROOT/'app/demo/case';REC=ROOT/'app/definitions/db/record';AR=DEMO/'developer-studio'
+NAMES=json.loads((DEMO/'new-seed-records.json').read_text());COUNTS=json.loads((DEMO/'seed-counts.json').read_text())
+def csvrows(n):
+ with (AR/(n+'.csv')).open() as f:return list(csv.DictReader(f))
+def data(n):return ET.fromstring(''.join(re.findall(r'^   data           : (.*)$',(REC/(n+'.data')).read_text(),re.M)).replace('\x01','\n'))
+class CaseDemo(unittest.TestCase):
+ def test_counts_xml_and_csv(self):
+  self.assertEqual(len(NAMES),18);self.assertEqual(sum(COUNTS.values()),3431)
+  for n in NAMES:
+   self.assertEqual(len(data(n)),COUNTS[n],n)
+   if n!='CaseBoard':self.assertEqual(len(csvrows(n)),COUNTS[n],n)
+ def test_case_references_and_base_status(self):
+  cases=csvrows('Case');types={r['CaseTypeId'] for r in csvrows('CaseType')};statuses={r['CaseTypeStatusId']:r for r in csvrows('CaseTypeStatus')};priorities={r['CasePriorityId']:r for r in csvrows('CasePriority')};groups={r['CaseAssignmentGroupId']:r for r in csvrows('CaseAssignmentGroup')};members={(r['LoginId'],r['CaseAssignmentGroupId']) for r in csvrows('CaseAssignmentMembership')};base={'0':'New','1':'Assigned','2':'Fixed','3':'Rejected','4':'Closed'}
+  for c in cases:
+   t=c['CaseTypeId'];self.assertIn(t,types);self.assertEqual(statuses[c['CaseTypeStatusId']]['CaseTypeId'],t);self.assertEqual(priorities[c['CasePriorityId']]['CaseTypeId'],t);self.assertEqual(c['Status'],base[statuses[c['CaseTypeStatusId']]['BaseStatus']]);g=c['CaseAssignmentGroupId'];self.assertEqual(groups[g]['GroupLevel'],'3');self.assertEqual(groups[groups[g]['ParentGroupId']]['GroupLevel'],'2');self.assertEqual(groups[groups[groups[g]['ParentGroupId']]['ParentGroupId']]['GroupLevel'],'1');
+   if c['AssigneeLoginId']:self.assertIn((c['AssigneeLoginId'],g),members)
+  ids={c['CaseId'] for c in cases};self.assertEqual(len(ids),315)
+  for n in ('CaseFlag','CaseRelation','CaseHistory','CaseWorklog'):
+   for r in csvrows(n):self.assertIn(r['CaseId'],ids)
+  for r in csvrows('CaseRelation'):
+   if r['RelatedCaseId']:self.assertIn(r['RelatedCaseId'],ids)
+  for r in csvrows('CaseTypeStatusTransition'):
+   self.assertEqual(statuses[r['FromStatusId']]['CaseTypeId'],r['CaseTypeId']);self.assertEqual(statuses[r['ToStatusId']]['CaseTypeId'],r['CaseTypeId'])
+ def test_dice_demo(self):
+  users=[r for r in csvrows("CaseAssignmentUser") if r["LoginId"]=="dice"];self.assertEqual(len(users),1);self.assertEqual(users[0]["Enabled"],"Y")
+  memberships={r["CaseAssignmentGroupId"] for r in csvrows("CaseAssignmentMembership") if r["LoginId"]=="dice" and r["Enabled"]=="Y"};self.assertEqual(len(memberships),10)
+  cases=[r for r in csvrows("Case") if r["AssigneeLoginId"]=="dice"];self.assertEqual(len(cases),15);self.assertEqual(len({r["CaseTypeId"] for r in cases}),5);self.assertTrue(all(r["CaseAssignmentGroupId"] in memberships for r in cases))
+ def test_saved_search_scope_and_boards(self):
+  ids={r['SearchId'] for r in csvrows('CaseSavedSearch')};self.assertEqual(len(ids),13)
+  self.assertTrue(all(r['TargetRecord']=='YK:CaseDemo:Case' for r in csvrows('CaseSavedSearch')))
+  for entry in data('CaseBoard'):
+   j=next(e.text for e in entry if 'Board_JSON' in e.tag);pref=json.loads(j);self.assertIn(pref['savedSearchId'],ids) if 'savedSearchId' in pref else self.assertEqual(pref['areaKey'],'CASE.SHARED')
+ def test_parent_child_fixtures(self):
+  cases={r['CaseId']:r for r in csvrows('Case')};flags={(r['CaseId'],r['CaseTypeFlagId']) for r in csvrows('CaseFlag')};rels=csvrows('CaseRelation')
+  for t in range(1,6):
+   parent=f'DICE{t:02d}01';children=[r['RelatedCaseId'] for r in rels if r['CaseId']==parent and r['CaseRelationTypeId']=='2'];self.assertEqual(len(children),2);self.assertIn((parent,str(t*100+1)),flags)
+   self.assertEqual({cases[c]['CaseTypeStatusId'] for c in children},{str(t*100+3),str(t*100+6)});self.assertTrue(all((c,str(t*100+2)) in flags for c in children))
+ def test_all_boards_in_one_catalogue(self):
+  boards=[]
+  for row in data('CaseBoard'):
+   pref=json.loads(next(e.text for e in row if e.tag.endswith('Board_JSON')));boards.append(pref)
+   self.assertEqual(pref['areaKey'],'CASE.SHARED');self.assertEqual(next(e.text for e in row if e.tag.endswith('Dataset_Record')),'area:CASE.SHARED');self.assertEqual(next(e.text for e in row if e.tag.endswith('Board_Key')),pref['boardKey'])
+  self.assertEqual(len(boards),12);self.assertEqual(len({p['boardKey'] for p in boards}),12)
+  self.assertEqual({p['boardKey'].split('CASE.SHARED-')[1] for p in boards},{'ALL','IT','HR','EK','FA','SA','IT-EK','BASE','DISPATCH','HYBRID','IT-HIGH','BASIC'})
+  self.assertFalse((DEMO/'upgrade-seeds').exists())
+ def test_seed_staging_modes(self):
+  for upgrade,seed in [('0','0'),('1','0'),('1','1')]:
+   with tempfile.TemporaryDirectory() as t:
+    dest=Path(t)/'db/record';dest.mkdir(parents=True)
+    for p in REC.iterdir():shutil.copy2(p,dest/p.name)
+    subprocess.run(['python3',str(ROOT/'tools/stage-demo-seeds.py'),t],env={**os.environ,'YK_UPGRADE':upgrade,'YK_SEED_CASE_DEMO':seed,'YK_SEED_CASE_DELTA':'0'},check=True)
+    self.assertEqual(len(list(dest.glob('*.def'))),19);self.assertEqual({p.stem for p in dest.glob('*.data')},{p.stem for p in REC.glob('*.data')} if upgrade=='0' else set(NAMES) if seed=='1' else set());self.assertEqual({p.stem for p in dest.glob('*.data')},{p.stem for p in dest.glob('*.options')})
+if __name__=='__main__':unittest.main(verbosity=2)

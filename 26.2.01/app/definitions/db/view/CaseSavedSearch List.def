@@ -1,0 +1,487 @@
+begin view definition
+   name           : com.yrell.kanban:CaseSavedSearch List
+   definition     : {
+   definition     :   "version": null,
+   definition     :   "lastUpdateTime": 1793354213993,
+   definition     :   "lastChangedBy": "ARSERVER",
+   definition     :   "owner": "com.yrell",
+   definition     :   "name": "com.yrell.kanban:CaseSavedSearch List",
+   definition     :   "tags": null,
+   definition     :   "description": "Yrell Case Management sandbox demo",
+   definition     :   "overlayGroupId": "1",
+   definition     :   "scope": "BUNDLE",
+   definition     :   "internal": false,
+   definition     :   "guid": "8f573d08-6ad2-544c-9f4f-0c672d296a58",
+   definition     :   "layout": "{\"outlets\":[{\"name\":\"DEFAULT\",\"columns\":[{\"children\":[\"7c76972d-add5-536b-9b97-7b9a8bd0c02d\",\"0d66cd43-18f8-5431-b35b-37979a8548cb\"]}]}]}",
+   definition     :   "inputParams": [],
+   definition     :   "outputParams": [],
+   definition     :   "componentDefinitions": [
+   definition     :     {
+   definition     :       "resourceType": "com.bmc.arsys.rx.services.view.domain.ContainerViewComponentDefinition",
+   definition     :       "lastUpdateTime": 1793354213993,
+   definition     :       "lastChangedBy": "ARSERVER",
+   definition     :       "owner": "com.yrell",
+   definition     :       "name": "7c76972d-add5-536b-9b97-7b9a8bd0c02d",
+   definition     :       "tags": null,
+   definition     :       "description": null,
+   definition     :       "overlayGroupId": "1",
+   definition     :       "internal": false,
+   definition     :       "guid": "7c76972d-add5-536b-9b97-7b9a8bd0c02d",
+   definition     :       "type": "rx-button-bar",
+   definition     :       "propertiesByName": {
+   definition     :         "availableOnDevices": "[\"desktop\",\"tablet\",\"mobile\"]",
+   definition     :         "styles": null,
+   definition     :         "alignment": "left",
+   definition     :         "hidden": "0"
+   definition     :       },
+   definition     :       "permissions": [
+   definition     :         {
+   definition     :           "ownerId": {
+   definition     :             "value": 1,
+   definition     :             "type": "GROUP",
+   definition     :             "name": "Administrator"
+   definition     :           },
+   definition     :           "type": "VISIBLE"
+   definition     :         }
+   definition     :       ],
+   definition     :       "layout": "{\"outlets\":[{\"name\":\"DEFAULT\",\"columns\":[{\"children\":[\"4e85df5e-a471-5109-8b46-c3497e903a55\"]}]}]}",
+   definition     :       "componentDefinitions": [
+   definition     :         {
+   definition     :           "resourceType": "com.bmc.arsys.rx.services.view.domain.ContainerViewComponentDefinition",
+   definition     :           "lastUpdateTime": 1793354213993,
+   definition     :           "lastChangedBy": "ARSERVER",
+   definition     :           "owner": "com.yrell",
+   definition     :           "name": "4e85df5e-a471-5109-8b46-c3497e903a55",
+   definition     :           "tags": null,
+   definition     :           "description": null,
+   definition     :           "overlayGroupId": "1",
+   definition     :           "internal": false,
+   definition     :           "guid": "4e85df5e-a471-5109-8b46-c3497e903a55",
+   definition     :           "type": "rx-action-button",
+   definition     :           "propertiesByName": {
+   definition     :             "availableOnDevices": "[\"desktop\",\"tablet\",\"mobile\"]",
+   definition     :             "hidden": "0",
+   definition     :             "recordDefinitionName": null,
+   definition     :             "tooltip": null,
+   definition     :             "icon": "plus",
+   definition     :             "label": "Ny post",
+   definition     :             "displayMode": "standard",
+   definition     :             "iconAlignment": "left",
+   definition     :             "size": "default",
+   definition     :             "recordInstance": null,
+   definition     :             "style": "primary",
+   definition     :             "disabled": "0",
+   definition     :             "styles": null,
+   definition     :             "fieldId": null
+   definition     :           },
+   definition     :           "permissions": [
+   definition     :             {
+   definition     :               "ownerId": {
+   definition     :                 "value": 1,
+   definition     :                 "type": "GROUP",
+   definition     :                 "name": "Administrator"
+   definition     :               },
+   definition     :               "type": "VISIBLE"
+   definition     :             }
+   definition     :           ],
+   definition     :           "layout": "{\"outlets\":[{\"name\":\"DEFAULT\",\"columns\":[{\"children\":[]}]}]}",
+   definition     :           "componentDefinitions": [
+   definition     :             {
+   definition     :               "resourceType": "com.bmc.arsys.rx.services.view.domain.ViewComponentDefinition",
+   definition     :               "lastUpdateTime": 1793354213993,
+   definition     :               "lastChangedBy": "ARSERVER",
+   definition     :               "owner": "com.yrell",
+   definition     :               "name": "94d04114-2fd6-5082-868c-25d10239daca",
+   definition     :               "tags": null,
+   definition     :               "description": null,
+   definition     :               "overlayGroupId": "1",
+   definition     :               "internal": false,
+   definition     :               "guid": "94d04114-2fd6-5082-868c-25d10239daca",
+   definition     :               "type": "rx-action",
+   definition     :               "propertiesByName": {
+   definition     :                 "presentation.title": "Ny post",
+   definition     :                 "presentation.launchBehavior": "sameWindow",
+   definition     :                 "presentation.type": "dockedRightModal",
+   definition     :                 "name": "rxOpenViewAction",
+   definition     :                 "index": "0",
+   definition     :                 "viewDefinitionName": "6bbaf762-86b8-5d97-9b1a-9ec87a7548fb"
+   definition     :               },
+   definition     :               "permissions": [
+   definition     :                 {
+   definition     :                   "ownerId": {
+   definition     :                     "value": 1,
+   definition     :                     "type": "GROUP",
+   definition     :                     "name": "Administrator"
+   definition     :                   },
+   definition     :                   "type": "VISIBLE"
+   definition     :                 }
+   definition     :               ]
+   definition     :             }
+   definition     :           ]
+   definition     :         }
+   definition     :       ]
+   definition     :     },
+   definition     :     {
+   definition     :       "resourceType": "com.bmc.arsys.rx.services.view.domain.ContainerViewComponentDefinition",
+   definition     :       "lastUpdateTime": 1793354213993,
+   definition     :       "lastChangedBy": "ARSERVER",
+   definition     :       "owner": "com.yrell",
+   definition     :       "name": "0d66cd43-18f8-5431-b35b-37979a8548cb",
+   definition     :       "tags": null,
+   definition     :       "description": null,
+   definition     :       "overlayGroupId": "1",
+   definition     :       "internal": false,
+   definition     :       "guid": "0d66cd43-18f8-5431-b35b-37979a8548cb",
+   definition     :       "type": "rx-record-grid",
+   definition     :       "propertiesByName": {
+   definition     :         "associatedRecordNodeSide": null,
+   definition     :         "filterFieldOrder": "By column",
+   definition     :         "showDataForAllLocales": "false",
+   definition     :         "recordDefinitionName": "GLGOFOADCBLJMABMLNKIJHOBLFMKHD",
+   definition     :         "enableFiltering": "true",
+   definition     :         "enableRowSelection": null,
+   definition     :         "distinct": "false",
+   definition     :         "bordered": "true",
+   definition     :         "associationDefinitionName": null,
+   definition     :         "enableAdvancedFiltering": "true",
+   definition     :         "associatedRoleName": null,
+   definition     :         "requiredFilters": "0",
+   definition     :         "striped": "false",
+   definition     :         "availableOnDevices": "[\"desktop\",\"tablet\",\"mobile\"]",
+   definition     :         "defaultFilterPreset": null,
+   definition     :         "viewPresetSelector": null,
+   definition     :         "filters": null,
+   definition     :         "associatedRecordId": null,
+   definition     :         "getDataForHiddenColumns": "true",
+   definition     :         "cardLayoutWidth": null,
+   definition     :         "filterExpression": null,
+   definition     :         "styles": null,
+   definition     :         "fitColumns": "true",
+   definition     :         "enableFilterPresets": "false"
+   definition     :       },
+   definition     :       "permissions": [
+   definition     :         {
+   definition     :           "ownerId": {
+   definition     :             "value": 1,
+   definition     :             "type": "GROUP",
+   definition     :             "name": "Administrator"
+   definition     :           },
+   definition     :           "type": "VISIBLE"
+   definition     :         }
+   definition     :       ],
+   definition     :       "layout": "{\"outlets\":[{\"name\":\"DEFAULT\",\"columns\":[{\"children\":[\"3c7e027e-422e-525a-9b45-58cd48626db5\",\"139168d7-1d26-554f-946c-e78b4a30cae7\",\"1f4f9cf3-97f9-5370-9734-06e04fea0544\",\"f5c51f4a-71f6-5aef-860f-712943709208\",\"66764811-72a7-5ff8-a3f3-7e93df9991c7\",\"92013895-38c4-57dc-a25e-52270d7e8b81\"]}]}]}",
+   definition     :       "componentDefinitions": [
+   definition     :         {
+   definition     :           "resourceType": "com.bmc.arsys.rx.services.view.domain.ContainerViewComponentDefinition",
+   definition     :           "lastUpdateTime": 1793354213993,
+   definition     :           "lastChangedBy": "ARSERVER",
+   definition     :           "owner": "com.yrell",
+   definition     :           "name": "3c7e027e-422e-525a-9b45-58cd48626db5",
+   definition     :           "tags": null,
+   definition     :           "description": null,
+   definition     :           "overlayGroupId": "1",
+   definition     :           "internal": false,
+   definition     :           "guid": "3c7e027e-422e-525a-9b45-58cd48626db5",
+   definition     :           "type": "rx-record-grid-column",
+   definition     :           "propertiesByName": {
+   definition     :             "namedListDefinitionName": null,
+   definition     :             "filterable": "always",
+   definition     :             "visible": "true",
+   definition     :             "index": "0",
+   definition     :             "sortable": "true",
+   definition     :             "label": "SearchId",
+   definition     :             "title": "SearchId",
+   definition     :             "searchable": "true",
+   definition     :             "cellDisplayProperties": null,
+   definition     :             "width": null,
+   definition     :             "alignment": "false",
+   definition     :             "filterType": null,
+   definition     :             "wrapText": "false",
+   definition     :             "additionalQueryCriteria": null,
+   definition     :             "fieldId": "536870913",
+   definition     :             "typeaheadKeystrokeCount": "1"
+   definition     :           },
+   definition     :           "permissions": [
+   definition     :             {
+   definition     :               "ownerId": {
+   definition     :                 "value": 1,
+   definition     :                 "type": "GROUP",
+   definition     :                 "name": "Administrator"
+   definition     :               },
+   definition     :               "type": "VISIBLE"
+   definition     :             }
+   definition     :           ],
+   definition     :           "layout": "{\"outlets\":[{\"name\":\"DEFAULT\",\"columns\":[{\"children\":[\"98d9d336-5de5-5134-8218-29adcb8432e3\"]}]}]}",
+   definition     :           "componentDefinitions": [
+   definition     :             {
+   definition     :               "resourceType": "com.bmc.arsys.rx.services.view.domain.ViewComponentDefinition",
+   definition     :               "lastUpdateTime": 1793354213993,
+   definition     :               "lastChangedBy": "ARSERVER",
+   definition     :               "owner": "com.yrell",
+   definition     :               "name": "98d9d336-5de5-5134-8218-29adcb8432e3",
+   definition     :               "tags": null,
+   definition     :               "description": null,
+   definition     :               "overlayGroupId": "1",
+   definition     :               "internal": false,
+   definition     :               "guid": "98d9d336-5de5-5134-8218-29adcb8432e3",
+   definition     :               "type": "rx-action",
+   definition     :               "propertiesByName": {
+   definition     :                 "presentation.launchBehavior": "sameWindow",
+   definition     :                 "presentation.type": "fullWidth",
+   definition     :                 "name": "rxOpenViewAction",
+   definition     :                 "index": "0",
+   definition     :                 "viewDefinitionName": "d054ce76-84fc-5b90-afa3-0d21f376a393",
+   definition     :                 "viewParams.RecordId": "${view.components.0d66cd43-18f8-5431-b35b-37979a8548cb.clickableRow.379}"
+   definition     :               },
+   definition     :               "permissions": [
+   definition     :                 {
+   definition     :                   "ownerId": {
+   definition     :                     "value": 1,
+   definition     :                     "type": "GROUP",
+   definition     :                     "name": "Administrator"
+   definition     :                   },
+   definition     :                   "type": "VISIBLE"
+   definition     :                 }
+   definition     :               ]
+   definition     :             }
+   definition     :           ]
+   definition     :         },
+   definition     :         {
+   definition     :           "resourceType": "com.bmc.arsys.rx.services.view.domain.ContainerViewComponentDefinition",
+   definition     :           "lastUpdateTime": 1793354213993,
+   definition     :           "lastChangedBy": "ARSERVER",
+   definition     :           "owner": "com.yrell",
+   definition     :           "name": "139168d7-1d26-554f-946c-e78b4a30cae7",
+   definition     :           "tags": null,
+   definition     :           "description": null,
+   definition     :           "overlayGroupId": "1",
+   definition     :           "internal": false,
+   definition     :           "guid": "139168d7-1d26-554f-946c-e78b4a30cae7",
+   definition     :           "type": "rx-record-grid-column",
+   definition     :           "propertiesByName": {
+   definition     :             "namedListDefinitionName": null,
+   definition     :             "filterable": "always",
+   definition     :             "visible": "true",
+   definition     :             "index": "1",
+   definition     :             "sortable": "true",
+   definition     :             "label": "SearchName",
+   definition     :             "title": "SearchName",
+   definition     :             "searchable": "true",
+   definition     :             "cellDisplayProperties": null,
+   definition     :             "width": null,
+   definition     :             "alignment": "false",
+   definition     :             "filterType": null,
+   definition     :             "wrapText": "false",
+   definition     :             "additionalQueryCriteria": null,
+   definition     :             "fieldId": "536870914",
+   definition     :             "typeaheadKeystrokeCount": "1"
+   definition     :           },
+   definition     :           "permissions": [
+   definition     :             {
+   definition     :               "ownerId": {
+   definition     :                 "value": 1,
+   definition     :                 "type": "GROUP",
+   definition     :                 "name": "Administrator"
+   definition     :               },
+   definition     :               "type": "VISIBLE"
+   definition     :             }
+   definition     :           ],
+   definition     :           "layout": null,
+   definition     :           "componentDefinitions": []
+   definition     :         },
+   definition     :         {
+   definition     :           "resourceType": "com.bmc.arsys.rx.services.view.domain.ContainerViewComponentDefinition",
+   definition     :           "lastUpdateTime": 1793354213993,
+   definition     :           "lastChangedBy": "ARSERVER",
+   definition     :           "owner": "com.yrell",
+   definition     :           "name": "1f4f9cf3-97f9-5370-9734-06e04fea0544",
+   definition     :           "tags": null,
+   definition     :           "description": null,
+   definition     :           "overlayGroupId": "1",
+   definition     :           "internal": false,
+   definition     :           "guid": "1f4f9cf3-97f9-5370-9734-06e04fea0544",
+   definition     :           "type": "rx-record-grid-column",
+   definition     :           "propertiesByName": {
+   definition     :             "namedListDefinitionName": null,
+   definition     :             "filterable": "always",
+   definition     :             "visible": "true",
+   definition     :             "index": "2",
+   definition     :             "sortable": "true",
+   definition     :             "label": "Qualification",
+   definition     :             "title": "Qualification",
+   definition     :             "searchable": "true",
+   definition     :             "cellDisplayProperties": null,
+   definition     :             "width": null,
+   definition     :             "alignment": "false",
+   definition     :             "filterType": null,
+   definition     :             "wrapText": "false",
+   definition     :             "additionalQueryCriteria": null,
+   definition     :             "fieldId": "536870915",
+   definition     :             "typeaheadKeystrokeCount": "1"
+   definition     :           },
+   definition     :           "permissions": [
+   definition     :             {
+   definition     :               "ownerId": {
+   definition     :                 "value": 1,
+   definition     :                 "type": "GROUP",
+   definition     :                 "name": "Administrator"
+   definition     :               },
+   definition     :               "type": "VISIBLE"
+   definition     :             }
+   definition     :           ],
+   definition     :           "layout": null,
+   definition     :           "componentDefinitions": []
+   definition     :         },
+   definition     :         {
+   definition     :           "resourceType": "com.bmc.arsys.rx.services.view.domain.ContainerViewComponentDefinition",
+   definition     :           "lastUpdateTime": 1793354213993,
+   definition     :           "lastChangedBy": "ARSERVER",
+   definition     :           "owner": "com.yrell",
+   definition     :           "name": "f5c51f4a-71f6-5aef-860f-712943709208",
+   definition     :           "tags": null,
+   definition     :           "description": null,
+   definition     :           "overlayGroupId": "1",
+   definition     :           "internal": false,
+   definition     :           "guid": "f5c51f4a-71f6-5aef-860f-712943709208",
+   definition     :           "type": "rx-record-grid-column",
+   definition     :           "propertiesByName": {
+   definition     :             "namedListDefinitionName": null,
+   definition     :             "filterable": "always",
+   definition     :             "visible": "true",
+   definition     :             "index": "3",
+   definition     :             "sortable": "true",
+   definition     :             "label": "OwnerLoginId",
+   definition     :             "title": "OwnerLoginId",
+   definition     :             "searchable": "true",
+   definition     :             "cellDisplayProperties": null,
+   definition     :             "width": null,
+   definition     :             "alignment": "false",
+   definition     :             "filterType": null,
+   definition     :             "wrapText": "false",
+   definition     :             "additionalQueryCriteria": null,
+   definition     :             "fieldId": "536870916",
+   definition     :             "typeaheadKeystrokeCount": "1"
+   definition     :           },
+   definition     :           "permissions": [
+   definition     :             {
+   definition     :               "ownerId": {
+   definition     :                 "value": 1,
+   definition     :                 "type": "GROUP",
+   definition     :                 "name": "Administrator"
+   definition     :               },
+   definition     :               "type": "VISIBLE"
+   definition     :             }
+   definition     :           ],
+   definition     :           "layout": null,
+   definition     :           "componentDefinitions": []
+   definition     :         },
+   definition     :         {
+   definition     :           "resourceType": "com.bmc.arsys.rx.services.view.domain.ContainerViewComponentDefinition",
+   definition     :           "lastUpdateTime": 1793354213993,
+   definition     :           "lastChangedBy": "ARSERVER",
+   definition     :           "owner": "com.yrell",
+   definition     :           "name": "66764811-72a7-5ff8-a3f3-7e93df9991c7",
+   definition     :           "tags": null,
+   definition     :           "description": null,
+   definition     :           "overlayGroupId": "1",
+   definition     :           "internal": false,
+   definition     :           "guid": "66764811-72a7-5ff8-a3f3-7e93df9991c7",
+   definition     :           "type": "rx-record-grid-column",
+   definition     :           "propertiesByName": {
+   definition     :             "namedListDefinitionName": null,
+   definition     :             "filterable": "always",
+   definition     :             "visible": "true",
+   definition     :             "index": "4",
+   definition     :             "sortable": "true",
+   definition     :             "label": "TargetRecord",
+   definition     :             "title": "TargetRecord",
+   definition     :             "searchable": "true",
+   definition     :             "cellDisplayProperties": null,
+   definition     :             "width": null,
+   definition     :             "alignment": "false",
+   definition     :             "filterType": null,
+   definition     :             "wrapText": "false",
+   definition     :             "additionalQueryCriteria": null,
+   definition     :             "fieldId": "536870917",
+   definition     :             "typeaheadKeystrokeCount": "1"
+   definition     :           },
+   definition     :           "permissions": [
+   definition     :             {
+   definition     :               "ownerId": {
+   definition     :                 "value": 1,
+   definition     :                 "type": "GROUP",
+   definition     :                 "name": "Administrator"
+   definition     :               },
+   definition     :               "type": "VISIBLE"
+   definition     :             }
+   definition     :           ],
+   definition     :           "layout": null,
+   definition     :           "componentDefinitions": []
+   definition     :         },
+   definition     :         {
+   definition     :           "resourceType": "com.bmc.arsys.rx.services.view.domain.ContainerViewComponentDefinition",
+   definition     :           "lastUpdateTime": 1793354213993,
+   definition     :           "lastChangedBy": "ARSERVER",
+   definition     :           "owner": "com.yrell",
+   definition     :           "name": "92013895-38c4-57dc-a25e-52270d7e8b81",
+   definition     :           "tags": null,
+   definition     :           "description": null,
+   definition     :           "overlayGroupId": "1",
+   definition     :           "internal": false,
+   definition     :           "guid": "92013895-38c4-57dc-a25e-52270d7e8b81",
+   definition     :           "type": "rx-record-grid-column",
+   definition     :           "propertiesByName": {
+   definition     :             "namedListDefinitionName": null,
+   definition     :             "filterable": "always",
+   definition     :             "visible": "true",
+   definition     :             "index": "5",
+   definition     :             "sortable": "true",
+   definition     :             "label": "Enabled",
+   definition     :             "title": "Enabled",
+   definition     :             "searchable": "true",
+   definition     :             "cellDisplayProperties": null,
+   definition     :             "width": null,
+   definition     :             "alignment": "false",
+   definition     :             "filterType": null,
+   definition     :             "wrapText": "false",
+   definition     :             "additionalQueryCriteria": null,
+   definition     :             "fieldId": "536870918",
+   definition     :             "typeaheadKeystrokeCount": "1"
+   definition     :           },
+   definition     :           "permissions": [
+   definition     :             {
+   definition     :               "ownerId": {
+   definition     :                 "value": 1,
+   definition     :                 "type": "GROUP",
+   definition     :                 "name": "Administrator"
+   definition     :               },
+   definition     :               "type": "VISIBLE"
+   definition     :             }
+   definition     :           ],
+   definition     :           "layout": null,
+   definition     :           "componentDefinitions": []
+   definition     :         }
+   definition     :       ]
+   definition     :     }
+   definition     :   ],
+   definition     :   "permissions": [
+   definition     :     {
+   definition     :       "ownerId": {
+   definition     :         "value": 1,
+   definition     :         "type": "GROUP",
+   definition     :         "name": "Administrator"
+   definition     :       },
+   definition     :       "type": "VISIBLE"
+   definition     :     }
+   definition     :   ],
+   definition     :   "localizableStringsByComponentId": null,
+   definition     :   "overlayDescriptor": {
+   definition     :     "parentOverlayGroupId": null
+   definition     :   },
+   definition     :   "allowOverlay": false,
+   definition     :   "type": "REGULAR",
+   definition     :   "styles": null,
+   definition     :   "targetViewDefinitionName": null,
+   definition     :   "targetExtensionContainerGuid": null
+   definition     : }
+end

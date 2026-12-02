@@ -1,0 +1,150 @@
+begin schema data
+   name           : com.yrell.kanban:CasePriority
+   data-mapping   : <?xml version="1.0" encoding="utf-8"?><arDocMapping xmlns="urn:remedy:schemas:ars" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" version="1.0"
+   data-mapping   : >    <element name="entryList">        <formMapping>            <form foreignKeyId="1" formName="com.yrell.kanban:CasePriority" mapType="embedded" 
+   data-mapping   : primaryKeyId="1" />            <element name="entryItem">                <element dataType="string" name="f1_Display_ID">                    <field
+   data-mapping   : Mapping arFieldId="1" />                </element>                <element dataType="string" name="f2_Created_By">                    <fieldMapping
+   data-mapping   :  arFieldId="2" />                </element>                <element dataType="dateTime" name="f3_Created_Date">                    <fieldMapping ar
+   data-mapping   : FieldId="3" />                </element>                <element dataType="string" name="f4_Assignee">                    <fieldMapping arFieldId="
+   data-mapping   : 4" />                </element>                <element dataType="string" name="f5_Modified_By">                    <fieldMapping arFieldId="5" />
+   data-mapping   :                 </element>                <element dataType="dateTime" name="f6_Modified_Date">                    <fieldMapping arFieldId="6" />  
+   data-mapping   :               </element>                <element dataType="string" name="f7_Status">                    <fieldMapping arFieldId="7" />             
+   data-mapping   :    </element>                <element dataType="string" name="f8_Description">                    <fieldMapping arFieldId="8" />                </e
+   data-mapping   : lement>                <element dataType="string" name="f16_Notifier_Listening">                    <fieldMapping arFieldId="16" />                
+   data-mapping   : </element>                <element dataType="string" name="f379_ID">                    <fieldMapping arFieldId="379" />                </element>
+   data-mapping   :                 <element dataType="int" name="f536870_913_CasePriorityId">                    <fieldMapping arFieldId="536870913" />                
+   data-mapping   : </element>                <element dataType="int" name="f536870_914_CaseTypeId">                    <fieldMapping arFieldId="536870914" />         
+   data-mapping   :        </element>                <element dataType="int" name="f536870_915_PriorityValue">                    <fieldMapping arFieldId="536870915" />
+   data-mapping   :                 </element>                <element dataType="string" name="f536870_916_PriorityName">                    <fieldMapping arFieldId="5
+   data-mapping   : 36870916" />                </element>                <element dataType="int" name="f536870_917_SortOrder">                    <fieldMapping arFiel
+   data-mapping   : dId="536870917" />                </element>                <element dataType="string" name="f536870_918_Enabled">                    <fieldMapping
+   data-mapping   :  arFieldId="536870918" />                </element>            </element>        </formMapping>    </element></arDocMapping>
+   data           : <?xml version="1.0" encoding="utf-8"?><entryList xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema"> 
+   data           :    <entryItem>        <f1_Display_ID>000000000000001</f1_Display_ID>        <f2_Created_By>Demo</f2_Created_By>        <f3_Created_Date>2026-11-01T
+   data           : 08:00:00+00:00</f3_Created_Date>        <f4_Assignee xsi:nil="true" />        <f5_Modified_By>Demo</f5_Modified_By>        <f6_Modified_Date>2026-1
+   data           : 1-01T08:00:00+00:00</f6_Modified_Date>        <f7_Status>New</f7_Status>        <f8_Description>CasePriority demo</f8_Description>        <f16_Noti
+   data           : fier_Listening>Not Listening</f16_Notifier_Listening>        <f379_ID>PIIPHEIICPNFBHMOEPKHLKLEGECLDD</f379_ID>        <f536870_913_CasePriorityId>10
+   data           : 1</f536870_913_CasePriorityId>        <f536870_914_CaseTypeId>1</f536870_914_CaseTypeId>        <f536870_915_PriorityValue>1</f536870_915_PriorityVa
+   data           : lue>        <f536870_916_PriorityName>Kritisk</f536870_916_PriorityName>        <f536870_917_SortOrder>1</f536870_917_SortOrder>        <f536870_91
+   data           : 8_Enabled>Y</f536870_918_Enabled>    </entryItem>    <entryItem>        <f1_Display_ID>000000000000002</f1_Display_ID>        <f2_Created_By>Demo<
+   data           : /f2_Created_By>        <f3_Created_Date>2026-11-01T08:00:00+00:00</f3_Created_Date>        <f4_Assignee xsi:nil="true" />        <f5_Modified_By>De
+   data           : mo</f5_Modified_By>        <f6_Modified_Date>2026-11-01T08:00:00+00:00</f6_Modified_Date>        <f7_Status>New</f7_Status>        <f8_Description>
+   data           : CasePriority demo</f8_Description>        <f16_Notifier_Listening>Not Listening</f16_Notifier_Listening>        <f379_ID>LMEGMDMCLDMFEGDAHFLNMLGIIIC
+   data           : NNF</f379_ID>        <f536870_913_CasePriorityId>102</f536870_913_CasePriorityId>        <f536870_914_CaseTypeId>1</f536870_914_CaseTypeId>        
+   data           : <f536870_915_PriorityValue>2</f536870_915_PriorityValue>        <f536870_916_PriorityName>Hög</f536870_916_PriorityName>        <f536870_917_SortOrd
+   data           : er>2</f536870_917_SortOrder>        <f536870_918_Enabled>Y</f536870_918_Enabled>    </entryItem>    <entryItem>        <f1_Display_ID>000000000000
+   data           : 003</f1_Display_ID>        <f2_Created_By>Demo</f2_Created_By>        <f3_Created_Date>2026-11-01T08:00:00+00:00</f3_Created_Date>        <f4_Assig
+   data           : nee xsi:nil="true" />        <f5_Modified_By>Demo</f5_Modified_By>        <f6_Modified_Date>2026-11-01T08:00:00+00:00</f6_Modified_Date>        <f7
+   data           : _Status>New</f7_Status>        <f8_Description>CasePriority demo</f8_Description>        <f16_Notifier_Listening>Not Listening</f16_Notifier_Listeni
+   data           : ng>        <f379_ID>CNMEOKFGEJLBCIJBNODDCHJAPBGOME</f379_ID>        <f536870_913_CasePriorityId>103</f536870_913_CasePriorityId>        <f536870_91
+   data           : 4_CaseTypeId>1</f536870_914_CaseTypeId>        <f536870_915_PriorityValue>3</f536870_915_PriorityValue>        <f536870_916_PriorityName>Normal</f53
+   data           : 6870_916_PriorityName>        <f536870_917_SortOrder>3</f536870_917_SortOrder>        <f536870_918_Enabled>Y</f536870_918_Enabled>    </entryItem>
+   data           :     <entryItem>        <f1_Display_ID>000000000000004</f1_Display_ID>        <f2_Created_By>Demo</f2_Created_By>        <f3_Created_Date>2026-11-01
+   data           : T08:00:00+00:00</f3_Created_Date>        <f4_Assignee xsi:nil="true" />        <f5_Modified_By>Demo</f5_Modified_By>        <f6_Modified_Date>2026-
+   data           : 11-01T08:00:00+00:00</f6_Modified_Date>        <f7_Status>New</f7_Status>        <f8_Description>CasePriority demo</f8_Description>        <f16_Not
+   data           : ifier_Listening>Not Listening</f16_Notifier_Listening>        <f379_ID>PGMMCANDHIKPPBDLIMGJNOAKGOJLKK</f379_ID>        <f536870_913_CasePriorityId>1
+   data           : 04</f536870_913_CasePriorityId>        <f536870_914_CaseTypeId>1</f536870_914_CaseTypeId>        <f536870_915_PriorityValue>4</f536870_915_PriorityV
+   data           : alue>        <f536870_916_PriorityName>Låg</f536870_916_PriorityName>        <f536870_917_SortOrder>4</f536870_917_SortOrder>        <f536870_918_E
+   data           : nabled>Y</f536870_918_Enabled>    </entryItem>    <entryItem>        <f1_Display_ID>000000000000005</f1_Display_ID>        <f2_Created_By>Demo</f2
+   data           : _Created_By>        <f3_Created_Date>2026-11-01T08:00:00+00:00</f3_Created_Date>        <f4_Assignee xsi:nil="true" />        <f5_Modified_By>Demo<
+   data           : /f5_Modified_By>        <f6_Modified_Date>2026-11-01T08:00:00+00:00</f6_Modified_Date>        <f7_Status>New</f7_Status>        <f8_Description>Cas
+   data           : ePriority demo</f8_Description>        <f16_Notifier_Listening>Not Listening</f16_Notifier_Listening>        <f379_ID>PBJCMBIBFBGCPKKJJMCAMAKPIFLJAM
+   data           : </f379_ID>        <f536870_913_CasePriorityId>201</f536870_913_CasePriorityId>        <f536870_914_CaseTypeId>2</f536870_914_CaseTypeId>        <f5
+   data           : 36870_915_PriorityValue>1</f536870_915_PriorityValue>        <f536870_916_PriorityName>Kritisk</f536870_916_PriorityName>        <f536870_917_SortOr
+   data           : der>1</f536870_917_SortOrder>        <f536870_918_Enabled>Y</f536870_918_Enabled>    </entryItem>    <entryItem>        <f1_Display_ID>00000000000
+   data           : 0006</f1_Display_ID>        <f2_Created_By>Demo</f2_Created_By>        <f3_Created_Date>2026-11-01T08:00:00+00:00</f3_Created_Date>        <f4_Assi
+   data           : gnee xsi:nil="true" />        <f5_Modified_By>Demo</f5_Modified_By>        <f6_Modified_Date>2026-11-01T08:00:00+00:00</f6_Modified_Date>        <f
+   data           : 7_Status>New</f7_Status>        <f8_Description>CasePriority demo</f8_Description>        <f16_Notifier_Listening>Not Listening</f16_Notifier_Listen
+   data           : ing>        <f379_ID>NMECFGNCMNJFOKCLAFCCDGJBLNNLMA</f379_ID>        <f536870_913_CasePriorityId>202</f536870_913_CasePriorityId>        <f536870_9
+   data           : 14_CaseTypeId>2</f536870_914_CaseTypeId>        <f536870_915_PriorityValue>2</f536870_915_PriorityValue>        <f536870_916_PriorityName>Hög</f5368
+   data           : 70_916_PriorityName>        <f536870_917_SortOrder>2</f536870_917_SortOrder>        <f536870_918_Enabled>Y</f536870_918_Enabled>    </entryItem>  
+   data           :   <entryItem>        <f1_Display_ID>000000000000007</f1_Display_ID>        <f2_Created_By>Demo</f2_Created_By>        <f3_Created_Date>2026-11-01T0
+   data           : 8:00:00+00:00</f3_Created_Date>        <f4_Assignee xsi:nil="true" />        <f5_Modified_By>Demo</f5_Modified_By>        <f6_Modified_Date>2026-11
+   data           : -01T08:00:00+00:00</f6_Modified_Date>        <f7_Status>New</f7_Status>        <f8_Description>CasePriority demo</f8_Description>        <f16_Notif
+   data           : ier_Listening>Not Listening</f16_Notifier_Listening>        <f379_ID>JMGPPOIDDGJFDBEDOFPNKDHLBMCOGE</f379_ID>        <f536870_913_CasePriorityId>203
+   data           : </f536870_913_CasePriorityId>        <f536870_914_CaseTypeId>2</f536870_914_CaseTypeId>        <f536870_915_PriorityValue>3</f536870_915_PriorityVal
+   data           : ue>        <f536870_916_PriorityName>Normal</f536870_916_PriorityName>        <f536870_917_SortOrder>3</f536870_917_SortOrder>        <f536870_918_
+   data           : Enabled>Y</f536870_918_Enabled>    </entryItem>    <entryItem>        <f1_Display_ID>000000000000008</f1_Display_ID>        <f2_Created_By>Demo</f
+   data           : 2_Created_By>        <f3_Created_Date>2026-11-01T08:00:00+00:00</f3_Created_Date>        <f4_Assignee xsi:nil="true" />        <f5_Modified_By>Demo
+   data           : </f5_Modified_By>        <f6_Modified_Date>2026-11-01T08:00:00+00:00</f6_Modified_Date>        <f7_Status>New</f7_Status>        <f8_Description>Ca
+   data           : sePriority demo</f8_Description>        <f16_Notifier_Listening>Not Listening</f16_Notifier_Listening>        <f379_ID>PFELGBJOFEPIIPGJDDMHGIBPDKADI
+   data           : I</f379_ID>        <f536870_913_CasePriorityId>204</f536870_913_CasePriorityId>        <f536870_914_CaseTypeId>2</f536870_914_CaseTypeId>        <f
+   data           : 536870_915_PriorityValue>4</f536870_915_PriorityValue>        <f536870_916_PriorityName>Låg</f536870_916_PriorityName>        <f536870_917_SortOrder
+   data           : >4</f536870_917_SortOrder>        <f536870_918_Enabled>Y</f536870_918_Enabled>    </entryItem>    <entryItem>        <f1_Display_ID>00000000000000
+   data           : 9</f1_Display_ID>        <f2_Created_By>Demo</f2_Created_By>        <f3_Created_Date>2026-11-01T08:00:00+00:00</f3_Created_Date>        <f4_Assigne
+   data           : e xsi:nil="true" />        <f5_Modified_By>Demo</f5_Modified_By>        <f6_Modified_Date>2026-11-01T08:00:00+00:00</f6_Modified_Date>        <f7_S
+   data           : tatus>New</f7_Status>        <f8_Description>CasePriority demo</f8_Description>        <f16_Notifier_Listening>Not Listening</f16_Notifier_Listening
+   data           : >        <f379_ID>HDNBAGPMGMEMELBGBIPPOGBKECJDMH</f379_ID>        <f536870_913_CasePriorityId>301</f536870_913_CasePriorityId>        <f536870_914_
+   data           : CaseTypeId>3</f536870_914_CaseTypeId>        <f536870_915_PriorityValue>1</f536870_915_PriorityValue>        <f536870_916_PriorityName>Kritisk</f536
+   data           : 870_916_PriorityName>        <f536870_917_SortOrder>1</f536870_917_SortOrder>        <f536870_918_Enabled>Y</f536870_918_Enabled>    </entryItem> 
+   data           :    <entryItem>        <f1_Display_ID>000000000000010</f1_Display_ID>        <f2_Created_By>Demo</f2_Created_By>        <f3_Created_Date>2026-11-01T
+   data           : 08:00:00+00:00</f3_Created_Date>        <f4_Assignee xsi:nil="true" />        <f5_Modified_By>Demo</f5_Modified_By>        <f6_Modified_Date>2026-1
+   data           : 1-01T08:00:00+00:00</f6_Modified_Date>        <f7_Status>New</f7_Status>        <f8_Description>CasePriority demo</f8_Description>        <f16_Noti
+   data           : fier_Listening>Not Listening</f16_Notifier_Listening>        <f379_ID>FHEBHBGPCFHDNAAPANBAKNGBFMMOOI</f379_ID>        <f536870_913_CasePriorityId>30
+   data           : 2</f536870_913_CasePriorityId>        <f536870_914_CaseTypeId>3</f536870_914_CaseTypeId>        <f536870_915_PriorityValue>2</f536870_915_PriorityVa
+   data           : lue>        <f536870_916_PriorityName>Hög</f536870_916_PriorityName>        <f536870_917_SortOrder>2</f536870_917_SortOrder>        <f536870_918_En
+   data           : abled>Y</f536870_918_Enabled>    </entryItem>    <entryItem>        <f1_Display_ID>000000000000011</f1_Display_ID>        <f2_Created_By>Demo</f2_
+   data           : Created_By>        <f3_Created_Date>2026-11-01T08:00:00+00:00</f3_Created_Date>        <f4_Assignee xsi:nil="true" />        <f5_Modified_By>Demo</
+   data           : f5_Modified_By>        <f6_Modified_Date>2026-11-01T08:00:00+00:00</f6_Modified_Date>        <f7_Status>New</f7_Status>        <f8_Description>Case
+   data           : Priority demo</f8_Description>        <f16_Notifier_Listening>Not Listening</f16_Notifier_Listening>        <f379_ID>IGHNJHPENLHLHCLCFJHINPLMLFDMMM<
+   data           : /f379_ID>        <f536870_913_CasePriorityId>303</f536870_913_CasePriorityId>        <f536870_914_CaseTypeId>3</f536870_914_CaseTypeId>        <f53
+   data           : 6870_915_PriorityValue>3</f536870_915_PriorityValue>        <f536870_916_PriorityName>Normal</f536870_916_PriorityName>        <f536870_917_SortOrde
+   data           : r>3</f536870_917_SortOrder>        <f536870_918_Enabled>Y</f536870_918_Enabled>    </entryItem>    <entryItem>        <f1_Display_ID>0000000000000
+   data           : 12</f1_Display_ID>        <f2_Created_By>Demo</f2_Created_By>        <f3_Created_Date>2026-11-01T08:00:00+00:00</f3_Created_Date>        <f4_Assign
+   data           : ee xsi:nil="true" />        <f5_Modified_By>Demo</f5_Modified_By>        <f6_Modified_Date>2026-11-01T08:00:00+00:00</f6_Modified_Date>        <f7_
+   data           : Status>New</f7_Status>        <f8_Description>CasePriority demo</f8_Description>        <f16_Notifier_Listening>Not Listening</f16_Notifier_Listenin
+   data           : g>        <f379_ID>JJOCEOLPIINMIMCKOCNMOCOMHLCPJE</f379_ID>        <f536870_913_CasePriorityId>304</f536870_913_CasePriorityId>        <f536870_914
+   data           : _CaseTypeId>3</f536870_914_CaseTypeId>        <f536870_915_PriorityValue>4</f536870_915_PriorityValue>        <f536870_916_PriorityName>Låg</f536870
+   data           : _916_PriorityName>        <f536870_917_SortOrder>4</f536870_917_SortOrder>        <f536870_918_Enabled>Y</f536870_918_Enabled>    </entryItem>    
+   data           : <entryItem>        <f1_Display_ID>000000000000013</f1_Display_ID>        <f2_Created_By>Demo</f2_Created_By>        <f3_Created_Date>2026-11-01T08:
+   data           : 00:00+00:00</f3_Created_Date>        <f4_Assignee xsi:nil="true" />        <f5_Modified_By>Demo</f5_Modified_By>        <f6_Modified_Date>2026-11-0
+   data           : 1T08:00:00+00:00</f6_Modified_Date>        <f7_Status>New</f7_Status>        <f8_Description>CasePriority demo</f8_Description>        <f16_Notifie
+   data           : r_Listening>Not Listening</f16_Notifier_Listening>        <f379_ID>DJGMCEJHIBFFEPKNBBEFFLJOCEEACD</f379_ID>        <f536870_913_CasePriorityId>401</
+   data           : f536870_913_CasePriorityId>        <f536870_914_CaseTypeId>4</f536870_914_CaseTypeId>        <f536870_915_PriorityValue>1</f536870_915_PriorityValue
+   data           : >        <f536870_916_PriorityName>Kritisk</f536870_916_PriorityName>        <f536870_917_SortOrder>1</f536870_917_SortOrder>        <f536870_918_E
+   data           : nabled>Y</f536870_918_Enabled>    </entryItem>    <entryItem>        <f1_Display_ID>000000000000014</f1_Display_ID>        <f2_Created_By>Demo</f2
+   data           : _Created_By>        <f3_Created_Date>2026-11-01T08:00:00+00:00</f3_Created_Date>        <f4_Assignee xsi:nil="true" />        <f5_Modified_By>Demo<
+   data           : /f5_Modified_By>        <f6_Modified_Date>2026-11-01T08:00:00+00:00</f6_Modified_Date>        <f7_Status>New</f7_Status>        <f8_Description>Cas
+   data           : ePriority demo</f8_Description>        <f16_Notifier_Listening>Not Listening</f16_Notifier_Listening>        <f379_ID>LNIKHLGGLMIMDIGAOPHIOBNFNCCHLK
+   data           : </f379_ID>        <f536870_913_CasePriorityId>402</f536870_913_CasePriorityId>        <f536870_914_CaseTypeId>4</f536870_914_CaseTypeId>        <f5
+   data           : 36870_915_PriorityValue>2</f536870_915_PriorityValue>        <f536870_916_PriorityName>Hög</f536870_916_PriorityName>        <f536870_917_SortOrder>
+   data           : 2</f536870_917_SortOrder>        <f536870_918_Enabled>Y</f536870_918_Enabled>    </entryItem>    <entryItem>        <f1_Display_ID>000000000000015
+   data           : </f1_Display_ID>        <f2_Created_By>Demo</f2_Created_By>        <f3_Created_Date>2026-11-01T08:00:00+00:00</f3_Created_Date>        <f4_Assignee
+   data           :  xsi:nil="true" />        <f5_Modified_By>Demo</f5_Modified_By>        <f6_Modified_Date>2026-11-01T08:00:00+00:00</f6_Modified_Date>        <f7_St
+   data           : atus>New</f7_Status>        <f8_Description>CasePriority demo</f8_Description>        <f16_Notifier_Listening>Not Listening</f16_Notifier_Listening>
+   data           :         <f379_ID>ANHOCFFCMAHPJANHDHEFMBMHONOOPM</f379_ID>        <f536870_913_CasePriorityId>403</f536870_913_CasePriorityId>        <f536870_914_C
+   data           : aseTypeId>4</f536870_914_CaseTypeId>        <f536870_915_PriorityValue>3</f536870_915_PriorityValue>        <f536870_916_PriorityName>Normal</f53687
+   data           : 0_916_PriorityName>        <f536870_917_SortOrder>3</f536870_917_SortOrder>        <f536870_918_Enabled>Y</f536870_918_Enabled>    </entryItem>   
+   data           :  <entryItem>        <f1_Display_ID>000000000000016</f1_Display_ID>        <f2_Created_By>Demo</f2_Created_By>        <f3_Created_Date>2026-11-01T08
+   data           : :00:00+00:00</f3_Created_Date>        <f4_Assignee xsi:nil="true" />        <f5_Modified_By>Demo</f5_Modified_By>        <f6_Modified_Date>2026-11-
+   data           : 01T08:00:00+00:00</f6_Modified_Date>        <f7_Status>New</f7_Status>        <f8_Description>CasePriority demo</f8_Description>        <f16_Notifi
+   data           : er_Listening>Not Listening</f16_Notifier_Listening>        <f379_ID>CEDHOMECJHHHEFKBNCLBOIPEAJEEEP</f379_ID>        <f536870_913_CasePriorityId>404<
+   data           : /f536870_913_CasePriorityId>        <f536870_914_CaseTypeId>4</f536870_914_CaseTypeId>        <f536870_915_PriorityValue>4</f536870_915_PriorityValu
+   data           : e>        <f536870_916_PriorityName>Låg</f536870_916_PriorityName>        <f536870_917_SortOrder>4</f536870_917_SortOrder>        <f536870_918_Enab
+   data           : led>Y</f536870_918_Enabled>    </entryItem>    <entryItem>        <f1_Display_ID>000000000000017</f1_Display_ID>        <f2_Created_By>Demo</f2_Cr
+   data           : eated_By>        <f3_Created_Date>2026-11-01T08:00:00+00:00</f3_Created_Date>        <f4_Assignee xsi:nil="true" />        <f5_Modified_By>Demo</f5
+   data           : _Modified_By>        <f6_Modified_Date>2026-11-01T08:00:00+00:00</f6_Modified_Date>        <f7_Status>New</f7_Status>        <f8_Description>CasePr
+   data           : iority demo</f8_Description>        <f16_Notifier_Listening>Not Listening</f16_Notifier_Listening>        <f379_ID>NCDKOEPAECNNBEEDPHJIFBJLPJCINA</f
+   data           : 379_ID>        <f536870_913_CasePriorityId>501</f536870_913_CasePriorityId>        <f536870_914_CaseTypeId>5</f536870_914_CaseTypeId>        <f5368
+   data           : 70_915_PriorityValue>1</f536870_915_PriorityValue>        <f536870_916_PriorityName>Kritisk</f536870_916_PriorityName>        <f536870_917_SortOrder
+   data           : >1</f536870_917_SortOrder>        <f536870_918_Enabled>Y</f536870_918_Enabled>    </entryItem>    <entryItem>        <f1_Display_ID>00000000000001
+   data           : 8</f1_Display_ID>        <f2_Created_By>Demo</f2_Created_By>        <f3_Created_Date>2026-11-01T08:00:00+00:00</f3_Created_Date>        <f4_Assigne
+   data           : e xsi:nil="true" />        <f5_Modified_By>Demo</f5_Modified_By>        <f6_Modified_Date>2026-11-01T08:00:00+00:00</f6_Modified_Date>        <f7_S
+   data           : tatus>New</f7_Status>        <f8_Description>CasePriority demo</f8_Description>        <f16_Notifier_Listening>Not Listening</f16_Notifier_Listening
+   data           : >        <f379_ID>JEMELFPEFHFNBEKHEEPLFEJGGNMILF</f379_ID>        <f536870_913_CasePriorityId>502</f536870_913_CasePriorityId>        <f536870_914_
+   data           : CaseTypeId>5</f536870_914_CaseTypeId>        <f536870_915_PriorityValue>2</f536870_915_PriorityValue>        <f536870_916_PriorityName>Hög</f536870_
+   data           : 916_PriorityName>        <f536870_917_SortOrder>2</f536870_917_SortOrder>        <f536870_918_Enabled>Y</f536870_918_Enabled>    </entryItem>    <
+   data           : entryItem>        <f1_Display_ID>000000000000019</f1_Display_ID>        <f2_Created_By>Demo</f2_Created_By>        <f3_Created_Date>2026-11-01T08:0
+   data           : 0:00+00:00</f3_Created_Date>        <f4_Assignee xsi:nil="true" />        <f5_Modified_By>Demo</f5_Modified_By>        <f6_Modified_Date>2026-11-01
+   data           : T08:00:00+00:00</f6_Modified_Date>        <f7_Status>New</f7_Status>        <f8_Description>CasePriority demo</f8_Description>        <f16_Notifier
+   data           : _Listening>Not Listening</f16_Notifier_Listening>        <f379_ID>JCLACOGEHIOEBBGDBPAHIBNGENJFBM</f379_ID>        <f536870_913_CasePriorityId>503</f
+   data           : 536870_913_CasePriorityId>        <f536870_914_CaseTypeId>5</f536870_914_CaseTypeId>        <f536870_915_PriorityValue>3</f536870_915_PriorityValue>
+   data           :         <f536870_916_PriorityName>Normal</f536870_916_PriorityName>        <f536870_917_SortOrder>3</f536870_917_SortOrder>        <f536870_918_Ena
+   data           : bled>Y</f536870_918_Enabled>    </entryItem>    <entryItem>        <f1_Display_ID>000000000000020</f1_Display_ID>        <f2_Created_By>Demo</f2_C
+   data           : reated_By>        <f3_Created_Date>2026-11-01T08:00:00+00:00</f3_Created_Date>        <f4_Assignee xsi:nil="true" />        <f5_Modified_By>Demo</f
+   data           : 5_Modified_By>        <f6_Modified_Date>2026-11-01T08:00:00+00:00</f6_Modified_Date>        <f7_Status>New</f7_Status>        <f8_Description>CaseP
+   data           : riority demo</f8_Description>        <f16_Notifier_Listening>Not Listening</f16_Notifier_Listening>        <f379_ID>EJPCDNMOJLJOLMEPELCFKFDDJMCIFJ</
+   data           : f379_ID>        <f536870_913_CasePriorityId>504</f536870_913_CasePriorityId>        <f536870_914_CaseTypeId>5</f536870_914_CaseTypeId>        <f536
+   data           : 870_915_PriorityValue>4</f536870_915_PriorityValue>        <f536870_916_PriorityName>Låg</f536870_916_PriorityName>        <f536870_917_SortOrder>4<
+   data           : /f536870_917_SortOrder>        <f536870_918_Enabled>Y</f536870_918_Enabled>    </entryItem></entryList>
+end

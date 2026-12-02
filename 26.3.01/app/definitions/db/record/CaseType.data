@@ -1,0 +1,52 @@
+begin schema data
+   name           : com.yrell.kanban:CaseType
+   data-mapping   : <?xml version="1.0" encoding="utf-8"?><arDocMapping xmlns="urn:remedy:schemas:ars" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" version="1.0"
+   data-mapping   : >    <element name="entryList">        <formMapping>            <form foreignKeyId="1" formName="com.yrell.kanban:CaseType" mapType="embedded" prim
+   data-mapping   : aryKeyId="1" />            <element name="entryItem">                <element dataType="string" name="f1_Display_ID">                    <fieldMapp
+   data-mapping   : ing arFieldId="1" />                </element>                <element dataType="string" name="f2_Created_By">                    <fieldMapping arF
+   data-mapping   : ieldId="2" />                </element>                <element dataType="dateTime" name="f3_Created_Date">                    <fieldMapping arFiel
+   data-mapping   : dId="3" />                </element>                <element dataType="string" name="f4_Assignee">                    <fieldMapping arFieldId="4" /
+   data-mapping   : >                </element>                <element dataType="string" name="f5_Modified_By">                    <fieldMapping arFieldId="5" />    
+   data-mapping   :             </element>                <element dataType="dateTime" name="f6_Modified_Date">                    <fieldMapping arFieldId="6" />      
+   data-mapping   :           </element>                <element dataType="string" name="f7_Status">                    <fieldMapping arFieldId="7" />                <
+   data-mapping   : /element>                <element dataType="string" name="f8_Description">                    <fieldMapping arFieldId="8" />                </eleme
+   data-mapping   : nt>                <element dataType="string" name="f16_Notifier_Listening">                    <fieldMapping arFieldId="16" />                </el
+   data-mapping   : ement>                <element dataType="string" name="f379_ID">                    <fieldMapping arFieldId="379" />                </element>    
+   data-mapping   :             <element dataType="int" name="f536870_913_CaseTypeId">                    <fieldMapping arFieldId="536870913" />                </elemen
+   data-mapping   : t>                <element dataType="string" name="f536870_914_CaseTypeName">                    <fieldMapping arFieldId="536870914" />            
+   data-mapping   :     </element>                <element dataType="string" name="f536870_915_CasePrefix">                    <fieldMapping arFieldId="536870915" />  
+   data-mapping   :               </element>                <element dataType="string" name="f536870_916_Enabled">                    <fieldMapping arFieldId="536870916
+   data-mapping   : " />                </element>                <element dataType="int" name="f536870_917_SortOrder">                    <fieldMapping arFieldId="536
+   data-mapping   : 870917" />                </element>            </element>        </formMapping>    </element></arDocMapping>
+   data           : <?xml version="1.0" encoding="utf-8"?><entryList xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema"> 
+   data           :    <entryItem>        <f1_Display_ID>000000000000001</f1_Display_ID>        <f2_Created_By>Demo</f2_Created_By>        <f3_Created_Date>2026-11-01T
+   data           : 08:00:00+00:00</f3_Created_Date>        <f4_Assignee xsi:nil="true" />        <f5_Modified_By>Demo</f5_Modified_By>        <f6_Modified_Date>2026-1
+   data           : 1-01T08:00:00+00:00</f6_Modified_Date>        <f7_Status>New</f7_Status>        <f8_Description>CaseType demo</f8_Description>        <f16_Notifier
+   data           : _Listening>Not Listening</f16_Notifier_Listening>        <f379_ID>IBELKMDBDAEFFKJBLFAGKDAGPFOGNN</f379_ID>        <f536870_913_CaseTypeId>1</f536870
+   data           : _913_CaseTypeId>        <f536870_914_CaseTypeName>IT</f536870_914_CaseTypeName>        <f536870_915_CasePrefix>IT</f536870_915_CasePrefix>        <
+   data           : f536870_916_Enabled>Y</f536870_916_Enabled>        <f536870_917_SortOrder>1</f536870_917_SortOrder>    </entryItem>    <entryItem>        <f1_Disp
+   data           : lay_ID>000000000000002</f1_Display_ID>        <f2_Created_By>Demo</f2_Created_By>        <f3_Created_Date>2026-11-01T08:00:00+00:00</f3_Created_Date
+   data           : >        <f4_Assignee xsi:nil="true" />        <f5_Modified_By>Demo</f5_Modified_By>        <f6_Modified_Date>2026-11-01T08:00:00+00:00</f6_Modifie
+   data           : d_Date>        <f7_Status>New</f7_Status>        <f8_Description>CaseType demo</f8_Description>        <f16_Notifier_Listening>Not Listening</f16_N
+   data           : otifier_Listening>        <f379_ID>IFGAHNPDFBEEGNGKIIHOBGNPLMLKAK</f379_ID>        <f536870_913_CaseTypeId>2</f536870_913_CaseTypeId>        <f5368
+   data           : 70_914_CaseTypeName>HR</f536870_914_CaseTypeName>        <f536870_915_CasePrefix>HR</f536870_915_CasePrefix>        <f536870_916_Enabled>Y</f536870_
+   data           : 916_Enabled>        <f536870_917_SortOrder>2</f536870_917_SortOrder>    </entryItem>    <entryItem>        <f1_Display_ID>000000000000003</f1_Disp
+   data           : lay_ID>        <f2_Created_By>Demo</f2_Created_By>        <f3_Created_Date>2026-11-01T08:00:00+00:00</f3_Created_Date>        <f4_Assignee xsi:nil=
+   data           : "true" />        <f5_Modified_By>Demo</f5_Modified_By>        <f6_Modified_Date>2026-11-01T08:00:00+00:00</f6_Modified_Date>        <f7_Status>New<
+   data           : /f7_Status>        <f8_Description>CaseType demo</f8_Description>        <f16_Notifier_Listening>Not Listening</f16_Notifier_Listening>        <f37
+   data           : 9_ID>FEAPAMKGEPAECGAHHBMECIFJPBEBGN</f379_ID>        <f536870_913_CaseTypeId>3</f536870_913_CaseTypeId>        <f536870_914_CaseTypeName>Ekonomi</f5
+   data           : 36870_914_CaseTypeName>        <f536870_915_CasePrefix>EK</f536870_915_CasePrefix>        <f536870_916_Enabled>Y</f536870_916_Enabled>        <f536
+   data           : 870_917_SortOrder>3</f536870_917_SortOrder>    </entryItem>    <entryItem>        <f1_Display_ID>000000000000004</f1_Display_ID>        <f2_Create
+   data           : d_By>Demo</f2_Created_By>        <f3_Created_Date>2026-11-01T08:00:00+00:00</f3_Created_Date>        <f4_Assignee xsi:nil="true" />        <f5_Modi
+   data           : fied_By>Demo</f5_Modified_By>        <f6_Modified_Date>2026-11-01T08:00:00+00:00</f6_Modified_Date>        <f7_Status>New</f7_Status>        <f8_De
+   data           : scription>CaseType demo</f8_Description>        <f16_Notifier_Listening>Not Listening</f16_Notifier_Listening>        <f379_ID>IBFKEHBPLNJIEDFBLMAIK
+   data           : DMEGPBOAL</f379_ID>        <f536870_913_CaseTypeId>4</f536870_913_CaseTypeId>        <f536870_914_CaseTypeName>Fastighet</f536870_914_CaseTypeName>
+   data           :         <f536870_915_CasePrefix>FA</f536870_915_CasePrefix>        <f536870_916_Enabled>Y</f536870_916_Enabled>        <f536870_917_SortOrder>4</f53
+   data           : 6870_917_SortOrder>    </entryItem>    <entryItem>        <f1_Display_ID>000000000000005</f1_Display_ID>        <f2_Created_By>Demo</f2_Created_By
+   data           : >        <f3_Created_Date>2026-11-01T08:00:00+00:00</f3_Created_Date>        <f4_Assignee xsi:nil="true" />        <f5_Modified_By>Demo</f5_Modifie
+   data           : d_By>        <f6_Modified_Date>2026-11-01T08:00:00+00:00</f6_Modified_Date>        <f7_Status>New</f7_Status>        <f8_Description>CaseType demo<
+   data           : /f8_Description>        <f16_Notifier_Listening>Not Listening</f16_Notifier_Listening>        <f379_ID>NLLBAIFEONDBGPMJIMDJHLBMFIGLHO</f379_ID>    
+   data           :     <f536870_913_CaseTypeId>5</f536870_913_CaseTypeId>        <f536870_914_CaseTypeName>Säkerhet</f536870_914_CaseTypeName>        <f536870_915_Case
+   data           : Prefix>SA</f536870_915_CasePrefix>        <f536870_916_Enabled>Y</f536870_916_Enabled>        <f536870_917_SortOrder>5</f536870_917_SortOrder>    <
+   data           : /entryItem></entryList>
+end

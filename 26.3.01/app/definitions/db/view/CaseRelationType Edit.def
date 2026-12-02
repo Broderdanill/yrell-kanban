@@ -1,0 +1,430 @@
+begin view definition
+   name           : com.yrell.kanban:CaseRelationType Edit
+   definition     : {
+   definition     :   "version": null,
+   definition     :   "lastUpdateTime": 1793354213433,
+   definition     :   "lastChangedBy": "ARSERVER",
+   definition     :   "owner": "com.yrell",
+   definition     :   "name": "com.yrell.kanban:CaseRelationType Edit",
+   definition     :   "tags": null,
+   definition     :   "description": "Yrell Case Management sandbox demo",
+   definition     :   "overlayGroupId": "1",
+   definition     :   "scope": "BUNDLE",
+   definition     :   "internal": false,
+   definition     :   "guid": "a23057e2-335a-5649-b5b6-0711993f74e8",
+   definition     :   "layout": "{\"outlets\":[{\"name\":\"DEFAULT\",\"columns\":[{\"children\":[\"293a8fe3-f5de-51a0-b23a-339c6141e889\",\"beb6be20-f901-5929-9eba-70bd960d6bcb\"]}]}]}",
+   definition     :   "inputParams": [
+   definition     :     {
+   definition     :       "name": "RecordId"
+   definition     :     }
+   definition     :   ],
+   definition     :   "outputParams": [],
+   definition     :   "componentDefinitions": [
+   definition     :     {
+   definition     :       "resourceType": "com.bmc.arsys.rx.services.view.domain.ContainerViewComponentDefinition",
+   definition     :       "lastUpdateTime": 1793354213433,
+   definition     :       "lastChangedBy": "ARSERVER",
+   definition     :       "owner": "com.yrell",
+   definition     :       "name": "beb6be20-f901-5929-9eba-70bd960d6bcb",
+   definition     :       "tags": null,
+   definition     :       "description": null,
+   definition     :       "overlayGroupId": "1",
+   definition     :       "internal": false,
+   definition     :       "guid": "beb6be20-f901-5929-9eba-70bd960d6bcb",
+   definition     :       "type": "rx-button-bar",
+   definition     :       "propertiesByName": {
+   definition     :         "availableOnDevices": "[\"desktop\",\"tablet\",\"mobile\"]",
+   definition     :         "styles": null,
+   definition     :         "alignment": "left",
+   definition     :         "hidden": "0"
+   definition     :       },
+   definition     :       "permissions": [
+   definition     :         {
+   definition     :           "ownerId": {
+   definition     :             "value": 0,
+   definition     :             "type": "GROUP",
+   definition     :             "name": "Public"
+   definition     :           },
+   definition     :           "type": "VISIBLE"
+   definition     :         }
+   definition     :       ],
+   definition     :       "layout": "{\"outlets\":[{\"name\":\"DEFAULT\",\"columns\":[{\"children\":[\"8b175092-729c-5b55-85bf-69d18571b3d6\",\"9c256c4d-0958-57cc-8245-c15368a21ecc\"]}]}]}",
+   definition     :       "componentDefinitions": [
+   definition     :         {
+   definition     :           "resourceType": "com.bmc.arsys.rx.services.view.domain.ContainerViewComponentDefinition",
+   definition     :           "lastUpdateTime": 1793354213433,
+   definition     :           "lastChangedBy": "ARSERVER",
+   definition     :           "owner": "com.yrell",
+   definition     :           "name": "8b175092-729c-5b55-85bf-69d18571b3d6",
+   definition     :           "tags": null,
+   definition     :           "description": null,
+   definition     :           "overlayGroupId": "1",
+   definition     :           "internal": false,
+   definition     :           "guid": "8b175092-729c-5b55-85bf-69d18571b3d6",
+   definition     :           "type": "rx-action-button",
+   definition     :           "propertiesByName": {
+   definition     :             "availableOnDevices": "[\"desktop\",\"tablet\",\"mobile\"]",
+   definition     :             "hidden": "0",
+   definition     :             "recordDefinitionName": null,
+   definition     :             "tooltip": null,
+   definition     :             "icon": null,
+   definition     :             "label": "Save",
+   definition     :             "displayMode": "standard",
+   definition     :             "iconAlignment": "left",
+   definition     :             "size": "default",
+   definition     :             "recordInstance": null,
+   definition     :             "style": "primary",
+   definition     :             "disabled": "0",
+   definition     :             "styles": null,
+   definition     :             "fieldId": null
+   definition     :           },
+   definition     :           "permissions": [
+   definition     :             {
+   definition     :               "ownerId": {
+   definition     :                 "value": 0,
+   definition     :                 "type": "GROUP",
+   definition     :                 "name": "Public"
+   definition     :               },
+   definition     :               "type": "VISIBLE"
+   definition     :             }
+   definition     :           ],
+   definition     :           "layout": "{\"outlets\":[{\"name\":\"DEFAULT\",\"columns\":[{\"children\":[]}]}]}",
+   definition     :           "componentDefinitions": [
+   definition     :             {
+   definition     :               "resourceType": "com.bmc.arsys.rx.services.view.domain.ContainerViewComponentDefinition",
+   definition     :               "lastUpdateTime": 1793354213433,
+   definition     :               "lastChangedBy": "ARSERVER",
+   definition     :               "owner": "com.yrell",
+   definition     :               "name": "e8ab4767-bd62-5856-ae73-c36b67d76a5f",
+   definition     :               "tags": null,
+   definition     :               "description": null,
+   definition     :               "overlayGroupId": "1",
+   definition     :               "internal": false,
+   definition     :               "guid": "e8ab4767-bd62-5856-ae73-c36b67d76a5f",
+   definition     :               "type": "rx-action",
+   definition     :               "propertiesByName": {
+   definition     :                 "$condition$": null,
+   definition     :                 "viewApi": "${view.api}",
+   definition     :                 "name": "rxSaveAction",
+   definition     :                 "index": "0",
+   definition     :                 "targetApi": "${view.components.293a8fe3-f5de-51a0-b23a-339c6141e889.api}",
+   definition     :                 "closeAfterSave": "true"
+   definition     :               },
+   definition     :               "permissions": [
+   definition     :                 {
+   definition     :                   "ownerId": {
+   definition     :                     "value": 0,
+   definition     :                     "type": "GROUP",
+   definition     :                     "name": "Public"
+   definition     :                   },
+   definition     :                   "type": "VISIBLE"
+   definition     :                 }
+   definition     :               ],
+   definition     :               "layout": null,
+   definition     :               "componentDefinitions": []
+   definition     :             }
+   definition     :           ]
+   definition     :         },
+   definition     :         {
+   definition     :           "resourceType": "com.bmc.arsys.rx.services.view.domain.ContainerViewComponentDefinition",
+   definition     :           "lastUpdateTime": 1793354213433,
+   definition     :           "lastChangedBy": "ARSERVER",
+   definition     :           "owner": "com.yrell",
+   definition     :           "name": "9c256c4d-0958-57cc-8245-c15368a21ecc",
+   definition     :           "tags": null,
+   definition     :           "description": null,
+   definition     :           "overlayGroupId": "1",
+   definition     :           "internal": false,
+   definition     :           "guid": "9c256c4d-0958-57cc-8245-c15368a21ecc",
+   definition     :           "type": "rx-action-button",
+   definition     :           "propertiesByName": {
+   definition     :             "availableOnDevices": "[\"desktop\",\"tablet\",\"mobile\"]",
+   definition     :             "hidden": "0",
+   definition     :             "recordDefinitionName": null,
+   definition     :             "tooltip": null,
+   definition     :             "icon": null,
+   definition     :             "label": "Cancel",
+   definition     :             "displayMode": "standard",
+   definition     :             "iconAlignment": "left",
+   definition     :             "size": "default",
+   definition     :             "recordInstance": null,
+   definition     :             "style": "secondary",
+   definition     :             "disabled": "0",
+   definition     :             "styles": null,
+   definition     :             "fieldId": null
+   definition     :           },
+   definition     :           "permissions": [
+   definition     :             {
+   definition     :               "ownerId": {
+   definition     :                 "value": 0,
+   definition     :                 "type": "GROUP",
+   definition     :                 "name": "Public"
+   definition     :               },
+   definition     :               "type": "VISIBLE"
+   definition     :             }
+   definition     :           ],
+   definition     :           "layout": "{\"outlets\":[{\"name\":\"DEFAULT\",\"columns\":[{\"children\":[]}]}]}",
+   definition     :           "componentDefinitions": [
+   definition     :             {
+   definition     :               "resourceType": "com.bmc.arsys.rx.services.view.domain.ContainerViewComponentDefinition",
+   definition     :               "lastUpdateTime": 1793354213433,
+   definition     :               "lastChangedBy": "ARSERVER",
+   definition     :               "owner": "com.yrell",
+   definition     :               "name": "69decb66-e0c3-5c48-912f-6de72411d2e6",
+   definition     :               "tags": null,
+   definition     :               "description": null,
+   definition     :               "overlayGroupId": "1",
+   definition     :               "internal": false,
+   definition     :               "guid": "69decb66-e0c3-5c48-912f-6de72411d2e6",
+   definition     :               "type": "rx-action",
+   definition     :               "propertiesByName": {
+   definition     :                 "name": "rxCloseViewAction",
+   definition     :                 "$condition$": null,
+   definition     :                 "index": "0",
+   definition     :                 "actAsCancel": "true",
+   definition     :                 "viewApi": "${view.api}"
+   definition     :               },
+   definition     :               "permissions": [
+   definition     :                 {
+   definition     :                   "ownerId": {
+   definition     :                     "value": 0,
+   definition     :                     "type": "GROUP",
+   definition     :                     "name": "Public"
+   definition     :                   },
+   definition     :                   "type": "VISIBLE"
+   definition     :                 }
+   definition     :               ],
+   definition     :               "layout": null,
+   definition     :               "componentDefinitions": []
+   definition     :             }
+   definition     :           ]
+   definition     :         }
+   definition     :       ]
+   definition     :     },
+   definition     :     {
+   definition     :       "resourceType": "com.bmc.arsys.rx.services.view.domain.ContainerViewComponentDefinition",
+   definition     :       "lastUpdateTime": 1793354213550,
+   definition     :       "lastChangedBy": "ARSERVER",
+   definition     :       "owner": "com.yrell",
+   definition     :       "name": "293a8fe3-f5de-51a0-b23a-339c6141e889",
+   definition     :       "tags": null,
+   definition     :       "description": null,
+   definition     :       "overlayGroupId": "1",
+   definition     :       "internal": false,
+   definition     :       "guid": "293a8fe3-f5de-51a0-b23a-339c6141e889",
+   definition     :       "type": "rx-record-editor",
+   definition     :       "propertiesByName": {
+   definition     :         "mode": "EDIT",
+   definition     :         "recordInstanceId": "${view.inputParams.RecordId}",
+   definition     :         "availableOnDevices": "[\"desktop\",\"tablet\",\"mobile\"]",
+   definition     :         "recordDefinitionName": "FFJGAADNDGEKFKJKNLCLHIKMCBFKED",
+   definition     :         "allowEdit": "1"
+   definition     :       },
+   definition     :       "permissions": [
+   definition     :         {
+   definition     :           "ownerId": {
+   definition     :             "value": 0,
+   definition     :             "type": "GROUP",
+   definition     :             "name": "Public"
+   definition     :           },
+   definition     :           "type": "VISIBLE"
+   definition     :         }
+   definition     :       ],
+   definition     :       "layout": "{\"outlets\":[{\"name\":\"DEFAULT\",\"columns\":[{\"children\":[\"7d12b48c-1418-512e-a734-e13a979acbee\",\"d692239a-233e-50ca-b91d-8e1a88d92f8a\",\"8d14cc9a-761c-5f03-8ad1-7b9defe6424d\",\"9a05cd84-c157-583c-9da0-89075554ccf8\",\"ed4c1c11-fa76-5fa4-9b14-57038c6e1c38\"]}]}]}",
+   definition     :       "componentDefinitions": [
+   definition     :         {
+   definition     :           "resourceType": "com.bmc.arsys.rx.services.view.domain.ViewComponentDefinition",
+   definition     :           "lastUpdateTime": 1793354213959,
+   definition     :           "lastChangedBy": "ARSERVER",
+   definition     :           "owner": "com.yrell",
+   definition     :           "name": "7d12b48c-1418-512e-a734-e13a979acbee",
+   definition     :           "tags": null,
+   definition     :           "description": null,
+   definition     :           "overlayGroupId": "1",
+   definition     :           "internal": false,
+   definition     :           "guid": "7d12b48c-1418-512e-a734-e13a979acbee",
+   definition     :           "type": "rx-integer-field",
+   definition     :           "propertiesByName": {
+   definition     :             "fieldId": "536870913",
+   definition     :             "label": "CaseRelationTypeId",
+   definition     :             "value": null,
+   definition     :             "tooltip": null,
+   definition     :             "disabled": "0",
+   definition     :             "hidden": "0",
+   definition     :             "availableOnDevices": "[\"desktop\",\"tablet\",\"mobile\"]"
+   definition     :           },
+   definition     :           "permissions": [
+   definition     :             {
+   definition     :               "ownerId": {
+   definition     :                 "value": 0,
+   definition     :                 "type": "GROUP",
+   definition     :                 "name": "Public"
+   definition     :               },
+   definition     :               "type": "VISIBLE"
+   definition     :             }
+   definition     :           ]
+   definition     :         },
+   definition     :         {
+   definition     :           "resourceType": "com.bmc.arsys.rx.services.view.domain.ViewComponentDefinition",
+   definition     :           "lastUpdateTime": 1793354213550,
+   definition     :           "lastChangedBy": "ARSERVER",
+   definition     :           "owner": "com.yrell",
+   definition     :           "name": "d692239a-233e-50ca-b91d-8e1a88d92f8a",
+   definition     :           "tags": null,
+   definition     :           "description": null,
+   definition     :           "overlayGroupId": "1",
+   definition     :           "internal": false,
+   definition     :           "guid": "d692239a-233e-50ca-b91d-8e1a88d92f8a",
+   definition     :           "type": "rx-character-field",
+   definition     :           "propertiesByName": {
+   definition     :             "availableOnDevices": "[\"desktop\",\"tablet\",\"mobile\"]",
+   definition     :             "delayUpdates": "false",
+   definition     :             "hidden": "0",
+   definition     :             "tooltip": null,
+   definition     :             "disabled": "0",
+   definition     :             "enableMultiSelection": null,
+   definition     :             "label": "RelationTypeName",
+   definition     :             "value": null,
+   definition     :             "additionalQueryCriteria": null,
+   definition     :             "fieldId": "536870914"
+   definition     :           },
+   definition     :           "permissions": [
+   definition     :             {
+   definition     :               "ownerId": {
+   definition     :                 "value": 0,
+   definition     :                 "type": "GROUP",
+   definition     :                 "name": "Public"
+   definition     :               },
+   definition     :               "type": "VISIBLE"
+   definition     :             }
+   definition     :           ]
+   definition     :         },
+   definition     :         {
+   definition     :           "resourceType": "com.bmc.arsys.rx.services.view.domain.ViewComponentDefinition",
+   definition     :           "lastUpdateTime": 1793354213550,
+   definition     :           "lastChangedBy": "ARSERVER",
+   definition     :           "owner": "com.yrell",
+   definition     :           "name": "8d14cc9a-761c-5f03-8ad1-7b9defe6424d",
+   definition     :           "tags": null,
+   definition     :           "description": null,
+   definition     :           "overlayGroupId": "1",
+   definition     :           "internal": false,
+   definition     :           "guid": "8d14cc9a-761c-5f03-8ad1-7b9defe6424d",
+   definition     :           "type": "rx-character-field",
+   definition     :           "propertiesByName": {
+   definition     :             "availableOnDevices": "[\"desktop\",\"tablet\",\"mobile\"]",
+   definition     :             "delayUpdates": "false",
+   definition     :             "hidden": "0",
+   definition     :             "tooltip": null,
+   definition     :             "disabled": "0",
+   definition     :             "enableMultiSelection": null,
+   definition     :             "label": "ReverseName",
+   definition     :             "value": null,
+   definition     :             "additionalQueryCriteria": null,
+   definition     :             "fieldId": "536870915"
+   definition     :           },
+   definition     :           "permissions": [
+   definition     :             {
+   definition     :               "ownerId": {
+   definition     :                 "value": 0,
+   definition     :                 "type": "GROUP",
+   definition     :                 "name": "Public"
+   definition     :               },
+   definition     :               "type": "VISIBLE"
+   definition     :             }
+   definition     :           ]
+   definition     :         },
+   definition     :         {
+   definition     :           "resourceType": "com.bmc.arsys.rx.services.view.domain.ViewComponentDefinition",
+   definition     :           "lastUpdateTime": 1793354213550,
+   definition     :           "lastChangedBy": "ARSERVER",
+   definition     :           "owner": "com.yrell",
+   definition     :           "name": "9a05cd84-c157-583c-9da0-89075554ccf8",
+   definition     :           "tags": null,
+   definition     :           "description": null,
+   definition     :           "overlayGroupId": "1",
+   definition     :           "internal": false,
+   definition     :           "guid": "9a05cd84-c157-583c-9da0-89075554ccf8",
+   definition     :           "type": "rx-character-field",
+   definition     :           "propertiesByName": {
+   definition     :             "availableOnDevices": "[\"desktop\",\"tablet\",\"mobile\"]",
+   definition     :             "delayUpdates": "false",
+   definition     :             "hidden": "0",
+   definition     :             "tooltip": null,
+   definition     :             "disabled": "0",
+   definition     :             "enableMultiSelection": null,
+   definition     :             "label": "AllowExternal",
+   definition     :             "value": null,
+   definition     :             "additionalQueryCriteria": null,
+   definition     :             "fieldId": "536870916"
+   definition     :           },
+   definition     :           "permissions": [
+   definition     :             {
+   definition     :               "ownerId": {
+   definition     :                 "value": 0,
+   definition     :                 "type": "GROUP",
+   definition     :                 "name": "Public"
+   definition     :               },
+   definition     :               "type": "VISIBLE"
+   definition     :             }
+   definition     :           ]
+   definition     :         },
+   definition     :         {
+   definition     :           "resourceType": "com.bmc.arsys.rx.services.view.domain.ViewComponentDefinition",
+   definition     :           "lastUpdateTime": 1793354213550,
+   definition     :           "lastChangedBy": "ARSERVER",
+   definition     :           "owner": "com.yrell",
+   definition     :           "name": "ed4c1c11-fa76-5fa4-9b14-57038c6e1c38",
+   definition     :           "tags": null,
+   definition     :           "description": null,
+   definition     :           "overlayGroupId": "1",
+   definition     :           "internal": false,
+   definition     :           "guid": "ed4c1c11-fa76-5fa4-9b14-57038c6e1c38",
+   definition     :           "type": "rx-character-field",
+   definition     :           "propertiesByName": {
+   definition     :             "availableOnDevices": "[\"desktop\",\"tablet\",\"mobile\"]",
+   definition     :             "delayUpdates": "false",
+   definition     :             "hidden": "0",
+   definition     :             "tooltip": null,
+   definition     :             "disabled": "0",
+   definition     :             "enableMultiSelection": null,
+   definition     :             "label": "Enabled",
+   definition     :             "value": null,
+   definition     :             "additionalQueryCriteria": null,
+   definition     :             "fieldId": "536870917"
+   definition     :           },
+   definition     :           "permissions": [
+   definition     :             {
+   definition     :               "ownerId": {
+   definition     :                 "value": 0,
+   definition     :                 "type": "GROUP",
+   definition     :                 "name": "Public"
+   definition     :               },
+   definition     :               "type": "VISIBLE"
+   definition     :             }
+   definition     :           ]
+   definition     :         }
+   definition     :       ]
+   definition     :     }
+   definition     :   ],
+   definition     :   "permissions": [
+   definition     :     {
+   definition     :       "ownerId": {
+   definition     :         "value": 0,
+   definition     :         "type": "GROUP",
+   definition     :         "name": "Public"
+   definition     :       },
+   definition     :       "type": "VISIBLE"
+   definition     :     }
+   definition     :   ],
+   definition     :   "localizableStringsByComponentId": null,
+   definition     :   "overlayDescriptor": {
+   definition     :     "parentOverlayGroupId": null
+   definition     :   },
+   definition     :   "allowOverlay": false,
+   definition     :   "type": "REGULAR",
+   definition     :   "styles": null,
+   definition     :   "targetViewDefinitionName": null,
+   definition     :   "targetExtensionContainerGuid": null
+   definition     : }
+end

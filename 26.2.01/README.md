@@ -1,20 +1,30 @@
-# Yrell Kanban 0.8.9 — dual SDK production-readiness candidate
+# Yrell Kanban 0.9.5 — consistent native move validation
 
-Current release: [0.8.9 Explicit columns and compact toolbar](docs/RELEASE-0.8.9.md). Older release notes describe retired features.
+**Existing 0.9.3/0.9.4:** upgrade only the library. See [0.9.5 move validation](docs/RELEASE-0.9.5.md). The following fresh-install instructions are only for new environments.
 
-SDK targets 26.2.01 and 26.3.01. Same source, separately generated SDK builds. Actual SDK builds and live QA approval are required before production. See [release notes and acceptance gates](docs/RELEASE-0.8.9.md).
 
-## Install, build and deploy
+Based on 0.9.2. Two separately built SDK targets, same library and application source. **This demo release is a fresh installation, not an in-place migration of the old app.** The library remains generic. All 12 Case boards are in the single Case Kanban catalogue, using one BoardArea (`CASE.SHARED`). No legacy case-type launchers or YK task/service/integration demo definitions are deployed. Old regression fixtures are isolated under tests/fixtures.
 
-This directory is installed by the dual-SDK installer; existing repository files and builds are preserved. No Git commands. Target is pinned by `config/sdk-target.txt`; conflicting `YK_SDK_TARGET` values are rejected. Defaults: 26.2.01 Node 22.23.2 (local build workaround; BMC documents 20.15.1), 26.3.01 Node 22.23.2; Java 17, Yarn 1.22.22. SDK path `~/bmc/sdk/com.bmc.arsys.rx.sdk-<target>` (override `YK_SDK_HOME`). Install the actual matching SDK separately. For 26.2.01 use `mvn -Dmaven.repo.local="$HOME/.m2/yrell-kanban-26.2.01" clean install` in SDK `lib`; for 26.3.01 keep the default Maven repository, unless `YK_MAVEN_REPO` is configured.
+See [installation and tests](docs/RELEASE-0.9.5.md). Full-source archives are not native deployment archives; the matching local BMC SDK must compile and package the app and library. No SDK/server access in the offline environment.
 
+## Build and deploy
+
+The dual installer preserves `.git`, existing builds and release files; no Git commands. The target is pinned by config/sdk-target.txt. SDK 26.2.01 uses the isolated Maven repository `~/.m2/yrell-kanban-26.2.01`, SDK 26.3.01 uses the standard repo by default. Java 17, Maven 3.9.8, Node 22.23.2 and Yarn 1.22.22 as in 0.9.2. `doctor.sh` checks the local SDK. SDK 26.2.01 is ZIP-only; do not deploy it.
+
+```bash
+unset YK_UPGRADE YK_SEED_CASE_DEMO YK_SEED_CASE_DELTA
+bash doctor.sh && bash test.sh && YK_UPGRADE=0 bash build.sh --all
 ```
-bash tools/doctor.sh
-bash tools/test.sh
-bash tools/build.sh --library
+
+This produces two fresh-install ZIPs in `release/<SDK>/0.9.5/`. Back up and remove old app then old library in Workspace only after successful build. Check other dependencies before removing the library. SDK 26.3.01 only, with both bundles absent:
+
+```bash
+export HELIX_URL=http://ars.sandbox:8008 HELIX_USERNAME=dice
+unset YK_UPGRADE YK_SEED_CASE_DEMO YK_SEED_CASE_DELTA
+bash deploy.sh --all --first-deploy --built --reactor
 ```
 
-After matching server version has been verified and backup taken, `bash tools/deploy.sh --library --first-deploy --reactor` if absent, or `bash tools/deploy.sh --library --upgrade --reactor` for an existing library. Use `HELIX_URL` and `HELIX_USERNAME` to specify the real target; password prompted only for deployment. `--all` includes optional demo app, not required in production. Generated artifacts: `release/<target>/0.8.9/`. To build the other target, enter the sibling SDK directory. Each target must pass its own actual SDK and QA acceptance. No server version autodetection.
+The first-deploy path includes full seeds; no delta or upgrade flags. The script deploys the library first, then app; it stops if deployment is not confirmed. No server deletion is automated. The application cannot be deployed in upgrade mode for this cleanup release. For library-only build use `--library`.
 
 ## Native mapping designer
 
@@ -22,70 +32,8 @@ Choose a Record definition using the Helix definition picker in Component proper
 
 ## Runtime
 
-Three scoped demo views: Uppgifter (two existing boards), Serviceärenden, Integrationer (one each). Technical raw catalogue and template editors remain in source but are hidden from the normal menu (not a security boundary); demo data views stay available. In an area, search the board catalogue, open a board without a selector, return to the catalogue, toggle quick filters, create a new board by copying a layout, or edit settings with five sections: General, Columns, Swimlanes, Card layout, Filters. Disable column grouping entirely, independently of swimlanes. Collapse swimlanes, merge statuses into one column, set WIP warning limits, and move between permitted swimlanes (native/AR only). Card layout includes configurable label, color, initials or inline base64 avatar; key opens the developer-defined URL in a new tab if configured, and card title still emits selectedRecordId. Boards can be soft-archived if enabled by the developer. See docs/CONFIGURATION.md. The board is persisted using the native Helix record service getNew/create/get/save and confirmed by readback. Record permissions govern access; no privilege escalation, no service credentials.
+One catalogue, four shell menu items: Case Kanban, Ärenden, Sparade sökningar, Konfiguration. Default board layout is CaseType swimlanes with scoped status columns. Single-type, multi-type, dispatcher, manual columns, hybrid and common base status examples are included. Empty cells remain available as drop targets; saved search filters, personal filters, terminal retention, card relations, and native mapping are retained. The demo has 315 cases and 15 assigned to dice. See release notes for exact tests and limitations.
 
-## Tests and limitations
+## Historical notes
 
-`tools/test.sh` exercises the pure TS core/adapters/area rules, source definitions, installer and trace, plus structural TS check with mock SDK declarations. Real Angular template compilation, actual target SDK types, native board create/save, importer, native Settings gear, native AR session and RLS behavior and native form behavior must be verified on the sandbox. No actual Maven build or server deploy has been performed in this environment. No claim of production readiness. See `docs/CONFIGURATION.md` and `docs/ACCEPTANCE.md`.
-
-## Design references
-
-- https://support.atlassian.com/jira-software-cloud/docs/configure-a-company-managed-board/
-- https://support.atlassian.com/jira-software-cloud/docs/create-a-board-based-on-filters/
-- https://support.atlassian.com/jira-software-cloud/docs/configure-columns/
-- https://support.atlassian.com/jira-software-cloud/docs/configure-quick-filters/
-- https://github.com/bmchelix/innovation-studio-developer/blob/main/23.3/test210500/_details/JAVASCRIPT_VIEW_COMPONENTS.MD (getNew/create API example; check against 26.3.01 SDK)
-
-## 0.6 release notes
-
-See `docs/RELEASE-0.6.0.md` for review findings, fixes, regression tests, and deferred items. Existing app definitions, demo records and GUIDs are unchanged; the runtime and native designer are enhanced without new app records.
-
-## 0.6.1 release notes
-
-See `docs/RELEASE-0.6.1.md`.
-
-## 0.6.2 release notes
-
-See `docs/RELEASE-0.6.2.md`.
-
-## 0.6.3 release notes
-
-See `docs/RELEASE-0.6.3.md`.
-
-## 0.6.4 release notes
-
-See `docs/RELEASE-0.6.4.md`. Quick filters show only the value; field names are available in tooltips, accessible names and settings.
-
-## 0.7.1 / 0.7.2 / 0.7.3
-
-See `docs/RELEASE-0.7.1.md` for server preferences `docs/RELEASE-0.7.2.md` for the optional move field and theme, and `docs/RELEASE-0.7.3.md` for metadata-driven mapping.
-
-## 0.7.5: Built-in storage
-
-See [release 0.7.5](docs/RELEASE-0.7.5.md) for the two library-owned records, guided setup, private-by-default policy and mandatory Helix acceptance tests. Existing app-owned board and preference stores are not migrated.
-
-## 0.7.6: Native AR Forms (preview)
-
-See [release 0.7.6](docs/RELEASE-0.7.6.md). Generic REST and legacy AR REST are removed; native AR is a sandbox preview until two-user server acceptance is complete.
-
-## 0.8.1 features
-
-See [RELEASE-0.8.1](docs/RELEASE-0.8.1.md) for dynamic URLs, board height, title trimming and custom qualification filters.
-
-## 0.8.2
-See [release notes](docs/RELEASE-0.8.2.md) for stable quick filters, personal card order, page scrolling and filter theme colors.
-
-## 0.8.3
-See [release notes](docs/RELEASE-0.8.3.md) for text-only quick filters and toolbar polish.
-
-## 0.8.4
-See [release notes](docs/RELEASE-0.8.4.md) for required board filters, query-before-pagination, audit columns and visibility.
-
-## 0.8.5
-See [release notes](docs/RELEASE-0.8.5.md) for historical changes and synchronized horizontal scroll. The alternate layout was retired in 0.8.8.
-
-## 0.8.7
-See [release notes](docs/RELEASE-0.8.7.md) for native-only sources and simplified grouping. Earlier navigation and context features remain.
-
-## 0.8.9
-Explicit columns, reliable empty drop targets and compact toolbar. Legacy layout settings are ignored on read and removed on explicit board save. See [release notes](docs/RELEASE-0.8.9.md).
+Older notes remain under docs for reference only. They are not instructions for 0.9.5. The native definition files under app/definitions are authoritative, with portable Developer Studio CSV/schema fixtures under app/demo/case/developer-studio. Old generation scripts that re-created the retired menus have been removed.

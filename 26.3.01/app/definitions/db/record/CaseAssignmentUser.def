@@ -1,0 +1,829 @@
+begin record definition
+   name           : com.yrell.kanban:CaseAssignmentUser
+   definition     : {
+   definition     :   "resourceType": "com.bmc.arsys.rx.services.record.domain.RegularRecordDefinition",
+   definition     :   "version": null,
+   definition     :   "lastUpdateTime": 1794830000000,
+   definition     :   "lastChangedBy": "ARSERVER",
+   definition     :   "owner": "com.yrell",
+   definition     :   "name": "com.yrell.kanban:CaseAssignmentUser",
+   definition     :   "tags": null,
+   definition     :   "description": "Yrell Case Management sandbox demonstration: CaseAssignmentUser",
+   definition     :   "overlayGroupId": "1",
+   definition     :   "scope": "BUNDLE",
+   definition     :   "internal": false,
+   definition     :   "guid": "IMBMNNKAHJIOMBEEMBNCPKNOFMBCLG",
+   definition     :   "fieldDefinitions": [
+   definition     :     {
+   definition     :       "resourceType": "com.bmc.arsys.rx.standardlib.record.CharacterFieldDefinition",
+   definition     :       "lastUpdateTime": 1793265919000,
+   definition     :       "lastChangedBy": "ARSERVER",
+   definition     :       "owner": "com.yrell",
+   definition     :       "name": "Display ID",
+   definition     :       "tags": null,
+   definition     :       "description": null,
+   definition     :       "overlayGroupId": "1",
+   definition     :       "internal": false,
+   definition     :       "id": 1,
+   definition     :       "fieldOption": "SYSTEM",
+   definition     :       "permissions": [
+   definition     :         {
+   definition     :           "ownerId": {
+   definition     :             "value": 0,
+   definition     :             "type": "GROUP",
+   definition     :             "name": "Public"
+   definition     :           },
+   definition     :           "type": "VIEW"
+   definition     :         },
+   definition     :         {
+   definition     :           "ownerId": {
+   definition     :             "value": 4,
+   definition     :             "type": "GROUP",
+   definition     :             "name": "Assignee"
+   definition     :           },
+   definition     :           "type": "VIEW"
+   definition     :         },
+   definition     :         {
+   definition     :           "ownerId": {
+   definition     :             "value": 3,
+   definition     :             "type": "GROUP",
+   definition     :             "name": "Submitter"
+   definition     :           },
+   definition     :           "type": "VIEW"
+   definition     :         }
+   definition     :       ],
+   definition     :       "storageTypeClass": "com.bmc.arsys.rx.services.record.domain.CharacterFieldStorageType",
+   definition     :       "fieldTypeName": null,
+   definition     :       "isInherited": false,
+   definition     :       "explicitPermissions": [
+   definition     :         {
+   definition     :           "ownerId": {
+   definition     :             "value": 0,
+   definition     :             "type": "GROUP",
+   definition     :             "name": "Public"
+   definition     :           },
+   definition     :           "type": "VIEW"
+   definition     :         },
+   definition     :         {
+   definition     :           "ownerId": {
+   definition     :             "value": 4,
+   definition     :             "type": "GROUP",
+   definition     :             "name": "Assignee"
+   definition     :           },
+   definition     :           "type": "VIEW"
+   definition     :         },
+   definition     :         {
+   definition     :           "ownerId": {
+   definition     :             "value": 3,
+   definition     :             "type": "GROUP",
+   definition     :             "name": "Submitter"
+   definition     :           },
+   definition     :           "type": "VIEW"
+   definition     :         }
+   definition     :       ],
+   definition     :       "overlayDescriptor": null,
+   definition     :       "fieldMapping": null,
+   definition     :       "allowPermissionsOverlay": false,
+   definition     :       "allowOtherPropertiesOverlay": false,
+   definition     :       "auditOption": "NONE",
+   definition     :       "allowPermissionsEdit": false,
+   definition     :       "maxLength": 15,
+   definition     :       "defaultValue": null,
+   definition     :       "searchDefinition": null,
+   definition     :       "namedListDefinition": null,
+   definition     :       "shouldPersistEncrypted": false,
+   definition     :       "shouldPersistHashed": false,
+   definition     :       "associationGuid": null,
+   definition     :       "pattern": null,
+   definition     :       "indirectLocalizableDefinition": null,
+   definition     :       "anyUserAllowedToSubmit": false
+   definition     :     },
+   definition     :     {
+   definition     :       "resourceType": "com.bmc.arsys.rx.standardlib.record.CharacterFieldDefinition",
+   definition     :       "lastUpdateTime": 1793265919000,
+   definition     :       "lastChangedBy": "ARSERVER",
+   definition     :       "owner": "com.yrell",
+   definition     :       "name": "Created By",
+   definition     :       "tags": null,
+   definition     :       "description": null,
+   definition     :       "overlayGroupId": "1",
+   definition     :       "internal": false,
+   definition     :       "id": 2,
+   definition     :       "fieldOption": "REQUIRED",
+   definition     :       "permissions": [
+   definition     :         {
+   definition     :           "ownerId": {
+   definition     :             "value": 4,
+   definition     :             "type": "GROUP",
+   definition     :             "name": "Assignee"
+   definition     :           },
+   definition     :           "type": "VIEW"
+   definition     :         },
+   definition     :         {
+   definition     :           "ownerId": {
+   definition     :             "value": 3,
+   definition     :             "type": "GROUP",
+   definition     :             "name": "Submitter"
+   definition     :           },
+   definition     :           "type": "VIEW"
+   definition     :         }
+   definition     :       ],
+   definition     :       "storageTypeClass": "com.bmc.arsys.rx.services.record.domain.CharacterFieldStorageType",
+   definition     :       "fieldTypeName": null,
+   definition     :       "isInherited": false,
+   definition     :       "explicitPermissions": [
+   definition     :         {
+   definition     :           "ownerId": {
+   definition     :             "value": 4,
+   definition     :             "type": "GROUP",
+   definition     :             "name": "Assignee"
+   definition     :           },
+   definition     :           "type": "VIEW"
+   definition     :         },
+   definition     :         {
+   definition     :           "ownerId": {
+   definition     :             "value": 3,
+   definition     :             "type": "GROUP",
+   definition     :             "name": "Submitter"
+   definition     :           },
+   definition     :           "type": "VIEW"
+   definition     :         }
+   definition     :       ],
+   definition     :       "overlayDescriptor": null,
+   definition     :       "fieldMapping": null,
+   definition     :       "allowPermissionsOverlay": false,
+   definition     :       "allowOtherPropertiesOverlay": false,
+   definition     :       "auditOption": "NONE",
+   definition     :       "allowPermissionsEdit": false,
+   definition     :       "maxLength": 254,
+   definition     :       "defaultValue": "$USER$",
+   definition     :       "searchDefinition": null,
+   definition     :       "namedListDefinition": null,
+   definition     :       "shouldPersistEncrypted": false,
+   definition     :       "shouldPersistHashed": false,
+   definition     :       "associationGuid": null,
+   definition     :       "pattern": null,
+   definition     :       "indirectLocalizableDefinition": null,
+   definition     :       "anyUserAllowedToSubmit": true
+   definition     :     },
+   definition     :     {
+   definition     :       "resourceType": "com.bmc.arsys.rx.standardlib.record.DateTimeFieldDefinition",
+   definition     :       "lastUpdateTime": 1793265919000,
+   definition     :       "lastChangedBy": "ARSERVER",
+   definition     :       "owner": "com.yrell",
+   definition     :       "name": "Created Date",
+   definition     :       "tags": null,
+   definition     :       "description": null,
+   definition     :       "overlayGroupId": "1",
+   definition     :       "internal": false,
+   definition     :       "id": 3,
+   definition     :       "fieldOption": "SYSTEM",
+   definition     :       "permissions": [
+   definition     :         {
+   definition     :           "ownerId": {
+   definition     :             "value": 4,
+   definition     :             "type": "GROUP",
+   definition     :             "name": "Assignee"
+   definition     :           },
+   definition     :           "type": "VIEW"
+   definition     :         },
+   definition     :         {
+   definition     :           "ownerId": {
+   definition     :             "value": 3,
+   definition     :             "type": "GROUP",
+   definition     :             "name": "Submitter"
+   definition     :           },
+   definition     :           "type": "VIEW"
+   definition     :         }
+   definition     :       ],
+   definition     :       "storageTypeClass": "com.bmc.arsys.rx.services.record.domain.DateTimeFieldStorageType",
+   definition     :       "fieldTypeName": null,
+   definition     :       "isInherited": false,
+   definition     :       "explicitPermissions": [
+   definition     :         {
+   definition     :           "ownerId": {
+   definition     :             "value": 4,
+   definition     :             "type": "GROUP",
+   definition     :             "name": "Assignee"
+   definition     :           },
+   definition     :           "type": "VIEW"
+   definition     :         },
+   definition     :         {
+   definition     :           "ownerId": {
+   definition     :             "value": 3,
+   definition     :             "type": "GROUP",
+   definition     :             "name": "Submitter"
+   definition     :           },
+   definition     :           "type": "VIEW"
+   definition     :         }
+   definition     :       ],
+   definition     :       "overlayDescriptor": null,
+   definition     :       "fieldMapping": null,
+   definition     :       "allowPermissionsOverlay": false,
+   definition     :       "allowOtherPropertiesOverlay": false,
+   definition     :       "auditOption": "NONE",
+   definition     :       "allowPermissionsEdit": false,
+   definition     :       "defaultValue": null,
+   definition     :       "searchDefinition": null,
+   definition     :       "anyUserAllowedToSubmit": false
+   definition     :     },
+   definition     :     {
+   definition     :       "resourceType": "com.bmc.arsys.rx.standardlib.record.CharacterFieldDefinition",
+   definition     :       "lastUpdateTime": 1793265919000,
+   definition     :       "lastChangedBy": "ARSERVER",
+   definition     :       "owner": "com.yrell",
+   definition     :       "name": "Assignee",
+   definition     :       "tags": null,
+   definition     :       "description": null,
+   definition     :       "overlayGroupId": "1",
+   definition     :       "internal": false,
+   definition     :       "id": 4,
+   definition     :       "fieldOption": "OPTIONAL",
+   definition     :       "permissions": [
+   definition     :         {
+   definition     :           "ownerId": {
+   definition     :             "value": 4,
+   definition     :             "type": "GROUP",
+   definition     :             "name": "Assignee"
+   definition     :           },
+   definition     :           "type": "VIEW"
+   definition     :         }
+   definition     :       ],
+   definition     :       "storageTypeClass": "com.bmc.arsys.rx.services.record.domain.CharacterFieldStorageType",
+   definition     :       "fieldTypeName": null,
+   definition     :       "isInherited": false,
+   definition     :       "explicitPermissions": [
+   definition     :         {
+   definition     :           "ownerId": {
+   definition     :             "value": 4,
+   definition     :             "type": "GROUP",
+   definition     :             "name": "Assignee"
+   definition     :           },
+   definition     :           "type": "VIEW"
+   definition     :         }
+   definition     :       ],
+   definition     :       "overlayDescriptor": null,
+   definition     :       "fieldMapping": null,
+   definition     :       "allowPermissionsOverlay": false,
+   definition     :       "allowOtherPropertiesOverlay": false,
+   definition     :       "auditOption": "NONE",
+   definition     :       "allowPermissionsEdit": false,
+   definition     :       "maxLength": 254,
+   definition     :       "defaultValue": null,
+   definition     :       "searchDefinition": null,
+   definition     :       "namedListDefinition": null,
+   definition     :       "shouldPersistEncrypted": false,
+   definition     :       "shouldPersistHashed": false,
+   definition     :       "associationGuid": null,
+   definition     :       "pattern": null,
+   definition     :       "indirectLocalizableDefinition": null,
+   definition     :       "anyUserAllowedToSubmit": false
+   definition     :     },
+   definition     :     {
+   definition     :       "resourceType": "com.bmc.arsys.rx.standardlib.record.CharacterFieldDefinition",
+   definition     :       "lastUpdateTime": 1793265919000,
+   definition     :       "lastChangedBy": "ARSERVER",
+   definition     :       "owner": "com.yrell",
+   definition     :       "name": "Modified By",
+   definition     :       "tags": null,
+   definition     :       "description": null,
+   definition     :       "overlayGroupId": "1",
+   definition     :       "internal": false,
+   definition     :       "id": 5,
+   definition     :       "fieldOption": "SYSTEM",
+   definition     :       "permissions": [
+   definition     :         {
+   definition     :           "ownerId": {
+   definition     :             "value": 4,
+   definition     :             "type": "GROUP",
+   definition     :             "name": "Assignee"
+   definition     :           },
+   definition     :           "type": "VIEW"
+   definition     :         }
+   definition     :       ],
+   definition     :       "storageTypeClass": "com.bmc.arsys.rx.services.record.domain.CharacterFieldStorageType",
+   definition     :       "fieldTypeName": null,
+   definition     :       "isInherited": false,
+   definition     :       "explicitPermissions": [
+   definition     :         {
+   definition     :           "ownerId": {
+   definition     :             "value": 4,
+   definition     :             "type": "GROUP",
+   definition     :             "name": "Assignee"
+   definition     :           },
+   definition     :           "type": "VIEW"
+   definition     :         }
+   definition     :       ],
+   definition     :       "overlayDescriptor": null,
+   definition     :       "fieldMapping": null,
+   definition     :       "allowPermissionsOverlay": false,
+   definition     :       "allowOtherPropertiesOverlay": false,
+   definition     :       "auditOption": "NONE",
+   definition     :       "allowPermissionsEdit": false,
+   definition     :       "maxLength": 254,
+   definition     :       "defaultValue": null,
+   definition     :       "searchDefinition": null,
+   definition     :       "namedListDefinition": null,
+   definition     :       "shouldPersistEncrypted": false,
+   definition     :       "shouldPersistHashed": false,
+   definition     :       "associationGuid": null,
+   definition     :       "pattern": null,
+   definition     :       "indirectLocalizableDefinition": null,
+   definition     :       "anyUserAllowedToSubmit": false
+   definition     :     },
+   definition     :     {
+   definition     :       "resourceType": "com.bmc.arsys.rx.standardlib.record.DateTimeFieldDefinition",
+   definition     :       "lastUpdateTime": 1793265919000,
+   definition     :       "lastChangedBy": "ARSERVER",
+   definition     :       "owner": "com.yrell",
+   definition     :       "name": "Modified Date",
+   definition     :       "tags": null,
+   definition     :       "description": null,
+   definition     :       "overlayGroupId": "1",
+   definition     :       "internal": false,
+   definition     :       "id": 6,
+   definition     :       "fieldOption": "SYSTEM",
+   definition     :       "permissions": [
+   definition     :         {
+   definition     :           "ownerId": {
+   definition     :             "value": 4,
+   definition     :             "type": "GROUP",
+   definition     :             "name": "Assignee"
+   definition     :           },
+   definition     :           "type": "VIEW"
+   definition     :         }
+   definition     :       ],
+   definition     :       "storageTypeClass": "com.bmc.arsys.rx.services.record.domain.DateTimeFieldStorageType",
+   definition     :       "fieldTypeName": null,
+   definition     :       "isInherited": false,
+   definition     :       "explicitPermissions": [
+   definition     :         {
+   definition     :           "ownerId": {
+   definition     :             "value": 4,
+   definition     :             "type": "GROUP",
+   definition     :             "name": "Assignee"
+   definition     :           },
+   definition     :           "type": "VIEW"
+   definition     :         }
+   definition     :       ],
+   definition     :       "overlayDescriptor": null,
+   definition     :       "fieldMapping": null,
+   definition     :       "allowPermissionsOverlay": false,
+   definition     :       "allowOtherPropertiesOverlay": false,
+   definition     :       "auditOption": "NONE",
+   definition     :       "allowPermissionsEdit": false,
+   definition     :       "defaultValue": null,
+   definition     :       "searchDefinition": null,
+   definition     :       "anyUserAllowedToSubmit": false
+   definition     :     },
+   definition     :     {
+   definition     :       "resourceType": "com.bmc.arsys.rx.standardlib.record.SelectionFieldDefinition",
+   definition     :       "lastUpdateTime": 1793265919000,
+   definition     :       "lastChangedBy": "ARSERVER",
+   definition     :       "owner": "com.yrell",
+   definition     :       "name": "Status",
+   definition     :       "tags": null,
+   definition     :       "description": null,
+   definition     :       "overlayGroupId": "1",
+   definition     :       "internal": false,
+   definition     :       "id": 7,
+   definition     :       "fieldOption": "REQUIRED",
+   definition     :       "permissions": [
+   definition     :         {
+   definition     :           "ownerId": {
+   definition     :             "value": 4,
+   definition     :             "type": "GROUP",
+   definition     :             "name": "Assignee"
+   definition     :           },
+   definition     :           "type": "CHANGE"
+   definition     :         },
+   definition     :         {
+   definition     :           "ownerId": {
+   definition     :             "value": 3,
+   definition     :             "type": "GROUP",
+   definition     :             "name": "Submitter"
+   definition     :           },
+   definition     :           "type": "VIEW"
+   definition     :         }
+   definition     :       ],
+   definition     :       "storageTypeClass": "com.bmc.arsys.rx.services.record.domain.SelectionFieldStorageType",
+   definition     :       "fieldTypeName": null,
+   definition     :       "isInherited": false,
+   definition     :       "explicitPermissions": [
+   definition     :         {
+   definition     :           "ownerId": {
+   definition     :             "value": 4,
+   definition     :             "type": "GROUP",
+   definition     :             "name": "Assignee"
+   definition     :           },
+   definition     :           "type": "CHANGE"
+   definition     :         },
+   definition     :         {
+   definition     :           "ownerId": {
+   definition     :             "value": 3,
+   definition     :             "type": "GROUP",
+   definition     :             "name": "Submitter"
+   definition     :           },
+   definition     :           "type": "VIEW"
+   definition     :         }
+   definition     :       ],
+   definition     :       "overlayDescriptor": null,
+   definition     :       "fieldMapping": null,
+   definition     :       "allowPermissionsOverlay": false,
+   definition     :       "allowOtherPropertiesOverlay": false,
+   definition     :       "auditOption": "NONE",
+   definition     :       "allowPermissionsEdit": false,
+   definition     :       "optionNamesById": {
+   definition     :         "0": "New",
+   definition     :         "1": "Assigned",
+   definition     :         "2": "Fixed",
+   definition     :         "3": "Rejected",
+   definition     :         "4": "Closed"
+   definition     :       },
+   definition     :       "displayType": null,
+   definition     :       "defaultValue": "0",
+   definition     :       "optionLabelsById": {
+   definition     :         "0": "922d9441-2e9e-5df9-9304-51f2b1707297",
+   definition     :         "1": "68812b59-680f-5ee5-b890-df0810820c89",
+   definition     :         "2": "b6abf161-f330-50da-9ce7-2b6b10be238a",
+   definition     :         "3": "1573c355-baed-51db-9d9b-3702699cf0fd",
+   definition     :         "4": "e771ebf0-dee5-5fad-9818-d9a24a1bccde"
+   definition     :       },
+   definition     :       "searchDefinition": null,
+   definition     :       "anyUserAllowedToSubmit": false
+   definition     :     },
+   definition     :     {
+   definition     :       "resourceType": "com.bmc.arsys.rx.standardlib.record.CharacterFieldDefinition",
+   definition     :       "lastUpdateTime": 1793265919000,
+   definition     :       "lastChangedBy": "ARSERVER",
+   definition     :       "owner": "com.yrell",
+   definition     :       "name": "Description",
+   definition     :       "tags": null,
+   definition     :       "description": null,
+   definition     :       "overlayGroupId": "1",
+   definition     :       "internal": false,
+   definition     :       "id": 8,
+   definition     :       "fieldOption": "REQUIRED",
+   definition     :       "permissions": [
+   definition     :         {
+   definition     :           "ownerId": {
+   definition     :             "value": 4,
+   definition     :             "type": "GROUP",
+   definition     :             "name": "Assignee"
+   definition     :           },
+   definition     :           "type": "VIEW"
+   definition     :         },
+   definition     :         {
+   definition     :           "ownerId": {
+   definition     :             "value": 3,
+   definition     :             "type": "GROUP",
+   definition     :             "name": "Submitter"
+   definition     :           },
+   definition     :           "type": "VIEW"
+   definition     :         }
+   definition     :       ],
+   definition     :       "storageTypeClass": "com.bmc.arsys.rx.services.record.domain.CharacterFieldStorageType",
+   definition     :       "fieldTypeName": null,
+   definition     :       "isInherited": false,
+   definition     :       "explicitPermissions": [
+   definition     :         {
+   definition     :           "ownerId": {
+   definition     :             "value": 4,
+   definition     :             "type": "GROUP",
+   definition     :             "name": "Assignee"
+   definition     :           },
+   definition     :           "type": "VIEW"
+   definition     :         },
+   definition     :         {
+   definition     :           "ownerId": {
+   definition     :             "value": 3,
+   definition     :             "type": "GROUP",
+   definition     :             "name": "Submitter"
+   definition     :           },
+   definition     :           "type": "VIEW"
+   definition     :         }
+   definition     :       ],
+   definition     :       "overlayDescriptor": null,
+   definition     :       "fieldMapping": null,
+   definition     :       "allowPermissionsOverlay": false,
+   definition     :       "allowOtherPropertiesOverlay": false,
+   definition     :       "auditOption": "NONE",
+   definition     :       "allowPermissionsEdit": false,
+   definition     :       "maxLength": 254,
+   definition     :       "defaultValue": null,
+   definition     :       "searchDefinition": null,
+   definition     :       "namedListDefinition": null,
+   definition     :       "shouldPersistEncrypted": false,
+   definition     :       "shouldPersistHashed": false,
+   definition     :       "associationGuid": null,
+   definition     :       "pattern": null,
+   definition     :       "indirectLocalizableDefinition": null,
+   definition     :       "anyUserAllowedToSubmit": true
+   definition     :     },
+   definition     :     {
+   definition     :       "resourceType": "com.bmc.arsys.rx.standardlib.record.SelectionFieldDefinition",
+   definition     :       "lastUpdateTime": 1793265919000,
+   definition     :       "lastChangedBy": "ARSERVER",
+   definition     :       "owner": "com.yrell",
+   definition     :       "name": "Notifier Listening",
+   definition     :       "tags": null,
+   definition     :       "description": null,
+   definition     :       "overlayGroupId": "1",
+   definition     :       "internal": false,
+   definition     :       "id": 16,
+   definition     :       "fieldOption": "SYSTEM",
+   definition     :       "permissions": [
+   definition     :         {
+   definition     :           "ownerId": {
+   definition     :             "value": 4,
+   definition     :             "type": "GROUP",
+   definition     :             "name": "Assignee"
+   definition     :           },
+   definition     :           "type": "VIEW"
+   definition     :         },
+   definition     :         {
+   definition     :           "ownerId": {
+   definition     :             "value": 3,
+   definition     :             "type": "GROUP",
+   definition     :             "name": "Submitter"
+   definition     :           },
+   definition     :           "type": "VIEW"
+   definition     :         }
+   definition     :       ],
+   definition     :       "storageTypeClass": "com.bmc.arsys.rx.services.record.domain.SelectionFieldStorageType",
+   definition     :       "fieldTypeName": null,
+   definition     :       "isInherited": false,
+   definition     :       "explicitPermissions": [
+   definition     :         {
+   definition     :           "ownerId": {
+   definition     :             "value": 4,
+   definition     :             "type": "GROUP",
+   definition     :             "name": "Assignee"
+   definition     :           },
+   definition     :           "type": "VIEW"
+   definition     :         },
+   definition     :         {
+   definition     :           "ownerId": {
+   definition     :             "value": 3,
+   definition     :             "type": "GROUP",
+   definition     :             "name": "Submitter"
+   definition     :           },
+   definition     :           "type": "VIEW"
+   definition     :         }
+   definition     :       ],
+   definition     :       "overlayDescriptor": null,
+   definition     :       "fieldMapping": null,
+   definition     :       "allowPermissionsOverlay": false,
+   definition     :       "allowOtherPropertiesOverlay": false,
+   definition     :       "auditOption": "NONE",
+   definition     :       "allowPermissionsEdit": false,
+   definition     :       "optionNamesById": {
+   definition     :         "0": "Not Listening",
+   definition     :         "1": "Listening"
+   definition     :       },
+   definition     :       "displayType": null,
+   definition     :       "defaultValue": "0",
+   definition     :       "optionLabelsById": {
+   definition     :         "0": "66691242-46bf-5f5b-a796-a07eff3950da",
+   definition     :         "1": "323cb471-de2f-55c2-af81-749c75409dd2"
+   definition     :       },
+   definition     :       "searchDefinition": null,
+   definition     :       "anyUserAllowedToSubmit": false
+   definition     :     },
+   definition     :     {
+   definition     :       "resourceType": "com.bmc.arsys.rx.standardlib.record.CharacterFieldDefinition",
+   definition     :       "lastUpdateTime": 1793265919000,
+   definition     :       "lastChangedBy": "ARSERVER",
+   definition     :       "owner": "com.yrell",
+   definition     :       "name": "ID",
+   definition     :       "tags": null,
+   definition     :       "description": null,
+   definition     :       "overlayGroupId": "1",
+   definition     :       "internal": false,
+   definition     :       "id": 379,
+   definition     :       "fieldOption": "SYSTEM",
+   definition     :       "permissions": [
+   definition     :         {
+   definition     :           "ownerId": {
+   definition     :             "value": 0,
+   definition     :             "type": "GROUP",
+   definition     :             "name": "Public"
+   definition     :           },
+   definition     :           "type": "VIEW"
+   definition     :         }
+   definition     :       ],
+   definition     :       "storageTypeClass": "com.bmc.arsys.rx.services.record.domain.CharacterFieldStorageType",
+   definition     :       "fieldTypeName": null,
+   definition     :       "isInherited": false,
+   definition     :       "explicitPermissions": [
+   definition     :         {
+   definition     :           "ownerId": {
+   definition     :             "value": 0,
+   definition     :             "type": "GROUP",
+   definition     :             "name": "Public"
+   definition     :           },
+   definition     :           "type": "VIEW"
+   definition     :         }
+   definition     :       ],
+   definition     :       "overlayDescriptor": null,
+   definition     :       "fieldMapping": null,
+   definition     :       "allowPermissionsOverlay": false,
+   definition     :       "allowOtherPropertiesOverlay": false,
+   definition     :       "auditOption": "NONE",
+   definition     :       "allowPermissionsEdit": false,
+   definition     :       "maxLength": 128,
+   definition     :       "defaultValue": null,
+   definition     :       "searchDefinition": null,
+   definition     :       "namedListDefinition": null,
+   definition     :       "shouldPersistEncrypted": false,
+   definition     :       "shouldPersistHashed": false,
+   definition     :       "associationGuid": null,
+   definition     :       "pattern": null,
+   definition     :       "indirectLocalizableDefinition": null,
+   definition     :       "anyUserAllowedToSubmit": true
+   definition     :     },
+   definition     :     {
+   definition     :       "resourceType": "com.bmc.arsys.rx.standardlib.record.CharacterFieldDefinition",
+   definition     :       "lastUpdateTime": 1793354212000,
+   definition     :       "lastChangedBy": "ARSERVER",
+   definition     :       "owner": "com.yrell",
+   definition     :       "name": "LoginId",
+   definition     :       "tags": null,
+   definition     :       "description": "CaseAssignmentUser.LoginId",
+   definition     :       "overlayGroupId": "1",
+   definition     :       "internal": false,
+   definition     :       "id": 536870913,
+   definition     :       "fieldOption": "REQUIRED",
+   definition     :       "permissions": [],
+   definition     :       "storageTypeClass": "com.bmc.arsys.rx.services.record.domain.CharacterFieldStorageType",
+   definition     :       "fieldTypeName": "com.bmc.arsys.rx.services.record.domain.DefaultFieldType",
+   definition     :       "isInherited": false,
+   definition     :       "explicitPermissions": [],
+   definition     :       "overlayDescriptor": null,
+   definition     :       "fieldMapping": null,
+   definition     :       "allowPermissionsOverlay": false,
+   definition     :       "allowOtherPropertiesOverlay": false,
+   definition     :       "auditOption": "NONE",
+   definition     :       "allowPermissionsEdit": false,
+   definition     :       "maxLength": 80,
+   definition     :       "defaultValue": null,
+   definition     :       "searchDefinition": null,
+   definition     :       "namedListDefinition": null,
+   definition     :       "shouldPersistEncrypted": false,
+   definition     :       "shouldPersistHashed": false,
+   definition     :       "associationGuid": null,
+   definition     :       "pattern": null,
+   definition     :       "indirectLocalizableDefinition": null,
+   definition     :       "anyUserAllowedToSubmit": false
+   definition     :     },
+   definition     :     {
+   definition     :       "resourceType": "com.bmc.arsys.rx.standardlib.record.CharacterFieldDefinition",
+   definition     :       "lastUpdateTime": 1793354212000,
+   definition     :       "lastChangedBy": "ARSERVER",
+   definition     :       "owner": "com.yrell",
+   definition     :       "name": "FullName",
+   definition     :       "tags": null,
+   definition     :       "description": "CaseAssignmentUser.FullName",
+   definition     :       "overlayGroupId": "1",
+   definition     :       "internal": false,
+   definition     :       "id": 536870914,
+   definition     :       "fieldOption": "OPTIONAL",
+   definition     :       "permissions": [],
+   definition     :       "storageTypeClass": "com.bmc.arsys.rx.services.record.domain.CharacterFieldStorageType",
+   definition     :       "fieldTypeName": "com.bmc.arsys.rx.services.record.domain.DefaultFieldType",
+   definition     :       "isInherited": false,
+   definition     :       "explicitPermissions": [],
+   definition     :       "overlayDescriptor": null,
+   definition     :       "fieldMapping": null,
+   definition     :       "allowPermissionsOverlay": false,
+   definition     :       "allowOtherPropertiesOverlay": false,
+   definition     :       "auditOption": "NONE",
+   definition     :       "allowPermissionsEdit": false,
+   definition     :       "maxLength": 120,
+   definition     :       "defaultValue": null,
+   definition     :       "searchDefinition": null,
+   definition     :       "namedListDefinition": null,
+   definition     :       "shouldPersistEncrypted": false,
+   definition     :       "shouldPersistHashed": false,
+   definition     :       "associationGuid": null,
+   definition     :       "pattern": null,
+   definition     :       "indirectLocalizableDefinition": null,
+   definition     :       "anyUserAllowedToSubmit": false
+   definition     :     },
+   definition     :     {
+   definition     :       "resourceType": "com.bmc.arsys.rx.standardlib.record.CharacterFieldDefinition",
+   definition     :       "lastUpdateTime": 1793354212000,
+   definition     :       "lastChangedBy": "ARSERVER",
+   definition     :       "owner": "com.yrell",
+   definition     :       "name": "Enabled",
+   definition     :       "tags": null,
+   definition     :       "description": "CaseAssignmentUser.Enabled",
+   definition     :       "overlayGroupId": "1",
+   definition     :       "internal": false,
+   definition     :       "id": 536870915,
+   definition     :       "fieldOption": "OPTIONAL",
+   definition     :       "permissions": [],
+   definition     :       "storageTypeClass": "com.bmc.arsys.rx.services.record.domain.CharacterFieldStorageType",
+   definition     :       "fieldTypeName": "com.bmc.arsys.rx.services.record.domain.DefaultFieldType",
+   definition     :       "isInherited": false,
+   definition     :       "explicitPermissions": [],
+   definition     :       "overlayDescriptor": null,
+   definition     :       "fieldMapping": null,
+   definition     :       "allowPermissionsOverlay": false,
+   definition     :       "allowOtherPropertiesOverlay": false,
+   definition     :       "auditOption": "NONE",
+   definition     :       "allowPermissionsEdit": false,
+   definition     :       "maxLength": 1,
+   definition     :       "defaultValue": null,
+   definition     :       "searchDefinition": null,
+   definition     :       "namedListDefinition": null,
+   definition     :       "shouldPersistEncrypted": false,
+   definition     :       "shouldPersistHashed": false,
+   definition     :       "associationGuid": null,
+   definition     :       "pattern": null,
+   definition     :       "indirectLocalizableDefinition": null,
+   definition     :       "anyUserAllowedToSubmit": false
+   definition     :     },
+   definition     :     {
+   definition     :       "resourceType": "com.bmc.arsys.rx.standardlib.record.CharacterFieldDefinition",
+   definition     :       "lastUpdateTime": 1793354212000,
+   definition     :       "lastChangedBy": "ARSERVER",
+   definition     :       "owner": "com.yrell",
+   definition     :       "name": "Email",
+   definition     :       "tags": null,
+   definition     :       "description": "CaseAssignmentUser.Email",
+   definition     :       "overlayGroupId": "1",
+   definition     :       "internal": false,
+   definition     :       "id": 536870916,
+   definition     :       "fieldOption": "OPTIONAL",
+   definition     :       "permissions": [],
+   definition     :       "storageTypeClass": "com.bmc.arsys.rx.services.record.domain.CharacterFieldStorageType",
+   definition     :       "fieldTypeName": "com.bmc.arsys.rx.services.record.domain.DefaultFieldType",
+   definition     :       "isInherited": false,
+   definition     :       "explicitPermissions": [],
+   definition     :       "overlayDescriptor": null,
+   definition     :       "fieldMapping": null,
+   definition     :       "allowPermissionsOverlay": false,
+   definition     :       "allowOtherPropertiesOverlay": false,
+   definition     :       "auditOption": "NONE",
+   definition     :       "allowPermissionsEdit": false,
+   definition     :       "maxLength": 160,
+   definition     :       "defaultValue": null,
+   definition     :       "searchDefinition": null,
+   definition     :       "namedListDefinition": null,
+   definition     :       "shouldPersistEncrypted": false,
+   definition     :       "shouldPersistHashed": false,
+   definition     :       "associationGuid": null,
+   definition     :       "pattern": null,
+   definition     :       "indirectLocalizableDefinition": null,
+   definition     :       "anyUserAllowedToSubmit": false
+   definition     :     }
+   definition     :   ],
+   definition     :   "recordInstancePrefix": null,
+   definition     :   "permissions": [],
+   definition     :   "securityLabels": [],
+   definition     :   "rowSecurityPropagations": null,
+   definition     :   "recordTypeName": "com.bmc.arsys.rx.services.record.domain.DefaultRecordType",
+   definition     :   "weightedRelevancyFields": null,
+   definition     :   "shouldExportData": true,
+   definition     :   "fullPermissions": [],
+   definition     :   "overlayDescriptor": null,
+   definition     :   "allowPermissionsOverlay": false,
+   definition     :   "allowOtherPropertiesOverlay": false,
+   definition     :   "allowIndexesOverlay": false,
+   definition     :   "allowFieldsOverlay": false,
+   definition     :   "allowNonAdminToDeleteRecordInstances": false,
+   definition     :   "auditSourceRecordDefinitionName": null,
+   definition     :   "auditDescriptor": null,
+   definition     :   "isAuditRecordDefinition": false,
+   definition     :   "archiveSourceRecordDefinitionName": null,
+   definition     :   "archiveDescriptor": null,
+   definition     :   "associationsToFollowForArchive": {
+   definition     :     "selectionType": "FOLLOW_PARENT",
+   definition     :     "specificAssociationNames": null
+   definition     :   },
+   definition     :   "enableCognitiveSearch": false,
+   definition     :   "localizableStringsByFieldId": null,
+   definition     :   "upgradeVersion": 0,
+   definition     :   "displayFieldIdInAssociation": 536870914,
+   definition     :   "confidentialDataDescriptor": null,
+   definition     :   "rlsAlgorithm": 0,
+   definition     :   "enableLocalization": false,
+   definition     :   "indexDefinitions": [
+   definition     :     {
+   definition     :       "indexName": "YK_ODDFBJNBKDIAHBDAHB_KEY",
+   definition     :       "unique": true,
+   definition     :       "indexFieldIds": [
+   definition     :         536870913
+   definition     :       ],
+   definition     :       "ignoreBlankValues": false
+   definition     :     }
+   definition     :   ],
+   definition     :   "inheritanceDescriptor": null,
+   definition     :   "isSharedInstanceStorage": false,
+   definition     :   "isAbstract": false,
+   definition     :   "isFinal": false,
+   definition     :   "securityTable": false,
+   definition     :   "maxAttachmentSize": null
+   definition     : }
+end

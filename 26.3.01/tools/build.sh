@@ -21,7 +21,7 @@ for kind in "${kinds[@]}"; do
  if [[ "$kind" == library ]];then
   web="$p/bundle/src/main/webapp"
   previous_lock=""
-  for prior in 0.8.8 0.8.7 0.8.6 0.8.5 0.8.4 0.8.3 0.8.2 0.8.1 0.8.0;do
+  for prior in 0.9.4 0.9.3 0.9.2 0.9.1 0.9.0 0.8.10 0.8.9 0.8.8 0.8.7 0.8.6 0.8.5 0.8.4 0.8.3 0.8.2 0.8.1 0.8.0;do
    candidate="$ROOT/.sdk-build/$SDK_TARGET-$prior/library/lib/bundle/src/main/webapp/yarn.lock"
    if [[ -s "$candidate" && ! -L "$candidate" ]];then previous_lock="$candidate";break;fi
   done
@@ -43,11 +43,15 @@ for kind in "${kinds[@]}"; do
  else
   dest="$p/package/src/main/definitions"
   mkdir -p "$dest" || exit 1
+  python3 - "$dest" <<'PY' || fail 'Could not clean app definition staging'
+from pathlib import Path
+import shutil,sys
+p=Path(sys.argv[1]); db=p/"db"
+if db.is_symlink():raise SystemExit("Refusing symlink db staging")
+if db.exists():shutil.rmtree(db)
+PY
   cp -a "$ROOT/app/definitions/." "$dest/" || fail 'App definition staging failed'
-  if [[ "${YK_UPGRADE:-0}" == 1 ]];then
-   # Do not reimport demo rows or overwrite boards created in the existing app.
-   find "$dest/db/record" -type f \( -name '*.data' -o -name '*.options' \) -delete || fail 'Could not omit demo seed files'
-  fi
+  python3 "$ROOT/tools/stage-demo-seeds.py" "$dest" || fail 'Could not stage demo seed files'
  fi
  (cd "$p" && "${MAVEN[@]}" -B clean install) || fail "$kind Maven build failed"
  bundle="$group.$artifact"; zipfile="$p/package/target/$bundle-$VERSION.zip"

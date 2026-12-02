@@ -1,0 +1,6 @@
+Status,CaseTypeId,CaseTypeName,CasePrefix,Enabled,SortOrder
+New,1,IT,IT,Y,1
+New,2,HR,HR,Y,2
+New,3,Ekonomi,EK,Y,3
+New,4,Fastighet,FA,Y,4
+New,5,Säkerhet,SA,Y,5

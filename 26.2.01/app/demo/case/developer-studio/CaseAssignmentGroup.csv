@@ -1,0 +1,46 @@
+Status,CaseAssignmentGroupId,GroupName,ParentGroupId,GroupLevel,Enabled
+New,1000,IT,,1,Y
+New,1010,IT – Verksamhet,1000,2,Y
+New,1020,IT – Support,1000,2,Y
+New,1101,Helix,1010,3,Y
+New,1102,Integration,1010,3,Y
+New,1103,Webb,1010,3,Y
+New,1104,Serverdrift,1020,3,Y
+New,1105,Databas,1020,3,Y
+New,1106,Nätverk,1020,3,Y
+New,2000,HR,,1,Y
+New,2010,HR – Verksamhet,2000,2,Y
+New,2020,HR – Support,2000,2,Y
+New,2101,Personalärenden,2010,3,Y
+New,2102,Rekrytering,2010,3,Y
+New,2103,Lön,2010,3,Y
+New,2104,Kompetens,2020,3,Y
+New,2105,Arbetsmiljö,2020,3,Y
+New,2106,HR Support,2020,3,Y
+New,3000,Ekonomi,,1,Y
+New,3010,Ekonomi – Verksamhet,3000,2,Y
+New,3020,Ekonomi – Support,3000,2,Y
+New,3101,Redovisning,3010,3,Y
+New,3102,Kundreskontra,3010,3,Y
+New,3103,Leverantörer,3010,3,Y
+New,3104,Lönerevision,3020,3,Y
+New,3105,Budget,3020,3,Y
+New,3106,Inköp,3020,3,Y
+New,4000,Fastighet,,1,Y
+New,4010,Fastighet – Verksamhet,4000,2,Y
+New,4020,Fastighet – Support,4000,2,Y
+New,4101,Drift,4010,3,Y
+New,4102,Underhåll,4010,3,Y
+New,4103,Lokalservice,4010,3,Y
+New,4104,Projekt,4020,3,Y
+New,4105,Besiktning,4020,3,Y
+New,4106,Energi,4020,3,Y
+New,5000,Säkerhet,,1,Y
+New,5010,Säkerhet – Verksamhet,5000,2,Y
+New,5020,Säkerhet – Support,5000,2,Y
+New,5101,Incident,5010,3,Y
+New,5102,Behörighet,5010,3,Y
+New,5103,Risk,5010,3,Y
+New,5104,Kontroll,5020,3,Y
+New,5105,Utredning,5020,3,Y
+New,5106,Compliance,5020,3,Y

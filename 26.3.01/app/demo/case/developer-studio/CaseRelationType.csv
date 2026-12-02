@@ -1,0 +1,6 @@
+Status,CaseRelationTypeId,RelationTypeName,ReverseName,AllowExternal,Enabled
+New,1,RELATES_TO,RELATES_TO,Y,Y
+New,2,PARENT_OF,CHILD_OF,N,Y
+New,3,BLOCKS,BLOCKED_BY,Y,Y
+New,4,DUPLICATES,DUPLICATED_BY,Y,Y
+New,5,REFERENCE,REFERENCE,Y,Y

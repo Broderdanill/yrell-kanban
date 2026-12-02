@@ -15,7 +15,7 @@ export function compileQualification(area:BoardArea,raw:string):string{
  const expr=(d:number):string=>{let v=and(d);while(peek()==='OR'){take();v+=' OR '+and(d);}return v;};
  const result=expr(0);if(i!==tokens.length)throw Error('Unexpected qualification token');if(result.length>400)throw Error('Normalized qualification exceeds 400 characters');return result;
 }
-export function filterIdentity(f:BoardFilter):string{return f.qualification!==undefined?'Q:'+f.qualification:JSON.stringify([f.field,f.value]);}
+export function filterIdentity(f:BoardFilter):string{return f.savedSearchId!==undefined?'S:'+f.savedSearchId:f.qualification!==undefined?'Q:'+f.qualification:JSON.stringify([f.field,f.value]);}
 export function combinedQualification(area:BoardArea,base:string|undefined,filters:BoardFilter[]):string{
  const custom=filters.filter(f=>f.qualification!==undefined).map(f=>compileQualification(area,f.qualification!));
  if(!custom.length)return base||'';
@@ -38,5 +38,5 @@ export function boardQualification(area:BoardArea,base:string|undefined,filters:
  for(const group of groups.values())clauses.push(group.length>1?'('+group.join(' OR ')+')':group[0]);
  return [...(base?.trim()?[base]:[]),...clauses].map(q=>'('+q+')').join(' AND ')||'';
 }
-export function needsBoardFilter(area:BoardArea|null,p:BoardPreferencesLike|undefined):boolean{return !!area?.requireBoardFilter&&!p?.filters.length;}
-type BoardPreferencesLike={filters:BoardFilter[]};
+export function needsBoardFilter(area:BoardArea|null,p:BoardPreferencesLike|undefined):boolean{return !!area?.requireBoardFilter&&!p?.filters.length&&!p?.savedSearchId;}
+type BoardPreferencesLike={filters:BoardFilter[];savedSearchId?:string};

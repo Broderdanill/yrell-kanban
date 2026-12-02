@@ -1,9 +1,9 @@
 const assert=require('node:assert/strict'), fs=require('node:fs'),path=require('node:path');
 const get=n=>require(path.join(process.argv[2],n+'.js'));const root=process.argv[3];
 const {projectBoard,sortRows,matchesBoardFilters,sortableFields}=get('board-projection');const {assertArea,assertPreferences,fromLegacy,effectiveBoard,reconcilePreferences}=get('board-area');const {assertConfig}=get('kanban-core');const {storageIssues}=get('board-storage');const {metadataFields,draftFrom,buildNativeArea}=get('native-mapping');
-const area=JSON.parse(fs.readFileSync(path.join(root,'config/area-tasks.json'))),p=fromLegacy(area,area.defaultBoard),b=effectiveBoard(area,p),f=p.column,l=p.lane,priority=area.defaultAppearance.label;
+const area=JSON.parse(fs.readFileSync(path.join(root,'tests/fixtures/config/area-tasks.json'))),p=fromLegacy(area,area.defaultBoard),b=effectiveBoard(area,p),f=p.column,l=p.lane,priority=area.defaultAppearance.label;
 const key=b.dataset.idFieldId,title=b.dataset.titleFieldId,rows=[{379:'1',[key]:'YK-10',[title]:'Alpha',[f]:'TODO',[l]:'A',[priority]:'HIGH'},{379:'2',[key]:'YK-2',[title]:'Beta',[f]:'REVIEW',[l]:'A',[priority]:'LOW'},{379:'3',[key]:'YK-3',[title]:'Gamma',[f]:'IN_PROGRESS',[l]:'B',[priority]:'HIGH'}];
-const clone=structuredClone;const def=name=>JSON.parse(fs.readFileSync(path.join(root,'app/definitions/db/record',name+'.def'),'utf8').split('\n').filter(s=>s.startsWith('   definition     : ')).map(s=>s.slice('   definition     : '.length)).join('\n'));
+const clone=structuredClone;const def=name=>JSON.parse(fs.readFileSync(path.join(root,'tests/fixtures/record',name+'.def'),'utf8').split('\n').filter(s=>s.startsWith('   definition     : ')).map(s=>s.slice('   definition     : '.length)).join('\n'));
 let n=0;async function test(name,fn){await fn();n++;console.log('PASS',name)}
 (async()=>{
  await test('projection indexes every row exactly once including merged columns',()=>{const q={...p,aliases:[{source:'REVIEW',target:'IN_PROGRESS'}]};const x=projectBoard(rows,b,q,'',new Set(),'sv-SE');assert.equal(x.filtered.length,3);assert.equal(x.cells.get('A').get('IN_PROGRESS')[0][379],'2');assert.equal(x.wip.get('IN_PROGRESS'),2);assert.equal(x.counts.get('IN_PROGRESS'),2);assert.equal([...x.cells.values()].flatMap(m=>[...m.values()].flat()).length,3);});

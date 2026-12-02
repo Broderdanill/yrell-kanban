@@ -1,0 +1,67 @@
+Status,LoginId,FullName,Enabled,Email
+New,demo.1.01,Anna Andersson,Y,demo.1.01@example.invalid
+New,demo.1.02,Erik Berg,Y,demo.1.02@example.invalid
+New,demo.1.03,Lisa Carlsson,Y,demo.1.03@example.invalid
+New,demo.1.04,Johan Dahl,Y,demo.1.04@example.invalid
+New,demo.1.05,Robin Ek,Y,demo.1.05@example.invalid
+New,demo.1.06,Sam Fors,Y,demo.1.06@example.invalid
+New,demo.1.07,Kim Gustafsson,Y,demo.1.07@example.invalid
+New,demo.1.08,Alex Holm,Y,demo.1.08@example.invalid
+New,demo.1.09,Maja Isaksson,Y,demo.1.09@example.invalid
+New,demo.1.10,Elin Johansson,Y,demo.1.10@example.invalid
+New,demo.1.11,Oskar Karlsson,Y,demo.1.11@example.invalid
+New,demo.1.12,Nora Lund,N,demo.1.12@example.invalid
+New,demo.2.01,Anna Berg,Y,demo.2.01@example.invalid
+New,demo.2.02,Erik Carlsson,Y,demo.2.02@example.invalid
+New,demo.2.03,Lisa Dahl,Y,demo.2.03@example.invalid
+New,demo.2.04,Johan Ek,Y,demo.2.04@example.invalid
+New,demo.2.05,Robin Fors,Y,demo.2.05@example.invalid
+New,demo.2.06,Sam Gustafsson,Y,demo.2.06@example.invalid
+New,demo.2.07,Kim Holm,Y,demo.2.07@example.invalid
+New,demo.2.08,Alex Isaksson,Y,demo.2.08@example.invalid
+New,demo.2.09,Maja Johansson,Y,demo.2.09@example.invalid
+New,demo.2.10,Elin Karlsson,Y,demo.2.10@example.invalid
+New,demo.2.11,Oskar Lund,Y,demo.2.11@example.invalid
+New,demo.2.12,Nora Andersson,N,demo.2.12@example.invalid
+New,demo.3.01,Anna Carlsson,Y,demo.3.01@example.invalid
+New,demo.3.02,Erik Dahl,Y,demo.3.02@example.invalid
+New,demo.3.03,Lisa Ek,Y,demo.3.03@example.invalid
+New,demo.3.04,Johan Fors,Y,demo.3.04@example.invalid
+New,demo.3.05,Robin Gustafsson,Y,demo.3.05@example.invalid
+New,demo.3.06,Sam Holm,Y,demo.3.06@example.invalid
+New,demo.3.07,Kim Isaksson,Y,demo.3.07@example.invalid
+New,demo.3.08,Alex Johansson,Y,demo.3.08@example.invalid
+New,demo.3.09,Maja Karlsson,Y,demo.3.09@example.invalid
+New,demo.3.10,Elin Lund,Y,demo.3.10@example.invalid
+New,demo.3.11,Oskar Andersson,Y,demo.3.11@example.invalid
+New,demo.3.12,Nora Berg,N,demo.3.12@example.invalid
+New,demo.4.01,Anna Dahl,Y,demo.4.01@example.invalid
+New,demo.4.02,Erik Ek,Y,demo.4.02@example.invalid
+New,demo.4.03,Lisa Fors,Y,demo.4.03@example.invalid
+New,demo.4.04,Johan Gustafsson,Y,demo.4.04@example.invalid
+New,demo.4.05,Robin Holm,Y,demo.4.05@example.invalid
+New,demo.4.06,Sam Isaksson,Y,demo.4.06@example.invalid
+New,demo.4.07,Kim Johansson,Y,demo.4.07@example.invalid
+New,demo.4.08,Alex Karlsson,Y,demo.4.08@example.invalid
+New,demo.4.09,Maja Lund,Y,demo.4.09@example.invalid
+New,demo.4.10,Elin Andersson,Y,demo.4.10@example.invalid
+New,demo.4.11,Oskar Berg,Y,demo.4.11@example.invalid
+New,demo.4.12,Nora Carlsson,N,demo.4.12@example.invalid
+New,demo.5.01,Anna Ek,Y,demo.5.01@example.invalid
+New,demo.5.02,Erik Fors,Y,demo.5.02@example.invalid
+New,demo.5.03,Lisa Gustafsson,Y,demo.5.03@example.invalid
+New,demo.5.04,Johan Holm,Y,demo.5.04@example.invalid
+New,demo.5.05,Robin Isaksson,Y,demo.5.05@example.invalid
+New,demo.5.06,Sam Johansson,Y,demo.5.06@example.invalid
+New,demo.5.07,Kim Karlsson,Y,demo.5.07@example.invalid
+New,demo.5.08,Alex Lund,Y,demo.5.08@example.invalid
+New,demo.5.09,Maja Andersson,Y,demo.5.09@example.invalid
+New,demo.5.10,Elin Berg,Y,demo.5.10@example.invalid
+New,demo.5.11,Oskar Carlsson,Y,demo.5.11@example.invalid
+New,demo.5.12,Nora Dahl,N,demo.5.12@example.invalid
+New,demo.no.group.1,Demo utan grupp 1,Y,no.group.1@example.invalid
+New,demo.no.group.2,Demo utan grupp 2,Y,no.group.2@example.invalid
+New,demo.no.group.3,Demo utan grupp 3,Y,no.group.3@example.invalid
+New,demo.no.group.4,Demo utan grupp 4,Y,no.group.4@example.invalid
+New,demo.no.group.5,Demo utan grupp 5,Y,no.group.5@example.invalid
+New,dice,dice (Sandbox),Y,

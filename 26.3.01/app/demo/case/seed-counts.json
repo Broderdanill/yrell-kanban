@@ -1,0 +1,20 @@
+{
+  "CaseType": 5,
+  "CaseTypeFlag": 20,
+  "CaseTypeStatus": 35,
+  "CaseTypeStatusTransition": 75,
+  "CaseRelationType": 5,
+  "CasePriority": 20,
+  "CaseAssignmentGroup": 45,
+  "CaseAssignmentUser": 66,
+  "CaseAssignmentMembership": 90,
+  "CaseTypeAssignmentGroup": 30,
+  "CaseNumberSequence": 5,
+  "Case": 315,
+  "CaseFlag": 135,
+  "CaseRelation": 160,
+  "CaseWorklog": 900,
+  "CaseHistory": 1500,
+  "CaseSavedSearch": 13,
+  "CaseBoard": 12
+}

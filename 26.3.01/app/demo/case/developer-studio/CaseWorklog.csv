@@ -1,0 +1,901 @@
+Status,WorklogId,CaseId,AuthorLoginId,WorklogText,WorklogDate
+New,1,C010001,demo.1.01,Ärendet registrerades i demoapplikationen.,2026-11-02T00:40:00+00:00
+New,2,C010001,demo.1.01,Uppgifter och underlag granskades.,2026-11-02T01:10:00+00:00
+New,3,C010001,demo.1.01,Nästa åtgärd dokumenterades.,2026-11-02T01:40:00+00:00
+New,4,C010002,demo.1.02,Ärendet registrerades i demoapplikationen.,2026-11-02T01:25:00+00:00
+New,5,C010002,demo.1.02,Uppgifter och underlag granskades.,2026-11-02T01:55:00+00:00
+New,6,C010002,demo.1.02,Nästa åtgärd dokumenterades.,2026-11-02T02:25:00+00:00
+New,7,C010003,demo.1.09,Ärendet registrerades i demoapplikationen.,2026-11-02T02:10:00+00:00
+New,8,C010003,demo.1.09,Uppgifter och underlag granskades.,2026-11-02T02:40:00+00:00
+New,9,C010003,demo.1.09,Nästa åtgärd dokumenterades.,2026-11-02T03:10:00+00:00
+New,10,C010004,demo.1.04,Ärendet registrerades i demoapplikationen.,2026-11-02T02:55:00+00:00
+New,11,C010004,demo.1.04,Uppgifter och underlag granskades.,2026-11-02T03:25:00+00:00
+New,12,C010004,demo.1.04,Nästa åtgärd dokumenterades.,2026-11-02T03:55:00+00:00
+New,13,C010005,demo.1.04,Ärendet registrerades i demoapplikationen.,2026-11-02T03:40:00+00:00
+New,14,C010005,demo.1.04,Uppgifter och underlag granskades.,2026-11-02T04:10:00+00:00
+New,15,C010005,demo.1.04,Nästa åtgärd dokumenterades.,2026-11-02T04:40:00+00:00
+New,16,C010006,demo.1.06,Ärendet registrerades i demoapplikationen.,2026-11-02T04:25:00+00:00
+New,17,C010006,demo.1.06,Uppgifter och underlag granskades.,2026-11-02T04:55:00+00:00
+New,18,C010006,demo.1.06,Nästa åtgärd dokumenterades.,2026-11-02T05:25:00+00:00
+New,19,C010007,demo.1.02,Ärendet registrerades i demoapplikationen.,2026-11-02T05:10:00+00:00
+New,20,C010007,demo.1.02,Uppgifter och underlag granskades.,2026-11-02T05:40:00+00:00
+New,21,C010007,demo.1.02,Nästa åtgärd dokumenterades.,2026-11-02T06:10:00+00:00
+New,22,C010008,demo.1.09,Ärendet registrerades i demoapplikationen.,2026-11-02T05:55:00+00:00
+New,23,C010008,demo.1.09,Uppgifter och underlag granskades.,2026-11-02T06:25:00+00:00
+New,24,C010008,demo.1.09,Nästa åtgärd dokumenterades.,2026-11-02T06:55:00+00:00
+New,25,C010009,demo.1.04,Ärendet registrerades i demoapplikationen.,2026-11-02T06:40:00+00:00
+New,26,C010009,demo.1.04,Uppgifter och underlag granskades.,2026-11-02T07:10:00+00:00
+New,27,C010009,demo.1.04,Nästa åtgärd dokumenterades.,2026-11-02T07:40:00+00:00
+New,28,C010010,demo.1.05,Ärendet registrerades i demoapplikationen.,2026-11-02T07:25:00+00:00
+New,29,C010010,demo.1.05,Uppgifter och underlag granskades.,2026-11-02T07:55:00+00:00
+New,30,C010010,demo.1.05,Nästa åtgärd dokumenterades.,2026-11-02T08:25:00+00:00
+New,31,C010011,demo.1.11,Ärendet registrerades i demoapplikationen.,2026-11-02T08:10:00+00:00
+New,32,C010011,demo.1.11,Uppgifter och underlag granskades.,2026-11-02T08:40:00+00:00
+New,33,C010011,demo.1.11,Nästa åtgärd dokumenterades.,2026-11-02T09:10:00+00:00
+New,34,C010012,demo.1.08,Ärendet registrerades i demoapplikationen.,2026-11-02T08:55:00+00:00
+New,35,C010012,demo.1.08,Uppgifter och underlag granskades.,2026-11-02T09:25:00+00:00
+New,36,C010012,demo.1.08,Nästa åtgärd dokumenterades.,2026-11-02T09:55:00+00:00
+New,37,C010013,demo.1.03,Ärendet registrerades i demoapplikationen.,2026-11-02T09:40:00+00:00
+New,38,C010013,demo.1.03,Uppgifter och underlag granskades.,2026-11-02T10:10:00+00:00
+New,39,C010013,demo.1.03,Nästa åtgärd dokumenterades.,2026-11-02T10:40:00+00:00
+New,40,C010014,demo.1.10,Ärendet registrerades i demoapplikationen.,2026-11-02T10:25:00+00:00
+New,41,C010014,demo.1.10,Uppgifter och underlag granskades.,2026-11-02T10:55:00+00:00
+New,42,C010014,demo.1.10,Nästa åtgärd dokumenterades.,2026-11-02T11:25:00+00:00
+New,43,C010015,demo.1.10,Ärendet registrerades i demoapplikationen.,2026-11-02T11:10:00+00:00
+New,44,C010015,demo.1.10,Uppgifter och underlag granskades.,2026-11-02T11:40:00+00:00
+New,45,C010015,demo.1.10,Nästa åtgärd dokumenterades.,2026-11-02T12:10:00+00:00
+New,46,C010016,demo.1.04,Ärendet registrerades i demoapplikationen.,2026-11-02T11:55:00+00:00
+New,47,C010016,demo.1.04,Uppgifter och underlag granskades.,2026-11-02T12:25:00+00:00
+New,48,C010016,demo.1.04,Nästa åtgärd dokumenterades.,2026-11-02T12:55:00+00:00
+New,49,C010017,demo.1.08,Ärendet registrerades i demoapplikationen.,2026-11-02T12:40:00+00:00
+New,50,C010017,demo.1.08,Uppgifter och underlag granskades.,2026-11-02T13:10:00+00:00
+New,51,C010017,demo.1.08,Nästa åtgärd dokumenterades.,2026-11-02T13:40:00+00:00
+New,52,C010018,demo.1.03,Ärendet registrerades i demoapplikationen.,2026-11-02T13:25:00+00:00
+New,53,C010018,demo.1.03,Uppgifter och underlag granskades.,2026-11-02T13:55:00+00:00
+New,54,C010018,demo.1.03,Nästa åtgärd dokumenterades.,2026-11-02T14:25:00+00:00
+New,55,C010019,demo.1.04,Ärendet registrerades i demoapplikationen.,2026-11-02T14:10:00+00:00
+New,56,C010019,demo.1.04,Uppgifter och underlag granskades.,2026-11-02T14:40:00+00:00
+New,57,C010019,demo.1.04,Nästa åtgärd dokumenterades.,2026-11-02T15:10:00+00:00
+New,58,C010020,demo.1.11,Ärendet registrerades i demoapplikationen.,2026-11-02T14:55:00+00:00
+New,59,C010020,demo.1.11,Uppgifter och underlag granskades.,2026-11-02T15:25:00+00:00
+New,60,C010020,demo.1.11,Nästa åtgärd dokumenterades.,2026-11-02T15:55:00+00:00
+New,61,C010021,demo.1.09,Ärendet registrerades i demoapplikationen.,2026-11-02T15:40:00+00:00
+New,62,C010021,demo.1.09,Uppgifter och underlag granskades.,2026-11-02T16:10:00+00:00
+New,63,C010021,demo.1.09,Nästa åtgärd dokumenterades.,2026-11-02T16:40:00+00:00
+New,64,C010022,demo.1.07,Ärendet registrerades i demoapplikationen.,2026-11-02T16:25:00+00:00
+New,65,C010022,demo.1.07,Uppgifter och underlag granskades.,2026-11-02T16:55:00+00:00
+New,66,C010022,demo.1.07,Nästa åtgärd dokumenterades.,2026-11-02T17:25:00+00:00
+New,67,C010023,demo.1.09,Ärendet registrerades i demoapplikationen.,2026-11-02T17:10:00+00:00
+New,68,C010023,demo.1.09,Uppgifter och underlag granskades.,2026-11-02T17:40:00+00:00
+New,69,C010023,demo.1.09,Nästa åtgärd dokumenterades.,2026-11-02T18:10:00+00:00
+New,70,C010024,demo.1.04,Ärendet registrerades i demoapplikationen.,2026-11-02T17:55:00+00:00
+New,71,C010024,demo.1.04,Uppgifter och underlag granskades.,2026-11-02T18:25:00+00:00
+New,72,C010024,demo.1.04,Nästa åtgärd dokumenterades.,2026-11-02T18:55:00+00:00
+New,73,C010025,demo.1.05,Ärendet registrerades i demoapplikationen.,2026-11-02T18:40:00+00:00
+New,74,C010025,demo.1.05,Uppgifter och underlag granskades.,2026-11-02T19:10:00+00:00
+New,75,C010025,demo.1.05,Nästa åtgärd dokumenterades.,2026-11-02T19:40:00+00:00
+New,76,C010026,demo.1.02,Ärendet registrerades i demoapplikationen.,2026-11-02T19:25:00+00:00
+New,77,C010026,demo.1.02,Uppgifter och underlag granskades.,2026-11-02T19:55:00+00:00
+New,78,C010026,demo.1.02,Nästa åtgärd dokumenterades.,2026-11-02T20:25:00+00:00
+New,79,C010027,demo.1.01,Ärendet registrerades i demoapplikationen.,2026-11-02T20:10:00+00:00
+New,80,C010027,demo.1.01,Uppgifter och underlag granskades.,2026-11-02T20:40:00+00:00
+New,81,C010027,demo.1.01,Nästa åtgärd dokumenterades.,2026-11-02T21:10:00+00:00
+New,82,C010028,demo.1.09,Ärendet registrerades i demoapplikationen.,2026-11-02T20:55:00+00:00
+New,83,C010028,demo.1.09,Uppgifter och underlag granskades.,2026-11-02T21:25:00+00:00
+New,84,C010028,demo.1.09,Nästa åtgärd dokumenterades.,2026-11-02T21:55:00+00:00
+New,85,C010029,demo.1.04,Ärendet registrerades i demoapplikationen.,2026-11-02T21:40:00+00:00
+New,86,C010029,demo.1.04,Uppgifter och underlag granskades.,2026-11-02T22:10:00+00:00
+New,87,C010029,demo.1.04,Nästa åtgärd dokumenterades.,2026-11-02T22:40:00+00:00
+New,88,C010030,demo.1.05,Ärendet registrerades i demoapplikationen.,2026-11-02T22:25:00+00:00
+New,89,C010030,demo.1.05,Uppgifter och underlag granskades.,2026-11-02T22:55:00+00:00
+New,90,C010030,demo.1.05,Nästa åtgärd dokumenterades.,2026-11-02T23:25:00+00:00
+New,91,C010031,demo.1.07,Ärendet registrerades i demoapplikationen.,2026-11-02T23:10:00+00:00
+New,92,C010031,demo.1.07,Uppgifter och underlag granskades.,2026-11-02T23:40:00+00:00
+New,93,C010031,demo.1.07,Nästa åtgärd dokumenterades.,2026-11-03T00:10:00+00:00
+New,94,C010032,demo.1.02,Ärendet registrerades i demoapplikationen.,2026-11-02T23:55:00+00:00
+New,95,C010032,demo.1.02,Uppgifter och underlag granskades.,2026-11-03T00:25:00+00:00
+New,96,C010032,demo.1.02,Nästa åtgärd dokumenterades.,2026-11-03T00:55:00+00:00
+New,97,C010033,demo.1.03,Ärendet registrerades i demoapplikationen.,2026-11-03T00:40:00+00:00
+New,98,C010033,demo.1.03,Uppgifter och underlag granskades.,2026-11-03T01:10:00+00:00
+New,99,C010033,demo.1.03,Nästa åtgärd dokumenterades.,2026-11-03T01:40:00+00:00
+New,100,C010034,demo.1.04,Ärendet registrerades i demoapplikationen.,2026-11-03T01:25:00+00:00
+New,101,C010034,demo.1.04,Uppgifter och underlag granskades.,2026-11-03T01:55:00+00:00
+New,102,C010034,demo.1.04,Nästa åtgärd dokumenterades.,2026-11-03T02:25:00+00:00
+New,103,C010035,demo.1.11,Ärendet registrerades i demoapplikationen.,2026-11-03T02:10:00+00:00
+New,104,C010035,demo.1.11,Uppgifter och underlag granskades.,2026-11-03T02:40:00+00:00
+New,105,C010035,demo.1.11,Nästa åtgärd dokumenterades.,2026-11-03T03:10:00+00:00
+New,106,C010036,demo.1.12,Ärendet registrerades i demoapplikationen.,2026-11-03T02:55:00+00:00
+New,107,C010036,demo.1.12,Uppgifter och underlag granskades.,2026-11-03T03:25:00+00:00
+New,108,C010036,demo.1.12,Nästa åtgärd dokumenterades.,2026-11-03T03:55:00+00:00
+New,109,C010037,demo.1.07,Ärendet registrerades i demoapplikationen.,2026-11-03T03:40:00+00:00
+New,110,C010037,demo.1.07,Uppgifter och underlag granskades.,2026-11-03T04:10:00+00:00
+New,111,C010037,demo.1.07,Nästa åtgärd dokumenterades.,2026-11-03T04:40:00+00:00
+New,112,C010038,demo.1.09,Ärendet registrerades i demoapplikationen.,2026-11-03T04:25:00+00:00
+New,113,C010038,demo.1.09,Uppgifter och underlag granskades.,2026-11-03T04:55:00+00:00
+New,114,C010038,demo.1.09,Nästa åtgärd dokumenterades.,2026-11-03T05:25:00+00:00
+New,115,C010039,demo.1.10,Ärendet registrerades i demoapplikationen.,2026-11-03T05:10:00+00:00
+New,116,C010039,demo.1.10,Uppgifter och underlag granskades.,2026-11-03T05:40:00+00:00
+New,117,C010039,demo.1.10,Nästa åtgärd dokumenterades.,2026-11-03T06:10:00+00:00
+New,118,C010040,demo.1.04,Ärendet registrerades i demoapplikationen.,2026-11-03T05:55:00+00:00
+New,119,C010040,demo.1.04,Uppgifter och underlag granskades.,2026-11-03T06:25:00+00:00
+New,120,C010040,demo.1.04,Nästa åtgärd dokumenterades.,2026-11-03T06:55:00+00:00
+New,121,C010041,demo.1.05,Ärendet registrerades i demoapplikationen.,2026-11-03T06:40:00+00:00
+New,122,C010041,demo.1.05,Uppgifter och underlag granskades.,2026-11-03T07:10:00+00:00
+New,123,C010041,demo.1.05,Nästa åtgärd dokumenterades.,2026-11-03T07:40:00+00:00
+New,124,C010042,demo.1.08,Ärendet registrerades i demoapplikationen.,2026-11-03T07:25:00+00:00
+New,125,C010042,demo.1.08,Uppgifter och underlag granskades.,2026-11-03T07:55:00+00:00
+New,126,C010042,demo.1.08,Nästa åtgärd dokumenterades.,2026-11-03T08:25:00+00:00
+New,127,C010043,demo.1.03,Ärendet registrerades i demoapplikationen.,2026-11-03T08:10:00+00:00
+New,128,C010043,demo.1.03,Uppgifter och underlag granskades.,2026-11-03T08:40:00+00:00
+New,129,C010043,demo.1.03,Nästa åtgärd dokumenterades.,2026-11-03T09:10:00+00:00
+New,130,C010044,demo.1.10,Ärendet registrerades i demoapplikationen.,2026-11-03T08:55:00+00:00
+New,131,C010044,demo.1.10,Uppgifter och underlag granskades.,2026-11-03T09:25:00+00:00
+New,132,C010044,demo.1.10,Nästa åtgärd dokumenterades.,2026-11-03T09:55:00+00:00
+New,133,C010045,demo.1.11,Ärendet registrerades i demoapplikationen.,2026-11-03T09:40:00+00:00
+New,134,C010045,demo.1.11,Uppgifter och underlag granskades.,2026-11-03T10:10:00+00:00
+New,135,C010045,demo.1.11,Nästa åtgärd dokumenterades.,2026-11-03T10:40:00+00:00
+New,136,C010046,demo.1.10,Ärendet registrerades i demoapplikationen.,2026-11-03T10:25:00+00:00
+New,137,C010046,demo.1.10,Uppgifter och underlag granskades.,2026-11-03T10:55:00+00:00
+New,138,C010046,demo.1.10,Nästa åtgärd dokumenterades.,2026-11-03T11:25:00+00:00
+New,139,C010047,demo.1.08,Ärendet registrerades i demoapplikationen.,2026-11-03T11:10:00+00:00
+New,140,C010047,demo.1.08,Uppgifter och underlag granskades.,2026-11-03T11:40:00+00:00
+New,141,C010047,demo.1.08,Nästa åtgärd dokumenterades.,2026-11-03T12:10:00+00:00
+New,142,C010048,demo.1.03,Ärendet registrerades i demoapplikationen.,2026-11-03T11:55:00+00:00
+New,143,C010048,demo.1.03,Uppgifter och underlag granskades.,2026-11-03T12:25:00+00:00
+New,144,C010048,demo.1.03,Nästa åtgärd dokumenterades.,2026-11-03T12:55:00+00:00
+New,145,C010049,demo.1.10,Ärendet registrerades i demoapplikationen.,2026-11-03T12:40:00+00:00
+New,146,C010049,demo.1.10,Uppgifter och underlag granskades.,2026-11-03T13:10:00+00:00
+New,147,C010049,demo.1.10,Nästa åtgärd dokumenterades.,2026-11-03T13:40:00+00:00
+New,148,C010050,demo.1.04,Ärendet registrerades i demoapplikationen.,2026-11-03T13:25:00+00:00
+New,149,C010050,demo.1.04,Uppgifter och underlag granskades.,2026-11-03T13:55:00+00:00
+New,150,C010050,demo.1.04,Nästa åtgärd dokumenterades.,2026-11-03T14:25:00+00:00
+New,151,C010051,demo.1.03,Ärendet registrerades i demoapplikationen.,2026-11-03T14:10:00+00:00
+New,152,C010051,demo.1.03,Uppgifter och underlag granskades.,2026-11-03T14:40:00+00:00
+New,153,C010051,demo.1.03,Nästa åtgärd dokumenterades.,2026-11-03T15:10:00+00:00
+New,154,C010052,demo.1.01,Ärendet registrerades i demoapplikationen.,2026-11-03T14:55:00+00:00
+New,155,C010052,demo.1.01,Uppgifter och underlag granskades.,2026-11-03T15:25:00+00:00
+New,156,C010052,demo.1.01,Nästa åtgärd dokumenterades.,2026-11-03T15:55:00+00:00
+New,157,C010053,demo.1.03,Ärendet registrerades i demoapplikationen.,2026-11-03T15:40:00+00:00
+New,158,C010053,demo.1.03,Uppgifter och underlag granskades.,2026-11-03T16:10:00+00:00
+New,159,C010053,demo.1.03,Nästa åtgärd dokumenterades.,2026-11-03T16:40:00+00:00
+New,160,C010054,demo.1.10,Ärendet registrerades i demoapplikationen.,2026-11-03T16:25:00+00:00
+New,161,C010054,demo.1.10,Uppgifter och underlag granskades.,2026-11-03T16:55:00+00:00
+New,162,C010054,demo.1.10,Nästa åtgärd dokumenterades.,2026-11-03T17:25:00+00:00
+New,163,C010055,demo.1.05,Ärendet registrerades i demoapplikationen.,2026-11-03T17:10:00+00:00
+New,164,C010055,demo.1.05,Uppgifter och underlag granskades.,2026-11-03T17:40:00+00:00
+New,165,C010055,demo.1.05,Nästa åtgärd dokumenterades.,2026-11-03T18:10:00+00:00
+New,166,C010056,demo.1.08,Ärendet registrerades i demoapplikationen.,2026-11-03T17:55:00+00:00
+New,167,C010056,demo.1.08,Uppgifter och underlag granskades.,2026-11-03T18:25:00+00:00
+New,168,C010056,demo.1.08,Nästa åtgärd dokumenterades.,2026-11-03T18:55:00+00:00
+New,169,C010057,demo.1.01,Ärendet registrerades i demoapplikationen.,2026-11-03T18:40:00+00:00
+New,170,C010057,demo.1.01,Uppgifter och underlag granskades.,2026-11-03T19:10:00+00:00
+New,171,C010057,demo.1.01,Nästa åtgärd dokumenterades.,2026-11-03T19:40:00+00:00
+New,172,C010058,demo.1.09,Ärendet registrerades i demoapplikationen.,2026-11-03T19:25:00+00:00
+New,173,C010058,demo.1.09,Uppgifter och underlag granskades.,2026-11-03T19:55:00+00:00
+New,174,C010058,demo.1.09,Nästa åtgärd dokumenterades.,2026-11-03T20:25:00+00:00
+New,175,C010059,demo.1.10,Ärendet registrerades i demoapplikationen.,2026-11-03T20:10:00+00:00
+New,176,C010059,demo.1.10,Uppgifter och underlag granskades.,2026-11-03T20:40:00+00:00
+New,177,C010059,demo.1.10,Nästa åtgärd dokumenterades.,2026-11-03T21:10:00+00:00
+New,178,C010060,demo.1.05,Ärendet registrerades i demoapplikationen.,2026-11-03T20:55:00+00:00
+New,179,C010060,demo.1.05,Uppgifter och underlag granskades.,2026-11-03T21:25:00+00:00
+New,180,C010060,demo.1.05,Nästa åtgärd dokumenterades.,2026-11-03T21:55:00+00:00
+New,181,C020001,demo.2.01,Ärendet registrerades i demoapplikationen.,2026-11-02T17:20:00+00:00
+New,182,C020001,demo.2.01,Uppgifter och underlag granskades.,2026-11-02T17:50:00+00:00
+New,183,C020001,demo.2.01,Nästa åtgärd dokumenterades.,2026-11-02T18:20:00+00:00
+New,184,C020002,demo.2.02,Ärendet registrerades i demoapplikationen.,2026-11-02T18:05:00+00:00
+New,185,C020002,demo.2.02,Uppgifter och underlag granskades.,2026-11-02T18:35:00+00:00
+New,186,C020002,demo.2.02,Nästa åtgärd dokumenterades.,2026-11-02T19:05:00+00:00
+New,187,C020003,demo.2.09,Ärendet registrerades i demoapplikationen.,2026-11-02T18:50:00+00:00
+New,188,C020003,demo.2.09,Uppgifter och underlag granskades.,2026-11-02T19:20:00+00:00
+New,189,C020003,demo.2.09,Nästa åtgärd dokumenterades.,2026-11-02T19:50:00+00:00
+New,190,C020004,demo.2.10,Ärendet registrerades i demoapplikationen.,2026-11-02T19:35:00+00:00
+New,191,C020004,demo.2.10,Uppgifter och underlag granskades.,2026-11-02T20:05:00+00:00
+New,192,C020004,demo.2.10,Nästa åtgärd dokumenterades.,2026-11-02T20:35:00+00:00
+New,193,C020005,demo.2.04,Ärendet registrerades i demoapplikationen.,2026-11-02T20:20:00+00:00
+New,194,C020005,demo.2.04,Uppgifter och underlag granskades.,2026-11-02T20:50:00+00:00
+New,195,C020005,demo.2.04,Nästa åtgärd dokumenterades.,2026-11-02T21:20:00+00:00
+New,196,C020006,demo.2.06,Ärendet registrerades i demoapplikationen.,2026-11-02T21:05:00+00:00
+New,197,C020006,demo.2.06,Uppgifter och underlag granskades.,2026-11-02T21:35:00+00:00
+New,198,C020006,demo.2.06,Nästa åtgärd dokumenterades.,2026-11-02T22:05:00+00:00
+New,199,C020007,demo.2.01,Ärendet registrerades i demoapplikationen.,2026-11-02T21:50:00+00:00
+New,200,C020007,demo.2.01,Uppgifter och underlag granskades.,2026-11-02T22:20:00+00:00
+New,201,C020007,demo.2.01,Nästa åtgärd dokumenterades.,2026-11-02T22:50:00+00:00
+New,202,C020008,demo.2.03,Ärendet registrerades i demoapplikationen.,2026-11-02T22:35:00+00:00
+New,203,C020008,demo.2.03,Uppgifter och underlag granskades.,2026-11-02T23:05:00+00:00
+New,204,C020008,demo.2.03,Nästa åtgärd dokumenterades.,2026-11-02T23:35:00+00:00
+New,205,C020009,demo.2.04,Ärendet registrerades i demoapplikationen.,2026-11-02T23:20:00+00:00
+New,206,C020009,demo.2.04,Uppgifter och underlag granskades.,2026-11-02T23:50:00+00:00
+New,207,C020009,demo.2.04,Nästa åtgärd dokumenterades.,2026-11-03T00:20:00+00:00
+New,208,C020010,demo.2.11,Ärendet registrerades i demoapplikationen.,2026-11-03T00:05:00+00:00
+New,209,C020010,demo.2.11,Uppgifter och underlag granskades.,2026-11-03T00:35:00+00:00
+New,210,C020010,demo.2.11,Nästa åtgärd dokumenterades.,2026-11-03T01:05:00+00:00
+New,211,C020011,demo.2.11,Ärendet registrerades i demoapplikationen.,2026-11-03T00:50:00+00:00
+New,212,C020011,demo.2.11,Uppgifter och underlag granskades.,2026-11-03T01:20:00+00:00
+New,213,C020011,demo.2.11,Nästa åtgärd dokumenterades.,2026-11-03T01:50:00+00:00
+New,214,C020012,demo.2.01,Ärendet registrerades i demoapplikationen.,2026-11-03T01:35:00+00:00
+New,215,C020012,demo.2.01,Uppgifter och underlag granskades.,2026-11-03T02:05:00+00:00
+New,216,C020012,demo.2.01,Nästa åtgärd dokumenterades.,2026-11-03T02:35:00+00:00
+New,217,C020013,demo.2.09,Ärendet registrerades i demoapplikationen.,2026-11-03T02:20:00+00:00
+New,218,C020013,demo.2.09,Uppgifter och underlag granskades.,2026-11-03T02:50:00+00:00
+New,219,C020013,demo.2.09,Nästa åtgärd dokumenterades.,2026-11-03T03:20:00+00:00
+New,220,C020014,demo.2.04,Ärendet registrerades i demoapplikationen.,2026-11-03T03:05:00+00:00
+New,221,C020014,demo.2.04,Uppgifter och underlag granskades.,2026-11-03T03:35:00+00:00
+New,222,C020014,demo.2.04,Nästa åtgärd dokumenterades.,2026-11-03T04:05:00+00:00
+New,223,C020015,demo.2.05,Ärendet registrerades i demoapplikationen.,2026-11-03T03:50:00+00:00
+New,224,C020015,demo.2.05,Uppgifter och underlag granskades.,2026-11-03T04:20:00+00:00
+New,225,C020015,demo.2.05,Nästa åtgärd dokumenterades.,2026-11-03T04:50:00+00:00
+New,226,C020016,demo.2.04,Ärendet registrerades i demoapplikationen.,2026-11-03T04:35:00+00:00
+New,227,C020016,demo.2.04,Uppgifter och underlag granskades.,2026-11-03T05:05:00+00:00
+New,228,C020016,demo.2.04,Nästa åtgärd dokumenterades.,2026-11-03T05:35:00+00:00
+New,229,C020017,demo.2.01,Ärendet registrerades i demoapplikationen.,2026-11-03T05:20:00+00:00
+New,230,C020017,demo.2.01,Uppgifter och underlag granskades.,2026-11-03T05:50:00+00:00
+New,231,C020017,demo.2.01,Nästa åtgärd dokumenterades.,2026-11-03T06:20:00+00:00
+New,232,C020018,demo.2.03,Ärendet registrerades i demoapplikationen.,2026-11-03T06:05:00+00:00
+New,233,C020018,demo.2.03,Uppgifter och underlag granskades.,2026-11-03T06:35:00+00:00
+New,234,C020018,demo.2.03,Nästa åtgärd dokumenterades.,2026-11-03T07:05:00+00:00
+New,235,C020019,demo.2.10,Ärendet registrerades i demoapplikationen.,2026-11-03T06:50:00+00:00
+New,236,C020019,demo.2.10,Uppgifter och underlag granskades.,2026-11-03T07:20:00+00:00
+New,237,C020019,demo.2.10,Nästa åtgärd dokumenterades.,2026-11-03T07:50:00+00:00
+New,238,C020020,demo.2.04,Ärendet registrerades i demoapplikationen.,2026-11-03T07:35:00+00:00
+New,239,C020020,demo.2.04,Uppgifter och underlag granskades.,2026-11-03T08:05:00+00:00
+New,240,C020020,demo.2.04,Nästa åtgärd dokumenterades.,2026-11-03T08:35:00+00:00
+New,241,C020021,demo.2.09,Ärendet registrerades i demoapplikationen.,2026-11-03T08:20:00+00:00
+New,242,C020021,demo.2.09,Uppgifter och underlag granskades.,2026-11-03T08:50:00+00:00
+New,243,C020021,demo.2.09,Nästa åtgärd dokumenterades.,2026-11-03T09:20:00+00:00
+New,244,C020022,demo.2.02,Ärendet registrerades i demoapplikationen.,2026-11-03T09:05:00+00:00
+New,245,C020022,demo.2.02,Uppgifter och underlag granskades.,2026-11-03T09:35:00+00:00
+New,246,C020022,demo.2.02,Nästa åtgärd dokumenterades.,2026-11-03T10:05:00+00:00
+New,247,C020023,demo.2.03,Ärendet registrerades i demoapplikationen.,2026-11-03T09:50:00+00:00
+New,248,C020023,demo.2.03,Uppgifter och underlag granskades.,2026-11-03T10:20:00+00:00
+New,249,C020023,demo.2.03,Nästa åtgärd dokumenterades.,2026-11-03T10:50:00+00:00
+New,250,C020024,demo.2.10,Ärendet registrerades i demoapplikationen.,2026-11-03T10:35:00+00:00
+New,251,C020024,demo.2.10,Uppgifter och underlag granskades.,2026-11-03T11:05:00+00:00
+New,252,C020024,demo.2.10,Nästa åtgärd dokumenterades.,2026-11-03T11:35:00+00:00
+New,253,C020025,demo.2.10,Ärendet registrerades i demoapplikationen.,2026-11-03T11:20:00+00:00
+New,254,C020025,demo.2.10,Uppgifter och underlag granskades.,2026-11-03T11:50:00+00:00
+New,255,C020025,demo.2.10,Nästa åtgärd dokumenterades.,2026-11-03T12:20:00+00:00
+New,256,C020026,demo.2.02,Ärendet registrerades i demoapplikationen.,2026-11-03T12:05:00+00:00
+New,257,C020026,demo.2.02,Uppgifter och underlag granskades.,2026-11-03T12:35:00+00:00
+New,258,C020026,demo.2.02,Nästa åtgärd dokumenterades.,2026-11-03T13:05:00+00:00
+New,259,C020027,demo.2.02,Ärendet registrerades i demoapplikationen.,2026-11-03T12:50:00+00:00
+New,260,C020027,demo.2.02,Uppgifter och underlag granskades.,2026-11-03T13:20:00+00:00
+New,261,C020027,demo.2.02,Nästa åtgärd dokumenterades.,2026-11-03T13:50:00+00:00
+New,262,C020028,demo.2.09,Ärendet registrerades i demoapplikationen.,2026-11-03T13:35:00+00:00
+New,263,C020028,demo.2.09,Uppgifter och underlag granskades.,2026-11-03T14:05:00+00:00
+New,264,C020028,demo.2.09,Nästa åtgärd dokumenterades.,2026-11-03T14:35:00+00:00
+New,265,C020029,demo.2.10,Ärendet registrerades i demoapplikationen.,2026-11-03T14:20:00+00:00
+New,266,C020029,demo.2.10,Uppgifter och underlag granskades.,2026-11-03T14:50:00+00:00
+New,267,C020029,demo.2.10,Nästa åtgärd dokumenterades.,2026-11-03T15:20:00+00:00
+New,268,C020030,demo.2.04,Ärendet registrerades i demoapplikationen.,2026-11-03T15:05:00+00:00
+New,269,C020030,demo.2.04,Uppgifter och underlag granskades.,2026-11-03T15:35:00+00:00
+New,270,C020030,demo.2.04,Nästa åtgärd dokumenterades.,2026-11-03T16:05:00+00:00
+New,271,C020031,demo.2.07,Ärendet registrerades i demoapplikationen.,2026-11-03T15:50:00+00:00
+New,272,C020031,demo.2.07,Uppgifter och underlag granskades.,2026-11-03T16:20:00+00:00
+New,273,C020031,demo.2.07,Nästa åtgärd dokumenterades.,2026-11-03T16:50:00+00:00
+New,274,C020032,demo.2.02,Ärendet registrerades i demoapplikationen.,2026-11-03T16:35:00+00:00
+New,275,C020032,demo.2.02,Uppgifter och underlag granskades.,2026-11-03T17:05:00+00:00
+New,276,C020032,demo.2.02,Nästa åtgärd dokumenterades.,2026-11-03T17:35:00+00:00
+New,277,C020033,demo.2.03,Ärendet registrerades i demoapplikationen.,2026-11-03T17:20:00+00:00
+New,278,C020033,demo.2.03,Uppgifter och underlag granskades.,2026-11-03T17:50:00+00:00
+New,279,C020033,demo.2.03,Nästa åtgärd dokumenterades.,2026-11-03T18:20:00+00:00
+New,280,C020034,demo.2.10,Ärendet registrerades i demoapplikationen.,2026-11-03T18:05:00+00:00
+New,281,C020034,demo.2.10,Uppgifter och underlag granskades.,2026-11-03T18:35:00+00:00
+New,282,C020034,demo.2.10,Nästa åtgärd dokumenterades.,2026-11-03T19:05:00+00:00
+New,283,C020035,demo.2.04,Ärendet registrerades i demoapplikationen.,2026-11-03T18:50:00+00:00
+New,284,C020035,demo.2.04,Uppgifter och underlag granskades.,2026-11-03T19:20:00+00:00
+New,285,C020035,demo.2.04,Nästa åtgärd dokumenterades.,2026-11-03T19:50:00+00:00
+New,286,C020036,demo.2.12,Ärendet registrerades i demoapplikationen.,2026-11-03T19:35:00+00:00
+New,287,C020036,demo.2.12,Uppgifter och underlag granskades.,2026-11-03T20:05:00+00:00
+New,288,C020036,demo.2.12,Nästa åtgärd dokumenterades.,2026-11-03T20:35:00+00:00
+New,289,C020037,demo.2.07,Ärendet registrerades i demoapplikationen.,2026-11-03T20:20:00+00:00
+New,290,C020037,demo.2.07,Uppgifter och underlag granskades.,2026-11-03T20:50:00+00:00
+New,291,C020037,demo.2.07,Nästa åtgärd dokumenterades.,2026-11-03T21:20:00+00:00
+New,292,C020038,demo.2.09,Ärendet registrerades i demoapplikationen.,2026-11-03T21:05:00+00:00
+New,293,C020038,demo.2.09,Uppgifter och underlag granskades.,2026-11-03T21:35:00+00:00
+New,294,C020038,demo.2.09,Nästa åtgärd dokumenterades.,2026-11-03T22:05:00+00:00
+New,295,C020039,demo.2.04,Ärendet registrerades i demoapplikationen.,2026-11-03T21:50:00+00:00
+New,296,C020039,demo.2.04,Uppgifter och underlag granskades.,2026-11-03T22:20:00+00:00
+New,297,C020039,demo.2.04,Nästa åtgärd dokumenterades.,2026-11-03T22:50:00+00:00
+New,298,C020040,demo.2.11,Ärendet registrerades i demoapplikationen.,2026-11-03T22:35:00+00:00
+New,299,C020040,demo.2.11,Uppgifter och underlag granskades.,2026-11-03T23:05:00+00:00
+New,300,C020040,demo.2.11,Nästa åtgärd dokumenterades.,2026-11-03T23:35:00+00:00
+New,301,C020041,demo.2.05,Ärendet registrerades i demoapplikationen.,2026-11-03T23:20:00+00:00
+New,302,C020041,demo.2.05,Uppgifter och underlag granskades.,2026-11-03T23:50:00+00:00
+New,303,C020041,demo.2.05,Nästa åtgärd dokumenterades.,2026-11-04T00:20:00+00:00
+New,304,C020042,demo.2.07,Ärendet registrerades i demoapplikationen.,2026-11-04T00:05:00+00:00
+New,305,C020042,demo.2.07,Uppgifter och underlag granskades.,2026-11-04T00:35:00+00:00
+New,306,C020042,demo.2.07,Nästa åtgärd dokumenterades.,2026-11-04T01:05:00+00:00
+New,307,C020043,demo.2.03,Ärendet registrerades i demoapplikationen.,2026-11-04T00:50:00+00:00
+New,308,C020043,demo.2.03,Uppgifter och underlag granskades.,2026-11-04T01:20:00+00:00
+New,309,C020043,demo.2.03,Nästa åtgärd dokumenterades.,2026-11-04T01:50:00+00:00
+New,310,C020044,demo.2.04,Ärendet registrerades i demoapplikationen.,2026-11-04T01:35:00+00:00
+New,311,C020044,demo.2.04,Uppgifter och underlag granskades.,2026-11-04T02:05:00+00:00
+New,312,C020044,demo.2.04,Nästa åtgärd dokumenterades.,2026-11-04T02:35:00+00:00
+New,313,C020045,demo.2.04,Ärendet registrerades i demoapplikationen.,2026-11-04T02:20:00+00:00
+New,314,C020045,demo.2.04,Uppgifter och underlag granskades.,2026-11-04T02:50:00+00:00
+New,315,C020045,demo.2.04,Nästa åtgärd dokumenterades.,2026-11-04T03:20:00+00:00
+New,316,C020046,demo.2.10,Ärendet registrerades i demoapplikationen.,2026-11-04T03:05:00+00:00
+New,317,C020046,demo.2.10,Uppgifter och underlag granskades.,2026-11-04T03:35:00+00:00
+New,318,C020046,demo.2.10,Nästa åtgärd dokumenterades.,2026-11-04T04:05:00+00:00
+New,319,C020047,demo.2.01,Ärendet registrerades i demoapplikationen.,2026-11-04T03:50:00+00:00
+New,320,C020047,demo.2.01,Uppgifter och underlag granskades.,2026-11-04T04:20:00+00:00
+New,321,C020047,demo.2.01,Nästa åtgärd dokumenterades.,2026-11-04T04:50:00+00:00
+New,322,C020048,demo.2.09,Ärendet registrerades i demoapplikationen.,2026-11-04T04:35:00+00:00
+New,323,C020048,demo.2.09,Uppgifter och underlag granskades.,2026-11-04T05:05:00+00:00
+New,324,C020048,demo.2.09,Nästa åtgärd dokumenterades.,2026-11-04T05:35:00+00:00
+New,325,C020049,demo.2.04,Ärendet registrerades i demoapplikationen.,2026-11-04T05:20:00+00:00
+New,326,C020049,demo.2.04,Uppgifter och underlag granskades.,2026-11-04T05:50:00+00:00
+New,327,C020049,demo.2.04,Nästa åtgärd dokumenterades.,2026-11-04T06:20:00+00:00
+New,328,C020050,demo.2.11,Ärendet registrerades i demoapplikationen.,2026-11-04T06:05:00+00:00
+New,329,C020050,demo.2.11,Uppgifter och underlag granskades.,2026-11-04T06:35:00+00:00
+New,330,C020050,demo.2.11,Nästa åtgärd dokumenterades.,2026-11-04T07:05:00+00:00
+New,331,C020051,demo.2.03,Ärendet registrerades i demoapplikationen.,2026-11-04T06:50:00+00:00
+New,332,C020051,demo.2.03,Uppgifter och underlag granskades.,2026-11-04T07:20:00+00:00
+New,333,C020051,demo.2.03,Nästa åtgärd dokumenterades.,2026-11-04T07:50:00+00:00
+New,334,C020052,demo.2.02,Ärendet registrerades i demoapplikationen.,2026-11-04T07:35:00+00:00
+New,335,C020052,demo.2.02,Uppgifter och underlag granskades.,2026-11-04T08:05:00+00:00
+New,336,C020052,demo.2.02,Nästa åtgärd dokumenterades.,2026-11-04T08:35:00+00:00
+New,337,C020053,demo.2.09,Ärendet registrerades i demoapplikationen.,2026-11-04T08:20:00+00:00
+New,338,C020053,demo.2.09,Uppgifter och underlag granskades.,2026-11-04T08:50:00+00:00
+New,339,C020053,demo.2.09,Nästa åtgärd dokumenterades.,2026-11-04T09:20:00+00:00
+New,340,C020054,demo.2.04,Ärendet registrerades i demoapplikationen.,2026-11-04T09:05:00+00:00
+New,341,C020054,demo.2.04,Uppgifter och underlag granskades.,2026-11-04T09:35:00+00:00
+New,342,C020054,demo.2.04,Nästa åtgärd dokumenterades.,2026-11-04T10:05:00+00:00
+New,343,C020055,demo.2.04,Ärendet registrerades i demoapplikationen.,2026-11-04T09:50:00+00:00
+New,344,C020055,demo.2.04,Uppgifter och underlag granskades.,2026-11-04T10:20:00+00:00
+New,345,C020055,demo.2.04,Nästa åtgärd dokumenterades.,2026-11-04T10:50:00+00:00
+New,346,C020056,demo.2.08,Ärendet registrerades i demoapplikationen.,2026-11-04T10:35:00+00:00
+New,347,C020056,demo.2.08,Uppgifter och underlag granskades.,2026-11-04T11:05:00+00:00
+New,348,C020056,demo.2.08,Nästa åtgärd dokumenterades.,2026-11-04T11:35:00+00:00
+New,349,C020057,demo.2.07,Ärendet registrerades i demoapplikationen.,2026-11-04T11:20:00+00:00
+New,350,C020057,demo.2.07,Uppgifter och underlag granskades.,2026-11-04T11:50:00+00:00
+New,351,C020057,demo.2.07,Nästa åtgärd dokumenterades.,2026-11-04T12:20:00+00:00
+New,352,C020058,demo.2.09,Ärendet registrerades i demoapplikationen.,2026-11-04T12:05:00+00:00
+New,353,C020058,demo.2.09,Uppgifter och underlag granskades.,2026-11-04T12:35:00+00:00
+New,354,C020058,demo.2.09,Nästa åtgärd dokumenterades.,2026-11-04T13:05:00+00:00
+New,355,C020059,demo.2.04,Ärendet registrerades i demoapplikationen.,2026-11-04T12:50:00+00:00
+New,356,C020059,demo.2.04,Uppgifter och underlag granskades.,2026-11-04T13:20:00+00:00
+New,357,C020059,demo.2.04,Nästa åtgärd dokumenterades.,2026-11-04T13:50:00+00:00
+New,358,C020060,demo.2.04,Ärendet registrerades i demoapplikationen.,2026-11-04T13:35:00+00:00
+New,359,C020060,demo.2.04,Uppgifter och underlag granskades.,2026-11-04T14:05:00+00:00
+New,360,C020060,demo.2.04,Nästa åtgärd dokumenterades.,2026-11-04T14:35:00+00:00
+New,361,C030001,demo.3.01,Ärendet registrerades i demoapplikationen.,2026-11-03T10:00:00+00:00
+New,362,C030001,demo.3.01,Uppgifter och underlag granskades.,2026-11-03T10:30:00+00:00
+New,363,C030001,demo.3.01,Nästa åtgärd dokumenterades.,2026-11-03T11:00:00+00:00
+New,364,C030002,demo.3.02,Ärendet registrerades i demoapplikationen.,2026-11-03T10:45:00+00:00
+New,365,C030002,demo.3.02,Uppgifter och underlag granskades.,2026-11-03T11:15:00+00:00
+New,366,C030002,demo.3.02,Nästa åtgärd dokumenterades.,2026-11-03T11:45:00+00:00
+New,367,C030003,demo.3.09,Ärendet registrerades i demoapplikationen.,2026-11-03T11:30:00+00:00
+New,368,C030003,demo.3.09,Uppgifter och underlag granskades.,2026-11-03T12:00:00+00:00
+New,369,C030003,demo.3.09,Nästa åtgärd dokumenterades.,2026-11-03T12:30:00+00:00
+New,370,C030004,demo.3.10,Ärendet registrerades i demoapplikationen.,2026-11-03T12:15:00+00:00
+New,371,C030004,demo.3.10,Uppgifter och underlag granskades.,2026-11-03T12:45:00+00:00
+New,372,C030004,demo.3.10,Nästa åtgärd dokumenterades.,2026-11-03T13:15:00+00:00
+New,373,C030005,demo.3.05,Ärendet registrerades i demoapplikationen.,2026-11-03T13:00:00+00:00
+New,374,C030005,demo.3.05,Uppgifter och underlag granskades.,2026-11-03T13:30:00+00:00
+New,375,C030005,demo.3.05,Nästa åtgärd dokumenterades.,2026-11-03T14:00:00+00:00
+New,376,C030006,demo.3.06,Ärendet registrerades i demoapplikationen.,2026-11-03T13:45:00+00:00
+New,377,C030006,demo.3.06,Uppgifter och underlag granskades.,2026-11-03T14:15:00+00:00
+New,378,C030006,demo.3.06,Nästa åtgärd dokumenterades.,2026-11-03T14:45:00+00:00
+New,379,C030007,demo.3.01,Ärendet registrerades i demoapplikationen.,2026-11-03T14:30:00+00:00
+New,380,C030007,demo.3.01,Uppgifter och underlag granskades.,2026-11-03T15:00:00+00:00
+New,381,C030007,demo.3.01,Nästa åtgärd dokumenterades.,2026-11-03T15:30:00+00:00
+New,382,C030008,demo.3.03,Ärendet registrerades i demoapplikationen.,2026-11-03T15:15:00+00:00
+New,383,C030008,demo.3.03,Uppgifter och underlag granskades.,2026-11-03T15:45:00+00:00
+New,384,C030008,demo.3.03,Nästa åtgärd dokumenterades.,2026-11-03T16:15:00+00:00
+New,385,C030009,demo.3.10,Ärendet registrerades i demoapplikationen.,2026-11-03T16:00:00+00:00
+New,386,C030009,demo.3.10,Uppgifter och underlag granskades.,2026-11-03T16:30:00+00:00
+New,387,C030009,demo.3.10,Nästa åtgärd dokumenterades.,2026-11-03T17:00:00+00:00
+New,388,C030010,demo.3.11,Ärendet registrerades i demoapplikationen.,2026-11-03T16:45:00+00:00
+New,389,C030010,demo.3.11,Uppgifter och underlag granskades.,2026-11-03T17:15:00+00:00
+New,390,C030010,demo.3.11,Nästa åtgärd dokumenterades.,2026-11-03T17:45:00+00:00
+New,391,C030011,demo.3.11,Ärendet registrerades i demoapplikationen.,2026-11-03T17:30:00+00:00
+New,392,C030011,demo.3.11,Uppgifter och underlag granskades.,2026-11-03T18:00:00+00:00
+New,393,C030011,demo.3.11,Nästa åtgärd dokumenterades.,2026-11-03T18:30:00+00:00
+New,394,C030012,demo.3.02,Ärendet registrerades i demoapplikationen.,2026-11-03T18:15:00+00:00
+New,395,C030012,demo.3.02,Uppgifter och underlag granskades.,2026-11-03T18:45:00+00:00
+New,396,C030012,demo.3.02,Nästa åtgärd dokumenterades.,2026-11-03T19:15:00+00:00
+New,397,C030013,demo.3.09,Ärendet registrerades i demoapplikationen.,2026-11-03T19:00:00+00:00
+New,398,C030013,demo.3.09,Uppgifter och underlag granskades.,2026-11-03T19:30:00+00:00
+New,399,C030013,demo.3.09,Nästa åtgärd dokumenterades.,2026-11-03T20:00:00+00:00
+New,400,C030014,demo.3.10,Ärendet registrerades i demoapplikationen.,2026-11-03T19:45:00+00:00
+New,401,C030014,demo.3.10,Uppgifter och underlag granskades.,2026-11-03T20:15:00+00:00
+New,402,C030014,demo.3.10,Nästa åtgärd dokumenterades.,2026-11-03T20:45:00+00:00
+New,403,C030015,demo.3.11,Ärendet registrerades i demoapplikationen.,2026-11-03T20:30:00+00:00
+New,404,C030015,demo.3.11,Uppgifter och underlag granskades.,2026-11-03T21:00:00+00:00
+New,405,C030015,demo.3.11,Nästa åtgärd dokumenterades.,2026-11-03T21:30:00+00:00
+New,406,C030016,demo.3.04,Ärendet registrerades i demoapplikationen.,2026-11-03T21:15:00+00:00
+New,407,C030016,demo.3.04,Uppgifter och underlag granskades.,2026-11-03T21:45:00+00:00
+New,408,C030016,demo.3.04,Nästa åtgärd dokumenterades.,2026-11-03T22:15:00+00:00
+New,409,C030017,demo.3.01,Ärendet registrerades i demoapplikationen.,2026-11-03T22:00:00+00:00
+New,410,C030017,demo.3.01,Uppgifter och underlag granskades.,2026-11-03T22:30:00+00:00
+New,411,C030017,demo.3.01,Nästa åtgärd dokumenterades.,2026-11-03T23:00:00+00:00
+New,412,C030018,demo.3.03,Ärendet registrerades i demoapplikationen.,2026-11-03T22:45:00+00:00
+New,413,C030018,demo.3.03,Uppgifter och underlag granskades.,2026-11-03T23:15:00+00:00
+New,414,C030018,demo.3.03,Nästa åtgärd dokumenterades.,2026-11-03T23:45:00+00:00
+New,415,C030019,demo.3.04,Ärendet registrerades i demoapplikationen.,2026-11-03T23:30:00+00:00
+New,416,C030019,demo.3.04,Uppgifter och underlag granskades.,2026-11-04T00:00:00+00:00
+New,417,C030019,demo.3.04,Nästa åtgärd dokumenterades.,2026-11-04T00:30:00+00:00
+New,418,C030020,demo.3.10,Ärendet registrerades i demoapplikationen.,2026-11-04T00:15:00+00:00
+New,419,C030020,demo.3.10,Uppgifter och underlag granskades.,2026-11-04T00:45:00+00:00
+New,420,C030020,demo.3.10,Nästa åtgärd dokumenterades.,2026-11-04T01:15:00+00:00
+New,421,C030021,demo.3.09,Ärendet registrerades i demoapplikationen.,2026-11-04T01:00:00+00:00
+New,422,C030021,demo.3.09,Uppgifter och underlag granskades.,2026-11-04T01:30:00+00:00
+New,423,C030021,demo.3.09,Nästa åtgärd dokumenterades.,2026-11-04T02:00:00+00:00
+New,424,C030022,demo.3.07,Ärendet registrerades i demoapplikationen.,2026-11-04T01:45:00+00:00
+New,425,C030022,demo.3.07,Uppgifter och underlag granskades.,2026-11-04T02:15:00+00:00
+New,426,C030022,demo.3.07,Nästa åtgärd dokumenterades.,2026-11-04T02:45:00+00:00
+New,427,C030023,demo.3.03,Ärendet registrerades i demoapplikationen.,2026-11-04T02:30:00+00:00
+New,428,C030023,demo.3.03,Uppgifter och underlag granskades.,2026-11-04T03:00:00+00:00
+New,429,C030023,demo.3.03,Nästa åtgärd dokumenterades.,2026-11-04T03:30:00+00:00
+New,430,C030024,demo.3.10,Ärendet registrerades i demoapplikationen.,2026-11-04T03:15:00+00:00
+New,431,C030024,demo.3.10,Uppgifter och underlag granskades.,2026-11-04T03:45:00+00:00
+New,432,C030024,demo.3.10,Nästa åtgärd dokumenterades.,2026-11-04T04:15:00+00:00
+New,433,C030025,demo.3.04,Ärendet registrerades i demoapplikationen.,2026-11-04T04:00:00+00:00
+New,434,C030025,demo.3.04,Uppgifter och underlag granskades.,2026-11-04T04:30:00+00:00
+New,435,C030025,demo.3.04,Nästa åtgärd dokumenterades.,2026-11-04T05:00:00+00:00
+New,436,C030026,demo.3.02,Ärendet registrerades i demoapplikationen.,2026-11-04T04:45:00+00:00
+New,437,C030026,demo.3.02,Uppgifter och underlag granskades.,2026-11-04T05:15:00+00:00
+New,438,C030026,demo.3.02,Nästa åtgärd dokumenterades.,2026-11-04T05:45:00+00:00
+New,439,C030027,demo.3.07,Ärendet registrerades i demoapplikationen.,2026-11-04T05:30:00+00:00
+New,440,C030027,demo.3.07,Uppgifter och underlag granskades.,2026-11-04T06:00:00+00:00
+New,441,C030027,demo.3.07,Nästa åtgärd dokumenterades.,2026-11-04T06:30:00+00:00
+New,442,C030028,demo.3.09,Ärendet registrerades i demoapplikationen.,2026-11-04T06:15:00+00:00
+New,443,C030028,demo.3.09,Uppgifter och underlag granskades.,2026-11-04T06:45:00+00:00
+New,444,C030028,demo.3.09,Nästa åtgärd dokumenterades.,2026-11-04T07:15:00+00:00
+New,445,C030029,demo.3.10,Ärendet registrerades i demoapplikationen.,2026-11-04T07:00:00+00:00
+New,446,C030029,demo.3.10,Uppgifter och underlag granskades.,2026-11-04T07:30:00+00:00
+New,447,C030029,demo.3.10,Nästa åtgärd dokumenterades.,2026-11-04T08:00:00+00:00
+New,448,C030030,demo.3.04,Ärendet registrerades i demoapplikationen.,2026-11-04T07:45:00+00:00
+New,449,C030030,demo.3.04,Uppgifter och underlag granskades.,2026-11-04T08:15:00+00:00
+New,450,C030030,demo.3.04,Nästa åtgärd dokumenterades.,2026-11-04T08:45:00+00:00
+New,451,C030031,demo.3.07,Ärendet registrerades i demoapplikationen.,2026-11-04T08:30:00+00:00
+New,452,C030031,demo.3.07,Uppgifter och underlag granskades.,2026-11-04T09:00:00+00:00
+New,453,C030031,demo.3.07,Nästa åtgärd dokumenterades.,2026-11-04T09:30:00+00:00
+New,454,C030032,demo.3.08,Ärendet registrerades i demoapplikationen.,2026-11-04T09:15:00+00:00
+New,455,C030032,demo.3.08,Uppgifter och underlag granskades.,2026-11-04T09:45:00+00:00
+New,456,C030032,demo.3.08,Nästa åtgärd dokumenterades.,2026-11-04T10:15:00+00:00
+New,457,C030033,demo.3.03,Ärendet registrerades i demoapplikationen.,2026-11-04T10:00:00+00:00
+New,458,C030033,demo.3.03,Uppgifter och underlag granskades.,2026-11-04T10:30:00+00:00
+New,459,C030033,demo.3.03,Nästa åtgärd dokumenterades.,2026-11-04T11:00:00+00:00
+New,460,C030034,demo.3.10,Ärendet registrerades i demoapplikationen.,2026-11-04T10:45:00+00:00
+New,461,C030034,demo.3.10,Uppgifter och underlag granskades.,2026-11-04T11:15:00+00:00
+New,462,C030034,demo.3.10,Nästa åtgärd dokumenterades.,2026-11-04T11:45:00+00:00
+New,463,C030035,demo.3.04,Ärendet registrerades i demoapplikationen.,2026-11-04T11:30:00+00:00
+New,464,C030035,demo.3.04,Uppgifter och underlag granskades.,2026-11-04T12:00:00+00:00
+New,465,C030035,demo.3.04,Nästa åtgärd dokumenterades.,2026-11-04T12:30:00+00:00
+New,466,C030036,demo.3.12,Ärendet registrerades i demoapplikationen.,2026-11-04T12:15:00+00:00
+New,467,C030036,demo.3.12,Uppgifter och underlag granskades.,2026-11-04T12:45:00+00:00
+New,468,C030036,demo.3.12,Nästa åtgärd dokumenterades.,2026-11-04T13:15:00+00:00
+New,469,C030037,demo.3.08,Ärendet registrerades i demoapplikationen.,2026-11-04T13:00:00+00:00
+New,470,C030037,demo.3.08,Uppgifter och underlag granskades.,2026-11-04T13:30:00+00:00
+New,471,C030037,demo.3.08,Nästa åtgärd dokumenterades.,2026-11-04T14:00:00+00:00
+New,472,C030038,demo.3.09,Ärendet registrerades i demoapplikationen.,2026-11-04T13:45:00+00:00
+New,473,C030038,demo.3.09,Uppgifter och underlag granskades.,2026-11-04T14:15:00+00:00
+New,474,C030038,demo.3.09,Nästa åtgärd dokumenterades.,2026-11-04T14:45:00+00:00
+New,475,C030039,demo.3.04,Ärendet registrerades i demoapplikationen.,2026-11-04T14:30:00+00:00
+New,476,C030039,demo.3.04,Uppgifter och underlag granskades.,2026-11-04T15:00:00+00:00
+New,477,C030039,demo.3.04,Nästa åtgärd dokumenterades.,2026-11-04T15:30:00+00:00
+New,478,C030040,demo.3.04,Ärendet registrerades i demoapplikationen.,2026-11-04T15:15:00+00:00
+New,479,C030040,demo.3.04,Uppgifter och underlag granskades.,2026-11-04T15:45:00+00:00
+New,480,C030040,demo.3.04,Nästa åtgärd dokumenterades.,2026-11-04T16:15:00+00:00
+New,481,C030041,demo.3.05,Ärendet registrerades i demoapplikationen.,2026-11-04T16:00:00+00:00
+New,482,C030041,demo.3.05,Uppgifter och underlag granskades.,2026-11-04T16:30:00+00:00
+New,483,C030041,demo.3.05,Nästa åtgärd dokumenterades.,2026-11-04T17:00:00+00:00
+New,484,C030042,demo.3.08,Ärendet registrerades i demoapplikationen.,2026-11-04T16:45:00+00:00
+New,485,C030042,demo.3.08,Uppgifter och underlag granskades.,2026-11-04T17:15:00+00:00
+New,486,C030042,demo.3.08,Nästa åtgärd dokumenterades.,2026-11-04T17:45:00+00:00
+New,487,C030043,demo.3.03,Ärendet registrerades i demoapplikationen.,2026-11-04T17:30:00+00:00
+New,488,C030043,demo.3.03,Uppgifter och underlag granskades.,2026-11-04T18:00:00+00:00
+New,489,C030043,demo.3.03,Nästa åtgärd dokumenterades.,2026-11-04T18:30:00+00:00
+New,490,C030044,demo.3.04,Ärendet registrerades i demoapplikationen.,2026-11-04T18:15:00+00:00
+New,491,C030044,demo.3.04,Uppgifter och underlag granskades.,2026-11-04T18:45:00+00:00
+New,492,C030044,demo.3.04,Nästa åtgärd dokumenterades.,2026-11-04T19:15:00+00:00
+New,493,C030045,demo.3.04,Ärendet registrerades i demoapplikationen.,2026-11-04T19:00:00+00:00
+New,494,C030045,demo.3.04,Uppgifter och underlag granskades.,2026-11-04T19:30:00+00:00
+New,495,C030045,demo.3.04,Nästa åtgärd dokumenterades.,2026-11-04T20:00:00+00:00
+New,496,C030046,demo.3.10,Ärendet registrerades i demoapplikationen.,2026-11-04T19:45:00+00:00
+New,497,C030046,demo.3.10,Uppgifter och underlag granskades.,2026-11-04T20:15:00+00:00
+New,498,C030046,demo.3.10,Nästa åtgärd dokumenterades.,2026-11-04T20:45:00+00:00
+New,499,C030047,demo.3.01,Ärendet registrerades i demoapplikationen.,2026-11-04T20:30:00+00:00
+New,500,C030047,demo.3.01,Uppgifter och underlag granskades.,2026-11-04T21:00:00+00:00
+New,501,C030047,demo.3.01,Nästa åtgärd dokumenterades.,2026-11-04T21:30:00+00:00
+New,502,C030048,demo.3.09,Ärendet registrerades i demoapplikationen.,2026-11-04T21:15:00+00:00
+New,503,C030048,demo.3.09,Uppgifter och underlag granskades.,2026-11-04T21:45:00+00:00
+New,504,C030048,demo.3.09,Nästa åtgärd dokumenterades.,2026-11-04T22:15:00+00:00
+New,505,C030049,demo.3.04,Ärendet registrerades i demoapplikationen.,2026-11-04T22:00:00+00:00
+New,506,C030049,demo.3.04,Uppgifter och underlag granskades.,2026-11-04T22:30:00+00:00
+New,507,C030049,demo.3.04,Nästa åtgärd dokumenterades.,2026-11-04T23:00:00+00:00
+New,508,C030050,demo.3.11,Ärendet registrerades i demoapplikationen.,2026-11-04T22:45:00+00:00
+New,509,C030050,demo.3.11,Uppgifter och underlag granskades.,2026-11-04T23:15:00+00:00
+New,510,C030050,demo.3.11,Nästa åtgärd dokumenterades.,2026-11-04T23:45:00+00:00
+New,511,C030051,demo.3.03,Ärendet registrerades i demoapplikationen.,2026-11-04T23:30:00+00:00
+New,512,C030051,demo.3.03,Uppgifter och underlag granskades.,2026-11-05T00:00:00+00:00
+New,513,C030051,demo.3.03,Nästa åtgärd dokumenterades.,2026-11-05T00:30:00+00:00
+New,514,C030052,demo.3.07,Ärendet registrerades i demoapplikationen.,2026-11-05T00:15:00+00:00
+New,515,C030052,demo.3.07,Uppgifter och underlag granskades.,2026-11-05T00:45:00+00:00
+New,516,C030052,demo.3.07,Nästa åtgärd dokumenterades.,2026-11-05T01:15:00+00:00
+New,517,C030053,demo.3.03,Ärendet registrerades i demoapplikationen.,2026-11-05T01:00:00+00:00
+New,518,C030053,demo.3.03,Uppgifter och underlag granskades.,2026-11-05T01:30:00+00:00
+New,519,C030053,demo.3.03,Nästa åtgärd dokumenterades.,2026-11-05T02:00:00+00:00
+New,520,C030054,demo.3.04,Ärendet registrerades i demoapplikationen.,2026-11-05T01:45:00+00:00
+New,521,C030054,demo.3.04,Uppgifter och underlag granskades.,2026-11-05T02:15:00+00:00
+New,522,C030054,demo.3.04,Nästa åtgärd dokumenterades.,2026-11-05T02:45:00+00:00
+New,523,C030055,demo.3.05,Ärendet registrerades i demoapplikationen.,2026-11-05T02:30:00+00:00
+New,524,C030055,demo.3.05,Uppgifter och underlag granskades.,2026-11-05T03:00:00+00:00
+New,525,C030055,demo.3.05,Nästa åtgärd dokumenterades.,2026-11-05T03:30:00+00:00
+New,526,C030056,demo.3.08,Ärendet registrerades i demoapplikationen.,2026-11-05T03:15:00+00:00
+New,527,C030056,demo.3.08,Uppgifter och underlag granskades.,2026-11-05T03:45:00+00:00
+New,528,C030056,demo.3.08,Nästa åtgärd dokumenterades.,2026-11-05T04:15:00+00:00
+New,529,C030057,demo.3.01,Ärendet registrerades i demoapplikationen.,2026-11-05T04:00:00+00:00
+New,530,C030057,demo.3.01,Uppgifter och underlag granskades.,2026-11-05T04:30:00+00:00
+New,531,C030057,demo.3.01,Nästa åtgärd dokumenterades.,2026-11-05T05:00:00+00:00
+New,532,C030058,demo.3.03,Ärendet registrerades i demoapplikationen.,2026-11-05T04:45:00+00:00
+New,533,C030058,demo.3.03,Uppgifter och underlag granskades.,2026-11-05T05:15:00+00:00
+New,534,C030058,demo.3.03,Nästa åtgärd dokumenterades.,2026-11-05T05:45:00+00:00
+New,535,C030059,demo.3.04,Ärendet registrerades i demoapplikationen.,2026-11-05T05:30:00+00:00
+New,536,C030059,demo.3.04,Uppgifter och underlag granskades.,2026-11-05T06:00:00+00:00
+New,537,C030059,demo.3.04,Nästa åtgärd dokumenterades.,2026-11-05T06:30:00+00:00
+New,538,C030060,demo.3.11,Ärendet registrerades i demoapplikationen.,2026-11-05T06:15:00+00:00
+New,539,C030060,demo.3.11,Uppgifter och underlag granskades.,2026-11-05T06:45:00+00:00
+New,540,C030060,demo.3.11,Nästa åtgärd dokumenterades.,2026-11-05T07:15:00+00:00
+New,541,C040001,demo.4.01,Ärendet registrerades i demoapplikationen.,2026-11-04T02:40:00+00:00
+New,542,C040001,demo.4.01,Uppgifter och underlag granskades.,2026-11-04T03:10:00+00:00
+New,543,C040001,demo.4.01,Nästa åtgärd dokumenterades.,2026-11-04T03:40:00+00:00
+New,544,C040002,demo.4.08,Ärendet registrerades i demoapplikationen.,2026-11-04T03:25:00+00:00
+New,545,C040002,demo.4.08,Uppgifter och underlag granskades.,2026-11-04T03:55:00+00:00
+New,546,C040002,demo.4.08,Nästa åtgärd dokumenterades.,2026-11-04T04:25:00+00:00
+New,547,C040003,demo.4.09,Ärendet registrerades i demoapplikationen.,2026-11-04T04:10:00+00:00
+New,548,C040003,demo.4.09,Uppgifter och underlag granskades.,2026-11-04T04:40:00+00:00
+New,549,C040003,demo.4.09,Nästa åtgärd dokumenterades.,2026-11-04T05:10:00+00:00
+New,550,C040004,demo.4.04,Ärendet registrerades i demoapplikationen.,2026-11-04T04:55:00+00:00
+New,551,C040004,demo.4.04,Uppgifter och underlag granskades.,2026-11-04T05:25:00+00:00
+New,552,C040004,demo.4.04,Nästa åtgärd dokumenterades.,2026-11-04T05:55:00+00:00
+New,553,C040005,demo.4.10,Ärendet registrerades i demoapplikationen.,2026-11-04T05:40:00+00:00
+New,554,C040005,demo.4.10,Uppgifter och underlag granskades.,2026-11-04T06:10:00+00:00
+New,555,C040005,demo.4.10,Nästa åtgärd dokumenterades.,2026-11-04T06:40:00+00:00
+New,556,C040006,demo.4.06,Ärendet registrerades i demoapplikationen.,2026-11-04T06:25:00+00:00
+New,557,C040006,demo.4.06,Uppgifter och underlag granskades.,2026-11-04T06:55:00+00:00
+New,558,C040006,demo.4.06,Nästa åtgärd dokumenterades.,2026-11-04T07:25:00+00:00
+New,559,C040007,demo.4.01,Ärendet registrerades i demoapplikationen.,2026-11-04T07:10:00+00:00
+New,560,C040007,demo.4.01,Uppgifter och underlag granskades.,2026-11-04T07:40:00+00:00
+New,561,C040007,demo.4.01,Nästa åtgärd dokumenterades.,2026-11-04T08:10:00+00:00
+New,562,C040008,demo.4.09,Ärendet registrerades i demoapplikationen.,2026-11-04T07:55:00+00:00
+New,563,C040008,demo.4.09,Uppgifter och underlag granskades.,2026-11-04T08:25:00+00:00
+New,564,C040008,demo.4.09,Nästa åtgärd dokumenterades.,2026-11-04T08:55:00+00:00
+New,565,C040009,demo.4.04,Ärendet registrerades i demoapplikationen.,2026-11-04T08:40:00+00:00
+New,566,C040009,demo.4.04,Uppgifter och underlag granskades.,2026-11-04T09:10:00+00:00
+New,567,C040009,demo.4.04,Nästa åtgärd dokumenterades.,2026-11-04T09:40:00+00:00
+New,568,C040010,demo.4.11,Ärendet registrerades i demoapplikationen.,2026-11-04T09:25:00+00:00
+New,569,C040010,demo.4.11,Uppgifter och underlag granskades.,2026-11-04T09:55:00+00:00
+New,570,C040010,demo.4.11,Nästa åtgärd dokumenterades.,2026-11-04T10:25:00+00:00
+New,571,C040011,demo.4.11,Ärendet registrerades i demoapplikationen.,2026-11-04T10:10:00+00:00
+New,572,C040011,demo.4.11,Uppgifter och underlag granskades.,2026-11-04T10:40:00+00:00
+New,573,C040011,demo.4.11,Nästa åtgärd dokumenterades.,2026-11-04T11:10:00+00:00
+New,574,C040012,demo.4.01,Ärendet registrerades i demoapplikationen.,2026-11-04T10:55:00+00:00
+New,575,C040012,demo.4.01,Uppgifter och underlag granskades.,2026-11-04T11:25:00+00:00
+New,576,C040012,demo.4.01,Nästa åtgärd dokumenterades.,2026-11-04T11:55:00+00:00
+New,577,C040013,demo.4.03,Ärendet registrerades i demoapplikationen.,2026-11-04T11:40:00+00:00
+New,578,C040013,demo.4.03,Uppgifter och underlag granskades.,2026-11-04T12:10:00+00:00
+New,579,C040013,demo.4.03,Nästa åtgärd dokumenterades.,2026-11-04T12:40:00+00:00
+New,580,C040014,demo.4.04,Ärendet registrerades i demoapplikationen.,2026-11-04T12:25:00+00:00
+New,581,C040014,demo.4.04,Uppgifter och underlag granskades.,2026-11-04T12:55:00+00:00
+New,582,C040014,demo.4.04,Nästa åtgärd dokumenterades.,2026-11-04T13:25:00+00:00
+New,583,C040015,demo.4.10,Ärendet registrerades i demoapplikationen.,2026-11-04T13:10:00+00:00
+New,584,C040015,demo.4.10,Uppgifter och underlag granskades.,2026-11-04T13:40:00+00:00
+New,585,C040015,demo.4.10,Nästa åtgärd dokumenterades.,2026-11-04T14:10:00+00:00
+New,586,C040016,demo.4.04,Ärendet registrerades i demoapplikationen.,2026-11-04T13:55:00+00:00
+New,587,C040016,demo.4.04,Uppgifter och underlag granskades.,2026-11-04T14:25:00+00:00
+New,588,C040016,demo.4.04,Nästa åtgärd dokumenterades.,2026-11-04T14:55:00+00:00
+New,589,C040017,demo.4.07,Ärendet registrerades i demoapplikationen.,2026-11-04T14:40:00+00:00
+New,590,C040017,demo.4.07,Uppgifter och underlag granskades.,2026-11-04T15:10:00+00:00
+New,591,C040017,demo.4.07,Nästa åtgärd dokumenterades.,2026-11-04T15:40:00+00:00
+New,592,C040018,demo.4.03,Ärendet registrerades i demoapplikationen.,2026-11-04T15:25:00+00:00
+New,593,C040018,demo.4.03,Uppgifter och underlag granskades.,2026-11-04T15:55:00+00:00
+New,594,C040018,demo.4.03,Nästa åtgärd dokumenterades.,2026-11-04T16:25:00+00:00
+New,595,C040019,demo.4.04,Ärendet registrerades i demoapplikationen.,2026-11-04T16:10:00+00:00
+New,596,C040019,demo.4.04,Uppgifter och underlag granskades.,2026-11-04T16:40:00+00:00
+New,597,C040019,demo.4.04,Nästa åtgärd dokumenterades.,2026-11-04T17:10:00+00:00
+New,598,C040020,demo.4.04,Ärendet registrerades i demoapplikationen.,2026-11-04T16:55:00+00:00
+New,599,C040020,demo.4.04,Uppgifter och underlag granskades.,2026-11-04T17:25:00+00:00
+New,600,C040020,demo.4.04,Nästa åtgärd dokumenterades.,2026-11-04T17:55:00+00:00
+New,601,C040021,demo.4.09,Ärendet registrerades i demoapplikationen.,2026-11-04T17:40:00+00:00
+New,602,C040021,demo.4.09,Uppgifter och underlag granskades.,2026-11-04T18:10:00+00:00
+New,603,C040021,demo.4.09,Nästa åtgärd dokumenterades.,2026-11-04T18:40:00+00:00
+New,604,C040022,demo.4.02,Ärendet registrerades i demoapplikationen.,2026-11-04T18:25:00+00:00
+New,605,C040022,demo.4.02,Uppgifter och underlag granskades.,2026-11-04T18:55:00+00:00
+New,606,C040022,demo.4.02,Nästa åtgärd dokumenterades.,2026-11-04T19:25:00+00:00
+New,607,C040023,demo.4.03,Ärendet registrerades i demoapplikationen.,2026-11-04T19:10:00+00:00
+New,608,C040023,demo.4.03,Uppgifter och underlag granskades.,2026-11-04T19:40:00+00:00
+New,609,C040023,demo.4.03,Nästa åtgärd dokumenterades.,2026-11-04T20:10:00+00:00
+New,610,C040024,demo.4.04,Ärendet registrerades i demoapplikationen.,2026-11-04T19:55:00+00:00
+New,611,C040024,demo.4.04,Uppgifter och underlag granskades.,2026-11-04T20:25:00+00:00
+New,612,C040024,demo.4.04,Nästa åtgärd dokumenterades.,2026-11-04T20:55:00+00:00
+New,613,C040025,demo.4.04,Ärendet registrerades i demoapplikationen.,2026-11-04T20:40:00+00:00
+New,614,C040025,demo.4.04,Uppgifter och underlag granskades.,2026-11-04T21:10:00+00:00
+New,615,C040025,demo.4.04,Nästa åtgärd dokumenterades.,2026-11-04T21:40:00+00:00
+New,616,C040026,demo.4.02,Ärendet registrerades i demoapplikationen.,2026-11-04T21:25:00+00:00
+New,617,C040026,demo.4.02,Uppgifter och underlag granskades.,2026-11-04T21:55:00+00:00
+New,618,C040026,demo.4.02,Nästa åtgärd dokumenterades.,2026-11-04T22:25:00+00:00
+New,619,C040027,demo.4.07,Ärendet registrerades i demoapplikationen.,2026-11-04T22:10:00+00:00
+New,620,C040027,demo.4.07,Uppgifter och underlag granskades.,2026-11-04T22:40:00+00:00
+New,621,C040027,demo.4.07,Nästa åtgärd dokumenterades.,2026-11-04T23:10:00+00:00
+New,622,C040028,demo.4.03,Ärendet registrerades i demoapplikationen.,2026-11-04T22:55:00+00:00
+New,623,C040028,demo.4.03,Uppgifter och underlag granskades.,2026-11-04T23:25:00+00:00
+New,624,C040028,demo.4.03,Nästa åtgärd dokumenterades.,2026-11-04T23:55:00+00:00
+New,625,C040029,demo.4.04,Ärendet registrerades i demoapplikationen.,2026-11-04T23:40:00+00:00
+New,626,C040029,demo.4.04,Uppgifter och underlag granskades.,2026-11-05T00:10:00+00:00
+New,627,C040029,demo.4.04,Nästa åtgärd dokumenterades.,2026-11-05T00:40:00+00:00
+New,628,C040030,demo.4.10,Ärendet registrerades i demoapplikationen.,2026-11-05T00:25:00+00:00
+New,629,C040030,demo.4.10,Uppgifter och underlag granskades.,2026-11-05T00:55:00+00:00
+New,630,C040030,demo.4.10,Nästa åtgärd dokumenterades.,2026-11-05T01:25:00+00:00
+New,631,C040031,demo.4.07,Ärendet registrerades i demoapplikationen.,2026-11-05T01:10:00+00:00
+New,632,C040031,demo.4.07,Uppgifter och underlag granskades.,2026-11-05T01:40:00+00:00
+New,633,C040031,demo.4.07,Nästa åtgärd dokumenterades.,2026-11-05T02:10:00+00:00
+New,634,C040032,demo.4.02,Ärendet registrerades i demoapplikationen.,2026-11-05T01:55:00+00:00
+New,635,C040032,demo.4.02,Uppgifter och underlag granskades.,2026-11-05T02:25:00+00:00
+New,636,C040032,demo.4.02,Nästa åtgärd dokumenterades.,2026-11-05T02:55:00+00:00
+New,637,C040033,demo.4.09,Ärendet registrerades i demoapplikationen.,2026-11-05T02:40:00+00:00
+New,638,C040033,demo.4.09,Uppgifter och underlag granskades.,2026-11-05T03:10:00+00:00
+New,639,C040033,demo.4.09,Nästa åtgärd dokumenterades.,2026-11-05T03:40:00+00:00
+New,640,C040034,demo.4.04,Ärendet registrerades i demoapplikationen.,2026-11-05T03:25:00+00:00
+New,641,C040034,demo.4.04,Uppgifter och underlag granskades.,2026-11-05T03:55:00+00:00
+New,642,C040034,demo.4.04,Nästa åtgärd dokumenterades.,2026-11-05T04:25:00+00:00
+New,643,C040035,demo.4.10,Ärendet registrerades i demoapplikationen.,2026-11-05T04:10:00+00:00
+New,644,C040035,demo.4.10,Uppgifter och underlag granskades.,2026-11-05T04:40:00+00:00
+New,645,C040035,demo.4.10,Nästa åtgärd dokumenterades.,2026-11-05T05:10:00+00:00
+New,646,C040036,demo.4.12,Ärendet registrerades i demoapplikationen.,2026-11-05T04:55:00+00:00
+New,647,C040036,demo.4.12,Uppgifter och underlag granskades.,2026-11-05T05:25:00+00:00
+New,648,C040036,demo.4.12,Nästa åtgärd dokumenterades.,2026-11-05T05:55:00+00:00
+New,649,C040037,demo.4.01,Ärendet registrerades i demoapplikationen.,2026-11-05T05:40:00+00:00
+New,650,C040037,demo.4.01,Uppgifter och underlag granskades.,2026-11-05T06:10:00+00:00
+New,651,C040037,demo.4.01,Nästa åtgärd dokumenterades.,2026-11-05T06:40:00+00:00
+New,652,C040038,demo.4.09,Ärendet registrerades i demoapplikationen.,2026-11-05T06:25:00+00:00
+New,653,C040038,demo.4.09,Uppgifter och underlag granskades.,2026-11-05T06:55:00+00:00
+New,654,C040038,demo.4.09,Nästa åtgärd dokumenterades.,2026-11-05T07:25:00+00:00
+New,655,C040039,demo.4.04,Ärendet registrerades i demoapplikationen.,2026-11-05T07:10:00+00:00
+New,656,C040039,demo.4.04,Uppgifter och underlag granskades.,2026-11-05T07:40:00+00:00
+New,657,C040039,demo.4.04,Nästa åtgärd dokumenterades.,2026-11-05T08:10:00+00:00
+New,658,C040040,demo.4.11,Ärendet registrerades i demoapplikationen.,2026-11-05T07:55:00+00:00
+New,659,C040040,demo.4.11,Uppgifter och underlag granskades.,2026-11-05T08:25:00+00:00
+New,660,C040040,demo.4.11,Nästa åtgärd dokumenterades.,2026-11-05T08:55:00+00:00
+New,661,C040041,demo.4.05,Ärendet registrerades i demoapplikationen.,2026-11-05T08:40:00+00:00
+New,662,C040041,demo.4.05,Uppgifter och underlag granskades.,2026-11-05T09:10:00+00:00
+New,663,C040041,demo.4.05,Nästa åtgärd dokumenterades.,2026-11-05T09:40:00+00:00
+New,664,C040042,demo.4.08,Ärendet registrerades i demoapplikationen.,2026-11-05T09:25:00+00:00
+New,665,C040042,demo.4.08,Uppgifter och underlag granskades.,2026-11-05T09:55:00+00:00
+New,666,C040042,demo.4.08,Nästa åtgärd dokumenterades.,2026-11-05T10:25:00+00:00
+New,667,C040043,demo.4.09,Ärendet registrerades i demoapplikationen.,2026-11-05T10:10:00+00:00
+New,668,C040043,demo.4.09,Uppgifter och underlag granskades.,2026-11-05T10:40:00+00:00
+New,669,C040043,demo.4.09,Nästa åtgärd dokumenterades.,2026-11-05T11:10:00+00:00
+New,670,C040044,demo.4.04,Ärendet registrerades i demoapplikationen.,2026-11-05T10:55:00+00:00
+New,671,C040044,demo.4.04,Uppgifter och underlag granskades.,2026-11-05T11:25:00+00:00
+New,672,C040044,demo.4.04,Nästa åtgärd dokumenterades.,2026-11-05T11:55:00+00:00
+New,673,C040045,demo.4.05,Ärendet registrerades i demoapplikationen.,2026-11-05T11:40:00+00:00
+New,674,C040045,demo.4.05,Uppgifter och underlag granskades.,2026-11-05T12:10:00+00:00
+New,675,C040045,demo.4.05,Nästa åtgärd dokumenterades.,2026-11-05T12:40:00+00:00
+New,676,C040046,demo.4.10,Ärendet registrerades i demoapplikationen.,2026-11-05T12:25:00+00:00
+New,677,C040046,demo.4.10,Uppgifter och underlag granskades.,2026-11-05T12:55:00+00:00
+New,678,C040046,demo.4.10,Nästa åtgärd dokumenterades.,2026-11-05T13:25:00+00:00
+New,679,C040047,demo.4.08,Ärendet registrerades i demoapplikationen.,2026-11-05T13:10:00+00:00
+New,680,C040047,demo.4.08,Uppgifter och underlag granskades.,2026-11-05T13:40:00+00:00
+New,681,C040047,demo.4.08,Nästa åtgärd dokumenterades.,2026-11-05T14:10:00+00:00
+New,682,C040048,demo.4.03,Ärendet registrerades i demoapplikationen.,2026-11-05T13:55:00+00:00
+New,683,C040048,demo.4.03,Uppgifter och underlag granskades.,2026-11-05T14:25:00+00:00
+New,684,C040048,demo.4.03,Nästa åtgärd dokumenterades.,2026-11-05T14:55:00+00:00
+New,685,C040049,demo.4.10,Ärendet registrerades i demoapplikationen.,2026-11-05T14:40:00+00:00
+New,686,C040049,demo.4.10,Uppgifter och underlag granskades.,2026-11-05T15:10:00+00:00
+New,687,C040049,demo.4.10,Nästa åtgärd dokumenterades.,2026-11-05T15:40:00+00:00
+New,688,C040050,demo.4.11,Ärendet registrerades i demoapplikationen.,2026-11-05T15:25:00+00:00
+New,689,C040050,demo.4.11,Uppgifter och underlag granskades.,2026-11-05T15:55:00+00:00
+New,690,C040050,demo.4.11,Nästa åtgärd dokumenterades.,2026-11-05T16:25:00+00:00
+New,691,C040051,demo.4.03,Ärendet registrerades i demoapplikationen.,2026-11-05T16:10:00+00:00
+New,692,C040051,demo.4.03,Uppgifter och underlag granskades.,2026-11-05T16:40:00+00:00
+New,693,C040051,demo.4.03,Nästa åtgärd dokumenterades.,2026-11-05T17:10:00+00:00
+New,694,C040052,demo.4.01,Ärendet registrerades i demoapplikationen.,2026-11-05T16:55:00+00:00
+New,695,C040052,demo.4.01,Uppgifter och underlag granskades.,2026-11-05T17:25:00+00:00
+New,696,C040052,demo.4.01,Nästa åtgärd dokumenterades.,2026-11-05T17:55:00+00:00
+New,697,C040053,demo.4.09,Ärendet registrerades i demoapplikationen.,2026-11-05T17:40:00+00:00
+New,698,C040053,demo.4.09,Uppgifter och underlag granskades.,2026-11-05T18:10:00+00:00
+New,699,C040053,demo.4.09,Nästa åtgärd dokumenterades.,2026-11-05T18:40:00+00:00
+New,700,C040054,demo.4.04,Ärendet registrerades i demoapplikationen.,2026-11-05T18:25:00+00:00
+New,701,C040054,demo.4.04,Uppgifter och underlag granskades.,2026-11-05T18:55:00+00:00
+New,702,C040054,demo.4.04,Nästa åtgärd dokumenterades.,2026-11-05T19:25:00+00:00
+New,703,C040055,demo.4.04,Ärendet registrerades i demoapplikationen.,2026-11-05T19:10:00+00:00
+New,704,C040055,demo.4.04,Uppgifter och underlag granskades.,2026-11-05T19:40:00+00:00
+New,705,C040055,demo.4.04,Nästa åtgärd dokumenterades.,2026-11-05T20:10:00+00:00
+New,706,C040056,demo.4.08,Ärendet registrerades i demoapplikationen.,2026-11-05T19:55:00+00:00
+New,707,C040056,demo.4.08,Uppgifter och underlag granskades.,2026-11-05T20:25:00+00:00
+New,708,C040056,demo.4.08,Nästa åtgärd dokumenterades.,2026-11-05T20:55:00+00:00
+New,709,C040057,demo.4.07,Ärendet registrerades i demoapplikationen.,2026-11-05T20:40:00+00:00
+New,710,C040057,demo.4.07,Uppgifter och underlag granskades.,2026-11-05T21:10:00+00:00
+New,711,C040057,demo.4.07,Nästa åtgärd dokumenterades.,2026-11-05T21:40:00+00:00
+New,712,C040058,demo.4.03,Ärendet registrerades i demoapplikationen.,2026-11-05T21:25:00+00:00
+New,713,C040058,demo.4.03,Uppgifter och underlag granskades.,2026-11-05T21:55:00+00:00
+New,714,C040058,demo.4.03,Nästa åtgärd dokumenterades.,2026-11-05T22:25:00+00:00
+New,715,C040059,demo.4.04,Ärendet registrerades i demoapplikationen.,2026-11-05T22:10:00+00:00
+New,716,C040059,demo.4.04,Uppgifter och underlag granskades.,2026-11-05T22:40:00+00:00
+New,717,C040059,demo.4.04,Nästa åtgärd dokumenterades.,2026-11-05T23:10:00+00:00
+New,718,C040060,demo.4.05,Ärendet registrerades i demoapplikationen.,2026-11-05T22:55:00+00:00
+New,719,C040060,demo.4.05,Uppgifter och underlag granskades.,2026-11-05T23:25:00+00:00
+New,720,C040060,demo.4.05,Nästa åtgärd dokumenterades.,2026-11-05T23:55:00+00:00
+New,721,C050001,demo.5.01,Ärendet registrerades i demoapplikationen.,2026-11-04T19:20:00+00:00
+New,722,C050001,demo.5.01,Uppgifter och underlag granskades.,2026-11-04T19:50:00+00:00
+New,723,C050001,demo.5.01,Nästa åtgärd dokumenterades.,2026-11-04T20:20:00+00:00
+New,724,C050002,demo.5.07,Ärendet registrerades i demoapplikationen.,2026-11-04T20:05:00+00:00
+New,725,C050002,demo.5.07,Uppgifter och underlag granskades.,2026-11-04T20:35:00+00:00
+New,726,C050002,demo.5.07,Nästa åtgärd dokumenterades.,2026-11-04T21:05:00+00:00
+New,727,C050003,demo.5.03,Ärendet registrerades i demoapplikationen.,2026-11-04T20:50:00+00:00
+New,728,C050003,demo.5.03,Uppgifter och underlag granskades.,2026-11-04T21:20:00+00:00
+New,729,C050003,demo.5.03,Nästa åtgärd dokumenterades.,2026-11-04T21:50:00+00:00
+New,730,C050004,demo.5.10,Ärendet registrerades i demoapplikationen.,2026-11-04T21:35:00+00:00
+New,731,C050004,demo.5.10,Uppgifter och underlag granskades.,2026-11-04T22:05:00+00:00
+New,732,C050004,demo.5.10,Nästa åtgärd dokumenterades.,2026-11-04T22:35:00+00:00
+New,733,C050005,demo.5.04,Ärendet registrerades i demoapplikationen.,2026-11-04T22:20:00+00:00
+New,734,C050005,demo.5.04,Uppgifter och underlag granskades.,2026-11-04T22:50:00+00:00
+New,735,C050005,demo.5.04,Nästa åtgärd dokumenterades.,2026-11-04T23:20:00+00:00
+New,736,C050006,demo.5.06,Ärendet registrerades i demoapplikationen.,2026-11-04T23:05:00+00:00
+New,737,C050006,demo.5.06,Uppgifter och underlag granskades.,2026-11-04T23:35:00+00:00
+New,738,C050006,demo.5.06,Nästa åtgärd dokumenterades.,2026-11-05T00:05:00+00:00
+New,739,C050007,demo.5.02,Ärendet registrerades i demoapplikationen.,2026-11-04T23:50:00+00:00
+New,740,C050007,demo.5.02,Uppgifter och underlag granskades.,2026-11-05T00:20:00+00:00
+New,741,C050007,demo.5.02,Nästa åtgärd dokumenterades.,2026-11-05T00:50:00+00:00
+New,742,C050008,demo.5.03,Ärendet registrerades i demoapplikationen.,2026-11-05T00:35:00+00:00
+New,743,C050008,demo.5.03,Uppgifter och underlag granskades.,2026-11-05T01:05:00+00:00
+New,744,C050008,demo.5.03,Nästa åtgärd dokumenterades.,2026-11-05T01:35:00+00:00
+New,745,C050009,demo.5.10,Ärendet registrerades i demoapplikationen.,2026-11-05T01:20:00+00:00
+New,746,C050009,demo.5.10,Uppgifter och underlag granskades.,2026-11-05T01:50:00+00:00
+New,747,C050009,demo.5.10,Nästa åtgärd dokumenterades.,2026-11-05T02:20:00+00:00
+New,748,C050010,demo.5.05,Ärendet registrerades i demoapplikationen.,2026-11-05T02:05:00+00:00
+New,749,C050010,demo.5.05,Uppgifter och underlag granskades.,2026-11-05T02:35:00+00:00
+New,750,C050010,demo.5.05,Nästa åtgärd dokumenterades.,2026-11-05T03:05:00+00:00
+New,751,C050011,demo.5.11,Ärendet registrerades i demoapplikationen.,2026-11-05T02:50:00+00:00
+New,752,C050011,demo.5.11,Uppgifter och underlag granskades.,2026-11-05T03:20:00+00:00
+New,753,C050011,demo.5.11,Nästa åtgärd dokumenterades.,2026-11-05T03:50:00+00:00
+New,754,C050012,demo.5.08,Ärendet registrerades i demoapplikationen.,2026-11-05T03:35:00+00:00
+New,755,C050012,demo.5.08,Uppgifter och underlag granskades.,2026-11-05T04:05:00+00:00
+New,756,C050012,demo.5.08,Nästa åtgärd dokumenterades.,2026-11-05T04:35:00+00:00
+New,757,C050013,demo.5.09,Ärendet registrerades i demoapplikationen.,2026-11-05T04:20:00+00:00
+New,758,C050013,demo.5.09,Uppgifter och underlag granskades.,2026-11-05T04:50:00+00:00
+New,759,C050013,demo.5.09,Nästa åtgärd dokumenterades.,2026-11-05T05:20:00+00:00
+New,760,C050014,demo.5.10,Ärendet registrerades i demoapplikationen.,2026-11-05T05:05:00+00:00
+New,761,C050014,demo.5.10,Uppgifter och underlag granskades.,2026-11-05T05:35:00+00:00
+New,762,C050014,demo.5.10,Nästa åtgärd dokumenterades.,2026-11-05T06:05:00+00:00
+New,763,C050015,demo.5.11,Ärendet registrerades i demoapplikationen.,2026-11-05T05:50:00+00:00
+New,764,C050015,demo.5.11,Uppgifter och underlag granskades.,2026-11-05T06:20:00+00:00
+New,765,C050015,demo.5.11,Nästa åtgärd dokumenterades.,2026-11-05T06:50:00+00:00
+New,766,C050016,demo.5.04,Ärendet registrerades i demoapplikationen.,2026-11-05T06:35:00+00:00
+New,767,C050016,demo.5.04,Uppgifter och underlag granskades.,2026-11-05T07:05:00+00:00
+New,768,C050016,demo.5.04,Nästa åtgärd dokumenterades.,2026-11-05T07:35:00+00:00
+New,769,C050017,demo.5.01,Ärendet registrerades i demoapplikationen.,2026-11-05T07:20:00+00:00
+New,770,C050017,demo.5.01,Uppgifter och underlag granskades.,2026-11-05T07:50:00+00:00
+New,771,C050017,demo.5.01,Nästa åtgärd dokumenterades.,2026-11-05T08:20:00+00:00
+New,772,C050018,demo.5.09,Ärendet registrerades i demoapplikationen.,2026-11-05T08:05:00+00:00
+New,773,C050018,demo.5.09,Uppgifter och underlag granskades.,2026-11-05T08:35:00+00:00
+New,774,C050018,demo.5.09,Nästa åtgärd dokumenterades.,2026-11-05T09:05:00+00:00
+New,775,C050019,demo.5.10,Ärendet registrerades i demoapplikationen.,2026-11-05T08:50:00+00:00
+New,776,C050019,demo.5.10,Uppgifter och underlag granskades.,2026-11-05T09:20:00+00:00
+New,777,C050019,demo.5.10,Nästa åtgärd dokumenterades.,2026-11-05T09:50:00+00:00
+New,778,C050020,demo.5.05,Ärendet registrerades i demoapplikationen.,2026-11-05T09:35:00+00:00
+New,779,C050020,demo.5.05,Uppgifter och underlag granskades.,2026-11-05T10:05:00+00:00
+New,780,C050020,demo.5.05,Nästa åtgärd dokumenterades.,2026-11-05T10:35:00+00:00
+New,781,C050021,demo.5.09,Ärendet registrerades i demoapplikationen.,2026-11-05T10:20:00+00:00
+New,782,C050021,demo.5.09,Uppgifter och underlag granskades.,2026-11-05T10:50:00+00:00
+New,783,C050021,demo.5.09,Nästa åtgärd dokumenterades.,2026-11-05T11:20:00+00:00
+New,784,C050022,demo.5.01,Ärendet registrerades i demoapplikationen.,2026-11-05T11:05:00+00:00
+New,785,C050022,demo.5.01,Uppgifter och underlag granskades.,2026-11-05T11:35:00+00:00
+New,786,C050022,demo.5.01,Nästa åtgärd dokumenterades.,2026-11-05T12:05:00+00:00
+New,787,C050023,demo.5.09,Ärendet registrerades i demoapplikationen.,2026-11-05T11:50:00+00:00
+New,788,C050023,demo.5.09,Uppgifter och underlag granskades.,2026-11-05T12:20:00+00:00
+New,789,C050023,demo.5.09,Nästa åtgärd dokumenterades.,2026-11-05T12:50:00+00:00
+New,790,C050024,demo.5.04,Ärendet registrerades i demoapplikationen.,2026-11-05T12:35:00+00:00
+New,791,C050024,demo.5.04,Uppgifter och underlag granskades.,2026-11-05T13:05:00+00:00
+New,792,C050024,demo.5.04,Nästa åtgärd dokumenterades.,2026-11-05T13:35:00+00:00
+New,793,C050025,demo.5.04,Ärendet registrerades i demoapplikationen.,2026-11-05T13:20:00+00:00
+New,794,C050025,demo.5.04,Uppgifter och underlag granskades.,2026-11-05T13:50:00+00:00
+New,795,C050025,demo.5.04,Nästa åtgärd dokumenterades.,2026-11-05T14:20:00+00:00
+New,796,C050026,demo.5.02,Ärendet registrerades i demoapplikationen.,2026-11-05T14:05:00+00:00
+New,797,C050026,demo.5.02,Uppgifter och underlag granskades.,2026-11-05T14:35:00+00:00
+New,798,C050026,demo.5.02,Nästa åtgärd dokumenterades.,2026-11-05T15:05:00+00:00
+New,799,C050027,demo.5.02,Ärendet registrerades i demoapplikationen.,2026-11-05T14:50:00+00:00
+New,800,C050027,demo.5.02,Uppgifter och underlag granskades.,2026-11-05T15:20:00+00:00
+New,801,C050027,demo.5.02,Nästa åtgärd dokumenterades.,2026-11-05T15:50:00+00:00
+New,802,C050028,demo.5.09,Ärendet registrerades i demoapplikationen.,2026-11-05T15:35:00+00:00
+New,803,C050028,demo.5.09,Uppgifter och underlag granskades.,2026-11-05T16:05:00+00:00
+New,804,C050028,demo.5.09,Nästa åtgärd dokumenterades.,2026-11-05T16:35:00+00:00
+New,805,C050029,demo.5.04,Ärendet registrerades i demoapplikationen.,2026-11-05T16:20:00+00:00
+New,806,C050029,demo.5.04,Uppgifter och underlag granskades.,2026-11-05T16:50:00+00:00
+New,807,C050029,demo.5.04,Nästa åtgärd dokumenterades.,2026-11-05T17:20:00+00:00
+New,808,C050030,demo.5.10,Ärendet registrerades i demoapplikationen.,2026-11-05T17:05:00+00:00
+New,809,C050030,demo.5.10,Uppgifter och underlag granskades.,2026-11-05T17:35:00+00:00
+New,810,C050030,demo.5.10,Nästa åtgärd dokumenterades.,2026-11-05T18:05:00+00:00
+New,811,C050031,demo.5.07,Ärendet registrerades i demoapplikationen.,2026-11-05T17:50:00+00:00
+New,812,C050031,demo.5.07,Uppgifter och underlag granskades.,2026-11-05T18:20:00+00:00
+New,813,C050031,demo.5.07,Nästa åtgärd dokumenterades.,2026-11-05T18:50:00+00:00
+New,814,C050032,demo.5.01,Ärendet registrerades i demoapplikationen.,2026-11-05T18:35:00+00:00
+New,815,C050032,demo.5.01,Uppgifter och underlag granskades.,2026-11-05T19:05:00+00:00
+New,816,C050032,demo.5.01,Nästa åtgärd dokumenterades.,2026-11-05T19:35:00+00:00
+New,817,C050033,demo.5.03,Ärendet registrerades i demoapplikationen.,2026-11-05T19:20:00+00:00
+New,818,C050033,demo.5.03,Uppgifter och underlag granskades.,2026-11-05T19:50:00+00:00
+New,819,C050033,demo.5.03,Nästa åtgärd dokumenterades.,2026-11-05T20:20:00+00:00
+New,820,C050034,demo.5.10,Ärendet registrerades i demoapplikationen.,2026-11-05T20:05:00+00:00
+New,821,C050034,demo.5.10,Uppgifter och underlag granskades.,2026-11-05T20:35:00+00:00
+New,822,C050034,demo.5.10,Nästa åtgärd dokumenterades.,2026-11-05T21:05:00+00:00
+New,823,C050035,demo.5.04,Ärendet registrerades i demoapplikationen.,2026-11-05T20:50:00+00:00
+New,824,C050035,demo.5.04,Uppgifter och underlag granskades.,2026-11-05T21:20:00+00:00
+New,825,C050035,demo.5.04,Nästa åtgärd dokumenterades.,2026-11-05T21:50:00+00:00
+New,826,C050036,demo.5.12,Ärendet registrerades i demoapplikationen.,2026-11-05T21:35:00+00:00
+New,827,C050036,demo.5.12,Uppgifter och underlag granskades.,2026-11-05T22:05:00+00:00
+New,828,C050036,demo.5.12,Nästa åtgärd dokumenterades.,2026-11-05T22:35:00+00:00
+New,829,C050037,demo.5.02,Ärendet registrerades i demoapplikationen.,2026-11-05T22:20:00+00:00
+New,830,C050037,demo.5.02,Uppgifter och underlag granskades.,2026-11-05T22:50:00+00:00
+New,831,C050037,demo.5.02,Nästa åtgärd dokumenterades.,2026-11-05T23:20:00+00:00
+New,832,C050038,demo.5.09,Ärendet registrerades i demoapplikationen.,2026-11-05T23:05:00+00:00
+New,833,C050038,demo.5.09,Uppgifter och underlag granskades.,2026-11-05T23:35:00+00:00
+New,834,C050038,demo.5.09,Nästa åtgärd dokumenterades.,2026-11-06T00:05:00+00:00
+New,835,C050039,demo.5.04,Ärendet registrerades i demoapplikationen.,2026-11-05T23:50:00+00:00
+New,836,C050039,demo.5.04,Uppgifter och underlag granskades.,2026-11-06T00:20:00+00:00
+New,837,C050039,demo.5.04,Nästa åtgärd dokumenterades.,2026-11-06T00:50:00+00:00
+New,838,C050040,demo.5.05,Ärendet registrerades i demoapplikationen.,2026-11-06T00:35:00+00:00
+New,839,C050040,demo.5.05,Uppgifter och underlag granskades.,2026-11-06T01:05:00+00:00
+New,840,C050040,demo.5.05,Nästa åtgärd dokumenterades.,2026-11-06T01:35:00+00:00
+New,841,C050041,demo.5.05,Ärendet registrerades i demoapplikationen.,2026-11-06T01:20:00+00:00
+New,842,C050041,demo.5.05,Uppgifter och underlag granskades.,2026-11-06T01:50:00+00:00
+New,843,C050041,demo.5.05,Nästa åtgärd dokumenterades.,2026-11-06T02:20:00+00:00
+New,844,C050042,demo.5.01,Ärendet registrerades i demoapplikationen.,2026-11-06T02:05:00+00:00
+New,845,C050042,demo.5.01,Uppgifter och underlag granskades.,2026-11-06T02:35:00+00:00
+New,846,C050042,demo.5.01,Nästa åtgärd dokumenterades.,2026-11-06T03:05:00+00:00
+New,847,C050043,demo.5.09,Ärendet registrerades i demoapplikationen.,2026-11-06T02:50:00+00:00
+New,848,C050043,demo.5.09,Uppgifter och underlag granskades.,2026-11-06T03:20:00+00:00
+New,849,C050043,demo.5.09,Nästa åtgärd dokumenterades.,2026-11-06T03:50:00+00:00
+New,850,C050044,demo.5.10,Ärendet registrerades i demoapplikationen.,2026-11-06T03:35:00+00:00
+New,851,C050044,demo.5.10,Uppgifter och underlag granskades.,2026-11-06T04:05:00+00:00
+New,852,C050044,demo.5.10,Nästa åtgärd dokumenterades.,2026-11-06T04:35:00+00:00
+New,853,C050045,demo.5.05,Ärendet registrerades i demoapplikationen.,2026-11-06T04:20:00+00:00
+New,854,C050045,demo.5.05,Uppgifter och underlag granskades.,2026-11-06T04:50:00+00:00
+New,855,C050045,demo.5.05,Nästa åtgärd dokumenterades.,2026-11-06T05:20:00+00:00
+New,856,C050046,demo.5.10,Ärendet registrerades i demoapplikationen.,2026-11-06T05:05:00+00:00
+New,857,C050046,demo.5.10,Uppgifter och underlag granskades.,2026-11-06T05:35:00+00:00
+New,858,C050046,demo.5.10,Nästa åtgärd dokumenterades.,2026-11-06T06:05:00+00:00
+New,859,C050047,demo.5.08,Ärendet registrerades i demoapplikationen.,2026-11-06T05:50:00+00:00
+New,860,C050047,demo.5.08,Uppgifter och underlag granskades.,2026-11-06T06:20:00+00:00
+New,861,C050047,demo.5.08,Nästa åtgärd dokumenterades.,2026-11-06T06:50:00+00:00
+New,862,C050048,demo.5.03,Ärendet registrerades i demoapplikationen.,2026-11-06T06:35:00+00:00
+New,863,C050048,demo.5.03,Uppgifter och underlag granskades.,2026-11-06T07:05:00+00:00
+New,864,C050048,demo.5.03,Nästa åtgärd dokumenterades.,2026-11-06T07:35:00+00:00
+New,865,C050049,demo.5.10,Ärendet registrerades i demoapplikationen.,2026-11-06T07:20:00+00:00
+New,866,C050049,demo.5.10,Uppgifter och underlag granskades.,2026-11-06T07:50:00+00:00
+New,867,C050049,demo.5.10,Nästa åtgärd dokumenterades.,2026-11-06T08:20:00+00:00
+New,868,C050050,demo.5.10,Ärendet registrerades i demoapplikationen.,2026-11-06T08:05:00+00:00
+New,869,C050050,demo.5.10,Uppgifter och underlag granskades.,2026-11-06T08:35:00+00:00
+New,870,C050050,demo.5.10,Nästa åtgärd dokumenterades.,2026-11-06T09:05:00+00:00
+New,871,C050051,demo.5.03,Ärendet registrerades i demoapplikationen.,2026-11-06T08:50:00+00:00
+New,872,C050051,demo.5.03,Uppgifter och underlag granskades.,2026-11-06T09:20:00+00:00
+New,873,C050051,demo.5.03,Nästa åtgärd dokumenterades.,2026-11-06T09:50:00+00:00
+New,874,C050052,demo.5.01,Ärendet registrerades i demoapplikationen.,2026-11-06T09:35:00+00:00
+New,875,C050052,demo.5.01,Uppgifter och underlag granskades.,2026-11-06T10:05:00+00:00
+New,876,C050052,demo.5.01,Nästa åtgärd dokumenterades.,2026-11-06T10:35:00+00:00
+New,877,C050053,demo.5.03,Ärendet registrerades i demoapplikationen.,2026-11-06T10:20:00+00:00
+New,878,C050053,demo.5.03,Uppgifter och underlag granskades.,2026-11-06T10:50:00+00:00
+New,879,C050053,demo.5.03,Nästa åtgärd dokumenterades.,2026-11-06T11:20:00+00:00
+New,880,C050054,demo.5.10,Ärendet registrerades i demoapplikationen.,2026-11-06T11:05:00+00:00
+New,881,C050054,demo.5.10,Uppgifter och underlag granskades.,2026-11-06T11:35:00+00:00
+New,882,C050054,demo.5.10,Nästa åtgärd dokumenterades.,2026-11-06T12:05:00+00:00
+New,883,C050055,demo.5.04,Ärendet registrerades i demoapplikationen.,2026-11-06T11:50:00+00:00
+New,884,C050055,demo.5.04,Uppgifter och underlag granskades.,2026-11-06T12:20:00+00:00
+New,885,C050055,demo.5.04,Nästa åtgärd dokumenterades.,2026-11-06T12:50:00+00:00
+New,886,C050056,demo.5.08,Ärendet registrerades i demoapplikationen.,2026-11-06T12:35:00+00:00
+New,887,C050056,demo.5.08,Uppgifter och underlag granskades.,2026-11-06T13:05:00+00:00
+New,888,C050056,demo.5.08,Nästa åtgärd dokumenterades.,2026-11-06T13:35:00+00:00
+New,889,C050057,demo.5.01,Ärendet registrerades i demoapplikationen.,2026-11-06T13:20:00+00:00
+New,890,C050057,demo.5.01,Uppgifter och underlag granskades.,2026-11-06T13:50:00+00:00
+New,891,C050057,demo.5.01,Nästa åtgärd dokumenterades.,2026-11-06T14:20:00+00:00
+New,892,C050058,demo.5.09,Ärendet registrerades i demoapplikationen.,2026-11-06T14:05:00+00:00
+New,893,C050058,demo.5.09,Uppgifter och underlag granskades.,2026-11-06T14:35:00+00:00
+New,894,C050058,demo.5.09,Nästa åtgärd dokumenterades.,2026-11-06T15:05:00+00:00
+New,895,C050059,demo.5.04,Ärendet registrerades i demoapplikationen.,2026-11-06T14:50:00+00:00
+New,896,C050059,demo.5.04,Uppgifter och underlag granskades.,2026-11-06T15:20:00+00:00
+New,897,C050059,demo.5.04,Nästa åtgärd dokumenterades.,2026-11-06T15:50:00+00:00
+New,898,C050060,demo.5.11,Ärendet registrerades i demoapplikationen.,2026-11-06T15:35:00+00:00
+New,899,C050060,demo.5.11,Uppgifter och underlag granskades.,2026-11-06T16:05:00+00:00
+New,900,C050060,demo.5.11,Nästa åtgärd dokumenterades.,2026-11-06T16:35:00+00:00

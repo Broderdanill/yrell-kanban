@@ -1,0 +1,4 @@
+IgnoreRuleExecution=false
+DuplicateDataActionType=MERGE
+Name=com.yrell.kanban\:CaseRelation
+ImportOrder=13

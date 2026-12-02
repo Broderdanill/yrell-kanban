@@ -1,0 +1,316 @@
+Status,CaseId,CaseNumber,Summary,CaseTypeId,CaseTypeStatusId,CasePriorityId,CaseAssignmentGroupId,AssigneeLoginId,RequesterLoginId,Details,SourceSystem
+New,C010001,IT-1001,VPN fungerar inte – 01,1,101,101,1101,,demo.1.01,"Demoärende för IT. VPN fungerar inte – 01. Testdata, inga verkliga personuppgifter.",DEMO
+Assigned,C010002,IT-1002,Klient behöver uppdateras – 02,1,102,102,1102,demo.1.02,demo.1.02,"Demoärende för IT. Klient behöver uppdateras – 02. Testdata, inga verkliga personuppgifter.",DEMO
+Assigned,C010003,IT-1003,Fel i integration – 03,1,103,103,1103,demo.1.09,demo.1.03,"Demoärende för IT. Fel i integration – 03. Testdata, inga verkliga personuppgifter.",DEMO
+Assigned,C010004,IT-1004,Begäran om åtkomst – 04,1,104,104,1104,demo.1.04,demo.1.04,"Demoärende för IT. Begäran om åtkomst – 04. Testdata, inga verkliga personuppgifter.",DEMO
+Fixed,C010005,IT-1005,Långsam rapport – 05,1,105,101,1105,demo.1.04,demo.1.05,"Demoärende för IT. Långsam rapport – 05. Testdata, inga verkliga personuppgifter.",DEMO
+Closed,C010006,IT-1006,Meddelanden levereras inte – 06,1,106,102,1101,,demo.1.06,"Demoärende för IT. Meddelanden levereras inte – 06. Testdata, inga verkliga personuppgifter.",DEMO
+Assigned,C010007,IT-1007,VPN fungerar inte – 07,1,102,103,1102,demo.1.02,demo.1.07,"Demoärende för IT. VPN fungerar inte – 07. Testdata, inga verkliga personuppgifter.",DEMO
+Assigned,C010008,IT-1008,Klient behöver uppdateras – 08,1,103,104,1103,demo.1.09,demo.1.08,"Demoärende för IT. Klient behöver uppdateras – 08. Testdata, inga verkliga personuppgifter.",DEMO
+Assigned,C010009,IT-1009,Fel i integration – 09,1,104,101,1104,demo.1.04,demo.1.09,"Demoärende för IT. Fel i integration – 09. Testdata, inga verkliga personuppgifter.",DEMO
+Fixed,C010010,IT-1010,Begäran om åtkomst – 10,1,105,102,1105,demo.1.05,demo.1.10,"Demoärende för IT. Begäran om åtkomst – 10. Testdata, inga verkliga personuppgifter.",DEMO
+Closed,C010011,IT-1011,Långsam rapport – 11,1,106,103,1101,,demo.1.11,"Demoärende för IT. Långsam rapport – 11. Testdata, inga verkliga personuppgifter.",DEMO
+New,C010012,IT-1012,Meddelanden levereras inte – 12,1,101,104,1102,demo.1.08,demo.1.12,"Demoärende för IT. Meddelanden levereras inte – 12. Testdata, inga verkliga personuppgifter.",DEMO
+Assigned,C010013,IT-1013,VPN fungerar inte – 13,1,103,101,1103,demo.1.03,demo.1.01,"Demoärende för IT. VPN fungerar inte – 13. Testdata, inga verkliga personuppgifter.",DEMO
+Assigned,C010014,IT-1014,Klient behöver uppdateras – 14,1,104,102,1104,demo.1.10,demo.1.02,"Demoärende för IT. Klient behöver uppdateras – 14. Testdata, inga verkliga personuppgifter.",DEMO
+Fixed,C010015,IT-1015,Fel i integration – 15,1,105,103,1105,demo.1.10,demo.1.03,"Demoärende för IT. Fel i integration – 15. Testdata, inga verkliga personuppgifter.",DEMO
+Closed,C010016,IT-1016,Begäran om åtkomst – 16,1,106,104,1101,,demo.1.04,"Demoärende för IT. Begäran om åtkomst – 16. Testdata, inga verkliga personuppgifter.",DEMO
+New,C010017,IT-1017,Långsam rapport – 17,1,101,101,1102,demo.1.08,demo.1.05,"Demoärende för IT. Långsam rapport – 17. Testdata, inga verkliga personuppgifter.",DEMO
+Assigned,C010018,IT-1018,Meddelanden levereras inte – 18,1,102,102,1103,demo.1.03,demo.1.06,"Demoärende för IT. Meddelanden levereras inte – 18. Testdata, inga verkliga personuppgifter.",DEMO
+Assigned,C010019,IT-1019,VPN fungerar inte – 19,1,104,103,1104,demo.1.04,demo.1.07,"Demoärende för IT. VPN fungerar inte – 19. Testdata, inga verkliga personuppgifter.",DEMO
+Fixed,C010020,IT-1020,Klient behöver uppdateras – 20,1,105,104,1105,demo.1.11,demo.1.08,"Demoärende för IT. Klient behöver uppdateras – 20. Testdata, inga verkliga personuppgifter.",DEMO
+Closed,C010021,IT-1021,Fel i integration – 21,1,106,101,1101,,demo.1.09,"Demoärende för IT. Fel i integration – 21. Testdata, inga verkliga personuppgifter.",DEMO
+New,C010022,IT-1022,Begäran om åtkomst – 22,1,101,102,1102,demo.1.07,demo.1.10,"Demoärende för IT. Begäran om åtkomst – 22. Testdata, inga verkliga personuppgifter.",DEMO
+Assigned,C010023,IT-1023,Långsam rapport – 23,1,102,103,1103,demo.1.09,demo.1.11,"Demoärende för IT. Långsam rapport – 23. Testdata, inga verkliga personuppgifter.",DEMO
+Assigned,C010024,IT-1024,Meddelanden levereras inte – 24,1,103,104,1104,demo.1.04,demo.1.12,"Demoärende för IT. Meddelanden levereras inte – 24. Testdata, inga verkliga personuppgifter.",DEMO
+Fixed,C010025,IT-1025,VPN fungerar inte – 25,1,105,101,1105,demo.1.05,demo.1.01,"Demoärende för IT. VPN fungerar inte – 25. Testdata, inga verkliga personuppgifter.",DEMO
+Closed,C010026,IT-1026,Klient behöver uppdateras – 26,1,106,102,1101,,demo.1.02,"Demoärende för IT. Klient behöver uppdateras – 26. Testdata, inga verkliga personuppgifter.",DEMO
+New,C010027,IT-1027,Fel i integration – 27,1,101,103,1102,demo.1.01,demo.1.03,"Demoärende för IT. Fel i integration – 27. Testdata, inga verkliga personuppgifter.",DEMO
+Assigned,C010028,IT-1028,Begäran om åtkomst – 28,1,102,104,1103,demo.1.09,demo.1.04,"Demoärende för IT. Begäran om åtkomst – 28. Testdata, inga verkliga personuppgifter.",DEMO
+Assigned,C010029,IT-1029,Långsam rapport – 29,1,103,101,1104,demo.1.04,demo.1.05,"Demoärende för IT. Långsam rapport – 29. Testdata, inga verkliga personuppgifter.",DEMO
+Assigned,C010030,IT-1030,Meddelanden levereras inte – 30,1,104,102,1105,demo.1.05,demo.1.06,"Demoärende för IT. Meddelanden levereras inte – 30. Testdata, inga verkliga personuppgifter.",DEMO
+Closed,C010031,IT-1031,VPN fungerar inte – 31,1,106,103,1101,,demo.1.07,"Demoärende för IT. VPN fungerar inte – 31. Testdata, inga verkliga personuppgifter.",DEMO
+New,C010032,IT-1032,Klient behöver uppdateras – 32,1,101,104,1102,demo.1.02,demo.1.08,"Demoärende för IT. Klient behöver uppdateras – 32. Testdata, inga verkliga personuppgifter.",DEMO
+Assigned,C010033,IT-1033,Fel i integration – 33,1,102,101,1103,demo.1.03,demo.1.09,"Demoärende för IT. Fel i integration – 33. Testdata, inga verkliga personuppgifter.",DEMO
+Assigned,C010034,IT-1034,Begäran om åtkomst – 34,1,103,102,1104,demo.1.04,demo.1.10,"Demoärende för IT. Begäran om åtkomst – 34. Testdata, inga verkliga personuppgifter.",DEMO
+Assigned,C010035,IT-1035,Långsam rapport – 35,1,104,103,1105,demo.1.11,demo.1.11,"Demoärende för IT. Långsam rapport – 35. Testdata, inga verkliga personuppgifter.",DEMO
+Fixed,C010036,IT-1036,Meddelanden levereras inte – 36,1,105,104,1101,,demo.1.12,"Demoärende för IT. Meddelanden levereras inte – 36. Testdata, inga verkliga personuppgifter.",DEMO
+New,C010037,IT-1037,VPN fungerar inte – 37,1,101,101,1102,demo.1.07,demo.1.01,"Demoärende för IT. VPN fungerar inte – 37. Testdata, inga verkliga personuppgifter.",DEMO
+Assigned,C010038,IT-1038,Klient behöver uppdateras – 38,1,102,102,1103,demo.1.09,demo.1.02,"Demoärende för IT. Klient behöver uppdateras – 38. Testdata, inga verkliga personuppgifter.",DEMO
+Assigned,C010039,IT-1039,Fel i integration – 39,1,103,103,1104,demo.1.10,demo.1.03,"Demoärende för IT. Fel i integration – 39. Testdata, inga verkliga personuppgifter.",DEMO
+Assigned,C010040,IT-1040,Begäran om åtkomst – 40,1,104,104,1105,demo.1.04,demo.1.04,"Demoärende för IT. Begäran om åtkomst – 40. Testdata, inga verkliga personuppgifter.",DEMO
+Fixed,C010041,IT-1041,Långsam rapport – 41,1,105,101,1101,,demo.1.05,"Demoärende för IT. Långsam rapport – 41. Testdata, inga verkliga personuppgifter.",DEMO
+Closed,C010042,IT-1042,Meddelanden levereras inte – 42,1,106,102,1102,demo.1.08,demo.1.06,"Demoärende för IT. Meddelanden levereras inte – 42. Testdata, inga verkliga personuppgifter.",DEMO
+Assigned,C010043,IT-1043,VPN fungerar inte – 43,1,102,103,1103,demo.1.03,demo.1.07,"Demoärende för IT. VPN fungerar inte – 43. Testdata, inga verkliga personuppgifter.",DEMO
+Assigned,C010044,IT-1044,Klient behöver uppdateras – 44,1,103,104,1104,demo.1.10,demo.1.08,"Demoärende för IT. Klient behöver uppdateras – 44. Testdata, inga verkliga personuppgifter.",DEMO
+Assigned,C010045,IT-1045,Fel i integration – 45,1,104,101,1105,demo.1.11,demo.1.09,"Demoärende för IT. Fel i integration – 45. Testdata, inga verkliga personuppgifter.",DEMO
+Fixed,C010046,IT-1046,Begäran om åtkomst – 46,1,105,102,1101,,demo.1.10,"Demoärende för IT. Begäran om åtkomst – 46. Testdata, inga verkliga personuppgifter.",DEMO
+Closed,C010047,IT-1047,Långsam rapport – 47,1,106,103,1102,demo.1.08,demo.1.11,"Demoärende för IT. Långsam rapport – 47. Testdata, inga verkliga personuppgifter.",DEMO
+New,C010048,IT-1048,Meddelanden levereras inte – 48,1,101,104,1103,demo.1.03,demo.1.12,"Demoärende för IT. Meddelanden levereras inte – 48. Testdata, inga verkliga personuppgifter.",DEMO
+Assigned,C010049,IT-1049,VPN fungerar inte – 49,1,103,101,1104,demo.1.10,demo.1.01,"Demoärende för IT. VPN fungerar inte – 49. Testdata, inga verkliga personuppgifter.",DEMO
+Assigned,C010050,IT-1050,Klient behöver uppdateras – 50,1,104,102,1105,demo.1.04,demo.1.02,"Demoärende för IT. Klient behöver uppdateras – 50. Testdata, inga verkliga personuppgifter.",DEMO
+Fixed,C010051,IT-1051,Fel i integration – 51,1,105,103,1101,,demo.1.03,"Demoärende för IT. Fel i integration – 51. Testdata, inga verkliga personuppgifter.",DEMO
+Closed,C010052,IT-1052,Begäran om åtkomst – 52,1,106,104,1102,demo.1.01,demo.1.04,"Demoärende för IT. Begäran om åtkomst – 52. Testdata, inga verkliga personuppgifter.",DEMO
+New,C010053,IT-1053,Långsam rapport – 53,1,101,101,1103,demo.1.03,demo.1.05,"Demoärende för IT. Långsam rapport – 53. Testdata, inga verkliga personuppgifter.",DEMO
+Assigned,C010054,IT-1054,Meddelanden levereras inte – 54,1,102,102,1104,demo.1.10,demo.1.06,"Demoärende för IT. Meddelanden levereras inte – 54. Testdata, inga verkliga personuppgifter.",DEMO
+Assigned,C010055,IT-1055,VPN fungerar inte – 55,1,104,103,1105,demo.1.05,demo.1.07,"Demoärende för IT. VPN fungerar inte – 55. Testdata, inga verkliga personuppgifter.",DEMO
+Fixed,C010056,IT-1056,Klient behöver uppdateras – 56,1,105,104,1101,,demo.1.08,"Demoärende för IT. Klient behöver uppdateras – 56. Testdata, inga verkliga personuppgifter.",DEMO
+Closed,C010057,IT-1057,Fel i integration – 57,1,106,101,1102,demo.1.01,demo.1.09,"Demoärende för IT. Fel i integration – 57. Testdata, inga verkliga personuppgifter.",DEMO
+New,C010058,IT-1058,Begäran om åtkomst – 58,1,101,102,1103,demo.1.09,demo.1.10,"Demoärende för IT. Begäran om åtkomst – 58. Testdata, inga verkliga personuppgifter.",DEMO
+Assigned,C010059,IT-1059,Långsam rapport – 59,1,102,103,1104,demo.1.10,demo.1.11,"Demoärende för IT. Långsam rapport – 59. Testdata, inga verkliga personuppgifter.",DEMO
+Assigned,C010060,IT-1060,Meddelanden levereras inte – 60,1,103,104,1105,demo.1.05,demo.1.12,"Demoärende för IT. Meddelanden levereras inte – 60. Testdata, inga verkliga personuppgifter.",DEMO
+New,C020001,HR-1001,Anställningsunderlag – 01,2,201,201,2101,,demo.2.01,"Demoärende för HR. Anställningsunderlag – 01. Testdata, inga verkliga personuppgifter.",DEMO
+Assigned,C020002,HR-1002,Fråga om tjänstledighet – 02,2,202,202,2102,demo.2.02,demo.2.02,"Demoärende för HR. Fråga om tjänstledighet – 02. Testdata, inga verkliga personuppgifter.",DEMO
+Assigned,C020003,HR-1003,Lönebesked behöver utredas – 03,2,203,203,2103,demo.2.09,demo.2.03,"Demoärende för HR. Lönebesked behöver utredas – 03. Testdata, inga verkliga personuppgifter.",DEMO
+Assigned,C020004,HR-1004,Ny medarbetare – 04,2,204,204,2104,demo.2.10,demo.2.04,"Demoärende för HR. Ny medarbetare – 04. Testdata, inga verkliga personuppgifter.",DEMO
+Fixed,C020005,HR-1005,Arbetsmiljöärende – 05,2,205,201,2105,demo.2.04,demo.2.05,"Demoärende för HR. Arbetsmiljöärende – 05. Testdata, inga verkliga personuppgifter.",DEMO
+Closed,C020006,HR-1006,Rekryteringsstöd – 06,2,206,202,2101,,demo.2.06,"Demoärende för HR. Rekryteringsstöd – 06. Testdata, inga verkliga personuppgifter.",DEMO
+Assigned,C020007,HR-1007,Anställningsunderlag – 07,2,202,203,2102,demo.2.01,demo.2.07,"Demoärende för HR. Anställningsunderlag – 07. Testdata, inga verkliga personuppgifter.",DEMO
+Assigned,C020008,HR-1008,Fråga om tjänstledighet – 08,2,203,204,2103,demo.2.03,demo.2.08,"Demoärende för HR. Fråga om tjänstledighet – 08. Testdata, inga verkliga personuppgifter.",DEMO
+Assigned,C020009,HR-1009,Lönebesked behöver utredas – 09,2,204,201,2104,demo.2.04,demo.2.09,"Demoärende för HR. Lönebesked behöver utredas – 09. Testdata, inga verkliga personuppgifter.",DEMO
+Fixed,C020010,HR-1010,Ny medarbetare – 10,2,205,202,2105,demo.2.11,demo.2.10,"Demoärende för HR. Ny medarbetare – 10. Testdata, inga verkliga personuppgifter.",DEMO
+Closed,C020011,HR-1011,Arbetsmiljöärende – 11,2,206,203,2101,,demo.2.11,"Demoärende för HR. Arbetsmiljöärende – 11. Testdata, inga verkliga personuppgifter.",DEMO
+New,C020012,HR-1012,Rekryteringsstöd – 12,2,201,204,2102,demo.2.01,demo.2.12,"Demoärende för HR. Rekryteringsstöd – 12. Testdata, inga verkliga personuppgifter.",DEMO
+Assigned,C020013,HR-1013,Anställningsunderlag – 13,2,203,201,2103,demo.2.09,demo.2.01,"Demoärende för HR. Anställningsunderlag – 13. Testdata, inga verkliga personuppgifter.",DEMO
+Assigned,C020014,HR-1014,Fråga om tjänstledighet – 14,2,204,202,2104,demo.2.04,demo.2.02,"Demoärende för HR. Fråga om tjänstledighet – 14. Testdata, inga verkliga personuppgifter.",DEMO
+Fixed,C020015,HR-1015,Lönebesked behöver utredas – 15,2,205,203,2105,demo.2.05,demo.2.03,"Demoärende för HR. Lönebesked behöver utredas – 15. Testdata, inga verkliga personuppgifter.",DEMO
+Closed,C020016,HR-1016,Ny medarbetare – 16,2,206,204,2101,,demo.2.04,"Demoärende för HR. Ny medarbetare – 16. Testdata, inga verkliga personuppgifter.",DEMO
+New,C020017,HR-1017,Arbetsmiljöärende – 17,2,201,201,2102,demo.2.01,demo.2.05,"Demoärende för HR. Arbetsmiljöärende – 17. Testdata, inga verkliga personuppgifter.",DEMO
+Assigned,C020018,HR-1018,Rekryteringsstöd – 18,2,202,202,2103,demo.2.03,demo.2.06,"Demoärende för HR. Rekryteringsstöd – 18. Testdata, inga verkliga personuppgifter.",DEMO
+Assigned,C020019,HR-1019,Anställningsunderlag – 19,2,204,203,2104,demo.2.10,demo.2.07,"Demoärende för HR. Anställningsunderlag – 19. Testdata, inga verkliga personuppgifter.",DEMO
+Fixed,C020020,HR-1020,Fråga om tjänstledighet – 20,2,205,204,2105,demo.2.04,demo.2.08,"Demoärende för HR. Fråga om tjänstledighet – 20. Testdata, inga verkliga personuppgifter.",DEMO
+Closed,C020021,HR-1021,Lönebesked behöver utredas – 21,2,206,201,2101,,demo.2.09,"Demoärende för HR. Lönebesked behöver utredas – 21. Testdata, inga verkliga personuppgifter.",DEMO
+New,C020022,HR-1022,Ny medarbetare – 22,2,201,202,2102,demo.2.02,demo.2.10,"Demoärende för HR. Ny medarbetare – 22. Testdata, inga verkliga personuppgifter.",DEMO
+Assigned,C020023,HR-1023,Arbetsmiljöärende – 23,2,202,203,2103,demo.2.03,demo.2.11,"Demoärende för HR. Arbetsmiljöärende – 23. Testdata, inga verkliga personuppgifter.",DEMO
+Assigned,C020024,HR-1024,Rekryteringsstöd – 24,2,203,204,2104,demo.2.10,demo.2.12,"Demoärende för HR. Rekryteringsstöd – 24. Testdata, inga verkliga personuppgifter.",DEMO
+Fixed,C020025,HR-1025,Anställningsunderlag – 25,2,205,201,2105,demo.2.10,demo.2.01,"Demoärende för HR. Anställningsunderlag – 25. Testdata, inga verkliga personuppgifter.",DEMO
+Closed,C020026,HR-1026,Fråga om tjänstledighet – 26,2,206,202,2101,,demo.2.02,"Demoärende för HR. Fråga om tjänstledighet – 26. Testdata, inga verkliga personuppgifter.",DEMO
+New,C020027,HR-1027,Lönebesked behöver utredas – 27,2,201,203,2102,demo.2.02,demo.2.03,"Demoärende för HR. Lönebesked behöver utredas – 27. Testdata, inga verkliga personuppgifter.",DEMO
+Assigned,C020028,HR-1028,Ny medarbetare – 28,2,202,204,2103,demo.2.09,demo.2.04,"Demoärende för HR. Ny medarbetare – 28. Testdata, inga verkliga personuppgifter.",DEMO
+Assigned,C020029,HR-1029,Arbetsmiljöärende – 29,2,203,201,2104,demo.2.10,demo.2.05,"Demoärende för HR. Arbetsmiljöärende – 29. Testdata, inga verkliga personuppgifter.",DEMO
+Assigned,C020030,HR-1030,Rekryteringsstöd – 30,2,204,202,2105,demo.2.04,demo.2.06,"Demoärende för HR. Rekryteringsstöd – 30. Testdata, inga verkliga personuppgifter.",DEMO
+Closed,C020031,HR-1031,Anställningsunderlag – 31,2,206,203,2101,,demo.2.07,"Demoärende för HR. Anställningsunderlag – 31. Testdata, inga verkliga personuppgifter.",DEMO
+New,C020032,HR-1032,Fråga om tjänstledighet – 32,2,201,204,2102,demo.2.02,demo.2.08,"Demoärende för HR. Fråga om tjänstledighet – 32. Testdata, inga verkliga personuppgifter.",DEMO
+Assigned,C020033,HR-1033,Lönebesked behöver utredas – 33,2,202,201,2103,demo.2.03,demo.2.09,"Demoärende för HR. Lönebesked behöver utredas – 33. Testdata, inga verkliga personuppgifter.",DEMO
+Assigned,C020034,HR-1034,Ny medarbetare – 34,2,203,202,2104,demo.2.10,demo.2.10,"Demoärende för HR. Ny medarbetare – 34. Testdata, inga verkliga personuppgifter.",DEMO
+Assigned,C020035,HR-1035,Arbetsmiljöärende – 35,2,204,203,2105,demo.2.04,demo.2.11,"Demoärende för HR. Arbetsmiljöärende – 35. Testdata, inga verkliga personuppgifter.",DEMO
+Fixed,C020036,HR-1036,Rekryteringsstöd – 36,2,205,204,2101,,demo.2.12,"Demoärende för HR. Rekryteringsstöd – 36. Testdata, inga verkliga personuppgifter.",DEMO
+New,C020037,HR-1037,Anställningsunderlag – 37,2,201,201,2102,demo.2.07,demo.2.01,"Demoärende för HR. Anställningsunderlag – 37. Testdata, inga verkliga personuppgifter.",DEMO
+Assigned,C020038,HR-1038,Fråga om tjänstledighet – 38,2,202,202,2103,demo.2.09,demo.2.02,"Demoärende för HR. Fråga om tjänstledighet – 38. Testdata, inga verkliga personuppgifter.",DEMO
+Assigned,C020039,HR-1039,Lönebesked behöver utredas – 39,2,203,203,2104,demo.2.04,demo.2.03,"Demoärende för HR. Lönebesked behöver utredas – 39. Testdata, inga verkliga personuppgifter.",DEMO
+Assigned,C020040,HR-1040,Ny medarbetare – 40,2,204,204,2105,demo.2.11,demo.2.04,"Demoärende för HR. Ny medarbetare – 40. Testdata, inga verkliga personuppgifter.",DEMO
+Fixed,C020041,HR-1041,Arbetsmiljöärende – 41,2,205,201,2101,,demo.2.05,"Demoärende för HR. Arbetsmiljöärende – 41. Testdata, inga verkliga personuppgifter.",DEMO
+Closed,C020042,HR-1042,Rekryteringsstöd – 42,2,206,202,2102,demo.2.07,demo.2.06,"Demoärende för HR. Rekryteringsstöd – 42. Testdata, inga verkliga personuppgifter.",DEMO
+Assigned,C020043,HR-1043,Anställningsunderlag – 43,2,202,203,2103,demo.2.03,demo.2.07,"Demoärende för HR. Anställningsunderlag – 43. Testdata, inga verkliga personuppgifter.",DEMO
+Assigned,C020044,HR-1044,Fråga om tjänstledighet – 44,2,203,204,2104,demo.2.04,demo.2.08,"Demoärende för HR. Fråga om tjänstledighet – 44. Testdata, inga verkliga personuppgifter.",DEMO
+Assigned,C020045,HR-1045,Lönebesked behöver utredas – 45,2,204,201,2105,demo.2.04,demo.2.09,"Demoärende för HR. Lönebesked behöver utredas – 45. Testdata, inga verkliga personuppgifter.",DEMO
+Fixed,C020046,HR-1046,Ny medarbetare – 46,2,205,202,2101,,demo.2.10,"Demoärende för HR. Ny medarbetare – 46. Testdata, inga verkliga personuppgifter.",DEMO
+Closed,C020047,HR-1047,Arbetsmiljöärende – 47,2,206,203,2102,demo.2.01,demo.2.11,"Demoärende för HR. Arbetsmiljöärende – 47. Testdata, inga verkliga personuppgifter.",DEMO
+New,C020048,HR-1048,Rekryteringsstöd – 48,2,201,204,2103,demo.2.09,demo.2.12,"Demoärende för HR. Rekryteringsstöd – 48. Testdata, inga verkliga personuppgifter.",DEMO
+Assigned,C020049,HR-1049,Anställningsunderlag – 49,2,203,201,2104,demo.2.04,demo.2.01,"Demoärende för HR. Anställningsunderlag – 49. Testdata, inga verkliga personuppgifter.",DEMO
+Assigned,C020050,HR-1050,Fråga om tjänstledighet – 50,2,204,202,2105,demo.2.11,demo.2.02,"Demoärende för HR. Fråga om tjänstledighet – 50. Testdata, inga verkliga personuppgifter.",DEMO
+Fixed,C020051,HR-1051,Lönebesked behöver utredas – 51,2,205,203,2101,,demo.2.03,"Demoärende för HR. Lönebesked behöver utredas – 51. Testdata, inga verkliga personuppgifter.",DEMO
+Closed,C020052,HR-1052,Ny medarbetare – 52,2,206,204,2102,demo.2.02,demo.2.04,"Demoärende för HR. Ny medarbetare – 52. Testdata, inga verkliga personuppgifter.",DEMO
+New,C020053,HR-1053,Arbetsmiljöärende – 53,2,201,201,2103,demo.2.09,demo.2.05,"Demoärende för HR. Arbetsmiljöärende – 53. Testdata, inga verkliga personuppgifter.",DEMO
+Assigned,C020054,HR-1054,Rekryteringsstöd – 54,2,202,202,2104,demo.2.04,demo.2.06,"Demoärende för HR. Rekryteringsstöd – 54. Testdata, inga verkliga personuppgifter.",DEMO
+Assigned,C020055,HR-1055,Anställningsunderlag – 55,2,204,203,2105,demo.2.04,demo.2.07,"Demoärende för HR. Anställningsunderlag – 55. Testdata, inga verkliga personuppgifter.",DEMO
+Fixed,C020056,HR-1056,Fråga om tjänstledighet – 56,2,205,204,2101,,demo.2.08,"Demoärende för HR. Fråga om tjänstledighet – 56. Testdata, inga verkliga personuppgifter.",DEMO
+Closed,C020057,HR-1057,Lönebesked behöver utredas – 57,2,206,201,2102,demo.2.07,demo.2.09,"Demoärende för HR. Lönebesked behöver utredas – 57. Testdata, inga verkliga personuppgifter.",DEMO
+New,C020058,HR-1058,Ny medarbetare – 58,2,201,202,2103,demo.2.09,demo.2.10,"Demoärende för HR. Ny medarbetare – 58. Testdata, inga verkliga personuppgifter.",DEMO
+Assigned,C020059,HR-1059,Arbetsmiljöärende – 59,2,202,203,2104,demo.2.04,demo.2.11,"Demoärende för HR. Arbetsmiljöärende – 59. Testdata, inga verkliga personuppgifter.",DEMO
+Assigned,C020060,HR-1060,Rekryteringsstöd – 60,2,203,204,2105,demo.2.04,demo.2.12,"Demoärende för HR. Rekryteringsstöd – 60. Testdata, inga verkliga personuppgifter.",DEMO
+New,C030001,EK-1001,Felaktig faktura – 01,3,301,301,3101,,demo.3.01,"Demoärende för Ekonomi. Felaktig faktura – 01. Testdata, inga verkliga personuppgifter.",DEMO
+Assigned,C030002,EK-1002,Budgetuppföljning – 02,3,302,302,3102,demo.3.02,demo.3.02,"Demoärende för Ekonomi. Budgetuppföljning – 02. Testdata, inga verkliga personuppgifter.",DEMO
+Assigned,C030003,EK-1003,Leverantörsfråga – 03,3,303,303,3103,demo.3.09,demo.3.03,"Demoärende för Ekonomi. Leverantörsfråga – 03. Testdata, inga verkliga personuppgifter.",DEMO
+Assigned,C030004,EK-1004,Betalning saknas – 04,3,304,304,3104,demo.3.10,demo.3.04,"Demoärende för Ekonomi. Betalning saknas – 04. Testdata, inga verkliga personuppgifter.",DEMO
+Fixed,C030005,EK-1005,Kostnadsställe – 05,3,305,301,3105,demo.3.05,demo.3.05,"Demoärende för Ekonomi. Kostnadsställe – 05. Testdata, inga verkliga personuppgifter.",DEMO
+Closed,C030006,EK-1006,Avstämning – 06,3,306,302,3101,,demo.3.06,"Demoärende för Ekonomi. Avstämning – 06. Testdata, inga verkliga personuppgifter.",DEMO
+Assigned,C030007,EK-1007,Felaktig faktura – 07,3,302,303,3102,demo.3.01,demo.3.07,"Demoärende för Ekonomi. Felaktig faktura – 07. Testdata, inga verkliga personuppgifter.",DEMO
+Assigned,C030008,EK-1008,Budgetuppföljning – 08,3,303,304,3103,demo.3.03,demo.3.08,"Demoärende för Ekonomi. Budgetuppföljning – 08. Testdata, inga verkliga personuppgifter.",DEMO
+Assigned,C030009,EK-1009,Leverantörsfråga – 09,3,304,301,3104,demo.3.10,demo.3.09,"Demoärende för Ekonomi. Leverantörsfråga – 09. Testdata, inga verkliga personuppgifter.",DEMO
+Fixed,C030010,EK-1010,Betalning saknas – 10,3,305,302,3105,demo.3.11,demo.3.10,"Demoärende för Ekonomi. Betalning saknas – 10. Testdata, inga verkliga personuppgifter.",DEMO
+Closed,C030011,EK-1011,Kostnadsställe – 11,3,306,303,3101,,demo.3.11,"Demoärende för Ekonomi. Kostnadsställe – 11. Testdata, inga verkliga personuppgifter.",DEMO
+New,C030012,EK-1012,Avstämning – 12,3,301,304,3102,demo.3.02,demo.3.12,"Demoärende för Ekonomi. Avstämning – 12. Testdata, inga verkliga personuppgifter.",DEMO
+Assigned,C030013,EK-1013,Felaktig faktura – 13,3,303,301,3103,demo.3.09,demo.3.01,"Demoärende för Ekonomi. Felaktig faktura – 13. Testdata, inga verkliga personuppgifter.",DEMO
+Assigned,C030014,EK-1014,Budgetuppföljning – 14,3,304,302,3104,demo.3.10,demo.3.02,"Demoärende för Ekonomi. Budgetuppföljning – 14. Testdata, inga verkliga personuppgifter.",DEMO
+Fixed,C030015,EK-1015,Leverantörsfråga – 15,3,305,303,3105,demo.3.11,demo.3.03,"Demoärende för Ekonomi. Leverantörsfråga – 15. Testdata, inga verkliga personuppgifter.",DEMO
+Closed,C030016,EK-1016,Betalning saknas – 16,3,306,304,3101,,demo.3.04,"Demoärende för Ekonomi. Betalning saknas – 16. Testdata, inga verkliga personuppgifter.",DEMO
+New,C030017,EK-1017,Kostnadsställe – 17,3,301,301,3102,demo.3.01,demo.3.05,"Demoärende för Ekonomi. Kostnadsställe – 17. Testdata, inga verkliga personuppgifter.",DEMO
+Assigned,C030018,EK-1018,Avstämning – 18,3,302,302,3103,demo.3.03,demo.3.06,"Demoärende för Ekonomi. Avstämning – 18. Testdata, inga verkliga personuppgifter.",DEMO
+Assigned,C030019,EK-1019,Felaktig faktura – 19,3,304,303,3104,demo.3.04,demo.3.07,"Demoärende för Ekonomi. Felaktig faktura – 19. Testdata, inga verkliga personuppgifter.",DEMO
+Fixed,C030020,EK-1020,Budgetuppföljning – 20,3,305,304,3105,demo.3.10,demo.3.08,"Demoärende för Ekonomi. Budgetuppföljning – 20. Testdata, inga verkliga personuppgifter.",DEMO
+Closed,C030021,EK-1021,Leverantörsfråga – 21,3,306,301,3101,,demo.3.09,"Demoärende för Ekonomi. Leverantörsfråga – 21. Testdata, inga verkliga personuppgifter.",DEMO
+New,C030022,EK-1022,Betalning saknas – 22,3,301,302,3102,demo.3.07,demo.3.10,"Demoärende för Ekonomi. Betalning saknas – 22. Testdata, inga verkliga personuppgifter.",DEMO
+Assigned,C030023,EK-1023,Kostnadsställe – 23,3,302,303,3103,demo.3.03,demo.3.11,"Demoärende för Ekonomi. Kostnadsställe – 23. Testdata, inga verkliga personuppgifter.",DEMO
+Assigned,C030024,EK-1024,Avstämning – 24,3,303,304,3104,demo.3.10,demo.3.12,"Demoärende för Ekonomi. Avstämning – 24. Testdata, inga verkliga personuppgifter.",DEMO
+Fixed,C030025,EK-1025,Felaktig faktura – 25,3,305,301,3105,demo.3.04,demo.3.01,"Demoärende för Ekonomi. Felaktig faktura – 25. Testdata, inga verkliga personuppgifter.",DEMO
+Closed,C030026,EK-1026,Budgetuppföljning – 26,3,306,302,3101,,demo.3.02,"Demoärende för Ekonomi. Budgetuppföljning – 26. Testdata, inga verkliga personuppgifter.",DEMO
+New,C030027,EK-1027,Leverantörsfråga – 27,3,301,303,3102,demo.3.07,demo.3.03,"Demoärende för Ekonomi. Leverantörsfråga – 27. Testdata, inga verkliga personuppgifter.",DEMO
+Assigned,C030028,EK-1028,Betalning saknas – 28,3,302,304,3103,demo.3.09,demo.3.04,"Demoärende för Ekonomi. Betalning saknas – 28. Testdata, inga verkliga personuppgifter.",DEMO
+Assigned,C030029,EK-1029,Kostnadsställe – 29,3,303,301,3104,demo.3.10,demo.3.05,"Demoärende för Ekonomi. Kostnadsställe – 29. Testdata, inga verkliga personuppgifter.",DEMO
+Assigned,C030030,EK-1030,Avstämning – 30,3,304,302,3105,demo.3.04,demo.3.06,"Demoärende för Ekonomi. Avstämning – 30. Testdata, inga verkliga personuppgifter.",DEMO
+Closed,C030031,EK-1031,Felaktig faktura – 31,3,306,303,3101,,demo.3.07,"Demoärende för Ekonomi. Felaktig faktura – 31. Testdata, inga verkliga personuppgifter.",DEMO
+New,C030032,EK-1032,Budgetuppföljning – 32,3,301,304,3102,demo.3.08,demo.3.08,"Demoärende för Ekonomi. Budgetuppföljning – 32. Testdata, inga verkliga personuppgifter.",DEMO
+Assigned,C030033,EK-1033,Leverantörsfråga – 33,3,302,301,3103,demo.3.03,demo.3.09,"Demoärende för Ekonomi. Leverantörsfråga – 33. Testdata, inga verkliga personuppgifter.",DEMO
+Assigned,C030034,EK-1034,Betalning saknas – 34,3,303,302,3104,demo.3.10,demo.3.10,"Demoärende för Ekonomi. Betalning saknas – 34. Testdata, inga verkliga personuppgifter.",DEMO
+Assigned,C030035,EK-1035,Kostnadsställe – 35,3,304,303,3105,demo.3.04,demo.3.11,"Demoärende för Ekonomi. Kostnadsställe – 35. Testdata, inga verkliga personuppgifter.",DEMO
+Fixed,C030036,EK-1036,Avstämning – 36,3,305,304,3101,,demo.3.12,"Demoärende för Ekonomi. Avstämning – 36. Testdata, inga verkliga personuppgifter.",DEMO
+New,C030037,EK-1037,Felaktig faktura – 37,3,301,301,3102,demo.3.08,demo.3.01,"Demoärende för Ekonomi. Felaktig faktura – 37. Testdata, inga verkliga personuppgifter.",DEMO
+Assigned,C030038,EK-1038,Budgetuppföljning – 38,3,302,302,3103,demo.3.09,demo.3.02,"Demoärende för Ekonomi. Budgetuppföljning – 38. Testdata, inga verkliga personuppgifter.",DEMO
+Assigned,C030039,EK-1039,Leverantörsfråga – 39,3,303,303,3104,demo.3.04,demo.3.03,"Demoärende för Ekonomi. Leverantörsfråga – 39. Testdata, inga verkliga personuppgifter.",DEMO
+Assigned,C030040,EK-1040,Betalning saknas – 40,3,304,304,3105,demo.3.04,demo.3.04,"Demoärende för Ekonomi. Betalning saknas – 40. Testdata, inga verkliga personuppgifter.",DEMO
+Fixed,C030041,EK-1041,Kostnadsställe – 41,3,305,301,3101,,demo.3.05,"Demoärende för Ekonomi. Kostnadsställe – 41. Testdata, inga verkliga personuppgifter.",DEMO
+Closed,C030042,EK-1042,Avstämning – 42,3,306,302,3102,demo.3.08,demo.3.06,"Demoärende för Ekonomi. Avstämning – 42. Testdata, inga verkliga personuppgifter.",DEMO
+Assigned,C030043,EK-1043,Felaktig faktura – 43,3,302,303,3103,demo.3.03,demo.3.07,"Demoärende för Ekonomi. Felaktig faktura – 43. Testdata, inga verkliga personuppgifter.",DEMO
+Assigned,C030044,EK-1044,Budgetuppföljning – 44,3,303,304,3104,demo.3.04,demo.3.08,"Demoärende för Ekonomi. Budgetuppföljning – 44. Testdata, inga verkliga personuppgifter.",DEMO
+Assigned,C030045,EK-1045,Leverantörsfråga – 45,3,304,301,3105,demo.3.04,demo.3.09,"Demoärende för Ekonomi. Leverantörsfråga – 45. Testdata, inga verkliga personuppgifter.",DEMO
+Fixed,C030046,EK-1046,Betalning saknas – 46,3,305,302,3101,,demo.3.10,"Demoärende för Ekonomi. Betalning saknas – 46. Testdata, inga verkliga personuppgifter.",DEMO
+Closed,C030047,EK-1047,Kostnadsställe – 47,3,306,303,3102,demo.3.01,demo.3.11,"Demoärende för Ekonomi. Kostnadsställe – 47. Testdata, inga verkliga personuppgifter.",DEMO
+New,C030048,EK-1048,Avstämning – 48,3,301,304,3103,demo.3.09,demo.3.12,"Demoärende för Ekonomi. Avstämning – 48. Testdata, inga verkliga personuppgifter.",DEMO
+Assigned,C030049,EK-1049,Felaktig faktura – 49,3,303,301,3104,demo.3.04,demo.3.01,"Demoärende för Ekonomi. Felaktig faktura – 49. Testdata, inga verkliga personuppgifter.",DEMO
+Assigned,C030050,EK-1050,Budgetuppföljning – 50,3,304,302,3105,demo.3.11,demo.3.02,"Demoärende för Ekonomi. Budgetuppföljning – 50. Testdata, inga verkliga personuppgifter.",DEMO
+Fixed,C030051,EK-1051,Leverantörsfråga – 51,3,305,303,3101,,demo.3.03,"Demoärende för Ekonomi. Leverantörsfråga – 51. Testdata, inga verkliga personuppgifter.",DEMO
+Closed,C030052,EK-1052,Betalning saknas – 52,3,306,304,3102,demo.3.07,demo.3.04,"Demoärende för Ekonomi. Betalning saknas – 52. Testdata, inga verkliga personuppgifter.",DEMO
+New,C030053,EK-1053,Kostnadsställe – 53,3,301,301,3103,demo.3.03,demo.3.05,"Demoärende för Ekonomi. Kostnadsställe – 53. Testdata, inga verkliga personuppgifter.",DEMO
+Assigned,C030054,EK-1054,Avstämning – 54,3,302,302,3104,demo.3.04,demo.3.06,"Demoärende för Ekonomi. Avstämning – 54. Testdata, inga verkliga personuppgifter.",DEMO
+Assigned,C030055,EK-1055,Felaktig faktura – 55,3,304,303,3105,demo.3.05,demo.3.07,"Demoärende för Ekonomi. Felaktig faktura – 55. Testdata, inga verkliga personuppgifter.",DEMO
+Fixed,C030056,EK-1056,Budgetuppföljning – 56,3,305,304,3101,,demo.3.08,"Demoärende för Ekonomi. Budgetuppföljning – 56. Testdata, inga verkliga personuppgifter.",DEMO
+Closed,C030057,EK-1057,Leverantörsfråga – 57,3,306,301,3102,demo.3.01,demo.3.09,"Demoärende för Ekonomi. Leverantörsfråga – 57. Testdata, inga verkliga personuppgifter.",DEMO
+New,C030058,EK-1058,Betalning saknas – 58,3,301,302,3103,demo.3.03,demo.3.10,"Demoärende för Ekonomi. Betalning saknas – 58. Testdata, inga verkliga personuppgifter.",DEMO
+Assigned,C030059,EK-1059,Kostnadsställe – 59,3,302,303,3104,demo.3.04,demo.3.11,"Demoärende för Ekonomi. Kostnadsställe – 59. Testdata, inga verkliga personuppgifter.",DEMO
+Assigned,C030060,EK-1060,Avstämning – 60,3,303,304,3105,demo.3.11,demo.3.12,"Demoärende för Ekonomi. Avstämning – 60. Testdata, inga verkliga personuppgifter.",DEMO
+New,C040001,FA-1001,Felanmälan ventilation – 01,4,401,401,4101,,demo.4.01,"Demoärende för Fastighet. Felanmälan ventilation – 01. Testdata, inga verkliga personuppgifter.",DEMO
+Assigned,C040002,FA-1002,Trasig belysning – 02,4,402,402,4102,demo.4.08,demo.4.02,"Demoärende för Fastighet. Trasig belysning – 02. Testdata, inga verkliga personuppgifter.",DEMO
+Assigned,C040003,FA-1003,Planerat underhåll – 03,4,403,403,4103,demo.4.09,demo.4.03,"Demoärende för Fastighet. Planerat underhåll – 03. Testdata, inga verkliga personuppgifter.",DEMO
+Assigned,C040004,FA-1004,Lokalbokning – 04,4,404,404,4104,demo.4.04,demo.4.04,"Demoärende för Fastighet. Lokalbokning – 04. Testdata, inga verkliga personuppgifter.",DEMO
+Fixed,C040005,FA-1005,Vattenskada – 05,4,405,401,4105,demo.4.10,demo.4.05,"Demoärende för Fastighet. Vattenskada – 05. Testdata, inga verkliga personuppgifter.",DEMO
+Closed,C040006,FA-1006,Energikontroll – 06,4,406,402,4101,,demo.4.06,"Demoärende för Fastighet. Energikontroll – 06. Testdata, inga verkliga personuppgifter.",DEMO
+Assigned,C040007,FA-1007,Felanmälan ventilation – 07,4,402,403,4102,demo.4.01,demo.4.07,"Demoärende för Fastighet. Felanmälan ventilation – 07. Testdata, inga verkliga personuppgifter.",DEMO
+Assigned,C040008,FA-1008,Trasig belysning – 08,4,403,404,4103,demo.4.09,demo.4.08,"Demoärende för Fastighet. Trasig belysning – 08. Testdata, inga verkliga personuppgifter.",DEMO
+Assigned,C040009,FA-1009,Planerat underhåll – 09,4,404,401,4104,demo.4.04,demo.4.09,"Demoärende för Fastighet. Planerat underhåll – 09. Testdata, inga verkliga personuppgifter.",DEMO
+Fixed,C040010,FA-1010,Lokalbokning – 10,4,405,402,4105,demo.4.11,demo.4.10,"Demoärende för Fastighet. Lokalbokning – 10. Testdata, inga verkliga personuppgifter.",DEMO
+Closed,C040011,FA-1011,Vattenskada – 11,4,406,403,4101,,demo.4.11,"Demoärende för Fastighet. Vattenskada – 11. Testdata, inga verkliga personuppgifter.",DEMO
+New,C040012,FA-1012,Energikontroll – 12,4,401,404,4102,demo.4.01,demo.4.12,"Demoärende för Fastighet. Energikontroll – 12. Testdata, inga verkliga personuppgifter.",DEMO
+Assigned,C040013,FA-1013,Felanmälan ventilation – 13,4,403,401,4103,demo.4.03,demo.4.01,"Demoärende för Fastighet. Felanmälan ventilation – 13. Testdata, inga verkliga personuppgifter.",DEMO
+Assigned,C040014,FA-1014,Trasig belysning – 14,4,404,402,4104,demo.4.04,demo.4.02,"Demoärende för Fastighet. Trasig belysning – 14. Testdata, inga verkliga personuppgifter.",DEMO
+Fixed,C040015,FA-1015,Planerat underhåll – 15,4,405,403,4105,demo.4.10,demo.4.03,"Demoärende för Fastighet. Planerat underhåll – 15. Testdata, inga verkliga personuppgifter.",DEMO
+Closed,C040016,FA-1016,Lokalbokning – 16,4,406,404,4101,,demo.4.04,"Demoärende för Fastighet. Lokalbokning – 16. Testdata, inga verkliga personuppgifter.",DEMO
+New,C040017,FA-1017,Vattenskada – 17,4,401,401,4102,demo.4.07,demo.4.05,"Demoärende för Fastighet. Vattenskada – 17. Testdata, inga verkliga personuppgifter.",DEMO
+Assigned,C040018,FA-1018,Energikontroll – 18,4,402,402,4103,demo.4.03,demo.4.06,"Demoärende för Fastighet. Energikontroll – 18. Testdata, inga verkliga personuppgifter.",DEMO
+Assigned,C040019,FA-1019,Felanmälan ventilation – 19,4,404,403,4104,demo.4.04,demo.4.07,"Demoärende för Fastighet. Felanmälan ventilation – 19. Testdata, inga verkliga personuppgifter.",DEMO
+Fixed,C040020,FA-1020,Trasig belysning – 20,4,405,404,4105,demo.4.04,demo.4.08,"Demoärende för Fastighet. Trasig belysning – 20. Testdata, inga verkliga personuppgifter.",DEMO
+Closed,C040021,FA-1021,Planerat underhåll – 21,4,406,401,4101,,demo.4.09,"Demoärende för Fastighet. Planerat underhåll – 21. Testdata, inga verkliga personuppgifter.",DEMO
+New,C040022,FA-1022,Lokalbokning – 22,4,401,402,4102,demo.4.02,demo.4.10,"Demoärende för Fastighet. Lokalbokning – 22. Testdata, inga verkliga personuppgifter.",DEMO
+Assigned,C040023,FA-1023,Vattenskada – 23,4,402,403,4103,demo.4.03,demo.4.11,"Demoärende för Fastighet. Vattenskada – 23. Testdata, inga verkliga personuppgifter.",DEMO
+Assigned,C040024,FA-1024,Energikontroll – 24,4,403,404,4104,demo.4.04,demo.4.12,"Demoärende för Fastighet. Energikontroll – 24. Testdata, inga verkliga personuppgifter.",DEMO
+Fixed,C040025,FA-1025,Felanmälan ventilation – 25,4,405,401,4105,demo.4.04,demo.4.01,"Demoärende för Fastighet. Felanmälan ventilation – 25. Testdata, inga verkliga personuppgifter.",DEMO
+Closed,C040026,FA-1026,Trasig belysning – 26,4,406,402,4101,,demo.4.02,"Demoärende för Fastighet. Trasig belysning – 26. Testdata, inga verkliga personuppgifter.",DEMO
+New,C040027,FA-1027,Planerat underhåll – 27,4,401,403,4102,demo.4.07,demo.4.03,"Demoärende för Fastighet. Planerat underhåll – 27. Testdata, inga verkliga personuppgifter.",DEMO
+Assigned,C040028,FA-1028,Lokalbokning – 28,4,402,404,4103,demo.4.03,demo.4.04,"Demoärende för Fastighet. Lokalbokning – 28. Testdata, inga verkliga personuppgifter.",DEMO
+Assigned,C040029,FA-1029,Vattenskada – 29,4,403,401,4104,demo.4.04,demo.4.05,"Demoärende för Fastighet. Vattenskada – 29. Testdata, inga verkliga personuppgifter.",DEMO
+Assigned,C040030,FA-1030,Energikontroll – 30,4,404,402,4105,demo.4.10,demo.4.06,"Demoärende för Fastighet. Energikontroll – 30. Testdata, inga verkliga personuppgifter.",DEMO
+Closed,C040031,FA-1031,Felanmälan ventilation – 31,4,406,403,4101,,demo.4.07,"Demoärende för Fastighet. Felanmälan ventilation – 31. Testdata, inga verkliga personuppgifter.",DEMO
+New,C040032,FA-1032,Trasig belysning – 32,4,401,404,4102,demo.4.02,demo.4.08,"Demoärende för Fastighet. Trasig belysning – 32. Testdata, inga verkliga personuppgifter.",DEMO
+Assigned,C040033,FA-1033,Planerat underhåll – 33,4,402,401,4103,demo.4.09,demo.4.09,"Demoärende för Fastighet. Planerat underhåll – 33. Testdata, inga verkliga personuppgifter.",DEMO
+Assigned,C040034,FA-1034,Lokalbokning – 34,4,403,402,4104,demo.4.04,demo.4.10,"Demoärende för Fastighet. Lokalbokning – 34. Testdata, inga verkliga personuppgifter.",DEMO
+Assigned,C040035,FA-1035,Vattenskada – 35,4,404,403,4105,demo.4.10,demo.4.11,"Demoärende för Fastighet. Vattenskada – 35. Testdata, inga verkliga personuppgifter.",DEMO
+Fixed,C040036,FA-1036,Energikontroll – 36,4,405,404,4101,,demo.4.12,"Demoärende för Fastighet. Energikontroll – 36. Testdata, inga verkliga personuppgifter.",DEMO
+New,C040037,FA-1037,Felanmälan ventilation – 37,4,401,401,4102,demo.4.01,demo.4.01,"Demoärende för Fastighet. Felanmälan ventilation – 37. Testdata, inga verkliga personuppgifter.",DEMO
+Assigned,C040038,FA-1038,Trasig belysning – 38,4,402,402,4103,demo.4.09,demo.4.02,"Demoärende för Fastighet. Trasig belysning – 38. Testdata, inga verkliga personuppgifter.",DEMO
+Assigned,C040039,FA-1039,Planerat underhåll – 39,4,403,403,4104,demo.4.04,demo.4.03,"Demoärende för Fastighet. Planerat underhåll – 39. Testdata, inga verkliga personuppgifter.",DEMO
+Assigned,C040040,FA-1040,Lokalbokning – 40,4,404,404,4105,demo.4.11,demo.4.04,"Demoärende för Fastighet. Lokalbokning – 40. Testdata, inga verkliga personuppgifter.",DEMO
+Fixed,C040041,FA-1041,Vattenskada – 41,4,405,401,4101,,demo.4.05,"Demoärende för Fastighet. Vattenskada – 41. Testdata, inga verkliga personuppgifter.",DEMO
+Closed,C040042,FA-1042,Energikontroll – 42,4,406,402,4102,demo.4.08,demo.4.06,"Demoärende för Fastighet. Energikontroll – 42. Testdata, inga verkliga personuppgifter.",DEMO
+Assigned,C040043,FA-1043,Felanmälan ventilation – 43,4,402,403,4103,demo.4.09,demo.4.07,"Demoärende för Fastighet. Felanmälan ventilation – 43. Testdata, inga verkliga personuppgifter.",DEMO
+Assigned,C040044,FA-1044,Trasig belysning – 44,4,403,404,4104,demo.4.04,demo.4.08,"Demoärende för Fastighet. Trasig belysning – 44. Testdata, inga verkliga personuppgifter.",DEMO
+Assigned,C040045,FA-1045,Planerat underhåll – 45,4,404,401,4105,demo.4.05,demo.4.09,"Demoärende för Fastighet. Planerat underhåll – 45. Testdata, inga verkliga personuppgifter.",DEMO
+Fixed,C040046,FA-1046,Lokalbokning – 46,4,405,402,4101,,demo.4.10,"Demoärende för Fastighet. Lokalbokning – 46. Testdata, inga verkliga personuppgifter.",DEMO
+Closed,C040047,FA-1047,Vattenskada – 47,4,406,403,4102,demo.4.08,demo.4.11,"Demoärende för Fastighet. Vattenskada – 47. Testdata, inga verkliga personuppgifter.",DEMO
+New,C040048,FA-1048,Energikontroll – 48,4,401,404,4103,demo.4.03,demo.4.12,"Demoärende för Fastighet. Energikontroll – 48. Testdata, inga verkliga personuppgifter.",DEMO
+Assigned,C040049,FA-1049,Felanmälan ventilation – 49,4,403,401,4104,demo.4.10,demo.4.01,"Demoärende för Fastighet. Felanmälan ventilation – 49. Testdata, inga verkliga personuppgifter.",DEMO
+Assigned,C040050,FA-1050,Trasig belysning – 50,4,404,402,4105,demo.4.11,demo.4.02,"Demoärende för Fastighet. Trasig belysning – 50. Testdata, inga verkliga personuppgifter.",DEMO
+Fixed,C040051,FA-1051,Planerat underhåll – 51,4,405,403,4101,,demo.4.03,"Demoärende för Fastighet. Planerat underhåll – 51. Testdata, inga verkliga personuppgifter.",DEMO
+Closed,C040052,FA-1052,Lokalbokning – 52,4,406,404,4102,demo.4.01,demo.4.04,"Demoärende för Fastighet. Lokalbokning – 52. Testdata, inga verkliga personuppgifter.",DEMO
+New,C040053,FA-1053,Vattenskada – 53,4,401,401,4103,demo.4.09,demo.4.05,"Demoärende för Fastighet. Vattenskada – 53. Testdata, inga verkliga personuppgifter.",DEMO
+Assigned,C040054,FA-1054,Energikontroll – 54,4,402,402,4104,demo.4.04,demo.4.06,"Demoärende för Fastighet. Energikontroll – 54. Testdata, inga verkliga personuppgifter.",DEMO
+Assigned,C040055,FA-1055,Felanmälan ventilation – 55,4,404,403,4105,demo.4.04,demo.4.07,"Demoärende för Fastighet. Felanmälan ventilation – 55. Testdata, inga verkliga personuppgifter.",DEMO
+Fixed,C040056,FA-1056,Trasig belysning – 56,4,405,404,4101,,demo.4.08,"Demoärende för Fastighet. Trasig belysning – 56. Testdata, inga verkliga personuppgifter.",DEMO
+Closed,C040057,FA-1057,Planerat underhåll – 57,4,406,401,4102,demo.4.07,demo.4.09,"Demoärende för Fastighet. Planerat underhåll – 57. Testdata, inga verkliga personuppgifter.",DEMO
+New,C040058,FA-1058,Lokalbokning – 58,4,401,402,4103,demo.4.03,demo.4.10,"Demoärende för Fastighet. Lokalbokning – 58. Testdata, inga verkliga personuppgifter.",DEMO
+Assigned,C040059,FA-1059,Vattenskada – 59,4,402,403,4104,demo.4.04,demo.4.11,"Demoärende för Fastighet. Vattenskada – 59. Testdata, inga verkliga personuppgifter.",DEMO
+Assigned,C040060,FA-1060,Energikontroll – 60,4,403,404,4105,demo.4.05,demo.4.12,"Demoärende för Fastighet. Energikontroll – 60. Testdata, inga verkliga personuppgifter.",DEMO
+New,C050001,SA-1001,Behörighetsavvikelse – 01,5,501,501,5101,,demo.5.01,"Demoärende för Säkerhet. Behörighetsavvikelse – 01. Testdata, inga verkliga personuppgifter.",DEMO
+Assigned,C050002,SA-1002,Rapporterad incident – 02,5,502,502,5102,demo.5.07,demo.5.02,"Demoärende för Säkerhet. Rapporterad incident – 02. Testdata, inga verkliga personuppgifter.",DEMO
+Assigned,C050003,SA-1003,Riskbedömning – 03,5,503,503,5103,demo.5.03,demo.5.03,"Demoärende för Säkerhet. Riskbedömning – 03. Testdata, inga verkliga personuppgifter.",DEMO
+Assigned,C050004,SA-1004,Kontroll av åtkomst – 04,5,504,504,5104,demo.5.10,demo.5.04,"Demoärende för Säkerhet. Kontroll av åtkomst – 04. Testdata, inga verkliga personuppgifter.",DEMO
+Fixed,C050005,SA-1005,Säkerhetsgranskning – 05,5,505,501,5105,demo.5.04,demo.5.05,"Demoärende för Säkerhet. Säkerhetsgranskning – 05. Testdata, inga verkliga personuppgifter.",DEMO
+Closed,C050006,SA-1006,Uppföljning av åtgärd – 06,5,506,502,5101,,demo.5.06,"Demoärende för Säkerhet. Uppföljning av åtgärd – 06. Testdata, inga verkliga personuppgifter.",DEMO
+Assigned,C050007,SA-1007,Behörighetsavvikelse – 07,5,502,503,5102,demo.5.02,demo.5.07,"Demoärende för Säkerhet. Behörighetsavvikelse – 07. Testdata, inga verkliga personuppgifter.",DEMO
+Assigned,C050008,SA-1008,Rapporterad incident – 08,5,503,504,5103,demo.5.03,demo.5.08,"Demoärende för Säkerhet. Rapporterad incident – 08. Testdata, inga verkliga personuppgifter.",DEMO
+Assigned,C050009,SA-1009,Riskbedömning – 09,5,504,501,5104,demo.5.10,demo.5.09,"Demoärende för Säkerhet. Riskbedömning – 09. Testdata, inga verkliga personuppgifter.",DEMO
+Fixed,C050010,SA-1010,Kontroll av åtkomst – 10,5,505,502,5105,demo.5.05,demo.5.10,"Demoärende för Säkerhet. Kontroll av åtkomst – 10. Testdata, inga verkliga personuppgifter.",DEMO
+Closed,C050011,SA-1011,Säkerhetsgranskning – 11,5,506,503,5101,,demo.5.11,"Demoärende för Säkerhet. Säkerhetsgranskning – 11. Testdata, inga verkliga personuppgifter.",DEMO
+New,C050012,SA-1012,Uppföljning av åtgärd – 12,5,501,504,5102,demo.5.08,demo.5.12,"Demoärende för Säkerhet. Uppföljning av åtgärd – 12. Testdata, inga verkliga personuppgifter.",DEMO
+Assigned,C050013,SA-1013,Behörighetsavvikelse – 13,5,503,501,5103,demo.5.09,demo.5.01,"Demoärende för Säkerhet. Behörighetsavvikelse – 13. Testdata, inga verkliga personuppgifter.",DEMO
+Assigned,C050014,SA-1014,Rapporterad incident – 14,5,504,502,5104,demo.5.10,demo.5.02,"Demoärende för Säkerhet. Rapporterad incident – 14. Testdata, inga verkliga personuppgifter.",DEMO
+Fixed,C050015,SA-1015,Riskbedömning – 15,5,505,503,5105,demo.5.11,demo.5.03,"Demoärende för Säkerhet. Riskbedömning – 15. Testdata, inga verkliga personuppgifter.",DEMO
+Closed,C050016,SA-1016,Kontroll av åtkomst – 16,5,506,504,5101,,demo.5.04,"Demoärende för Säkerhet. Kontroll av åtkomst – 16. Testdata, inga verkliga personuppgifter.",DEMO
+New,C050017,SA-1017,Säkerhetsgranskning – 17,5,501,501,5102,demo.5.01,demo.5.05,"Demoärende för Säkerhet. Säkerhetsgranskning – 17. Testdata, inga verkliga personuppgifter.",DEMO
+Assigned,C050018,SA-1018,Uppföljning av åtgärd – 18,5,502,502,5103,demo.5.09,demo.5.06,"Demoärende för Säkerhet. Uppföljning av åtgärd – 18. Testdata, inga verkliga personuppgifter.",DEMO
+Assigned,C050019,SA-1019,Behörighetsavvikelse – 19,5,504,503,5104,demo.5.10,demo.5.07,"Demoärende för Säkerhet. Behörighetsavvikelse – 19. Testdata, inga verkliga personuppgifter.",DEMO
+Fixed,C050020,SA-1020,Rapporterad incident – 20,5,505,504,5105,demo.5.05,demo.5.08,"Demoärende för Säkerhet. Rapporterad incident – 20. Testdata, inga verkliga personuppgifter.",DEMO
+Closed,C050021,SA-1021,Riskbedömning – 21,5,506,501,5101,,demo.5.09,"Demoärende för Säkerhet. Riskbedömning – 21. Testdata, inga verkliga personuppgifter.",DEMO
+New,C050022,SA-1022,Kontroll av åtkomst – 22,5,501,502,5102,demo.5.01,demo.5.10,"Demoärende för Säkerhet. Kontroll av åtkomst – 22. Testdata, inga verkliga personuppgifter.",DEMO
+Assigned,C050023,SA-1023,Säkerhetsgranskning – 23,5,502,503,5103,demo.5.09,demo.5.11,"Demoärende för Säkerhet. Säkerhetsgranskning – 23. Testdata, inga verkliga personuppgifter.",DEMO
+Assigned,C050024,SA-1024,Uppföljning av åtgärd – 24,5,503,504,5104,demo.5.04,demo.5.12,"Demoärende för Säkerhet. Uppföljning av åtgärd – 24. Testdata, inga verkliga personuppgifter.",DEMO
+Fixed,C050025,SA-1025,Behörighetsavvikelse – 25,5,505,501,5105,demo.5.04,demo.5.01,"Demoärende för Säkerhet. Behörighetsavvikelse – 25. Testdata, inga verkliga personuppgifter.",DEMO
+Closed,C050026,SA-1026,Rapporterad incident – 26,5,506,502,5101,,demo.5.02,"Demoärende för Säkerhet. Rapporterad incident – 26. Testdata, inga verkliga personuppgifter.",DEMO
+New,C050027,SA-1027,Riskbedömning – 27,5,501,503,5102,demo.5.02,demo.5.03,"Demoärende för Säkerhet. Riskbedömning – 27. Testdata, inga verkliga personuppgifter.",DEMO
+Assigned,C050028,SA-1028,Kontroll av åtkomst – 28,5,502,504,5103,demo.5.09,demo.5.04,"Demoärende för Säkerhet. Kontroll av åtkomst – 28. Testdata, inga verkliga personuppgifter.",DEMO
+Assigned,C050029,SA-1029,Säkerhetsgranskning – 29,5,503,501,5104,demo.5.04,demo.5.05,"Demoärende för Säkerhet. Säkerhetsgranskning – 29. Testdata, inga verkliga personuppgifter.",DEMO
+Assigned,C050030,SA-1030,Uppföljning av åtgärd – 30,5,504,502,5105,demo.5.10,demo.5.06,"Demoärende för Säkerhet. Uppföljning av åtgärd – 30. Testdata, inga verkliga personuppgifter.",DEMO
+Closed,C050031,SA-1031,Behörighetsavvikelse – 31,5,506,503,5101,,demo.5.07,"Demoärende för Säkerhet. Behörighetsavvikelse – 31. Testdata, inga verkliga personuppgifter.",DEMO
+New,C050032,SA-1032,Rapporterad incident – 32,5,501,504,5102,demo.5.01,demo.5.08,"Demoärende för Säkerhet. Rapporterad incident – 32. Testdata, inga verkliga personuppgifter.",DEMO
+Assigned,C050033,SA-1033,Riskbedömning – 33,5,502,501,5103,demo.5.03,demo.5.09,"Demoärende för Säkerhet. Riskbedömning – 33. Testdata, inga verkliga personuppgifter.",DEMO
+Assigned,C050034,SA-1034,Kontroll av åtkomst – 34,5,503,502,5104,demo.5.10,demo.5.10,"Demoärende för Säkerhet. Kontroll av åtkomst – 34. Testdata, inga verkliga personuppgifter.",DEMO
+Assigned,C050035,SA-1035,Säkerhetsgranskning – 35,5,504,503,5105,demo.5.04,demo.5.11,"Demoärende för Säkerhet. Säkerhetsgranskning – 35. Testdata, inga verkliga personuppgifter.",DEMO
+Fixed,C050036,SA-1036,Uppföljning av åtgärd – 36,5,505,504,5101,,demo.5.12,"Demoärende för Säkerhet. Uppföljning av åtgärd – 36. Testdata, inga verkliga personuppgifter.",DEMO
+New,C050037,SA-1037,Behörighetsavvikelse – 37,5,501,501,5102,demo.5.02,demo.5.01,"Demoärende för Säkerhet. Behörighetsavvikelse – 37. Testdata, inga verkliga personuppgifter.",DEMO
+Assigned,C050038,SA-1038,Rapporterad incident – 38,5,502,502,5103,demo.5.09,demo.5.02,"Demoärende för Säkerhet. Rapporterad incident – 38. Testdata, inga verkliga personuppgifter.",DEMO
+Assigned,C050039,SA-1039,Riskbedömning – 39,5,503,503,5104,demo.5.04,demo.5.03,"Demoärende för Säkerhet. Riskbedömning – 39. Testdata, inga verkliga personuppgifter.",DEMO
+Assigned,C050040,SA-1040,Kontroll av åtkomst – 40,5,504,504,5105,demo.5.05,demo.5.04,"Demoärende för Säkerhet. Kontroll av åtkomst – 40. Testdata, inga verkliga personuppgifter.",DEMO
+Fixed,C050041,SA-1041,Säkerhetsgranskning – 41,5,505,501,5101,,demo.5.05,"Demoärende för Säkerhet. Säkerhetsgranskning – 41. Testdata, inga verkliga personuppgifter.",DEMO
+Closed,C050042,SA-1042,Uppföljning av åtgärd – 42,5,506,502,5102,demo.5.01,demo.5.06,"Demoärende för Säkerhet. Uppföljning av åtgärd – 42. Testdata, inga verkliga personuppgifter.",DEMO
+Assigned,C050043,SA-1043,Behörighetsavvikelse – 43,5,502,503,5103,demo.5.09,demo.5.07,"Demoärende för Säkerhet. Behörighetsavvikelse – 43. Testdata, inga verkliga personuppgifter.",DEMO
+Assigned,C050044,SA-1044,Rapporterad incident – 44,5,503,504,5104,demo.5.10,demo.5.08,"Demoärende för Säkerhet. Rapporterad incident – 44. Testdata, inga verkliga personuppgifter.",DEMO
+Assigned,C050045,SA-1045,Riskbedömning – 45,5,504,501,5105,demo.5.05,demo.5.09,"Demoärende för Säkerhet. Riskbedömning – 45. Testdata, inga verkliga personuppgifter.",DEMO
+Fixed,C050046,SA-1046,Kontroll av åtkomst – 46,5,505,502,5101,,demo.5.10,"Demoärende för Säkerhet. Kontroll av åtkomst – 46. Testdata, inga verkliga personuppgifter.",DEMO
+Closed,C050047,SA-1047,Säkerhetsgranskning – 47,5,506,503,5102,demo.5.08,demo.5.11,"Demoärende för Säkerhet. Säkerhetsgranskning – 47. Testdata, inga verkliga personuppgifter.",DEMO
+New,C050048,SA-1048,Uppföljning av åtgärd – 48,5,501,504,5103,demo.5.03,demo.5.12,"Demoärende för Säkerhet. Uppföljning av åtgärd – 48. Testdata, inga verkliga personuppgifter.",DEMO
+Assigned,C050049,SA-1049,Behörighetsavvikelse – 49,5,503,501,5104,demo.5.10,demo.5.01,"Demoärende för Säkerhet. Behörighetsavvikelse – 49. Testdata, inga verkliga personuppgifter.",DEMO
+Assigned,C050050,SA-1050,Rapporterad incident – 50,5,504,502,5105,demo.5.10,demo.5.02,"Demoärende för Säkerhet. Rapporterad incident – 50. Testdata, inga verkliga personuppgifter.",DEMO
+Fixed,C050051,SA-1051,Riskbedömning – 51,5,505,503,5101,,demo.5.03,"Demoärende för Säkerhet. Riskbedömning – 51. Testdata, inga verkliga personuppgifter.",DEMO
+Closed,C050052,SA-1052,Kontroll av åtkomst – 52,5,506,504,5102,demo.5.01,demo.5.04,"Demoärende för Säkerhet. Kontroll av åtkomst – 52. Testdata, inga verkliga personuppgifter.",DEMO
+New,C050053,SA-1053,Säkerhetsgranskning – 53,5,501,501,5103,demo.5.03,demo.5.05,"Demoärende för Säkerhet. Säkerhetsgranskning – 53. Testdata, inga verkliga personuppgifter.",DEMO
+Assigned,C050054,SA-1054,Uppföljning av åtgärd – 54,5,502,502,5104,demo.5.10,demo.5.06,"Demoärende för Säkerhet. Uppföljning av åtgärd – 54. Testdata, inga verkliga personuppgifter.",DEMO
+Assigned,C050055,SA-1055,Behörighetsavvikelse – 55,5,504,503,5105,demo.5.04,demo.5.07,"Demoärende för Säkerhet. Behörighetsavvikelse – 55. Testdata, inga verkliga personuppgifter.",DEMO
+Fixed,C050056,SA-1056,Rapporterad incident – 56,5,505,504,5101,,demo.5.08,"Demoärende för Säkerhet. Rapporterad incident – 56. Testdata, inga verkliga personuppgifter.",DEMO
+Closed,C050057,SA-1057,Riskbedömning – 57,5,506,501,5102,demo.5.01,demo.5.09,"Demoärende för Säkerhet. Riskbedömning – 57. Testdata, inga verkliga personuppgifter.",DEMO
+New,C050058,SA-1058,Kontroll av åtkomst – 58,5,501,502,5103,demo.5.09,demo.5.10,"Demoärende för Säkerhet. Kontroll av åtkomst – 58. Testdata, inga verkliga personuppgifter.",DEMO
+Assigned,C050059,SA-1059,Säkerhetsgranskning – 59,5,502,503,5104,demo.5.04,demo.5.11,"Demoärende för Säkerhet. Säkerhetsgranskning – 59. Testdata, inga verkliga personuppgifter.",DEMO
+Assigned,C050060,SA-1060,Uppföljning av åtgärd – 60,5,503,504,5105,demo.5.11,demo.5.12,"Demoärende för Säkerhet. Uppföljning av åtgärd – 60. Testdata, inga verkliga personuppgifter.",DEMO
+New,DICE0101,IT-DICE-1,Dice test – IT 1,1,101,102,1101,dice,dice,Sandbox test for personal filters.,DEMO
+Closed,DICE0102,IT-DICE-2,Dice test – IT 2,1,106,102,1102,dice,dice,Sandbox test for personal filters.,DEMO
+New,DICE0201,HR-DICE-1,Dice test – HR 1,2,201,202,2101,dice,dice,Sandbox test for personal filters.,DEMO
+Closed,DICE0202,HR-DICE-2,Dice test – HR 2,2,206,202,2102,dice,dice,Sandbox test for personal filters.,DEMO
+New,DICE0301,EK-DICE-1,Dice test – Ekonomi 1,3,301,302,3101,dice,dice,Sandbox test for personal filters.,DEMO
+Closed,DICE0302,EK-DICE-2,Dice test – Ekonomi 2,3,306,302,3102,dice,dice,Sandbox test for personal filters.,DEMO
+New,DICE0401,FA-DICE-1,Dice test – Fastighet 1,4,401,402,4101,dice,dice,Sandbox test for personal filters.,DEMO
+Closed,DICE0402,FA-DICE-2,Dice test – Fastighet 2,4,406,402,4102,dice,dice,Sandbox test for personal filters.,DEMO
+New,DICE0501,SA-DICE-1,Dice test – Säkerhet 1,5,501,502,5101,dice,dice,Sandbox test for personal filters.,DEMO
+Closed,DICE0502,SA-DICE-2,Dice test – Säkerhet 2,5,506,502,5102,dice,dice,Sandbox test for personal filters.,DEMO
+Assigned,DICE0103,IT-DICE-3,Dice test – IT uppdrag 2,1,103,102,1101,dice,dice,Sandbox relation test.,DEMO
+Assigned,DICE0203,HR-DICE-3,Dice test – HR uppdrag 2,2,203,202,2101,dice,dice,Sandbox relation test.,DEMO
+Assigned,DICE0303,EK-DICE-3,Dice test – Ekonomi uppdrag 2,3,303,302,3101,dice,dice,Sandbox relation test.,DEMO
+Assigned,DICE0403,FA-DICE-3,Dice test – Fastighet uppdrag 2,4,403,402,4101,dice,dice,Sandbox relation test.,DEMO
+Assigned,DICE0503,SA-DICE-3,Dice test – Säkerhet uppdrag 2,5,503,502,5101,dice,dice,Sandbox relation test.,DEMO

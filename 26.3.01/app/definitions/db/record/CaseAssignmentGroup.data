@@ -1,0 +1,297 @@
+begin schema data
+   name           : com.yrell.kanban:CaseAssignmentGroup
+   data-mapping   : <?xml version="1.0" encoding="utf-8"?><arDocMapping xmlns="urn:remedy:schemas:ars" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" version="1.0"
+   data-mapping   : >    <element name="entryList">        <formMapping>            <form foreignKeyId="1" formName="com.yrell.kanban:CaseAssignmentGroup" mapType="emb
+   data-mapping   : edded" primaryKeyId="1" />            <element name="entryItem">                <element dataType="string" name="f1_Display_ID">                   
+   data-mapping   :  <fieldMapping arFieldId="1" />                </element>                <element dataType="string" name="f2_Created_By">                    <field
+   data-mapping   : Mapping arFieldId="2" />                </element>                <element dataType="dateTime" name="f3_Created_Date">                    <fieldMap
+   data-mapping   : ping arFieldId="3" />                </element>                <element dataType="string" name="f4_Assignee">                    <fieldMapping arFi
+   data-mapping   : eldId="4" />                </element>                <element dataType="string" name="f5_Modified_By">                    <fieldMapping arFieldId=
+   data-mapping   : "5" />                </element>                <element dataType="dateTime" name="f6_Modified_Date">                    <fieldMapping arFieldId="6
+   data-mapping   : " />                </element>                <element dataType="string" name="f7_Status">                    <fieldMapping arFieldId="7" />      
+   data-mapping   :           </element>                <element dataType="string" name="f8_Description">                    <fieldMapping arFieldId="8" />            
+   data-mapping   :     </element>                <element dataType="string" name="f16_Notifier_Listening">                    <fieldMapping arFieldId="16" />         
+   data-mapping   :        </element>                <element dataType="string" name="f379_ID">                    <fieldMapping arFieldId="379" />                </el
+   data-mapping   : ement>                <element dataType="int" name="f536870_913_CaseAssignmentGroupId">                    <fieldMapping arFieldId="536870913" />  
+   data-mapping   :               </element>                <element dataType="string" name="f536870_914_GroupName">                    <fieldMapping arFieldId="5368709
+   data-mapping   : 14" />                </element>                <element dataType="int" name="f536870_915_ParentGroupId">                    <fieldMapping arFieldI
+   data-mapping   : d="536870915" />                </element>                <element dataType="int" name="f536870_916_GroupLevel">                    <fieldMapping a
+   data-mapping   : rFieldId="536870916" />                </element>                <element dataType="string" name="f536870_917_Enabled">                    <fieldMa
+   data-mapping   : pping arFieldId="536870917" />                </element>            </element>        </formMapping>    </element></arDocMapping>
+   data           : <?xml version="1.0" encoding="utf-8"?><entryList xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema"> 
+   data           :    <entryItem>        <f1_Display_ID>000000000000001</f1_Display_ID>        <f2_Created_By>Demo</f2_Created_By>        <f3_Created_Date>2026-11-01T
+   data           : 08:00:00+00:00</f3_Created_Date>        <f4_Assignee xsi:nil="true" />        <f5_Modified_By>Demo</f5_Modified_By>        <f6_Modified_Date>2026-1
+   data           : 1-01T08:00:00+00:00</f6_Modified_Date>        <f7_Status>New</f7_Status>        <f8_Description>CaseAssignmentGroup demo</f8_Description>        <f
+   data           : 16_Notifier_Listening>Not Listening</f16_Notifier_Listening>        <f379_ID>LNDEDLAOHENMEKIBBNHFBBBCLFMBJC</f379_ID>        <f536870_913_CaseAssign
+   data           : mentGroupId>1000</f536870_913_CaseAssignmentGroupId>        <f536870_914_GroupName>IT</f536870_914_GroupName>        <f536870_915_ParentGroupId xsi:
+   data           : nil="true" />        <f536870_916_GroupLevel>1</f536870_916_GroupLevel>        <f536870_917_Enabled>Y</f536870_917_Enabled>    </entryItem>    <en
+   data           : tryItem>        <f1_Display_ID>000000000000002</f1_Display_ID>        <f2_Created_By>Demo</f2_Created_By>        <f3_Created_Date>2026-11-01T08:00:
+   data           : 00+00:00</f3_Created_Date>        <f4_Assignee xsi:nil="true" />        <f5_Modified_By>Demo</f5_Modified_By>        <f6_Modified_Date>2026-11-01T0
+   data           : 8:00:00+00:00</f6_Modified_Date>        <f7_Status>New</f7_Status>        <f8_Description>CaseAssignmentGroup demo</f8_Description>        <f16_Not
+   data           : ifier_Listening>Not Listening</f16_Notifier_Listening>        <f379_ID>FHBFAMIKGJKOOIJKOGEDMNDJGLMPAO</f379_ID>        <f536870_913_CaseAssignmentGr
+   data           : oupId>1010</f536870_913_CaseAssignmentGroupId>        <f536870_914_GroupName>IT – Verksamhet</f536870_914_GroupName>        <f536870_915_ParentGroup
+   data           : Id>1000</f536870_915_ParentGroupId>        <f536870_916_GroupLevel>2</f536870_916_GroupLevel>        <f536870_917_Enabled>Y</f536870_917_Enabled>  
+   data           :   </entryItem>    <entryItem>        <f1_Display_ID>000000000000003</f1_Display_ID>        <f2_Created_By>Demo</f2_Created_By>        <f3_Created_
+   data           : Date>2026-11-01T08:00:00+00:00</f3_Created_Date>        <f4_Assignee xsi:nil="true" />        <f5_Modified_By>Demo</f5_Modified_By>        <f6_Modi
+   data           : fied_Date>2026-11-01T08:00:00+00:00</f6_Modified_Date>        <f7_Status>New</f7_Status>        <f8_Description>CaseAssignmentGroup demo</f8_Descrip
+   data           : tion>        <f16_Notifier_Listening>Not Listening</f16_Notifier_Listening>        <f379_ID>KBFPMKABPMMBAENOHOHBIOHJNIALAD</f379_ID>        <f53687
+   data           : 0_913_CaseAssignmentGroupId>1020</f536870_913_CaseAssignmentGroupId>        <f536870_914_GroupName>IT – Support</f536870_914_GroupName>        <f536
+   data           : 870_915_ParentGroupId>1000</f536870_915_ParentGroupId>        <f536870_916_GroupLevel>2</f536870_916_GroupLevel>        <f536870_917_Enabled>Y</f536
+   data           : 870_917_Enabled>    </entryItem>    <entryItem>        <f1_Display_ID>000000000000004</f1_Display_ID>        <f2_Created_By>Demo</f2_Created_By> 
+   data           :        <f3_Created_Date>2026-11-01T08:00:00+00:00</f3_Created_Date>        <f4_Assignee xsi:nil="true" />        <f5_Modified_By>Demo</f5_Modified_B
+   data           : y>        <f6_Modified_Date>2026-11-01T08:00:00+00:00</f6_Modified_Date>        <f7_Status>New</f7_Status>        <f8_Description>CaseAssignmentGro
+   data           : up demo</f8_Description>        <f16_Notifier_Listening>Not Listening</f16_Notifier_Listening>        <f379_ID>KIDHKEPEGMAHBOHGHFGADFCJOMEDDE</f379_
+   data           : ID>        <f536870_913_CaseAssignmentGroupId>1101</f536870_913_CaseAssignmentGroupId>        <f536870_914_GroupName>Helix</f536870_914_GroupName> 
+   data           :        <f536870_915_ParentGroupId>1010</f536870_915_ParentGroupId>        <f536870_916_GroupLevel>3</f536870_916_GroupLevel>        <f536870_917_Ena
+   data           : bled>Y</f536870_917_Enabled>    </entryItem>    <entryItem>        <f1_Display_ID>000000000000005</f1_Display_ID>        <f2_Created_By>Demo</f2_C
+   data           : reated_By>        <f3_Created_Date>2026-11-01T08:00:00+00:00</f3_Created_Date>        <f4_Assignee xsi:nil="true" />        <f5_Modified_By>Demo</f
+   data           : 5_Modified_By>        <f6_Modified_Date>2026-11-01T08:00:00+00:00</f6_Modified_Date>        <f7_Status>New</f7_Status>        <f8_Description>CaseA
+   data           : ssignmentGroup demo</f8_Description>        <f16_Notifier_Listening>Not Listening</f16_Notifier_Listening>        <f379_ID>IGKNNPGLOKPKOKDGMCJGNKBDM
+   data           : BMKJI</f379_ID>        <f536870_913_CaseAssignmentGroupId>1102</f536870_913_CaseAssignmentGroupId>        <f536870_914_GroupName>Integration</f53687
+   data           : 0_914_GroupName>        <f536870_915_ParentGroupId>1010</f536870_915_ParentGroupId>        <f536870_916_GroupLevel>3</f536870_916_GroupLevel>      
+   data           :   <f536870_917_Enabled>Y</f536870_917_Enabled>    </entryItem>    <entryItem>        <f1_Display_ID>000000000000006</f1_Display_ID>        <f2_Cre
+   data           : ated_By>Demo</f2_Created_By>        <f3_Created_Date>2026-11-01T08:00:00+00:00</f3_Created_Date>        <f4_Assignee xsi:nil="true" />        <f5_M
+   data           : odified_By>Demo</f5_Modified_By>        <f6_Modified_Date>2026-11-01T08:00:00+00:00</f6_Modified_Date>        <f7_Status>New</f7_Status>        <f8
+   data           : _Description>CaseAssignmentGroup demo</f8_Description>        <f16_Notifier_Listening>Not Listening</f16_Notifier_Listening>        <f379_ID>LEEBGBF
+   data           : EBMEPLJNCILFHPPAAHAMKAI</f379_ID>        <f536870_913_CaseAssignmentGroupId>1103</f536870_913_CaseAssignmentGroupId>        <f536870_914_GroupName>W
+   data           : ebb</f536870_914_GroupName>        <f536870_915_ParentGroupId>1010</f536870_915_ParentGroupId>        <f536870_916_GroupLevel>3</f536870_916_GroupLe
+   data           : vel>        <f536870_917_Enabled>Y</f536870_917_Enabled>    </entryItem>    <entryItem>        <f1_Display_ID>000000000000007</f1_Display_ID>    
+   data           :     <f2_Created_By>Demo</f2_Created_By>        <f3_Created_Date>2026-11-01T08:00:00+00:00</f3_Created_Date>        <f4_Assignee xsi:nil="true" />  
+   data           :       <f5_Modified_By>Demo</f5_Modified_By>        <f6_Modified_Date>2026-11-01T08:00:00+00:00</f6_Modified_Date>        <f7_Status>New</f7_Status>
+   data           :         <f8_Description>CaseAssignmentGroup demo</f8_Description>        <f16_Notifier_Listening>Not Listening</f16_Notifier_Listening>        <f379
+   data           : _ID>HNILNJFJLPNIAIGNGKCECENDNHJLPA</f379_ID>        <f536870_913_CaseAssignmentGroupId>1104</f536870_913_CaseAssignmentGroupId>        <f536870_914_
+   data           : GroupName>Serverdrift</f536870_914_GroupName>        <f536870_915_ParentGroupId>1020</f536870_915_ParentGroupId>        <f536870_916_GroupLevel>3</f
+   data           : 536870_916_GroupLevel>        <f536870_917_Enabled>Y</f536870_917_Enabled>    </entryItem>    <entryItem>        <f1_Display_ID>000000000000008</f
+   data           : 1_Display_ID>        <f2_Created_By>Demo</f2_Created_By>        <f3_Created_Date>2026-11-01T08:00:00+00:00</f3_Created_Date>        <f4_Assignee xs
+   data           : i:nil="true" />        <f5_Modified_By>Demo</f5_Modified_By>        <f6_Modified_Date>2026-11-01T08:00:00+00:00</f6_Modified_Date>        <f7_Statu
+   data           : s>New</f7_Status>        <f8_Description>CaseAssignmentGroup demo</f8_Description>        <f16_Notifier_Listening>Not Listening</f16_Notifier_Listen
+   data           : ing>        <f379_ID>JCEIMPHMKCGBGKFKEDNBBGCELFKDBK</f379_ID>        <f536870_913_CaseAssignmentGroupId>1105</f536870_913_CaseAssignmentGroupId>   
+   data           :      <f536870_914_GroupName>Databas</f536870_914_GroupName>        <f536870_915_ParentGroupId>1020</f536870_915_ParentGroupId>        <f536870_916_G
+   data           : roupLevel>3</f536870_916_GroupLevel>        <f536870_917_Enabled>Y</f536870_917_Enabled>    </entryItem>    <entryItem>        <f1_Display_ID>0000
+   data           : 00000000009</f1_Display_ID>        <f2_Created_By>Demo</f2_Created_By>        <f3_Created_Date>2026-11-01T08:00:00+00:00</f3_Created_Date>        <
+   data           : f4_Assignee xsi:nil="true" />        <f5_Modified_By>Demo</f5_Modified_By>        <f6_Modified_Date>2026-11-01T08:00:00+00:00</f6_Modified_Date>   
+   data           :      <f7_Status>New</f7_Status>        <f8_Description>CaseAssignmentGroup demo</f8_Description>        <f16_Notifier_Listening>Not Listening</f16_N
+   data           : otifier_Listening>        <f379_ID>FNGHNPDGGCAENMDILMMOLLMJMFJGDM</f379_ID>        <f536870_913_CaseAssignmentGroupId>1106</f536870_913_CaseAssignme
+   data           : ntGroupId>        <f536870_914_GroupName>Nätverk</f536870_914_GroupName>        <f536870_915_ParentGroupId>1020</f536870_915_ParentGroupId>        
+   data           : <f536870_916_GroupLevel>3</f536870_916_GroupLevel>        <f536870_917_Enabled>Y</f536870_917_Enabled>    </entryItem>    <entryItem>        <f1_D
+   data           : isplay_ID>000000000000010</f1_Display_ID>        <f2_Created_By>Demo</f2_Created_By>        <f3_Created_Date>2026-11-01T08:00:00+00:00</f3_Created_D
+   data           : ate>        <f4_Assignee xsi:nil="true" />        <f5_Modified_By>Demo</f5_Modified_By>        <f6_Modified_Date>2026-11-01T08:00:00+00:00</f6_Modi
+   data           : fied_Date>        <f7_Status>New</f7_Status>        <f8_Description>CaseAssignmentGroup demo</f8_Description>        <f16_Notifier_Listening>Not Li
+   data           : stening</f16_Notifier_Listening>        <f379_ID>GLFOLNDFBPAKEHJKKIBMIAHJDEMDHN</f379_ID>        <f536870_913_CaseAssignmentGroupId>2000</f536870_91
+   data           : 3_CaseAssignmentGroupId>        <f536870_914_GroupName>HR</f536870_914_GroupName>        <f536870_915_ParentGroupId xsi:nil="true" />        <f5368
+   data           : 70_916_GroupLevel>1</f536870_916_GroupLevel>        <f536870_917_Enabled>Y</f536870_917_Enabled>    </entryItem>    <entryItem>        <f1_Display
+   data           : _ID>000000000000011</f1_Display_ID>        <f2_Created_By>Demo</f2_Created_By>        <f3_Created_Date>2026-11-01T08:00:00+00:00</f3_Created_Date> 
+   data           :        <f4_Assignee xsi:nil="true" />        <f5_Modified_By>Demo</f5_Modified_By>        <f6_Modified_Date>2026-11-01T08:00:00+00:00</f6_Modified_D
+   data           : ate>        <f7_Status>New</f7_Status>        <f8_Description>CaseAssignmentGroup demo</f8_Description>        <f16_Notifier_Listening>Not Listenin
+   data           : g</f16_Notifier_Listening>        <f379_ID>GLINFEOABEDKLOGOCDOBKFGABEHFMJ</f379_ID>        <f536870_913_CaseAssignmentGroupId>2010</f536870_913_Case
+   data           : AssignmentGroupId>        <f536870_914_GroupName>HR – Verksamhet</f536870_914_GroupName>        <f536870_915_ParentGroupId>2000</f536870_915_ParentG
+   data           : roupId>        <f536870_916_GroupLevel>2</f536870_916_GroupLevel>        <f536870_917_Enabled>Y</f536870_917_Enabled>    </entryItem>    <entryIte
+   data           : m>        <f1_Display_ID>000000000000012</f1_Display_ID>        <f2_Created_By>Demo</f2_Created_By>        <f3_Created_Date>2026-11-01T08:00:00+00:
+   data           : 00</f3_Created_Date>        <f4_Assignee xsi:nil="true" />        <f5_Modified_By>Demo</f5_Modified_By>        <f6_Modified_Date>2026-11-01T08:00:0
+   data           : 0+00:00</f6_Modified_Date>        <f7_Status>New</f7_Status>        <f8_Description>CaseAssignmentGroup demo</f8_Description>        <f16_Notifier_
+   data           : Listening>Not Listening</f16_Notifier_Listening>        <f379_ID>HHFOEFPEAGINAGFFDKLIPOOJGGHNGF</f379_ID>        <f536870_913_CaseAssignmentGroupId>
+   data           : 2020</f536870_913_CaseAssignmentGroupId>        <f536870_914_GroupName>HR – Support</f536870_914_GroupName>        <f536870_915_ParentGroupId>2000</
+   data           : f536870_915_ParentGroupId>        <f536870_916_GroupLevel>2</f536870_916_GroupLevel>        <f536870_917_Enabled>Y</f536870_917_Enabled>    </entry
+   data           : Item>    <entryItem>        <f1_Display_ID>000000000000013</f1_Display_ID>        <f2_Created_By>Demo</f2_Created_By>        <f3_Created_Date>2026
+   data           : -11-01T08:00:00+00:00</f3_Created_Date>        <f4_Assignee xsi:nil="true" />        <f5_Modified_By>Demo</f5_Modified_By>        <f6_Modified_Date
+   data           : >2026-11-01T08:00:00+00:00</f6_Modified_Date>        <f7_Status>New</f7_Status>        <f8_Description>CaseAssignmentGroup demo</f8_Description>   
+   data           :      <f16_Notifier_Listening>Not Listening</f16_Notifier_Listening>        <f379_ID>NJEOKMGHDJECOPOJBPFFMOOPPGFOAA</f379_ID>        <f536870_913_Cas
+   data           : eAssignmentGroupId>2101</f536870_913_CaseAssignmentGroupId>        <f536870_914_GroupName>Personalärenden</f536870_914_GroupName>        <f536870_91
+   data           : 5_ParentGroupId>2010</f536870_915_ParentGroupId>        <f536870_916_GroupLevel>3</f536870_916_GroupLevel>        <f536870_917_Enabled>Y</f536870_91
+   data           : 7_Enabled>    </entryItem>    <entryItem>        <f1_Display_ID>000000000000014</f1_Display_ID>        <f2_Created_By>Demo</f2_Created_By>       
+   data           :  <f3_Created_Date>2026-11-01T08:00:00+00:00</f3_Created_Date>        <f4_Assignee xsi:nil="true" />        <f5_Modified_By>Demo</f5_Modified_By>   
+   data           :      <f6_Modified_Date>2026-11-01T08:00:00+00:00</f6_Modified_Date>        <f7_Status>New</f7_Status>        <f8_Description>CaseAssignmentGroup dem
+   data           : o</f8_Description>        <f16_Notifier_Listening>Not Listening</f16_Notifier_Listening>        <f379_ID>NHNIIIJMIHKKNJHOPJPIOLCBFOAAEO</f379_ID>  
+   data           :       <f536870_913_CaseAssignmentGroupId>2102</f536870_913_CaseAssignmentGroupId>        <f536870_914_GroupName>Rekrytering</f536870_914_GroupName> 
+   data           :        <f536870_915_ParentGroupId>2010</f536870_915_ParentGroupId>        <f536870_916_GroupLevel>3</f536870_916_GroupLevel>        <f536870_917_Ena
+   data           : bled>Y</f536870_917_Enabled>    </entryItem>    <entryItem>        <f1_Display_ID>000000000000015</f1_Display_ID>        <f2_Created_By>Demo</f2_C
+   data           : reated_By>        <f3_Created_Date>2026-11-01T08:00:00+00:00</f3_Created_Date>        <f4_Assignee xsi:nil="true" />        <f5_Modified_By>Demo</f
+   data           : 5_Modified_By>        <f6_Modified_Date>2026-11-01T08:00:00+00:00</f6_Modified_Date>        <f7_Status>New</f7_Status>        <f8_Description>CaseA
+   data           : ssignmentGroup demo</f8_Description>        <f16_Notifier_Listening>Not Listening</f16_Notifier_Listening>        <f379_ID>OMPNHAFLNPLCLIAEELCEINAKP
+   data           : CAPAK</f379_ID>        <f536870_913_CaseAssignmentGroupId>2103</f536870_913_CaseAssignmentGroupId>        <f536870_914_GroupName>Lön</f536870_914_Gr
+   data           : oupName>        <f536870_915_ParentGroupId>2010</f536870_915_ParentGroupId>        <f536870_916_GroupLevel>3</f536870_916_GroupLevel>        <f5368
+   data           : 70_917_Enabled>Y</f536870_917_Enabled>    </entryItem>    <entryItem>        <f1_Display_ID>000000000000016</f1_Display_ID>        <f2_Created_By>
+   data           : Demo</f2_Created_By>        <f3_Created_Date>2026-11-01T08:00:00+00:00</f3_Created_Date>        <f4_Assignee xsi:nil="true" />        <f5_Modified_
+   data           : By>Demo</f5_Modified_By>        <f6_Modified_Date>2026-11-01T08:00:00+00:00</f6_Modified_Date>        <f7_Status>New</f7_Status>        <f8_Descrip
+   data           : tion>CaseAssignmentGroup demo</f8_Description>        <f16_Notifier_Listening>Not Listening</f16_Notifier_Listening>        <f379_ID>KHKLECAJFDKLKPA
+   data           : CDLIJAOPMIDCHHM</f379_ID>        <f536870_913_CaseAssignmentGroupId>2104</f536870_913_CaseAssignmentGroupId>        <f536870_914_GroupName>Kompetens
+   data           : </f536870_914_GroupName>        <f536870_915_ParentGroupId>2020</f536870_915_ParentGroupId>        <f536870_916_GroupLevel>3</f536870_916_GroupLevel
+   data           : >        <f536870_917_Enabled>Y</f536870_917_Enabled>    </entryItem>    <entryItem>        <f1_Display_ID>000000000000017</f1_Display_ID>       
+   data           :  <f2_Created_By>Demo</f2_Created_By>        <f3_Created_Date>2026-11-01T08:00:00+00:00</f3_Created_Date>        <f4_Assignee xsi:nil="true" />     
+   data           :    <f5_Modified_By>Demo</f5_Modified_By>        <f6_Modified_Date>2026-11-01T08:00:00+00:00</f6_Modified_Date>        <f7_Status>New</f7_Status>   
+   data           :      <f8_Description>CaseAssignmentGroup demo</f8_Description>        <f16_Notifier_Listening>Not Listening</f16_Notifier_Listening>        <f379_ID
+   data           : >PNGFINEHLGIAMCEGPPIJNBODHMADIA</f379_ID>        <f536870_913_CaseAssignmentGroupId>2105</f536870_913_CaseAssignmentGroupId>        <f536870_914_Gro
+   data           : upName>Arbetsmiljö</f536870_914_GroupName>        <f536870_915_ParentGroupId>2020</f536870_915_ParentGroupId>        <f536870_916_GroupLevel>3</f536
+   data           : 870_916_GroupLevel>        <f536870_917_Enabled>Y</f536870_917_Enabled>    </entryItem>    <entryItem>        <f1_Display_ID>000000000000018</f1_D
+   data           : isplay_ID>        <f2_Created_By>Demo</f2_Created_By>        <f3_Created_Date>2026-11-01T08:00:00+00:00</f3_Created_Date>        <f4_Assignee xsi:n
+   data           : il="true" />        <f5_Modified_By>Demo</f5_Modified_By>        <f6_Modified_Date>2026-11-01T08:00:00+00:00</f6_Modified_Date>        <f7_Status>N
+   data           : ew</f7_Status>        <f8_Description>CaseAssignmentGroup demo</f8_Description>        <f16_Notifier_Listening>Not Listening</f16_Notifier_Listening
+   data           : >        <f379_ID>MNDIEOKBLLPEJAIHPHPJEKIAFIJMEF</f379_ID>        <f536870_913_CaseAssignmentGroupId>2106</f536870_913_CaseAssignmentGroupId>      
+   data           :   <f536870_914_GroupName>HR Support</f536870_914_GroupName>        <f536870_915_ParentGroupId>2020</f536870_915_ParentGroupId>        <f536870_916_G
+   data           : roupLevel>3</f536870_916_GroupLevel>        <f536870_917_Enabled>Y</f536870_917_Enabled>    </entryItem>    <entryItem>        <f1_Display_ID>0000
+   data           : 00000000019</f1_Display_ID>        <f2_Created_By>Demo</f2_Created_By>        <f3_Created_Date>2026-11-01T08:00:00+00:00</f3_Created_Date>        <
+   data           : f4_Assignee xsi:nil="true" />        <f5_Modified_By>Demo</f5_Modified_By>        <f6_Modified_Date>2026-11-01T08:00:00+00:00</f6_Modified_Date>   
+   data           :      <f7_Status>New</f7_Status>        <f8_Description>CaseAssignmentGroup demo</f8_Description>        <f16_Notifier_Listening>Not Listening</f16_N
+   data           : otifier_Listening>        <f379_ID>EJKFGPAEIMHKGMOKOKBELEBKDMGMMF</f379_ID>        <f536870_913_CaseAssignmentGroupId>3000</f536870_913_CaseAssignme
+   data           : ntGroupId>        <f536870_914_GroupName>Ekonomi</f536870_914_GroupName>        <f536870_915_ParentGroupId xsi:nil="true" />        <f536870_916_Gr
+   data           : oupLevel>1</f536870_916_GroupLevel>        <f536870_917_Enabled>Y</f536870_917_Enabled>    </entryItem>    <entryItem>        <f1_Display_ID>00000
+   data           : 0000000020</f1_Display_ID>        <f2_Created_By>Demo</f2_Created_By>        <f3_Created_Date>2026-11-01T08:00:00+00:00</f3_Created_Date>        <f
+   data           : 4_Assignee xsi:nil="true" />        <f5_Modified_By>Demo</f5_Modified_By>        <f6_Modified_Date>2026-11-01T08:00:00+00:00</f6_Modified_Date>    
+   data           :     <f7_Status>New</f7_Status>        <f8_Description>CaseAssignmentGroup demo</f8_Description>        <f16_Notifier_Listening>Not Listening</f16_No
+   data           : tifier_Listening>        <f379_ID>HHCOHJJMHBAHBFINLFMCEMAHEJBEIJ</f379_ID>        <f536870_913_CaseAssignmentGroupId>3010</f536870_913_CaseAssignmen
+   data           : tGroupId>        <f536870_914_GroupName>Ekonomi – Verksamhet</f536870_914_GroupName>        <f536870_915_ParentGroupId>3000</f536870_915_ParentGroup
+   data           : Id>        <f536870_916_GroupLevel>2</f536870_916_GroupLevel>        <f536870_917_Enabled>Y</f536870_917_Enabled>    </entryItem>    <entryItem> 
+   data           :        <f1_Display_ID>000000000000021</f1_Display_ID>        <f2_Created_By>Demo</f2_Created_By>        <f3_Created_Date>2026-11-01T08:00:00+00:00</
+   data           : f3_Created_Date>        <f4_Assignee xsi:nil="true" />        <f5_Modified_By>Demo</f5_Modified_By>        <f6_Modified_Date>2026-11-01T08:00:00+00
+   data           : :00</f6_Modified_Date>        <f7_Status>New</f7_Status>        <f8_Description>CaseAssignmentGroup demo</f8_Description>        <f16_Notifier_List
+   data           : ening>Not Listening</f16_Notifier_Listening>        <f379_ID>ABDNEIKAGIABJCOLPEPKLHCDNHDLEJ</f379_ID>        <f536870_913_CaseAssignmentGroupId>3020
+   data           : </f536870_913_CaseAssignmentGroupId>        <f536870_914_GroupName>Ekonomi – Support</f536870_914_GroupName>        <f536870_915_ParentGroupId>3000<
+   data           : /f536870_915_ParentGroupId>        <f536870_916_GroupLevel>2</f536870_916_GroupLevel>        <f536870_917_Enabled>Y</f536870_917_Enabled>    </entr
+   data           : yItem>    <entryItem>        <f1_Display_ID>000000000000022</f1_Display_ID>        <f2_Created_By>Demo</f2_Created_By>        <f3_Created_Date>202
+   data           : 6-11-01T08:00:00+00:00</f3_Created_Date>        <f4_Assignee xsi:nil="true" />        <f5_Modified_By>Demo</f5_Modified_By>        <f6_Modified_Dat
+   data           : e>2026-11-01T08:00:00+00:00</f6_Modified_Date>        <f7_Status>New</f7_Status>        <f8_Description>CaseAssignmentGroup demo</f8_Description>  
+   data           :       <f16_Notifier_Listening>Not Listening</f16_Notifier_Listening>        <f379_ID>LNKHJIHKPKMGCIKDHLEJJPOLLCOMNF</f379_ID>        <f536870_913_Ca
+   data           : seAssignmentGroupId>3101</f536870_913_CaseAssignmentGroupId>        <f536870_914_GroupName>Redovisning</f536870_914_GroupName>        <f536870_915_P
+   data           : arentGroupId>3010</f536870_915_ParentGroupId>        <f536870_916_GroupLevel>3</f536870_916_GroupLevel>        <f536870_917_Enabled>Y</f536870_917_E
+   data           : nabled>    </entryItem>    <entryItem>        <f1_Display_ID>000000000000023</f1_Display_ID>        <f2_Created_By>Demo</f2_Created_By>        <f
+   data           : 3_Created_Date>2026-11-01T08:00:00+00:00</f3_Created_Date>        <f4_Assignee xsi:nil="true" />        <f5_Modified_By>Demo</f5_Modified_By>      
+   data           :   <f6_Modified_Date>2026-11-01T08:00:00+00:00</f6_Modified_Date>        <f7_Status>New</f7_Status>        <f8_Description>CaseAssignmentGroup demo</
+   data           : f8_Description>        <f16_Notifier_Listening>Not Listening</f16_Notifier_Listening>        <f379_ID>FIIHKECBAKPJILBMNKMINOFEFJNBJO</f379_ID>     
+   data           :    <f536870_913_CaseAssignmentGroupId>3102</f536870_913_CaseAssignmentGroupId>        <f536870_914_GroupName>Kundreskontra</f536870_914_GroupName>  
+   data           :       <f536870_915_ParentGroupId>3010</f536870_915_ParentGroupId>        <f536870_916_GroupLevel>3</f536870_916_GroupLevel>        <f536870_917_Enab
+   data           : led>Y</f536870_917_Enabled>    </entryItem>    <entryItem>        <f1_Display_ID>000000000000024</f1_Display_ID>        <f2_Created_By>Demo</f2_Cr
+   data           : eated_By>        <f3_Created_Date>2026-11-01T08:00:00+00:00</f3_Created_Date>        <f4_Assignee xsi:nil="true" />        <f5_Modified_By>Demo</f5
+   data           : _Modified_By>        <f6_Modified_Date>2026-11-01T08:00:00+00:00</f6_Modified_Date>        <f7_Status>New</f7_Status>        <f8_Description>CaseAs
+   data           : signmentGroup demo</f8_Description>        <f16_Notifier_Listening>Not Listening</f16_Notifier_Listening>        <f379_ID>NINHDJIMHOKJAJPJOIALCAHALM
+   data           : GCBP</f379_ID>        <f536870_913_CaseAssignmentGroupId>3103</f536870_913_CaseAssignmentGroupId>        <f536870_914_GroupName>Leverantörer</f53687
+   data           : 0_914_GroupName>        <f536870_915_ParentGroupId>3010</f536870_915_ParentGroupId>        <f536870_916_GroupLevel>3</f536870_916_GroupLevel>      
+   data           :   <f536870_917_Enabled>Y</f536870_917_Enabled>    </entryItem>    <entryItem>        <f1_Display_ID>000000000000025</f1_Display_ID>        <f2_Cre
+   data           : ated_By>Demo</f2_Created_By>        <f3_Created_Date>2026-11-01T08:00:00+00:00</f3_Created_Date>        <f4_Assignee xsi:nil="true" />        <f5_M
+   data           : odified_By>Demo</f5_Modified_By>        <f6_Modified_Date>2026-11-01T08:00:00+00:00</f6_Modified_Date>        <f7_Status>New</f7_Status>        <f8
+   data           : _Description>CaseAssignmentGroup demo</f8_Description>        <f16_Notifier_Listening>Not Listening</f16_Notifier_Listening>        <f379_ID>BJMIMPK
+   data           : LDFMGPBAOCHCFCHNOLOCLEM</f379_ID>        <f536870_913_CaseAssignmentGroupId>3104</f536870_913_CaseAssignmentGroupId>        <f536870_914_GroupName>L
+   data           : önerevision</f536870_914_GroupName>        <f536870_915_ParentGroupId>3020</f536870_915_ParentGroupId>        <f536870_916_GroupLevel>3</f536870_916
+   data           : _GroupLevel>        <f536870_917_Enabled>Y</f536870_917_Enabled>    </entryItem>    <entryItem>        <f1_Display_ID>000000000000026</f1_Display_
+   data           : ID>        <f2_Created_By>Demo</f2_Created_By>        <f3_Created_Date>2026-11-01T08:00:00+00:00</f3_Created_Date>        <f4_Assignee xsi:nil="tru
+   data           : e" />        <f5_Modified_By>Demo</f5_Modified_By>        <f6_Modified_Date>2026-11-01T08:00:00+00:00</f6_Modified_Date>        <f7_Status>New</f7_
+   data           : Status>        <f8_Description>CaseAssignmentGroup demo</f8_Description>        <f16_Notifier_Listening>Not Listening</f16_Notifier_Listening>     
+   data           :    <f379_ID>ILHIHOFLLJCFEPOEMHKBDBMHKPBCJB</f379_ID>        <f536870_913_CaseAssignmentGroupId>3105</f536870_913_CaseAssignmentGroupId>        <f536
+   data           : 870_914_GroupName>Budget</f536870_914_GroupName>        <f536870_915_ParentGroupId>3020</f536870_915_ParentGroupId>        <f536870_916_GroupLevel>3
+   data           : </f536870_916_GroupLevel>        <f536870_917_Enabled>Y</f536870_917_Enabled>    </entryItem>    <entryItem>        <f1_Display_ID>000000000000027
+   data           : </f1_Display_ID>        <f2_Created_By>Demo</f2_Created_By>        <f3_Created_Date>2026-11-01T08:00:00+00:00</f3_Created_Date>        <f4_Assignee
+   data           :  xsi:nil="true" />        <f5_Modified_By>Demo</f5_Modified_By>        <f6_Modified_Date>2026-11-01T08:00:00+00:00</f6_Modified_Date>        <f7_St
+   data           : atus>New</f7_Status>        <f8_Description>CaseAssignmentGroup demo</f8_Description>        <f16_Notifier_Listening>Not Listening</f16_Notifier_Lis
+   data           : tening>        <f379_ID>DMBHFJAOGLGKHMGEMHHGFBKCKEDBLA</f379_ID>        <f536870_913_CaseAssignmentGroupId>3106</f536870_913_CaseAssignmentGroupId>
+   data           :         <f536870_914_GroupName>Inköp</f536870_914_GroupName>        <f536870_915_ParentGroupId>3020</f536870_915_ParentGroupId>        <f536870_916_
+   data           : GroupLevel>3</f536870_916_GroupLevel>        <f536870_917_Enabled>Y</f536870_917_Enabled>    </entryItem>    <entryItem>        <f1_Display_ID>000
+   data           : 000000000028</f1_Display_ID>        <f2_Created_By>Demo</f2_Created_By>        <f3_Created_Date>2026-11-01T08:00:00+00:00</f3_Created_Date>        
+   data           : <f4_Assignee xsi:nil="true" />        <f5_Modified_By>Demo</f5_Modified_By>        <f6_Modified_Date>2026-11-01T08:00:00+00:00</f6_Modified_Date>  
+   data           :       <f7_Status>New</f7_Status>        <f8_Description>CaseAssignmentGroup demo</f8_Description>        <f16_Notifier_Listening>Not Listening</f16_
+   data           : Notifier_Listening>        <f379_ID>BNLEEMHDIMOKMPNHMOGJOENDIFKMLD</f379_ID>        <f536870_913_CaseAssignmentGroupId>4000</f536870_913_CaseAssignm
+   data           : entGroupId>        <f536870_914_GroupName>Fastighet</f536870_914_GroupName>        <f536870_915_ParentGroupId xsi:nil="true" />        <f536870_916
+   data           : _GroupLevel>1</f536870_916_GroupLevel>        <f536870_917_Enabled>Y</f536870_917_Enabled>    </entryItem>    <entryItem>        <f1_Display_ID>00
+   data           : 0000000000029</f1_Display_ID>        <f2_Created_By>Demo</f2_Created_By>        <f3_Created_Date>2026-11-01T08:00:00+00:00</f3_Created_Date>       
+   data           :  <f4_Assignee xsi:nil="true" />        <f5_Modified_By>Demo</f5_Modified_By>        <f6_Modified_Date>2026-11-01T08:00:00+00:00</f6_Modified_Date> 
+   data           :        <f7_Status>New</f7_Status>        <f8_Description>CaseAssignmentGroup demo</f8_Description>        <f16_Notifier_Listening>Not Listening</f16
+   data           : _Notifier_Listening>        <f379_ID>JNHJEJBLOKDNEJCMMBOADMMBLLCGPK</f379_ID>        <f536870_913_CaseAssignmentGroupId>4010</f536870_913_CaseAssign
+   data           : mentGroupId>        <f536870_914_GroupName>Fastighet – Verksamhet</f536870_914_GroupName>        <f536870_915_ParentGroupId>4000</f536870_915_Parent
+   data           : GroupId>        <f536870_916_GroupLevel>2</f536870_916_GroupLevel>        <f536870_917_Enabled>Y</f536870_917_Enabled>    </entryItem>    <entryIt
+   data           : em>        <f1_Display_ID>000000000000030</f1_Display_ID>        <f2_Created_By>Demo</f2_Created_By>        <f3_Created_Date>2026-11-01T08:00:00+00
+   data           : :00</f3_Created_Date>        <f4_Assignee xsi:nil="true" />        <f5_Modified_By>Demo</f5_Modified_By>        <f6_Modified_Date>2026-11-01T08:00:
+   data           : 00+00:00</f6_Modified_Date>        <f7_Status>New</f7_Status>        <f8_Description>CaseAssignmentGroup demo</f8_Description>        <f16_Notifier
+   data           : _Listening>Not Listening</f16_Notifier_Listening>        <f379_ID>BNKGBKFBMPJBHGKGBBOPLCJFOEEPIF</f379_ID>        <f536870_913_CaseAssignmentGroupId
+   data           : >4020</f536870_913_CaseAssignmentGroupId>        <f536870_914_GroupName>Fastighet – Support</f536870_914_GroupName>        <f536870_915_ParentGroupI
+   data           : d>4000</f536870_915_ParentGroupId>        <f536870_916_GroupLevel>2</f536870_916_GroupLevel>        <f536870_917_Enabled>Y</f536870_917_Enabled>   
+   data           :  </entryItem>    <entryItem>        <f1_Display_ID>000000000000031</f1_Display_ID>        <f2_Created_By>Demo</f2_Created_By>        <f3_Created_D
+   data           : ate>2026-11-01T08:00:00+00:00</f3_Created_Date>        <f4_Assignee xsi:nil="true" />        <f5_Modified_By>Demo</f5_Modified_By>        <f6_Modif
+   data           : ied_Date>2026-11-01T08:00:00+00:00</f6_Modified_Date>        <f7_Status>New</f7_Status>        <f8_Description>CaseAssignmentGroup demo</f8_Descript
+   data           : ion>        <f16_Notifier_Listening>Not Listening</f16_Notifier_Listening>        <f379_ID>GINOGJNPFKEHLJOAMEPNJDEGAOGALG</f379_ID>        <f536870
+   data           : _913_CaseAssignmentGroupId>4101</f536870_913_CaseAssignmentGroupId>        <f536870_914_GroupName>Drift</f536870_914_GroupName>        <f536870_915_
+   data           : ParentGroupId>4010</f536870_915_ParentGroupId>        <f536870_916_GroupLevel>3</f536870_916_GroupLevel>        <f536870_917_Enabled>Y</f536870_917_
+   data           : Enabled>    </entryItem>    <entryItem>        <f1_Display_ID>000000000000032</f1_Display_ID>        <f2_Created_By>Demo</f2_Created_By>        <
+   data           : f3_Created_Date>2026-11-01T08:00:00+00:00</f3_Created_Date>        <f4_Assignee xsi:nil="true" />        <f5_Modified_By>Demo</f5_Modified_By>     
+   data           :    <f6_Modified_Date>2026-11-01T08:00:00+00:00</f6_Modified_Date>        <f7_Status>New</f7_Status>        <f8_Description>CaseAssignmentGroup demo<
+   data           : /f8_Description>        <f16_Notifier_Listening>Not Listening</f16_Notifier_Listening>        <f379_ID>JGKIJFDGBLKCAANHGNHFMEIFJHFDDC</f379_ID>    
+   data           :     <f536870_913_CaseAssignmentGroupId>4102</f536870_913_CaseAssignmentGroupId>        <f536870_914_GroupName>Underhåll</f536870_914_GroupName>     
+   data           :    <f536870_915_ParentGroupId>4010</f536870_915_ParentGroupId>        <f536870_916_GroupLevel>3</f536870_916_GroupLevel>        <f536870_917_Enabled
+   data           : >Y</f536870_917_Enabled>    </entryItem>    <entryItem>        <f1_Display_ID>000000000000033</f1_Display_ID>        <f2_Created_By>Demo</f2_Creat
+   data           : ed_By>        <f3_Created_Date>2026-11-01T08:00:00+00:00</f3_Created_Date>        <f4_Assignee xsi:nil="true" />        <f5_Modified_By>Demo</f5_Mo
+   data           : dified_By>        <f6_Modified_Date>2026-11-01T08:00:00+00:00</f6_Modified_Date>        <f7_Status>New</f7_Status>        <f8_Description>CaseAssig
+   data           : nmentGroup demo</f8_Description>        <f16_Notifier_Listening>Not Listening</f16_Notifier_Listening>        <f379_ID>PHDPENEFKMNMABNHGHGDOJHPAJHGC
+   data           : P</f379_ID>        <f536870_913_CaseAssignmentGroupId>4103</f536870_913_CaseAssignmentGroupId>        <f536870_914_GroupName>Lokalservice</f536870_9
+   data           : 14_GroupName>        <f536870_915_ParentGroupId>4010</f536870_915_ParentGroupId>        <f536870_916_GroupLevel>3</f536870_916_GroupLevel>        <
+   data           : f536870_917_Enabled>Y</f536870_917_Enabled>    </entryItem>    <entryItem>        <f1_Display_ID>000000000000034</f1_Display_ID>        <f2_Create
+   data           : d_By>Demo</f2_Created_By>        <f3_Created_Date>2026-11-01T08:00:00+00:00</f3_Created_Date>        <f4_Assignee xsi:nil="true" />        <f5_Modi
+   data           : fied_By>Demo</f5_Modified_By>        <f6_Modified_Date>2026-11-01T08:00:00+00:00</f6_Modified_Date>        <f7_Status>New</f7_Status>        <f8_De
+   data           : scription>CaseAssignmentGroup demo</f8_Description>        <f16_Notifier_Listening>Not Listening</f16_Notifier_Listening>        <f379_ID>NDKNBKKPLJ
+   data           : GCFKJPMDCJBNGCDNMKEH</f379_ID>        <f536870_913_CaseAssignmentGroupId>4104</f536870_913_CaseAssignmentGroupId>        <f536870_914_GroupName>Proj
+   data           : ekt</f536870_914_GroupName>        <f536870_915_ParentGroupId>4020</f536870_915_ParentGroupId>        <f536870_916_GroupLevel>3</f536870_916_GroupLe
+   data           : vel>        <f536870_917_Enabled>Y</f536870_917_Enabled>    </entryItem>    <entryItem>        <f1_Display_ID>000000000000035</f1_Display_ID>    
+   data           :     <f2_Created_By>Demo</f2_Created_By>        <f3_Created_Date>2026-11-01T08:00:00+00:00</f3_Created_Date>        <f4_Assignee xsi:nil="true" />  
+   data           :       <f5_Modified_By>Demo</f5_Modified_By>        <f6_Modified_Date>2026-11-01T08:00:00+00:00</f6_Modified_Date>        <f7_Status>New</f7_Status>
+   data           :         <f8_Description>CaseAssignmentGroup demo</f8_Description>        <f16_Notifier_Listening>Not Listening</f16_Notifier_Listening>        <f379
+   data           : _ID>BEOHIFHFCANIBBOLHPGHHHKLJHNPID</f379_ID>        <f536870_913_CaseAssignmentGroupId>4105</f536870_913_CaseAssignmentGroupId>        <f536870_914_
+   data           : GroupName>Besiktning</f536870_914_GroupName>        <f536870_915_ParentGroupId>4020</f536870_915_ParentGroupId>        <f536870_916_GroupLevel>3</f5
+   data           : 36870_916_GroupLevel>        <f536870_917_Enabled>Y</f536870_917_Enabled>    </entryItem>    <entryItem>        <f1_Display_ID>000000000000036</f1
+   data           : _Display_ID>        <f2_Created_By>Demo</f2_Created_By>        <f3_Created_Date>2026-11-01T08:00:00+00:00</f3_Created_Date>        <f4_Assignee xsi
+   data           : :nil="true" />        <f5_Modified_By>Demo</f5_Modified_By>        <f6_Modified_Date>2026-11-01T08:00:00+00:00</f6_Modified_Date>        <f7_Status
+   data           : >New</f7_Status>        <f8_Description>CaseAssignmentGroup demo</f8_Description>        <f16_Notifier_Listening>Not Listening</f16_Notifier_Listeni
+   data           : ng>        <f379_ID>DMLAKHLAGDLLPLOAHGAALKENIDHIKO</f379_ID>        <f536870_913_CaseAssignmentGroupId>4106</f536870_913_CaseAssignmentGroupId>    
+   data           :     <f536870_914_GroupName>Energi</f536870_914_GroupName>        <f536870_915_ParentGroupId>4020</f536870_915_ParentGroupId>        <f536870_916_Gro
+   data           : upLevel>3</f536870_916_GroupLevel>        <f536870_917_Enabled>Y</f536870_917_Enabled>    </entryItem>    <entryItem>        <f1_Display_ID>000000
+   data           : 000000037</f1_Display_ID>        <f2_Created_By>Demo</f2_Created_By>        <f3_Created_Date>2026-11-01T08:00:00+00:00</f3_Created_Date>        <f4
+   data           : _Assignee xsi:nil="true" />        <f5_Modified_By>Demo</f5_Modified_By>        <f6_Modified_Date>2026-11-01T08:00:00+00:00</f6_Modified_Date>     
+   data           :    <f7_Status>New</f7_Status>        <f8_Description>CaseAssignmentGroup demo</f8_Description>        <f16_Notifier_Listening>Not Listening</f16_Not
+   data           : ifier_Listening>        <f379_ID>MMJNMJAGGDCNHNCLANGGGFGLNNLLFH</f379_ID>        <f536870_913_CaseAssignmentGroupId>5000</f536870_913_CaseAssignment
+   data           : GroupId>        <f536870_914_GroupName>Säkerhet</f536870_914_GroupName>        <f536870_915_ParentGroupId xsi:nil="true" />        <f536870_916_Gro
+   data           : upLevel>1</f536870_916_GroupLevel>        <f536870_917_Enabled>Y</f536870_917_Enabled>    </entryItem>    <entryItem>        <f1_Display_ID>000000
+   data           : 000000038</f1_Display_ID>        <f2_Created_By>Demo</f2_Created_By>        <f3_Created_Date>2026-11-01T08:00:00+00:00</f3_Created_Date>        <f4
+   data           : _Assignee xsi:nil="true" />        <f5_Modified_By>Demo</f5_Modified_By>        <f6_Modified_Date>2026-11-01T08:00:00+00:00</f6_Modified_Date>     
+   data           :    <f7_Status>New</f7_Status>        <f8_Description>CaseAssignmentGroup demo</f8_Description>        <f16_Notifier_Listening>Not Listening</f16_Not
+   data           : ifier_Listening>        <f379_ID>JGDFEEABJIIOIPDADLIKFOKCMEFADB</f379_ID>        <f536870_913_CaseAssignmentGroupId>5010</f536870_913_CaseAssignment
+   data           : GroupId>        <f536870_914_GroupName>Säkerhet – Verksamhet</f536870_914_GroupName>        <f536870_915_ParentGroupId>5000</f536870_915_ParentGroup
+   data           : Id>        <f536870_916_GroupLevel>2</f536870_916_GroupLevel>        <f536870_917_Enabled>Y</f536870_917_Enabled>    </entryItem>    <entryItem> 
+   data           :        <f1_Display_ID>000000000000039</f1_Display_ID>        <f2_Created_By>Demo</f2_Created_By>        <f3_Created_Date>2026-11-01T08:00:00+00:00</
+   data           : f3_Created_Date>        <f4_Assignee xsi:nil="true" />        <f5_Modified_By>Demo</f5_Modified_By>        <f6_Modified_Date>2026-11-01T08:00:00+00
+   data           : :00</f6_Modified_Date>        <f7_Status>New</f7_Status>        <f8_Description>CaseAssignmentGroup demo</f8_Description>        <f16_Notifier_List
+   data           : ening>Not Listening</f16_Notifier_Listening>        <f379_ID>CHOLCOAKKMJKNLHFBMKNENEPFAJDHF</f379_ID>        <f536870_913_CaseAssignmentGroupId>5020
+   data           : </f536870_913_CaseAssignmentGroupId>        <f536870_914_GroupName>Säkerhet – Support</f536870_914_GroupName>        <f536870_915_ParentGroupId>5000
+   data           : </f536870_915_ParentGroupId>        <f536870_916_GroupLevel>2</f536870_916_GroupLevel>        <f536870_917_Enabled>Y</f536870_917_Enabled>    </ent
+   data           : ryItem>    <entryItem>        <f1_Display_ID>000000000000040</f1_Display_ID>        <f2_Created_By>Demo</f2_Created_By>        <f3_Created_Date>20
+   data           : 26-11-01T08:00:00+00:00</f3_Created_Date>        <f4_Assignee xsi:nil="true" />        <f5_Modified_By>Demo</f5_Modified_By>        <f6_Modified_Da
+   data           : te>2026-11-01T08:00:00+00:00</f6_Modified_Date>        <f7_Status>New</f7_Status>        <f8_Description>CaseAssignmentGroup demo</f8_Description> 
+   data           :        <f16_Notifier_Listening>Not Listening</f16_Notifier_Listening>        <f379_ID>AEEJOENJLCHMIFJANEFLOEKDHEHDML</f379_ID>        <f536870_913_C
+   data           : aseAssignmentGroupId>5101</f536870_913_CaseAssignmentGroupId>        <f536870_914_GroupName>Incident</f536870_914_GroupName>        <f536870_915_Par
+   data           : entGroupId>5010</f536870_915_ParentGroupId>        <f536870_916_GroupLevel>3</f536870_916_GroupLevel>        <f536870_917_Enabled>Y</f536870_917_Ena
+   data           : bled>    </entryItem>    <entryItem>        <f1_Display_ID>000000000000041</f1_Display_ID>        <f2_Created_By>Demo</f2_Created_By>        <f3_
+   data           : Created_Date>2026-11-01T08:00:00+00:00</f3_Created_Date>        <f4_Assignee xsi:nil="true" />        <f5_Modified_By>Demo</f5_Modified_By>        
+   data           : <f6_Modified_Date>2026-11-01T08:00:00+00:00</f6_Modified_Date>        <f7_Status>New</f7_Status>        <f8_Description>CaseAssignmentGroup demo</f8
+   data           : _Description>        <f16_Notifier_Listening>Not Listening</f16_Notifier_Listening>        <f379_ID>LELFLFFBHMMKOHABMGKPLJEFPOFLPK</f379_ID>       
+   data           :  <f536870_913_CaseAssignmentGroupId>5102</f536870_913_CaseAssignmentGroupId>        <f536870_914_GroupName>Behörighet</f536870_914_GroupName>       
+   data           :  <f536870_915_ParentGroupId>5010</f536870_915_ParentGroupId>        <f536870_916_GroupLevel>3</f536870_916_GroupLevel>        <f536870_917_Enabled>Y
+   data           : </f536870_917_Enabled>    </entryItem>    <entryItem>        <f1_Display_ID>000000000000042</f1_Display_ID>        <f2_Created_By>Demo</f2_Created
+   data           : _By>        <f3_Created_Date>2026-11-01T08:00:00+00:00</f3_Created_Date>        <f4_Assignee xsi:nil="true" />        <f5_Modified_By>Demo</f5_Modi
+   data           : fied_By>        <f6_Modified_Date>2026-11-01T08:00:00+00:00</f6_Modified_Date>        <f7_Status>New</f7_Status>        <f8_Description>CaseAssignm
+   data           : entGroup demo</f8_Description>        <f16_Notifier_Listening>Not Listening</f16_Notifier_Listening>        <f379_ID>HFGGEJIFIMLGJLICJKMNMOLJAFMAEL<
+   data           : /f379_ID>        <f536870_913_CaseAssignmentGroupId>5103</f536870_913_CaseAssignmentGroupId>        <f536870_914_GroupName>Risk</f536870_914_GroupNa
+   data           : me>        <f536870_915_ParentGroupId>5010</f536870_915_ParentGroupId>        <f536870_916_GroupLevel>3</f536870_916_GroupLevel>        <f536870_91
+   data           : 7_Enabled>Y</f536870_917_Enabled>    </entryItem>    <entryItem>        <f1_Display_ID>000000000000043</f1_Display_ID>        <f2_Created_By>Demo<
+   data           : /f2_Created_By>        <f3_Created_Date>2026-11-01T08:00:00+00:00</f3_Created_Date>        <f4_Assignee xsi:nil="true" />        <f5_Modified_By>De
+   data           : mo</f5_Modified_By>        <f6_Modified_Date>2026-11-01T08:00:00+00:00</f6_Modified_Date>        <f7_Status>New</f7_Status>        <f8_Description>
+   data           : CaseAssignmentGroup demo</f8_Description>        <f16_Notifier_Listening>Not Listening</f16_Notifier_Listening>        <f379_ID>APKLFJHIEPOHJMGNMKKC
+   data           : LAGHFEMOJF</f379_ID>        <f536870_913_CaseAssignmentGroupId>5104</f536870_913_CaseAssignmentGroupId>        <f536870_914_GroupName>Kontroll</f536
+   data           : 870_914_GroupName>        <f536870_915_ParentGroupId>5020</f536870_915_ParentGroupId>        <f536870_916_GroupLevel>3</f536870_916_GroupLevel>    
+   data           :     <f536870_917_Enabled>Y</f536870_917_Enabled>    </entryItem>    <entryItem>        <f1_Display_ID>000000000000044</f1_Display_ID>        <f2_C
+   data           : reated_By>Demo</f2_Created_By>        <f3_Created_Date>2026-11-01T08:00:00+00:00</f3_Created_Date>        <f4_Assignee xsi:nil="true" />        <f5
+   data           : _Modified_By>Demo</f5_Modified_By>        <f6_Modified_Date>2026-11-01T08:00:00+00:00</f6_Modified_Date>        <f7_Status>New</f7_Status>        <
+   data           : f8_Description>CaseAssignmentGroup demo</f8_Description>        <f16_Notifier_Listening>Not Listening</f16_Notifier_Listening>        <f379_ID>ABGEJ
+   data           : KMOGKICLEKJGLABJGFJOMEIKM</f379_ID>        <f536870_913_CaseAssignmentGroupId>5105</f536870_913_CaseAssignmentGroupId>        <f536870_914_GroupName
+   data           : >Utredning</f536870_914_GroupName>        <f536870_915_ParentGroupId>5020</f536870_915_ParentGroupId>        <f536870_916_GroupLevel>3</f536870_916_
+   data           : GroupLevel>        <f536870_917_Enabled>Y</f536870_917_Enabled>    </entryItem>    <entryItem>        <f1_Display_ID>000000000000045</f1_Display_I
+   data           : D>        <f2_Created_By>Demo</f2_Created_By>        <f3_Created_Date>2026-11-01T08:00:00+00:00</f3_Created_Date>        <f4_Assignee xsi:nil="true
+   data           : " />        <f5_Modified_By>Demo</f5_Modified_By>        <f6_Modified_Date>2026-11-01T08:00:00+00:00</f6_Modified_Date>        <f7_Status>New</f7_S
+   data           : tatus>        <f8_Description>CaseAssignmentGroup demo</f8_Description>        <f16_Notifier_Listening>Not Listening</f16_Notifier_Listening>      
+   data           :   <f379_ID>HMIDEBDCKNLEGEJNNHKMLMJKBAOMMF</f379_ID>        <f536870_913_CaseAssignmentGroupId>5106</f536870_913_CaseAssignmentGroupId>        <f5368
+   data           : 70_914_GroupName>Compliance</f536870_914_GroupName>        <f536870_915_ParentGroupId>5020</f536870_915_ParentGroupId>        <f536870_916_GroupLeve
+   data           : l>3</f536870_916_GroupLevel>        <f536870_917_Enabled>Y</f536870_917_Enabled>    </entryItem></entryList>
+end

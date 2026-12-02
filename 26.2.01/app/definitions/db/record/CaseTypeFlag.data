@@ -1,0 +1,132 @@
+begin schema data
+   name           : com.yrell.kanban:CaseTypeFlag
+   data-mapping   : <?xml version="1.0" encoding="utf-8"?><arDocMapping xmlns="urn:remedy:schemas:ars" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" version="1.0"
+   data-mapping   : >    <element name="entryList">        <formMapping>            <form foreignKeyId="1" formName="com.yrell.kanban:CaseTypeFlag" mapType="embedded" 
+   data-mapping   : primaryKeyId="1" />            <element name="entryItem">                <element dataType="string" name="f1_Display_ID">                    <field
+   data-mapping   : Mapping arFieldId="1" />                </element>                <element dataType="string" name="f2_Created_By">                    <fieldMapping
+   data-mapping   :  arFieldId="2" />                </element>                <element dataType="dateTime" name="f3_Created_Date">                    <fieldMapping ar
+   data-mapping   : FieldId="3" />                </element>                <element dataType="string" name="f4_Assignee">                    <fieldMapping arFieldId="
+   data-mapping   : 4" />                </element>                <element dataType="string" name="f5_Modified_By">                    <fieldMapping arFieldId="5" />
+   data-mapping   :                 </element>                <element dataType="dateTime" name="f6_Modified_Date">                    <fieldMapping arFieldId="6" />  
+   data-mapping   :               </element>                <element dataType="string" name="f7_Status">                    <fieldMapping arFieldId="7" />             
+   data-mapping   :    </element>                <element dataType="string" name="f8_Description">                    <fieldMapping arFieldId="8" />                </e
+   data-mapping   : lement>                <element dataType="string" name="f16_Notifier_Listening">                    <fieldMapping arFieldId="16" />                
+   data-mapping   : </element>                <element dataType="string" name="f379_ID">                    <fieldMapping arFieldId="379" />                </element>
+   data-mapping   :                 <element dataType="int" name="f536870_913_CaseTypeFlagId">                    <fieldMapping arFieldId="536870913" />                
+   data-mapping   : </element>                <element dataType="int" name="f536870_914_CaseTypeId">                    <fieldMapping arFieldId="536870914" />         
+   data-mapping   :        </element>                <element dataType="string" name="f536870_915_FlagName">                    <fieldMapping arFieldId="536870915" /> 
+   data-mapping   :                </element>                <element dataType="string" name="f536870_916_Enabled">                    <fieldMapping arFieldId="53687091
+   data-mapping   : 6" />                </element>            </element>        </formMapping>    </element></arDocMapping>
+   data           : <?xml version="1.0" encoding="utf-8"?><entryList xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema"> 
+   data           :    <entryItem>        <f1_Display_ID>000000000000001</f1_Display_ID>        <f2_Created_By>Demo</f2_Created_By>        <f3_Created_Date>2026-11-01T
+   data           : 08:00:00+00:00</f3_Created_Date>        <f4_Assignee xsi:nil="true" />        <f5_Modified_By>Demo</f5_Modified_By>        <f6_Modified_Date>2026-1
+   data           : 1-01T08:00:00+00:00</f6_Modified_Date>        <f7_Status>New</f7_Status>        <f8_Description>CaseTypeFlag demo</f8_Description>        <f16_Noti
+   data           : fier_Listening>Not Listening</f16_Notifier_Listening>        <f379_ID>BFJCKOCMAACPKJKHMDMDHHPGGADPKC</f379_ID>        <f536870_913_CaseTypeFlagId>10
+   data           : 1</f536870_913_CaseTypeFlagId>        <f536870_914_CaseTypeId>1</f536870_914_CaseTypeId>        <f536870_915_FlagName>Moderärende</f536870_915_FlagN
+   data           : ame>        <f536870_916_Enabled>Y</f536870_916_Enabled>    </entryItem>    <entryItem>        <f1_Display_ID>000000000000002</f1_Display_ID>    
+   data           :     <f2_Created_By>Demo</f2_Created_By>        <f3_Created_Date>2026-11-01T08:00:00+00:00</f3_Created_Date>        <f4_Assignee xsi:nil="true" />  
+   data           :       <f5_Modified_By>Demo</f5_Modified_By>        <f6_Modified_Date>2026-11-01T08:00:00+00:00</f6_Modified_Date>        <f7_Status>New</f7_Status>
+   data           :         <f8_Description>CaseTypeFlag demo</f8_Description>        <f16_Notifier_Listening>Not Listening</f16_Notifier_Listening>        <f379_ID>HCM
+   data           : DILFMIKOLKJGHOKPOJKGCDHHJJE</f379_ID>        <f536870_913_CaseTypeFlagId>102</f536870_913_CaseTypeFlagId>        <f536870_914_CaseTypeId>1</f536870_
+   data           : 914_CaseTypeId>        <f536870_915_FlagName>Uppdrag</f536870_915_FlagName>        <f536870_916_Enabled>Y</f536870_916_Enabled>    </entryItem>   
+   data           :  <entryItem>        <f1_Display_ID>000000000000003</f1_Display_ID>        <f2_Created_By>Demo</f2_Created_By>        <f3_Created_Date>2026-11-01T08
+   data           : :00:00+00:00</f3_Created_Date>        <f4_Assignee xsi:nil="true" />        <f5_Modified_By>Demo</f5_Modified_By>        <f6_Modified_Date>2026-11-
+   data           : 01T08:00:00+00:00</f6_Modified_Date>        <f7_Status>New</f7_Status>        <f8_Description>CaseTypeFlag demo</f8_Description>        <f16_Notifi
+   data           : er_Listening>Not Listening</f16_Notifier_Listening>        <f379_ID>OKDPMAOJDDDOAKNJGMGONLHOIIGKGE</f379_ID>        <f536870_913_CaseTypeFlagId>103<
+   data           : /f536870_913_CaseTypeFlagId>        <f536870_914_CaseTypeId>1</f536870_914_CaseTypeId>        <f536870_915_FlagName>Sekretess</f536870_915_FlagName>
+   data           :         <f536870_916_Enabled>Y</f536870_916_Enabled>    </entryItem>    <entryItem>        <f1_Display_ID>000000000000004</f1_Display_ID>        
+   data           : <f2_Created_By>Demo</f2_Created_By>        <f3_Created_Date>2026-11-01T08:00:00+00:00</f3_Created_Date>        <f4_Assignee xsi:nil="true" />      
+   data           :   <f5_Modified_By>Demo</f5_Modified_By>        <f6_Modified_Date>2026-11-01T08:00:00+00:00</f6_Modified_Date>        <f7_Status>New</f7_Status>    
+   data           :     <f8_Description>CaseTypeFlag demo</f8_Description>        <f16_Notifier_Listening>Not Listening</f16_Notifier_Listening>        <f379_ID>PBLNELI
+   data           : FBJDNILBLLOJFHEKGDDGJFK</f379_ID>        <f536870_913_CaseTypeFlagId>104</f536870_913_CaseTypeFlagId>        <f536870_914_CaseTypeId>1</f536870_914_
+   data           : CaseTypeId>        <f536870_915_FlagName>Extern uppföljning</f536870_915_FlagName>        <f536870_916_Enabled>Y</f536870_916_Enabled>    </entryIt
+   data           : em>    <entryItem>        <f1_Display_ID>000000000000005</f1_Display_ID>        <f2_Created_By>Demo</f2_Created_By>        <f3_Created_Date>2026-1
+   data           : 1-01T08:00:00+00:00</f3_Created_Date>        <f4_Assignee xsi:nil="true" />        <f5_Modified_By>Demo</f5_Modified_By>        <f6_Modified_Date>2
+   data           : 026-11-01T08:00:00+00:00</f6_Modified_Date>        <f7_Status>New</f7_Status>        <f8_Description>CaseTypeFlag demo</f8_Description>        <f16
+   data           : _Notifier_Listening>Not Listening</f16_Notifier_Listening>        <f379_ID>PPKJGJOCKGOPBALGBIEGINMBOAGJEN</f379_ID>        <f536870_913_CaseTypeFlag
+   data           : Id>201</f536870_913_CaseTypeFlagId>        <f536870_914_CaseTypeId>2</f536870_914_CaseTypeId>        <f536870_915_FlagName>Moderärende</f536870_915_
+   data           : FlagName>        <f536870_916_Enabled>Y</f536870_916_Enabled>    </entryItem>    <entryItem>        <f1_Display_ID>000000000000006</f1_Display_ID>
+   data           :         <f2_Created_By>Demo</f2_Created_By>        <f3_Created_Date>2026-11-01T08:00:00+00:00</f3_Created_Date>        <f4_Assignee xsi:nil="true" 
+   data           : />        <f5_Modified_By>Demo</f5_Modified_By>        <f6_Modified_Date>2026-11-01T08:00:00+00:00</f6_Modified_Date>        <f7_Status>New</f7_Sta
+   data           : tus>        <f8_Description>CaseTypeFlag demo</f8_Description>        <f16_Notifier_Listening>Not Listening</f16_Notifier_Listening>        <f379_I
+   data           : D>AAHLCBFKNCHHMOPHAONFCJOGJEEBJK</f379_ID>        <f536870_913_CaseTypeFlagId>202</f536870_913_CaseTypeFlagId>        <f536870_914_CaseTypeId>2</f53
+   data           : 6870_914_CaseTypeId>        <f536870_915_FlagName>Uppdrag</f536870_915_FlagName>        <f536870_916_Enabled>Y</f536870_916_Enabled>    </entryItem
+   data           : >    <entryItem>        <f1_Display_ID>000000000000007</f1_Display_ID>        <f2_Created_By>Demo</f2_Created_By>        <f3_Created_Date>2026-11-
+   data           : 01T08:00:00+00:00</f3_Created_Date>        <f4_Assignee xsi:nil="true" />        <f5_Modified_By>Demo</f5_Modified_By>        <f6_Modified_Date>202
+   data           : 6-11-01T08:00:00+00:00</f6_Modified_Date>        <f7_Status>New</f7_Status>        <f8_Description>CaseTypeFlag demo</f8_Description>        <f16_N
+   data           : otifier_Listening>Not Listening</f16_Notifier_Listening>        <f379_ID>GNFCDGCAPFNJJOLMHPDPGDPLMAHIBC</f379_ID>        <f536870_913_CaseTypeFlagId
+   data           : >203</f536870_913_CaseTypeFlagId>        <f536870_914_CaseTypeId>2</f536870_914_CaseTypeId>        <f536870_915_FlagName>Sekretess</f536870_915_Flag
+   data           : Name>        <f536870_916_Enabled>Y</f536870_916_Enabled>    </entryItem>    <entryItem>        <f1_Display_ID>000000000000008</f1_Display_ID>   
+   data           :      <f2_Created_By>Demo</f2_Created_By>        <f3_Created_Date>2026-11-01T08:00:00+00:00</f3_Created_Date>        <f4_Assignee xsi:nil="true" /> 
+   data           :        <f5_Modified_By>Demo</f5_Modified_By>        <f6_Modified_Date>2026-11-01T08:00:00+00:00</f6_Modified_Date>        <f7_Status>New</f7_Status>
+   data           :         <f8_Description>CaseTypeFlag demo</f8_Description>        <f16_Notifier_Listening>Not Listening</f16_Notifier_Listening>        <f379_ID>AB
+   data           : KNJAMINIPNKJBOOIAFEFDIMDHPFA</f379_ID>        <f536870_913_CaseTypeFlagId>204</f536870_913_CaseTypeFlagId>        <f536870_914_CaseTypeId>2</f536870
+   data           : _914_CaseTypeId>        <f536870_915_FlagName>Extern uppföljning</f536870_915_FlagName>        <f536870_916_Enabled>Y</f536870_916_Enabled>    </en
+   data           : tryItem>    <entryItem>        <f1_Display_ID>000000000000009</f1_Display_ID>        <f2_Created_By>Demo</f2_Created_By>        <f3_Created_Date>2
+   data           : 026-11-01T08:00:00+00:00</f3_Created_Date>        <f4_Assignee xsi:nil="true" />        <f5_Modified_By>Demo</f5_Modified_By>        <f6_Modified_D
+   data           : ate>2026-11-01T08:00:00+00:00</f6_Modified_Date>        <f7_Status>New</f7_Status>        <f8_Description>CaseTypeFlag demo</f8_Description>       
+   data           :  <f16_Notifier_Listening>Not Listening</f16_Notifier_Listening>        <f379_ID>MPKNABLLMMEIOEEICGIKFNJAALNACG</f379_ID>        <f536870_913_CaseTyp
+   data           : eFlagId>301</f536870_913_CaseTypeFlagId>        <f536870_914_CaseTypeId>3</f536870_914_CaseTypeId>        <f536870_915_FlagName>Moderärende</f536870
+   data           : _915_FlagName>        <f536870_916_Enabled>Y</f536870_916_Enabled>    </entryItem>    <entryItem>        <f1_Display_ID>000000000000010</f1_Displa
+   data           : y_ID>        <f2_Created_By>Demo</f2_Created_By>        <f3_Created_Date>2026-11-01T08:00:00+00:00</f3_Created_Date>        <f4_Assignee xsi:nil="t
+   data           : rue" />        <f5_Modified_By>Demo</f5_Modified_By>        <f6_Modified_Date>2026-11-01T08:00:00+00:00</f6_Modified_Date>        <f7_Status>New</f
+   data           : 7_Status>        <f8_Description>CaseTypeFlag demo</f8_Description>        <f16_Notifier_Listening>Not Listening</f16_Notifier_Listening>        <f
+   data           : 379_ID>OGKMJGAODAFOOAGMAMKIKNOOKNNGHG</f379_ID>        <f536870_913_CaseTypeFlagId>302</f536870_913_CaseTypeFlagId>        <f536870_914_CaseTypeId>3
+   data           : </f536870_914_CaseTypeId>        <f536870_915_FlagName>Uppdrag</f536870_915_FlagName>        <f536870_916_Enabled>Y</f536870_916_Enabled>    </entr
+   data           : yItem>    <entryItem>        <f1_Display_ID>000000000000011</f1_Display_ID>        <f2_Created_By>Demo</f2_Created_By>        <f3_Created_Date>202
+   data           : 6-11-01T08:00:00+00:00</f3_Created_Date>        <f4_Assignee xsi:nil="true" />        <f5_Modified_By>Demo</f5_Modified_By>        <f6_Modified_Dat
+   data           : e>2026-11-01T08:00:00+00:00</f6_Modified_Date>        <f7_Status>New</f7_Status>        <f8_Description>CaseTypeFlag demo</f8_Description>        <
+   data           : f16_Notifier_Listening>Not Listening</f16_Notifier_Listening>        <f379_ID>JKCJAAPJNCPBBMBFMLJEPHOMIKHDDM</f379_ID>        <f536870_913_CaseTypeF
+   data           : lagId>303</f536870_913_CaseTypeFlagId>        <f536870_914_CaseTypeId>3</f536870_914_CaseTypeId>        <f536870_915_FlagName>Sekretess</f536870_915
+   data           : _FlagName>        <f536870_916_Enabled>Y</f536870_916_Enabled>    </entryItem>    <entryItem>        <f1_Display_ID>000000000000012</f1_Display_ID
+   data           : >        <f2_Created_By>Demo</f2_Created_By>        <f3_Created_Date>2026-11-01T08:00:00+00:00</f3_Created_Date>        <f4_Assignee xsi:nil="true"
+   data           :  />        <f5_Modified_By>Demo</f5_Modified_By>        <f6_Modified_Date>2026-11-01T08:00:00+00:00</f6_Modified_Date>        <f7_Status>New</f7_St
+   data           : atus>        <f8_Description>CaseTypeFlag demo</f8_Description>        <f16_Notifier_Listening>Not Listening</f16_Notifier_Listening>        <f379_
+   data           : ID>JBAMCEMELHFHFMGEBOOKMHKPHKLKGK</f379_ID>        <f536870_913_CaseTypeFlagId>304</f536870_913_CaseTypeFlagId>        <f536870_914_CaseTypeId>3</f5
+   data           : 36870_914_CaseTypeId>        <f536870_915_FlagName>Extern uppföljning</f536870_915_FlagName>        <f536870_916_Enabled>Y</f536870_916_Enabled>   
+   data           :  </entryItem>    <entryItem>        <f1_Display_ID>000000000000013</f1_Display_ID>        <f2_Created_By>Demo</f2_Created_By>        <f3_Created_D
+   data           : ate>2026-11-01T08:00:00+00:00</f3_Created_Date>        <f4_Assignee xsi:nil="true" />        <f5_Modified_By>Demo</f5_Modified_By>        <f6_Modif
+   data           : ied_Date>2026-11-01T08:00:00+00:00</f6_Modified_Date>        <f7_Status>New</f7_Status>        <f8_Description>CaseTypeFlag demo</f8_Description>  
+   data           :       <f16_Notifier_Listening>Not Listening</f16_Notifier_Listening>        <f379_ID>MIJHLIFINMCEMNKBHCKAFNFLADLEMK</f379_ID>        <f536870_913_Ca
+   data           : seTypeFlagId>401</f536870_913_CaseTypeFlagId>        <f536870_914_CaseTypeId>4</f536870_914_CaseTypeId>        <f536870_915_FlagName>Moderärende</f5
+   data           : 36870_915_FlagName>        <f536870_916_Enabled>Y</f536870_916_Enabled>    </entryItem>    <entryItem>        <f1_Display_ID>000000000000014</f1_D
+   data           : isplay_ID>        <f2_Created_By>Demo</f2_Created_By>        <f3_Created_Date>2026-11-01T08:00:00+00:00</f3_Created_Date>        <f4_Assignee xsi:n
+   data           : il="true" />        <f5_Modified_By>Demo</f5_Modified_By>        <f6_Modified_Date>2026-11-01T08:00:00+00:00</f6_Modified_Date>        <f7_Status>N
+   data           : ew</f7_Status>        <f8_Description>CaseTypeFlag demo</f8_Description>        <f16_Notifier_Listening>Not Listening</f16_Notifier_Listening>     
+   data           :    <f379_ID>FEOEFGDPKMGNACAPGEKIGLFNBNNOJK</f379_ID>        <f536870_913_CaseTypeFlagId>402</f536870_913_CaseTypeFlagId>        <f536870_914_CaseTyp
+   data           : eId>4</f536870_914_CaseTypeId>        <f536870_915_FlagName>Uppdrag</f536870_915_FlagName>        <f536870_916_Enabled>Y</f536870_916_Enabled>    <
+   data           : /entryItem>    <entryItem>        <f1_Display_ID>000000000000015</f1_Display_ID>        <f2_Created_By>Demo</f2_Created_By>        <f3_Created_Dat
+   data           : e>2026-11-01T08:00:00+00:00</f3_Created_Date>        <f4_Assignee xsi:nil="true" />        <f5_Modified_By>Demo</f5_Modified_By>        <f6_Modifie
+   data           : d_Date>2026-11-01T08:00:00+00:00</f6_Modified_Date>        <f7_Status>New</f7_Status>        <f8_Description>CaseTypeFlag demo</f8_Description>    
+   data           :     <f16_Notifier_Listening>Not Listening</f16_Notifier_Listening>        <f379_ID>ECPCANMOOGBBGDPODDOGDLEKEMBPLP</f379_ID>        <f536870_913_Case
+   data           : TypeFlagId>403</f536870_913_CaseTypeFlagId>        <f536870_914_CaseTypeId>4</f536870_914_CaseTypeId>        <f536870_915_FlagName>Sekretess</f53687
+   data           : 0_915_FlagName>        <f536870_916_Enabled>Y</f536870_916_Enabled>    </entryItem>    <entryItem>        <f1_Display_ID>000000000000016</f1_Displ
+   data           : ay_ID>        <f2_Created_By>Demo</f2_Created_By>        <f3_Created_Date>2026-11-01T08:00:00+00:00</f3_Created_Date>        <f4_Assignee xsi:nil="
+   data           : true" />        <f5_Modified_By>Demo</f5_Modified_By>        <f6_Modified_Date>2026-11-01T08:00:00+00:00</f6_Modified_Date>        <f7_Status>New</
+   data           : f7_Status>        <f8_Description>CaseTypeFlag demo</f8_Description>        <f16_Notifier_Listening>Not Listening</f16_Notifier_Listening>        <
+   data           : f379_ID>BADHGEFHLPCBILPGDBMEOGDBALHIAO</f379_ID>        <f536870_913_CaseTypeFlagId>404</f536870_913_CaseTypeFlagId>        <f536870_914_CaseTypeId>
+   data           : 4</f536870_914_CaseTypeId>        <f536870_915_FlagName>Extern uppföljning</f536870_915_FlagName>        <f536870_916_Enabled>Y</f536870_916_Enabled
+   data           : >    </entryItem>    <entryItem>        <f1_Display_ID>000000000000017</f1_Display_ID>        <f2_Created_By>Demo</f2_Created_By>        <f3_Crea
+   data           : ted_Date>2026-11-01T08:00:00+00:00</f3_Created_Date>        <f4_Assignee xsi:nil="true" />        <f5_Modified_By>Demo</f5_Modified_By>        <f6_
+   data           : Modified_Date>2026-11-01T08:00:00+00:00</f6_Modified_Date>        <f7_Status>New</f7_Status>        <f8_Description>CaseTypeFlag demo</f8_Descriptio
+   data           : n>        <f16_Notifier_Listening>Not Listening</f16_Notifier_Listening>        <f379_ID>KAIEOKAPCHEHOCDEHIOKKOOBFOKDPG</f379_ID>        <f536870_9
+   data           : 13_CaseTypeFlagId>501</f536870_913_CaseTypeFlagId>        <f536870_914_CaseTypeId>5</f536870_914_CaseTypeId>        <f536870_915_FlagName>Moderärend
+   data           : e</f536870_915_FlagName>        <f536870_916_Enabled>Y</f536870_916_Enabled>    </entryItem>    <entryItem>        <f1_Display_ID>000000000000018<
+   data           : /f1_Display_ID>        <f2_Created_By>Demo</f2_Created_By>        <f3_Created_Date>2026-11-01T08:00:00+00:00</f3_Created_Date>        <f4_Assignee 
+   data           : xsi:nil="true" />        <f5_Modified_By>Demo</f5_Modified_By>        <f6_Modified_Date>2026-11-01T08:00:00+00:00</f6_Modified_Date>        <f7_Sta
+   data           : tus>New</f7_Status>        <f8_Description>CaseTypeFlag demo</f8_Description>        <f16_Notifier_Listening>Not Listening</f16_Notifier_Listening>
+   data           :         <f379_ID>IGOGLNOICIKLHDFNMPFFDOKBNBJBIK</f379_ID>        <f536870_913_CaseTypeFlagId>502</f536870_913_CaseTypeFlagId>        <f536870_914_Ca
+   data           : seTypeId>5</f536870_914_CaseTypeId>        <f536870_915_FlagName>Uppdrag</f536870_915_FlagName>        <f536870_916_Enabled>Y</f536870_916_Enabled>
+   data           :     </entryItem>    <entryItem>        <f1_Display_ID>000000000000019</f1_Display_ID>        <f2_Created_By>Demo</f2_Created_By>        <f3_Create
+   data           : d_Date>2026-11-01T08:00:00+00:00</f3_Created_Date>        <f4_Assignee xsi:nil="true" />        <f5_Modified_By>Demo</f5_Modified_By>        <f6_Mo
+   data           : dified_Date>2026-11-01T08:00:00+00:00</f6_Modified_Date>        <f7_Status>New</f7_Status>        <f8_Description>CaseTypeFlag demo</f8_Description>
+   data           :         <f16_Notifier_Listening>Not Listening</f16_Notifier_Listening>        <f379_ID>IIMBLCCNAIBCGDOGCAIIMMELFADDBI</f379_ID>        <f536870_913
+   data           : _CaseTypeFlagId>503</f536870_913_CaseTypeFlagId>        <f536870_914_CaseTypeId>5</f536870_914_CaseTypeId>        <f536870_915_FlagName>Sekretess</f
+   data           : 536870_915_FlagName>        <f536870_916_Enabled>Y</f536870_916_Enabled>    </entryItem>    <entryItem>        <f1_Display_ID>000000000000020</f1_
+   data           : Display_ID>        <f2_Created_By>Demo</f2_Created_By>        <f3_Created_Date>2026-11-01T08:00:00+00:00</f3_Created_Date>        <f4_Assignee xsi:
+   data           : nil="true" />        <f5_Modified_By>Demo</f5_Modified_By>        <f6_Modified_Date>2026-11-01T08:00:00+00:00</f6_Modified_Date>        <f7_Status>
+   data           : New</f7_Status>        <f8_Description>CaseTypeFlag demo</f8_Description>        <f16_Notifier_Listening>Not Listening</f16_Notifier_Listening>    
+   data           :     <f379_ID>JEAJIFJNONEDCOPNCEELFPENHOPIKA</f379_ID>        <f536870_913_CaseTypeFlagId>504</f536870_913_CaseTypeFlagId>        <f536870_914_CaseTy
+   data           : peId>5</f536870_914_CaseTypeId>        <f536870_915_FlagName>Extern uppföljning</f536870_915_FlagName>        <f536870_916_Enabled>Y</f536870_916_En
+   data           : abled>    </entryItem></entryList>
+end

@@ -1,0 +1,20 @@
+[
+  "CaseType",
+  "CaseTypeFlag",
+  "CaseTypeStatus",
+  "CaseTypeStatusTransition",
+  "CaseRelationType",
+  "CasePriority",
+  "CaseAssignmentGroup",
+  "CaseAssignmentUser",
+  "CaseAssignmentMembership",
+  "CaseTypeAssignmentGroup",
+  "CaseNumberSequence",
+  "Case",
+  "CaseFlag",
+  "CaseRelation",
+  "CaseWorklog",
+  "CaseHistory",
+  "CaseSavedSearch",
+  "CaseBoard"
+]

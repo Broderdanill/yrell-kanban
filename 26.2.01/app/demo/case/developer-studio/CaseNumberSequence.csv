@@ -1,0 +1,6 @@
+Status,SequenceId,CaseTypeId,NextNumber,CasePrefix
+New,1,1,1061,IT
+New,2,2,1061,HR
+New,3,3,1061,EK
+New,4,4,1061,FA
+New,5,5,1061,SA

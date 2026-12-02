@@ -1,0 +1,112 @@
+begin schema data
+   name           : com.yrell.kanban:CaseSavedSearch
+   data-mapping   : <?xml version="1.0" encoding="utf-8"?><arDocMapping xmlns="urn:remedy:schemas:ars" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" version="1.0"
+   data-mapping   : >    <element name="entryList">        <formMapping>            <form foreignKeyId="1" formName="com.yrell.kanban:CaseSavedSearch" mapType="embedde
+   data-mapping   : d" primaryKeyId="1" />            <element name="entryItem">                <element dataType="string" name="f1_Display_ID">                    <fi
+   data-mapping   : eldMapping arFieldId="1" />                </element>                <element dataType="string" name="f2_Created_By">                    <fieldMapp
+   data-mapping   : ing arFieldId="2" />                </element>                <element dataType="dateTime" name="f3_Created_Date">                    <fieldMapping
+   data-mapping   :  arFieldId="3" />                </element>                <element dataType="string" name="f4_Assignee">                    <fieldMapping arFieldI
+   data-mapping   : d="4" />                </element>                <element dataType="string" name="f5_Modified_By">                    <fieldMapping arFieldId="5" 
+   data-mapping   : />                </element>                <element dataType="dateTime" name="f6_Modified_Date">                    <fieldMapping arFieldId="6" />
+   data-mapping   :                 </element>                <element dataType="string" name="f7_Status">                    <fieldMapping arFieldId="7" />          
+   data-mapping   :       </element>                <element dataType="string" name="f8_Description">                    <fieldMapping arFieldId="8" />                
+   data-mapping   : </element>                <element dataType="string" name="f16_Notifier_Listening">                    <fieldMapping arFieldId="16" />             
+   data-mapping   :    </element>                <element dataType="string" name="f379_ID">                    <fieldMapping arFieldId="379" />                </elemen
+   data-mapping   : t>                <element dataType="string" name="f536870_913_SearchId">                    <fieldMapping arFieldId="536870913" />                
+   data-mapping   : </element>                <element dataType="string" name="f536870_914_SearchName">                    <fieldMapping arFieldId="536870914" />      
+   data-mapping   :           </element>                <element dataType="string" name="f536870_915_Qualification">                    <fieldMapping arFieldId="5368709
+   data-mapping   : 15" />                </element>                <element dataType="string" name="f536870_916_OwnerLoginId">                    <fieldMapping arFiel
+   data-mapping   : dId="536870916" />                </element>                <element dataType="string" name="f536870_917_TargetRecord">                    <fieldMa
+   data-mapping   : pping arFieldId="536870917" />                </element>                <element dataType="string" name="f536870_918_Enabled">                    <
+   data-mapping   : fieldMapping arFieldId="536870918" />                </element>            </element>        </formMapping>    </element></arDocMapping>
+   data           : <?xml version="1.0" encoding="utf-8"?><entryList xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema"> 
+   data           :    <entryItem>        <f1_Display_ID>000000000000001</f1_Display_ID>        <f2_Created_By>Demo</f2_Created_By>        <f3_Created_Date>2026-11-01T
+   data           : 08:00:00+00:00</f3_Created_Date>        <f4_Assignee xsi:nil="true" />        <f5_Modified_By>Demo</f5_Modified_By>        <f6_Modified_Date>2026-1
+   data           : 1-01T08:00:00+00:00</f6_Modified_Date>        <f7_Status>New</f7_Status>        <f8_Description>CaseSavedSearch demo</f8_Description>        <f16_N
+   data           : otifier_Listening>Not Listening</f16_Notifier_Listening>        <f379_ID>BMOPOKGEPONCMEELPGBCKMOHNLAHNO</f379_ID>        <f536870_913_SearchId>IT-AL
+   data           : L</f536870_913_SearchId>        <f536870_914_SearchName>IT – alla ärenden</f536870_914_SearchName>        <f536870_915_Qualification>'536870916' = 1
+   data           : </f536870_915_Qualification>        <f536870_916_OwnerLoginId>DEMO_SHARED</f536870_916_OwnerLoginId>        <f536870_917_TargetRecord>com.yrell.kanb
+   data           : an:Case</f536870_917_TargetRecord>        <f536870_918_Enabled>Y</f536870_918_Enabled>    </entryItem>    <entryItem>        <f1_Display_ID>000000
+   data           : 000000002</f1_Display_ID>        <f2_Created_By>Demo</f2_Created_By>        <f3_Created_Date>2026-11-01T08:00:00+00:00</f3_Created_Date>        <f4
+   data           : _Assignee xsi:nil="true" />        <f5_Modified_By>Demo</f5_Modified_By>        <f6_Modified_Date>2026-11-01T08:00:00+00:00</f6_Modified_Date>     
+   data           :    <f7_Status>New</f7_Status>        <f8_Description>CaseSavedSearch demo</f8_Description>        <f16_Notifier_Listening>Not Listening</f16_Notifie
+   data           : r_Listening>        <f379_ID>NBNCDJJNKOHCHPMABIFGILBDEKMBDF</f379_ID>        <f536870_913_SearchId>IT-HIGH</f536870_913_SearchId>        <f536870_9
+   data           : 14_SearchName>IT – hög / kritisk</f536870_914_SearchName>        <f536870_915_Qualification>('536870916' = 1) AND ('536870918' &lt;= 102)</f536870_91
+   data           : 5_Qualification>        <f536870_916_OwnerLoginId>DEMO_SHARED</f536870_916_OwnerLoginId>        <f536870_917_TargetRecord>com.yrell.kanban:Case</f53
+   data           : 6870_917_TargetRecord>        <f536870_918_Enabled>Y</f536870_918_Enabled>    </entryItem>    <entryItem>        <f1_Display_ID>000000000000003</f
+   data           : 1_Display_ID>        <f2_Created_By>Demo</f2_Created_By>        <f3_Created_Date>2026-11-01T08:00:00+00:00</f3_Created_Date>        <f4_Assignee xs
+   data           : i:nil="true" />        <f5_Modified_By>Demo</f5_Modified_By>        <f6_Modified_Date>2026-11-01T08:00:00+00:00</f6_Modified_Date>        <f7_Statu
+   data           : s>New</f7_Status>        <f8_Description>CaseSavedSearch demo</f8_Description>        <f16_Notifier_Listening>Not Listening</f16_Notifier_Listening>
+   data           :         <f379_ID>EMKNMFAOKNCFNCBHAPGOHBBCGLDCKN</f379_ID>        <f536870_913_SearchId>HR-ALL</f536870_913_SearchId>        <f536870_914_SearchName
+   data           : >HR – alla ärenden</f536870_914_SearchName>        <f536870_915_Qualification>'536870916' = 2</f536870_915_Qualification>        <f536870_916_OwnerL
+   data           : oginId>DEMO_SHARED</f536870_916_OwnerLoginId>        <f536870_917_TargetRecord>com.yrell.kanban:Case</f536870_917_TargetRecord>        <f536870_918_
+   data           : Enabled>Y</f536870_918_Enabled>    </entryItem>    <entryItem>        <f1_Display_ID>000000000000004</f1_Display_ID>        <f2_Created_By>Demo</f
+   data           : 2_Created_By>        <f3_Created_Date>2026-11-01T08:00:00+00:00</f3_Created_Date>        <f4_Assignee xsi:nil="true" />        <f5_Modified_By>Demo
+   data           : </f5_Modified_By>        <f6_Modified_Date>2026-11-01T08:00:00+00:00</f6_Modified_Date>        <f7_Status>New</f7_Status>        <f8_Description>Ca
+   data           : seSavedSearch demo</f8_Description>        <f16_Notifier_Listening>Not Listening</f16_Notifier_Listening>        <f379_ID>EAMOBNKMLNPDLNGLLOKIEDICEF
+   data           : AAID</f379_ID>        <f536870_913_SearchId>HR-HIGH</f536870_913_SearchId>        <f536870_914_SearchName>HR – hög / kritisk</f536870_914_SearchName
+   data           : >        <f536870_915_Qualification>('536870916' = 2) AND ('536870918' &lt;= 202)</f536870_915_Qualification>        <f536870_916_OwnerLoginId>DEMO_
+   data           : SHARED</f536870_916_OwnerLoginId>        <f536870_917_TargetRecord>com.yrell.kanban:Case</f536870_917_TargetRecord>        <f536870_918_Enabled>Y</f
+   data           : 536870_918_Enabled>    </entryItem>    <entryItem>        <f1_Display_ID>000000000000005</f1_Display_ID>        <f2_Created_By>Demo</f2_Created_By
+   data           : >        <f3_Created_Date>2026-11-01T08:00:00+00:00</f3_Created_Date>        <f4_Assignee xsi:nil="true" />        <f5_Modified_By>Demo</f5_Modifie
+   data           : d_By>        <f6_Modified_Date>2026-11-01T08:00:00+00:00</f6_Modified_Date>        <f7_Status>New</f7_Status>        <f8_Description>CaseSavedSearc
+   data           : h demo</f8_Description>        <f16_Notifier_Listening>Not Listening</f16_Notifier_Listening>        <f379_ID>AKACMKPLHMOGJDKPDHAHANLMJHBJBD</f379_I
+   data           : D>        <f536870_913_SearchId>EK-ALL</f536870_913_SearchId>        <f536870_914_SearchName>Ekonomi – alla ärenden</f536870_914_SearchName>       
+   data           :  <f536870_915_Qualification>'536870916' = 3</f536870_915_Qualification>        <f536870_916_OwnerLoginId>DEMO_SHARED</f536870_916_OwnerLoginId>     
+   data           :    <f536870_917_TargetRecord>com.yrell.kanban:Case</f536870_917_TargetRecord>        <f536870_918_Enabled>Y</f536870_918_Enabled>    </entryItem>  
+   data           :   <entryItem>        <f1_Display_ID>000000000000006</f1_Display_ID>        <f2_Created_By>Demo</f2_Created_By>        <f3_Created_Date>2026-11-01T0
+   data           : 8:00:00+00:00</f3_Created_Date>        <f4_Assignee xsi:nil="true" />        <f5_Modified_By>Demo</f5_Modified_By>        <f6_Modified_Date>2026-11
+   data           : -01T08:00:00+00:00</f6_Modified_Date>        <f7_Status>New</f7_Status>        <f8_Description>CaseSavedSearch demo</f8_Description>        <f16_No
+   data           : tifier_Listening>Not Listening</f16_Notifier_Listening>        <f379_ID>JPOENGCFAPPNFDGBAKDGOKLBJINKPC</f379_ID>        <f536870_913_SearchId>EK-HIG
+   data           : H</f536870_913_SearchId>        <f536870_914_SearchName>Ekonomi – hög / kritisk</f536870_914_SearchName>        <f536870_915_Qualification>('5368709
+   data           : 16' = 3) AND ('536870918' &lt;= 302)</f536870_915_Qualification>        <f536870_916_OwnerLoginId>DEMO_SHARED</f536870_916_OwnerLoginId>        <f53
+   data           : 6870_917_TargetRecord>com.yrell.kanban:Case</f536870_917_TargetRecord>        <f536870_918_Enabled>Y</f536870_918_Enabled>    </entryItem>    <entr
+   data           : yItem>        <f1_Display_ID>000000000000007</f1_Display_ID>        <f2_Created_By>Demo</f2_Created_By>        <f3_Created_Date>2026-11-01T08:00:00
+   data           : +00:00</f3_Created_Date>        <f4_Assignee xsi:nil="true" />        <f5_Modified_By>Demo</f5_Modified_By>        <f6_Modified_Date>2026-11-01T08:
+   data           : 00:00+00:00</f6_Modified_Date>        <f7_Status>New</f7_Status>        <f8_Description>CaseSavedSearch demo</f8_Description>        <f16_Notifier_
+   data           : Listening>Not Listening</f16_Notifier_Listening>        <f379_ID>EJGGFNHIEBDLHFDKHJECIBFIFABKIM</f379_ID>        <f536870_913_SearchId>FA-ALL</f5368
+   data           : 70_913_SearchId>        <f536870_914_SearchName>Fastighet – alla ärenden</f536870_914_SearchName>        <f536870_915_Qualification>'536870916' = 4<
+   data           : /f536870_915_Qualification>        <f536870_916_OwnerLoginId>DEMO_SHARED</f536870_916_OwnerLoginId>        <f536870_917_TargetRecord>com.yrell.kanba
+   data           : n:Case</f536870_917_TargetRecord>        <f536870_918_Enabled>Y</f536870_918_Enabled>    </entryItem>    <entryItem>        <f1_Display_ID>0000000
+   data           : 00000008</f1_Display_ID>        <f2_Created_By>Demo</f2_Created_By>        <f3_Created_Date>2026-11-01T08:00:00+00:00</f3_Created_Date>        <f4_
+   data           : Assignee xsi:nil="true" />        <f5_Modified_By>Demo</f5_Modified_By>        <f6_Modified_Date>2026-11-01T08:00:00+00:00</f6_Modified_Date>      
+   data           :   <f7_Status>New</f7_Status>        <f8_Description>CaseSavedSearch demo</f8_Description>        <f16_Notifier_Listening>Not Listening</f16_Notifier
+   data           : _Listening>        <f379_ID>DBKBEHEOPDLOPDFIDODCBANGGCECKI</f379_ID>        <f536870_913_SearchId>FA-HIGH</f536870_913_SearchId>        <f536870_91
+   data           : 4_SearchName>Fastighet – hög / kritisk</f536870_914_SearchName>        <f536870_915_Qualification>('536870916' = 4) AND ('536870918' &lt;= 402)</f536
+   data           : 870_915_Qualification>        <f536870_916_OwnerLoginId>DEMO_SHARED</f536870_916_OwnerLoginId>        <f536870_917_TargetRecord>com.yrell.kanban:Cas
+   data           : e</f536870_917_TargetRecord>        <f536870_918_Enabled>Y</f536870_918_Enabled>    </entryItem>    <entryItem>        <f1_Display_ID>000000000000
+   data           : 009</f1_Display_ID>        <f2_Created_By>Demo</f2_Created_By>        <f3_Created_Date>2026-11-01T08:00:00+00:00</f3_Created_Date>        <f4_Assig
+   data           : nee xsi:nil="true" />        <f5_Modified_By>Demo</f5_Modified_By>        <f6_Modified_Date>2026-11-01T08:00:00+00:00</f6_Modified_Date>        <f7
+   data           : _Status>New</f7_Status>        <f8_Description>CaseSavedSearch demo</f8_Description>        <f16_Notifier_Listening>Not Listening</f16_Notifier_List
+   data           : ening>        <f379_ID>BENLLAFCHJIHIIMBJEBCNJJLGKOAIB</f379_ID>        <f536870_913_SearchId>SA-ALL</f536870_913_SearchId>        <f536870_914_Sear
+   data           : chName>Säkerhet – alla ärenden</f536870_914_SearchName>        <f536870_915_Qualification>'536870916' = 5</f536870_915_Qualification>        <f53687
+   data           : 0_916_OwnerLoginId>DEMO_SHARED</f536870_916_OwnerLoginId>        <f536870_917_TargetRecord>com.yrell.kanban:Case</f536870_917_TargetRecord>        <
+   data           : f536870_918_Enabled>Y</f536870_918_Enabled>    </entryItem>    <entryItem>        <f1_Display_ID>000000000000010</f1_Display_ID>        <f2_Create
+   data           : d_By>Demo</f2_Created_By>        <f3_Created_Date>2026-11-01T08:00:00+00:00</f3_Created_Date>        <f4_Assignee xsi:nil="true" />        <f5_Modi
+   data           : fied_By>Demo</f5_Modified_By>        <f6_Modified_Date>2026-11-01T08:00:00+00:00</f6_Modified_Date>        <f7_Status>New</f7_Status>        <f8_De
+   data           : scription>CaseSavedSearch demo</f8_Description>        <f16_Notifier_Listening>Not Listening</f16_Notifier_Listening>        <f379_ID>IOOIHNIOABNMJP
+   data           : IALIPCAFIHBIIKHL</f379_ID>        <f536870_913_SearchId>SA-HIGH</f536870_913_SearchId>        <f536870_914_SearchName>Säkerhet – hög / kritisk</f536
+   data           : 870_914_SearchName>        <f536870_915_Qualification>('536870916' = 5) AND ('536870918' &lt;= 502)</f536870_915_Qualification>        <f536870_916_
+   data           : OwnerLoginId>DEMO_SHARED</f536870_916_OwnerLoginId>        <f536870_917_TargetRecord>com.yrell.kanban:Case</f536870_917_TargetRecord>        <f53687
+   data           : 0_918_Enabled>Y</f536870_918_Enabled>    </entryItem>    <entryItem>        <f1_Display_ID>000000000000011</f1_Display_ID>        <f2_Created_By>D
+   data           : emo</f2_Created_By>        <f3_Created_Date>2026-11-01T08:00:00+00:00</f3_Created_Date>        <f4_Assignee xsi:nil="true" />        <f5_Modified_B
+   data           : y>Demo</f5_Modified_By>        <f6_Modified_Date>2026-11-01T08:00:00+00:00</f6_Modified_Date>        <f7_Status>New</f7_Status>        <f8_Descript
+   data           : ion>CaseSavedSearch demo</f8_Description>        <f16_Notifier_Listening>Not Listening</f16_Notifier_Listening>        <f379_ID>AAFCDBLNOHPDMKIOFGGL
+   data           : LEJKLFHOAK</f379_ID>        <f536870_913_SearchId>UNASSIGNED</f536870_913_SearchId>        <f536870_914_SearchName>Ej tilldelade</f536870_914_Search
+   data           : Name>        <f536870_915_Qualification>'536870920' = $NULL$</f536870_915_Qualification>        <f536870_916_OwnerLoginId>DEMO_SHARED</f536870_916_O
+   data           : wnerLoginId>        <f536870_917_TargetRecord>com.yrell.kanban:Case</f536870_917_TargetRecord>        <f536870_918_Enabled>Y</f536870_918_Enabled> 
+   data           :    </entryItem>    <entryItem>        <f1_Display_ID>000000000000012</f1_Display_ID>        <f2_Created_By>Demo</f2_Created_By>        <f3_Created
+   data           : _Date>2026-11-01T08:00:00+00:00</f3_Created_Date>        <f4_Assignee xsi:nil="true" />        <f5_Modified_By>Demo</f5_Modified_By>        <f6_Mod
+   data           : ified_Date>2026-11-01T08:00:00+00:00</f6_Modified_Date>        <f7_Status>New</f7_Status>        <f8_Description>CaseSavedSearch demo</f8_Descriptio
+   data           : n>        <f16_Notifier_Listening>Not Listening</f16_Notifier_Listening>        <f379_ID>GMDCCAEAEGDEFABGPIBOKBMFMJLAGE</f379_ID>        <f536870_9
+   data           : 13_SearchId>MY-CASES</f536870_913_SearchId>        <f536870_914_SearchName>Mina ärenden</f536870_914_SearchName>        <f536870_915_Qualification>'
+   data           : 536870920' = $USER$</f536870_915_Qualification>        <f536870_916_OwnerLoginId>DEMO_SHARED</f536870_916_OwnerLoginId>        <f536870_917_TargetRe
+   data           : cord>com.yrell.kanban:Case</f536870_917_TargetRecord>        <f536870_918_Enabled>Y</f536870_918_Enabled>    </entryItem>    <entryItem>        <f
+   data           : 1_Display_ID>000000000000013</f1_Display_ID>        <f2_Created_By>Demo</f2_Created_By>        <f3_Created_Date>2026-11-01T08:00:00+00:00</f3_Create
+   data           : d_Date>        <f4_Assignee xsi:nil="true" />        <f5_Modified_By>Demo</f5_Modified_By>        <f6_Modified_Date>2026-11-01T08:00:00+00:00</f6_M
+   data           : odified_Date>        <f7_Status>New</f7_Status>        <f8_Description>CaseSavedSearch demo</f8_Description>        <f16_Notifier_Listening>Not Lis
+   data           : tening</f16_Notifier_Listening>        <f379_ID>DKIKGDBOJFFGOMKHGKAOBNFKLGHKLP</f379_ID>        <f536870_913_SearchId>ACTIVE</f536870_913_SearchId>
+   data           :         <f536870_914_SearchName>Aktiva ärenden</f536870_914_SearchName>        <f536870_915_Qualification>'7' != 4 AND '7' != 3</f536870_915_Qualific
+   data           : ation>        <f536870_916_OwnerLoginId>DEMO_SHARED</f536870_916_OwnerLoginId>        <f536870_917_TargetRecord>com.yrell.kanban:Case</f536870_917_T
+   data           : argetRecord>        <f536870_918_Enabled>Y</f536870_918_Enabled>    </entryItem></entryList>
+end

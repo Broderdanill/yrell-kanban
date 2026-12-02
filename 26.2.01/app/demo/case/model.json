@@ -1,0 +1,538 @@
+{
+  "CaseType": [
+    {
+      "id": 536870913,
+      "name": "CaseTypeId",
+      "type": "I"
+    },
+    {
+      "id": 536870914,
+      "name": "CaseTypeName",
+      "type": "C"
+    },
+    {
+      "id": 536870915,
+      "name": "CasePrefix",
+      "type": "C"
+    },
+    {
+      "id": 536870916,
+      "name": "Enabled",
+      "type": "C"
+    },
+    {
+      "id": 536870917,
+      "name": "SortOrder",
+      "type": "I"
+    }
+  ],
+  "CaseTypeFlag": [
+    {
+      "id": 536870913,
+      "name": "CaseTypeFlagId",
+      "type": "I"
+    },
+    {
+      "id": 536870914,
+      "name": "CaseTypeId",
+      "type": "I"
+    },
+    {
+      "id": 536870915,
+      "name": "FlagName",
+      "type": "C"
+    },
+    {
+      "id": 536870916,
+      "name": "Enabled",
+      "type": "C"
+    }
+  ],
+  "CaseTypeStatus": [
+    {
+      "id": 536870913,
+      "name": "CaseTypeStatusId",
+      "type": "I"
+    },
+    {
+      "id": 536870914,
+      "name": "CaseTypeId",
+      "type": "I"
+    },
+    {
+      "id": 536870915,
+      "name": "StatusValue",
+      "type": "I"
+    },
+    {
+      "id": 536870916,
+      "name": "StatusName",
+      "type": "C"
+    },
+    {
+      "id": 536870917,
+      "name": "BaseStatus",
+      "type": "I"
+    },
+    {
+      "id": 536870918,
+      "name": "SortOrder",
+      "type": "I"
+    },
+    {
+      "id": 536870919,
+      "name": "Enabled",
+      "type": "C"
+    },
+    {
+      "id": 536870920,
+      "name": "Color",
+      "type": "C"
+    }
+  ],
+  "CaseTypeStatusTransition": [
+    {
+      "id": 536870913,
+      "name": "TransitionId",
+      "type": "I"
+    },
+    {
+      "id": 536870914,
+      "name": "CaseTypeId",
+      "type": "I"
+    },
+    {
+      "id": 536870915,
+      "name": "FromStatusId",
+      "type": "I"
+    },
+    {
+      "id": 536870916,
+      "name": "ToStatusId",
+      "type": "I"
+    },
+    {
+      "id": 536870917,
+      "name": "Enabled",
+      "type": "C"
+    }
+  ],
+  "CaseRelationType": [
+    {
+      "id": 536870913,
+      "name": "CaseRelationTypeId",
+      "type": "I"
+    },
+    {
+      "id": 536870914,
+      "name": "RelationTypeName",
+      "type": "C"
+    },
+    {
+      "id": 536870915,
+      "name": "ReverseName",
+      "type": "C"
+    },
+    {
+      "id": 536870916,
+      "name": "AllowExternal",
+      "type": "C"
+    },
+    {
+      "id": 536870917,
+      "name": "Enabled",
+      "type": "C"
+    }
+  ],
+  "CasePriority": [
+    {
+      "id": 536870913,
+      "name": "CasePriorityId",
+      "type": "I"
+    },
+    {
+      "id": 536870914,
+      "name": "CaseTypeId",
+      "type": "I"
+    },
+    {
+      "id": 536870915,
+      "name": "PriorityValue",
+      "type": "I"
+    },
+    {
+      "id": 536870916,
+      "name": "PriorityName",
+      "type": "C"
+    },
+    {
+      "id": 536870917,
+      "name": "SortOrder",
+      "type": "I"
+    },
+    {
+      "id": 536870918,
+      "name": "Enabled",
+      "type": "C"
+    }
+  ],
+  "CaseAssignmentGroup": [
+    {
+      "id": 536870913,
+      "name": "CaseAssignmentGroupId",
+      "type": "I"
+    },
+    {
+      "id": 536870914,
+      "name": "GroupName",
+      "type": "C"
+    },
+    {
+      "id": 536870915,
+      "name": "ParentGroupId",
+      "type": "I"
+    },
+    {
+      "id": 536870916,
+      "name": "GroupLevel",
+      "type": "I"
+    },
+    {
+      "id": 536870917,
+      "name": "Enabled",
+      "type": "C"
+    }
+  ],
+  "CaseAssignmentUser": [
+    {
+      "id": 536870913,
+      "name": "LoginId",
+      "type": "C"
+    },
+    {
+      "id": 536870914,
+      "name": "FullName",
+      "type": "C"
+    },
+    {
+      "id": 536870915,
+      "name": "Enabled",
+      "type": "C"
+    },
+    {
+      "id": 536870916,
+      "name": "Email",
+      "type": "C"
+    }
+  ],
+  "CaseAssignmentMembership": [
+    {
+      "id": 536870913,
+      "name": "MembershipId",
+      "type": "I"
+    },
+    {
+      "id": 536870914,
+      "name": "LoginId",
+      "type": "C"
+    },
+    {
+      "id": 536870915,
+      "name": "CaseAssignmentGroupId",
+      "type": "I"
+    },
+    {
+      "id": 536870916,
+      "name": "Enabled",
+      "type": "C"
+    }
+  ],
+  "CaseTypeAssignmentGroup": [
+    {
+      "id": 536870913,
+      "name": "TypeGroupId",
+      "type": "I"
+    },
+    {
+      "id": 536870914,
+      "name": "CaseTypeId",
+      "type": "I"
+    },
+    {
+      "id": 536870915,
+      "name": "CaseAssignmentGroupId",
+      "type": "I"
+    },
+    {
+      "id": 536870916,
+      "name": "Enabled",
+      "type": "C"
+    }
+  ],
+  "CaseNumberSequence": [
+    {
+      "id": 536870913,
+      "name": "SequenceId",
+      "type": "I"
+    },
+    {
+      "id": 536870914,
+      "name": "CaseTypeId",
+      "type": "I"
+    },
+    {
+      "id": 536870915,
+      "name": "NextNumber",
+      "type": "I"
+    },
+    {
+      "id": 536870916,
+      "name": "CasePrefix",
+      "type": "C"
+    }
+  ],
+  "Case": [
+    {
+      "id": 536870913,
+      "name": "CaseId",
+      "type": "C"
+    },
+    {
+      "id": 536870914,
+      "name": "CaseNumber",
+      "type": "C"
+    },
+    {
+      "id": 536870915,
+      "name": "Summary",
+      "type": "C"
+    },
+    {
+      "id": 536870916,
+      "name": "CaseTypeId",
+      "type": "I"
+    },
+    {
+      "id": 536870917,
+      "name": "CaseTypeStatusId",
+      "type": "I"
+    },
+    {
+      "id": 536870918,
+      "name": "CasePriorityId",
+      "type": "I"
+    },
+    {
+      "id": 536870919,
+      "name": "CaseAssignmentGroupId",
+      "type": "I"
+    },
+    {
+      "id": 536870920,
+      "name": "AssigneeLoginId",
+      "type": "C"
+    },
+    {
+      "id": 536870921,
+      "name": "RequesterLoginId",
+      "type": "C"
+    },
+    {
+      "id": 536870922,
+      "name": "Details",
+      "type": "C"
+    },
+    {
+      "id": 536870923,
+      "name": "SourceSystem",
+      "type": "C"
+    }
+  ],
+  "CaseFlag": [
+    {
+      "id": 536870913,
+      "name": "CaseFlagId",
+      "type": "I"
+    },
+    {
+      "id": 536870914,
+      "name": "CaseId",
+      "type": "C"
+    },
+    {
+      "id": 536870915,
+      "name": "CaseTypeFlagId",
+      "type": "I"
+    }
+  ],
+  "CaseRelation": [
+    {
+      "id": 536870913,
+      "name": "CaseRelationId",
+      "type": "I"
+    },
+    {
+      "id": 536870914,
+      "name": "CaseId",
+      "type": "C"
+    },
+    {
+      "id": 536870915,
+      "name": "CaseRelationTypeId",
+      "type": "I"
+    },
+    {
+      "id": 536870916,
+      "name": "RelatedCaseId",
+      "type": "C"
+    },
+    {
+      "id": 536870917,
+      "name": "ExternalSystem",
+      "type": "C"
+    },
+    {
+      "id": 536870918,
+      "name": "ExternalCaseId",
+      "type": "C"
+    },
+    {
+      "id": 536870919,
+      "name": "ExternalURL",
+      "type": "C"
+    }
+  ],
+  "CaseWorklog": [
+    {
+      "id": 536870913,
+      "name": "WorklogId",
+      "type": "I"
+    },
+    {
+      "id": 536870914,
+      "name": "CaseId",
+      "type": "C"
+    },
+    {
+      "id": 536870915,
+      "name": "AuthorLoginId",
+      "type": "C"
+    },
+    {
+      "id": 536870916,
+      "name": "WorklogText",
+      "type": "C"
+    },
+    {
+      "id": 536870917,
+      "name": "WorklogDate",
+      "type": "D"
+    }
+  ],
+  "CaseHistory": [
+    {
+      "id": 536870913,
+      "name": "HistoryId",
+      "type": "I"
+    },
+    {
+      "id": 536870914,
+      "name": "CaseId",
+      "type": "C"
+    },
+    {
+      "id": 536870915,
+      "name": "ChangedField",
+      "type": "C"
+    },
+    {
+      "id": 536870916,
+      "name": "OldValue",
+      "type": "C"
+    },
+    {
+      "id": 536870917,
+      "name": "NewValue",
+      "type": "C"
+    },
+    {
+      "id": 536870918,
+      "name": "ChangedByLoginId",
+      "type": "C"
+    },
+    {
+      "id": 536870919,
+      "name": "ChangedDate",
+      "type": "D"
+    }
+  ],
+  "CaseSavedSearch": [
+    {
+      "id": 536870913,
+      "name": "SearchId",
+      "type": "C"
+    },
+    {
+      "id": 536870914,
+      "name": "SearchName",
+      "type": "C"
+    },
+    {
+      "id": 536870915,
+      "name": "Qualification",
+      "type": "C"
+    },
+    {
+      "id": 536870916,
+      "name": "OwnerLoginId",
+      "type": "C"
+    },
+    {
+      "id": 536870917,
+      "name": "TargetRecord",
+      "type": "C"
+    },
+    {
+      "id": 536870918,
+      "name": "Enabled",
+      "type": "C"
+    }
+  ],
+  "CaseBoard": [
+    {
+      "id": 536870913,
+      "name": "Board Key",
+      "type": "C"
+    },
+    {
+      "id": 536870914,
+      "name": "Name",
+      "type": "C"
+    },
+    {
+      "id": 536870915,
+      "name": "Template Key",
+      "type": "C"
+    },
+    {
+      "id": 536870916,
+      "name": "Dataset Record",
+      "type": "C"
+    },
+    {
+      "id": 536870917,
+      "name": "Board JSON",
+      "type": "C"
+    },
+    {
+      "id": 536870918,
+      "name": "Version",
+      "type": "I"
+    },
+    {
+      "id": 536870919,
+      "name": "Enabled",
+      "type": "C"
+    }
+  ]
+}

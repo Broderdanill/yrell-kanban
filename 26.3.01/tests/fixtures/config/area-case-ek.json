@@ -1,0 +1,279 @@
+{
+  "areaKey": "CASE.EK",
+  "name": "Ekonomi – Kanban",
+  "defaultBoard": {
+    "schemaVersion": 1,
+    "boardKey": "CASE.EK-MAIN",
+    "name": "Ekonomi – Kanban",
+    "dataset": {
+      "adapter": "HELIX_RECORD",
+      "recordDefinition": "com.yrell.kanban:Case",
+      "idFieldId": 536870914,
+      "titleFieldId": 536870915,
+      "pageSize": 100,
+      "maxRows": 500,
+      "qualification": "'536870916' = 3"
+    },
+    "grouping": {
+      "column": {
+        "fieldId": 536870917,
+        "values": []
+      },
+      "swimlane": {
+        "fieldId": 536870919,
+        "values": []
+      }
+    },
+    "card": {
+      "badges": [
+        {
+          "fieldId": 536870916,
+          "label": "CaseTypeId"
+        },
+        {
+          "fieldId": 536870917,
+          "label": "CaseTypeStatusId"
+        },
+        {
+          "fieldId": 536870918,
+          "label": "CasePriorityId"
+        },
+        {
+          "fieldId": 536870919,
+          "label": "CaseAssignmentGroupId"
+        },
+        {
+          "fieldId": 536870920,
+          "label": "AssigneeLoginId"
+        }
+      ]
+    },
+    "layout": {
+      "density": "comfortable",
+      "cardClickable": true
+    },
+    "move": {
+      "enabled": true,
+      "type": "fieldUpdate",
+      "fieldId": 536870917
+    },
+    "filters": {
+      "searchFieldIds": [
+        536870914,
+        536870915,
+        536870922
+      ]
+    },
+    "readOnly": false
+  },
+  "fields": [
+    {
+      "id": 536870917,
+      "label": "CaseTypeStatusId",
+      "group": true,
+      "lane": true,
+      "filter": true,
+      "card": true,
+      "write": true,
+      "numeric": true,
+      "integer": true,
+      "lookup": {
+        "record": "com.yrell.kanban:CaseTypeStatus",
+        "recordId": 379,
+        "key": 536870913,
+        "label": 536870916,
+        "mode": "all",
+        "qualification": "'536870919' = \"Y\" AND '536870914' = 3",
+        "sort": 536870918,
+        "updates": [
+          {
+            "field": 7,
+            "source": 536870917
+          }
+        ]
+      },
+      "transitions": {
+        "record": "com.yrell.kanban:CaseTypeStatusTransition",
+        "recordId": 379,
+        "to": 536870916,
+        "contextField": 536870914,
+        "primaryContextField": 536870916,
+        "qualification": "'536870917' = \"Y\" AND '536870914' = 3",
+        "from": 536870915
+      }
+    },
+    {
+      "id": 536870916,
+      "label": "CaseTypeId",
+      "group": true,
+      "lane": true,
+      "filter": true,
+      "card": true,
+      "numeric": true,
+      "integer": true,
+      "lookup": {
+        "record": "com.yrell.kanban:CaseType",
+        "recordId": 379,
+        "key": 536870913,
+        "label": 536870914,
+        "mode": "all",
+        "qualification": "'536870916' = \"Y\"",
+        "sort": 536870917
+      }
+    },
+    {
+      "id": 536870918,
+      "label": "CasePriorityId",
+      "group": true,
+      "lane": true,
+      "filter": true,
+      "card": true,
+      "labelRole": true,
+      "colorRole": true,
+      "numeric": true,
+      "integer": true,
+      "lookup": {
+        "record": "com.yrell.kanban:CasePriority",
+        "recordId": 379,
+        "key": 536870913,
+        "label": 536870916,
+        "mode": "all",
+        "qualification": "'536870918' = \"Y\" AND '536870914' = 3",
+        "sort": 536870917
+      }
+    },
+    {
+      "id": 536870919,
+      "label": "CaseAssignmentGroupId",
+      "group": true,
+      "lane": true,
+      "filter": true,
+      "card": true,
+      "write": false,
+      "numeric": true,
+      "integer": true,
+      "lookup": {
+        "record": "com.yrell.kanban:CaseAssignmentGroup",
+        "recordId": 379,
+        "key": 536870913,
+        "label": 536870914,
+        "mode": "all",
+        "qualification": "'536870917' = \"Y\" AND '536870916' = 3 AND '536870913' >= 3000 AND '536870913' < 4000",
+        "sort": 536870914
+      }
+    },
+    {
+      "id": 536870920,
+      "label": "AssigneeLoginId",
+      "group": true,
+      "lane": true,
+      "filter": true,
+      "card": true,
+      "assignee": true,
+      "write": false,
+      "lookup": {
+        "record": "com.yrell.kanban:CaseAssignmentUser",
+        "recordId": 379,
+        "key": 536870913,
+        "label": 536870914,
+        "mode": "all",
+        "qualification": "'536870915' = \"Y\" AND ('536870913' LIKE \"demo.3.%\" OR '536870913' = \"dice\")",
+        "sort": 536870914,
+        "includeEmpty": true
+      }
+    },
+    {
+      "id": 7,
+      "label": "Status",
+      "group": true,
+      "lane": true,
+      "filter": true,
+      "card": true,
+      "numeric": true,
+      "integer": true,
+      "values": [
+        {
+          "key": "0",
+          "label": "New",
+          "value": 0
+        },
+        {
+          "key": "1",
+          "label": "Assigned",
+          "value": 1
+        },
+        {
+          "key": "2",
+          "label": "Fixed",
+          "value": 2
+        },
+        {
+          "key": "3",
+          "label": "Rejected",
+          "value": 3
+        },
+        {
+          "key": "4",
+          "label": "Closed",
+          "value": 4
+        }
+      ]
+    },
+    {
+      "id": 536870913,
+      "label": "CaseId"
+    }
+  ],
+  "defaultAppearance": {
+    "label": 536870918,
+    "color": 536870918,
+    "assignee": 536870920,
+    "avatar": null,
+    "colors": [
+      {
+        "value": "301",
+        "color": "#c9372c"
+      },
+      {
+        "value": "302",
+        "color": "#b65c02"
+      },
+      {
+        "value": "303",
+        "color": "#3775b9"
+      },
+      {
+        "value": "304",
+        "color": "#21804b"
+      }
+    ]
+  },
+  "allowLaneMove": false,
+  "allowArchive": true,
+  "cardRelations": {
+    "record": "com.yrell.kanban:CaseRelation",
+    "recordId": 379,
+    "primaryKey": 536870913,
+    "from": 536870914,
+    "to": 536870916,
+    "type": 536870915,
+    "qualification": "'536870915' = 2",
+    "types": [
+      {
+        "key": "2",
+        "outgoing": "Moderärende · uppdrag",
+        "incoming": "Moderärende",
+        "progress": true
+      }
+    ]
+  },
+  "savedSearch": {
+    "record": "com.yrell.kanban:CaseSavedSearch",
+    "recordId": 379,
+    "key": 536870913,
+    "label": 536870914,
+    "expression": 536870915,
+    "qualification": "'536870918' = \"Y\" AND '536870917' = \"com.yrell.kanban:Case\" AND ('536870916' = \"DEMO_SHARED\" OR '536870916' = $USER$)"
+  },
+  "linkTemplate": "/helix/index.html#/com.yrell.kanban/view/com.yrell.kanban:Case%20Edit?RecordId={recordId}"
+}

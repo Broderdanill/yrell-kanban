@@ -1,6 +1,6 @@
 const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path');const [out,root]=process.argv.slice(2);const m=require(path.join(out,'native-mapping.js'));let count=0;const test=(name,fn)=>{fn();count++;console.log('PASS '+name)};
-const actual=name=>JSON.parse(fs.readFileSync(path.join(root,'app/definitions/db/record',name+'.def'),'utf8').split('\n').filter(l=>l.startsWith('   definition     : ')).map(l=>l.slice('   definition     : '.length)).join('\n'));
-const meta=m.metadataFields(actual('YK Demo Task'));const area=JSON.parse(fs.readFileSync(path.join(root,'config/area-tasks.json'),'utf8'));const record=area.defaultBoard.dataset.recordDefinition;
+const actual=name=>JSON.parse(fs.readFileSync(path.join(root,'tests/fixtures/record',name+'.def'),'utf8').split('\n').filter(l=>l.startsWith('   definition     : ')).map(l=>l.slice('   definition     : '.length)).join('\n'));
+const meta=m.metadataFields(actual('YK Demo Task'));const area=JSON.parse(fs.readFileSync(path.join(root,'tests/fixtures/config/area-tasks.json'),'utf8'));const record=area.defaultBoard.dataset.recordDefinition;
 const draft=()=>m.draftFrom(record,{},area);
 test('metadata reads names and actual field IDs from exported definition',()=>{assert(meta.some(f=>f.id===536870915&&f.scalar));assert(meta.some(f=>f.id===1&&!f.writable));});
 test('selection uses option names rather than localization GUIDs',()=>{const f=meta.find(f=>f.id===7);assert(f.values.length>0);assert.equal(typeof f.values[0].value,'number');assert.equal(f.values[0].label,'New');});

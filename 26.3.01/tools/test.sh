@@ -2,6 +2,7 @@
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd -P)" || exit 1
 for f in "$ROOT/install.sh" "$ROOT"/tools/*.sh;do bash -n "$f" || exit 1;done
 python3 "$ROOT/tests/test_package.py" || exit 1
+python3 "$ROOT/tests/test_case_demo.py" || exit 1
 python3 "$ROOT/tests/test_hotfix.py" || exit 1
 python3 "$ROOT/tests/test_production.py" || exit 1
 # Use the official SDK installed TypeScript if available; otherwise a local tsc.
@@ -22,6 +23,7 @@ node "$ROOT/tests/move-theme.test.cjs" "$TMP" "$ROOT" || exit 1
 node "$ROOT/tests/personal-storage.test.cjs" "$TMP" "$ROOT" || exit 1
 node "$ROOT/tests/default-storage.test.cjs" "$TMP" "$ROOT" || exit 1
 node "$ROOT/tests/area.test.cjs" "$TMP" "$ROOT" || exit 1
+node "$ROOT/tests/related-values.test.cjs" "$TMP" "$ROOT" || exit 1
 node "$ROOT/tests/context-navigation.test.cjs" "$TMP" "$ROOT" || exit 1
 node "$ROOT/tests/presentation.test.cjs" "$TMP" "$ROOT" || exit 1
 node "$ROOT/tests/native-mapping.test.cjs" "$TMP" "$ROOT" || exit 1

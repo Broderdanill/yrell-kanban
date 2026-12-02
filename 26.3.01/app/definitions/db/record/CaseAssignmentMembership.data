@@ -1,0 +1,534 @@
+begin schema data
+   name           : com.yrell.kanban:CaseAssignmentMembership
+   data-mapping   : <?xml version="1.0" encoding="utf-8"?><arDocMapping xmlns="urn:remedy:schemas:ars" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" version="1.0"
+   data-mapping   : >    <element name="entryList">        <formMapping>            <form foreignKeyId="1" formName="com.yrell.kanban:CaseAssignmentMembership" mapType
+   data-mapping   : ="embedded" primaryKeyId="1" />            <element name="entryItem">                <element dataType="string" name="f1_Display_ID">              
+   data-mapping   :       <fieldMapping arFieldId="1" />                </element>                <element dataType="string" name="f2_Created_By">                    <
+   data-mapping   : fieldMapping arFieldId="2" />                </element>                <element dataType="dateTime" name="f3_Created_Date">                    <fie
+   data-mapping   : ldMapping arFieldId="3" />                </element>                <element dataType="string" name="f4_Assignee">                    <fieldMapping
+   data-mapping   :  arFieldId="4" />                </element>                <element dataType="string" name="f5_Modified_By">                    <fieldMapping arFie
+   data-mapping   : ldId="5" />                </element>                <element dataType="dateTime" name="f6_Modified_Date">                    <fieldMapping arField
+   data-mapping   : Id="6" />                </element>                <element dataType="string" name="f7_Status">                    <fieldMapping arFieldId="7" /> 
+   data-mapping   :                </element>                <element dataType="string" name="f8_Description">                    <fieldMapping arFieldId="8" />       
+   data-mapping   :          </element>                <element dataType="string" name="f16_Notifier_Listening">                    <fieldMapping arFieldId="16" />    
+   data-mapping   :             </element>                <element dataType="string" name="f379_ID">                    <fieldMapping arFieldId="379" />               
+   data-mapping   :  </element>                <element dataType="int" name="f536870_913_MembershipId">                    <fieldMapping arFieldId="536870913" />      
+   data-mapping   :           </element>                <element dataType="string" name="f536870_914_LoginId">                    <fieldMapping arFieldId="536870914" />
+   data-mapping   :                 </element>                <element dataType="int" name="f536870_915_CaseAssignmentGroupId">                    <fieldMapping arFiel
+   data-mapping   : dId="536870915" />                </element>                <element dataType="string" name="f536870_916_Enabled">                    <fieldMapping
+   data-mapping   :  arFieldId="536870916" />                </element>            </element>        </formMapping>    </element></arDocMapping>
+   data           : <?xml version="1.0" encoding="utf-8"?><entryList xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema"> 
+   data           :    <entryItem>        <f1_Display_ID>000000000000001</f1_Display_ID>        <f2_Created_By>Demo</f2_Created_By>        <f3_Created_Date>2026-11-01T
+   data           : 08:00:00+00:00</f3_Created_Date>        <f4_Assignee xsi:nil="true" />        <f5_Modified_By>Demo</f5_Modified_By>        <f6_Modified_Date>2026-1
+   data           : 1-01T08:00:00+00:00</f6_Modified_Date>        <f7_Status>New</f7_Status>        <f8_Description>CaseAssignmentMembership demo</f8_Description>     
+   data           :    <f16_Notifier_Listening>Not Listening</f16_Notifier_Listening>        <f379_ID>BMDFPDOCFOAJFHGLKCHIKAANFPEIBP</f379_ID>        <f536870_913_Membe
+   data           : rshipId>1</f536870_913_MembershipId>        <f536870_914_LoginId>demo.1.01</f536870_914_LoginId>        <f536870_915_CaseAssignmentGroupId>1101</f53
+   data           : 6870_915_CaseAssignmentGroupId>        <f536870_916_Enabled>Y</f536870_916_Enabled>    </entryItem>    <entryItem>        <f1_Display_ID>000000000
+   data           : 000002</f1_Display_ID>        <f2_Created_By>Demo</f2_Created_By>        <f3_Created_Date>2026-11-01T08:00:00+00:00</f3_Created_Date>        <f4_As
+   data           : signee xsi:nil="true" />        <f5_Modified_By>Demo</f5_Modified_By>        <f6_Modified_Date>2026-11-01T08:00:00+00:00</f6_Modified_Date>        
+   data           : <f7_Status>New</f7_Status>        <f8_Description>CaseAssignmentMembership demo</f8_Description>        <f16_Notifier_Listening>Not Listening</f16_N
+   data           : otifier_Listening>        <f379_ID>JGJEOOIFHMAGJHHJCHADAHIPLDLELE</f379_ID>        <f536870_913_MembershipId>2</f536870_913_MembershipId>        <f
+   data           : 536870_914_LoginId>demo.1.01</f536870_914_LoginId>        <f536870_915_CaseAssignmentGroupId>1102</f536870_915_CaseAssignmentGroupId>        <f53687
+   data           : 0_916_Enabled>Y</f536870_916_Enabled>    </entryItem>    <entryItem>        <f1_Display_ID>000000000000003</f1_Display_ID>        <f2_Created_By>D
+   data           : emo</f2_Created_By>        <f3_Created_Date>2026-11-01T08:00:00+00:00</f3_Created_Date>        <f4_Assignee xsi:nil="true" />        <f5_Modified_B
+   data           : y>Demo</f5_Modified_By>        <f6_Modified_Date>2026-11-01T08:00:00+00:00</f6_Modified_Date>        <f7_Status>New</f7_Status>        <f8_Descript
+   data           : ion>CaseAssignmentMembership demo</f8_Description>        <f16_Notifier_Listening>Not Listening</f16_Notifier_Listening>        <f379_ID>OPHPBAOIJGD
+   data           : LIADAPKELACIIOEJDOP</f379_ID>        <f536870_913_MembershipId>3</f536870_913_MembershipId>        <f536870_914_LoginId>demo.1.02</f536870_914_Login
+   data           : Id>        <f536870_915_CaseAssignmentGroupId>1102</f536870_915_CaseAssignmentGroupId>        <f536870_916_Enabled>Y</f536870_916_Enabled>    </ent
+   data           : ryItem>    <entryItem>        <f1_Display_ID>000000000000004</f1_Display_ID>        <f2_Created_By>Demo</f2_Created_By>        <f3_Created_Date>20
+   data           : 26-11-01T08:00:00+00:00</f3_Created_Date>        <f4_Assignee xsi:nil="true" />        <f5_Modified_By>Demo</f5_Modified_By>        <f6_Modified_Da
+   data           : te>2026-11-01T08:00:00+00:00</f6_Modified_Date>        <f7_Status>New</f7_Status>        <f8_Description>CaseAssignmentMembership demo</f8_Descripti
+   data           : on>        <f16_Notifier_Listening>Not Listening</f16_Notifier_Listening>        <f379_ID>OLINKNOJEINBNFOICPGBDGMHMNIEPG</f379_ID>        <f536870_
+   data           : 913_MembershipId>4</f536870_913_MembershipId>        <f536870_914_LoginId>demo.1.03</f536870_914_LoginId>        <f536870_915_CaseAssignmentGroupId>
+   data           : 1103</f536870_915_CaseAssignmentGroupId>        <f536870_916_Enabled>Y</f536870_916_Enabled>    </entryItem>    <entryItem>        <f1_Display_ID>
+   data           : 000000000000005</f1_Display_ID>        <f2_Created_By>Demo</f2_Created_By>        <f3_Created_Date>2026-11-01T08:00:00+00:00</f3_Created_Date>     
+   data           :    <f4_Assignee xsi:nil="true" />        <f5_Modified_By>Demo</f5_Modified_By>        <f6_Modified_Date>2026-11-01T08:00:00+00:00</f6_Modified_Date>
+   data           :         <f7_Status>New</f7_Status>        <f8_Description>CaseAssignmentMembership demo</f8_Description>        <f16_Notifier_Listening>Not Listeni
+   data           : ng</f16_Notifier_Listening>        <f379_ID>HLCGKLEJPMMIKINANNNDGOPHIIMJEE</f379_ID>        <f536870_913_MembershipId>5</f536870_913_MembershipId> 
+   data           :        <f536870_914_LoginId>demo.1.04</f536870_914_LoginId>        <f536870_915_CaseAssignmentGroupId>1104</f536870_915_CaseAssignmentGroupId>      
+   data           :   <f536870_916_Enabled>Y</f536870_916_Enabled>    </entryItem>    <entryItem>        <f1_Display_ID>000000000000006</f1_Display_ID>        <f2_Cre
+   data           : ated_By>Demo</f2_Created_By>        <f3_Created_Date>2026-11-01T08:00:00+00:00</f3_Created_Date>        <f4_Assignee xsi:nil="true" />        <f5_M
+   data           : odified_By>Demo</f5_Modified_By>        <f6_Modified_Date>2026-11-01T08:00:00+00:00</f6_Modified_Date>        <f7_Status>New</f7_Status>        <f8
+   data           : _Description>CaseAssignmentMembership demo</f8_Description>        <f16_Notifier_Listening>Not Listening</f16_Notifier_Listening>        <f379_ID>NC
+   data           : EMCMLLNBCBOAPKEKGAEILBKKFHKD</f379_ID>        <f536870_913_MembershipId>6</f536870_913_MembershipId>        <f536870_914_LoginId>demo.1.04</f536870_
+   data           : 914_LoginId>        <f536870_915_CaseAssignmentGroupId>1105</f536870_915_CaseAssignmentGroupId>        <f536870_916_Enabled>Y</f536870_916_Enabled>
+   data           :     </entryItem>    <entryItem>        <f1_Display_ID>000000000000007</f1_Display_ID>        <f2_Created_By>Demo</f2_Created_By>        <f3_Create
+   data           : d_Date>2026-11-01T08:00:00+00:00</f3_Created_Date>        <f4_Assignee xsi:nil="true" />        <f5_Modified_By>Demo</f5_Modified_By>        <f6_Mo
+   data           : dified_Date>2026-11-01T08:00:00+00:00</f6_Modified_Date>        <f7_Status>New</f7_Status>        <f8_Description>CaseAssignmentMembership demo</f8_
+   data           : Description>        <f16_Notifier_Listening>Not Listening</f16_Notifier_Listening>        <f379_ID>EKENNIANANLNJDMINBGEKGOJOLFKJG</f379_ID>        
+   data           : <f536870_913_MembershipId>7</f536870_913_MembershipId>        <f536870_914_LoginId>demo.1.05</f536870_914_LoginId>        <f536870_915_CaseAssignmen
+   data           : tGroupId>1105</f536870_915_CaseAssignmentGroupId>        <f536870_916_Enabled>Y</f536870_916_Enabled>    </entryItem>    <entryItem>        <f1_Di
+   data           : splay_ID>000000000000008</f1_Display_ID>        <f2_Created_By>Demo</f2_Created_By>        <f3_Created_Date>2026-11-01T08:00:00+00:00</f3_Created_Da
+   data           : te>        <f4_Assignee xsi:nil="true" />        <f5_Modified_By>Demo</f5_Modified_By>        <f6_Modified_Date>2026-11-01T08:00:00+00:00</f6_Modif
+   data           : ied_Date>        <f7_Status>New</f7_Status>        <f8_Description>CaseAssignmentMembership demo</f8_Description>        <f16_Notifier_Listening>No
+   data           : t Listening</f16_Notifier_Listening>        <f379_ID>DAOEDCIAGIOJOPKNMMHIDANBBHCBFB</f379_ID>        <f536870_913_MembershipId>8</f536870_913_Member
+   data           : shipId>        <f536870_914_LoginId>demo.1.06</f536870_914_LoginId>        <f536870_915_CaseAssignmentGroupId>1106</f536870_915_CaseAssignmentGroupI
+   data           : d>        <f536870_916_Enabled>Y</f536870_916_Enabled>    </entryItem>    <entryItem>        <f1_Display_ID>000000000000009</f1_Display_ID>      
+   data           :   <f2_Created_By>Demo</f2_Created_By>        <f3_Created_Date>2026-11-01T08:00:00+00:00</f3_Created_Date>        <f4_Assignee xsi:nil="true" />    
+   data           :     <f5_Modified_By>Demo</f5_Modified_By>        <f6_Modified_Date>2026-11-01T08:00:00+00:00</f6_Modified_Date>        <f7_Status>New</f7_Status>  
+   data           :       <f8_Description>CaseAssignmentMembership demo</f8_Description>        <f16_Notifier_Listening>Not Listening</f16_Notifier_Listening>        <f
+   data           : 379_ID>JDDKOKJMIHPAMHJNGMNJCONJALLHMH</f379_ID>        <f536870_913_MembershipId>9</f536870_913_MembershipId>        <f536870_914_LoginId>demo.1.07<
+   data           : /f536870_914_LoginId>        <f536870_915_CaseAssignmentGroupId>1101</f536870_915_CaseAssignmentGroupId>        <f536870_916_Enabled>Y</f536870_916_
+   data           : Enabled>    </entryItem>    <entryItem>        <f1_Display_ID>000000000000010</f1_Display_ID>        <f2_Created_By>Demo</f2_Created_By>        <
+   data           : f3_Created_Date>2026-11-01T08:00:00+00:00</f3_Created_Date>        <f4_Assignee xsi:nil="true" />        <f5_Modified_By>Demo</f5_Modified_By>     
+   data           :    <f6_Modified_Date>2026-11-01T08:00:00+00:00</f6_Modified_Date>        <f7_Status>New</f7_Status>        <f8_Description>CaseAssignmentMembership 
+   data           : demo</f8_Description>        <f16_Notifier_Listening>Not Listening</f16_Notifier_Listening>        <f379_ID>FGCKMNIIMNLKEGKPKGFHGOGMBCAIKA</f379_ID>
+   data           :         <f536870_913_MembershipId>10</f536870_913_MembershipId>        <f536870_914_LoginId>demo.1.07</f536870_914_LoginId>        <f536870_915_Cas
+   data           : eAssignmentGroupId>1102</f536870_915_CaseAssignmentGroupId>        <f536870_916_Enabled>Y</f536870_916_Enabled>    </entryItem>    <entryItem>    
+   data           :     <f1_Display_ID>000000000000011</f1_Display_ID>        <f2_Created_By>Demo</f2_Created_By>        <f3_Created_Date>2026-11-01T08:00:00+00:00</f3_
+   data           : Created_Date>        <f4_Assignee xsi:nil="true" />        <f5_Modified_By>Demo</f5_Modified_By>        <f6_Modified_Date>2026-11-01T08:00:00+00:00
+   data           : </f6_Modified_Date>        <f7_Status>New</f7_Status>        <f8_Description>CaseAssignmentMembership demo</f8_Description>        <f16_Notifier_Li
+   data           : stening>Not Listening</f16_Notifier_Listening>        <f379_ID>CFMJPNOANMADPEGJLAAABBOIMNPPME</f379_ID>        <f536870_913_MembershipId>11</f536870
+   data           : _913_MembershipId>        <f536870_914_LoginId>demo.1.08</f536870_914_LoginId>        <f536870_915_CaseAssignmentGroupId>1102</f536870_915_CaseAssig
+   data           : nmentGroupId>        <f536870_916_Enabled>Y</f536870_916_Enabled>    </entryItem>    <entryItem>        <f1_Display_ID>000000000000012</f1_Display
+   data           : _ID>        <f2_Created_By>Demo</f2_Created_By>        <f3_Created_Date>2026-11-01T08:00:00+00:00</f3_Created_Date>        <f4_Assignee xsi:nil="tr
+   data           : ue" />        <f5_Modified_By>Demo</f5_Modified_By>        <f6_Modified_Date>2026-11-01T08:00:00+00:00</f6_Modified_Date>        <f7_Status>New</f7
+   data           : _Status>        <f8_Description>CaseAssignmentMembership demo</f8_Description>        <f16_Notifier_Listening>Not Listening</f16_Notifier_Listening>
+   data           :         <f379_ID>PFJDALDCEJPOFIKLAODCMHBDODFOCN</f379_ID>        <f536870_913_MembershipId>12</f536870_913_MembershipId>        <f536870_914_LoginI
+   data           : d>demo.1.09</f536870_914_LoginId>        <f536870_915_CaseAssignmentGroupId>1103</f536870_915_CaseAssignmentGroupId>        <f536870_916_Enabled>Y</
+   data           : f536870_916_Enabled>    </entryItem>    <entryItem>        <f1_Display_ID>000000000000013</f1_Display_ID>        <f2_Created_By>Demo</f2_Created_B
+   data           : y>        <f3_Created_Date>2026-11-01T08:00:00+00:00</f3_Created_Date>        <f4_Assignee xsi:nil="true" />        <f5_Modified_By>Demo</f5_Modifi
+   data           : ed_By>        <f6_Modified_Date>2026-11-01T08:00:00+00:00</f6_Modified_Date>        <f7_Status>New</f7_Status>        <f8_Description>CaseAssignmen
+   data           : tMembership demo</f8_Description>        <f16_Notifier_Listening>Not Listening</f16_Notifier_Listening>        <f379_ID>BKKLLNIHFHAGJIEFKNHDAANFCMIE
+   data           : NK</f379_ID>        <f536870_913_MembershipId>13</f536870_913_MembershipId>        <f536870_914_LoginId>demo.1.10</f536870_914_LoginId>        <f53
+   data           : 6870_915_CaseAssignmentGroupId>1104</f536870_915_CaseAssignmentGroupId>        <f536870_916_Enabled>Y</f536870_916_Enabled>    </entryItem>    <ent
+   data           : ryItem>        <f1_Display_ID>000000000000014</f1_Display_ID>        <f2_Created_By>Demo</f2_Created_By>        <f3_Created_Date>2026-11-01T08:00:0
+   data           : 0+00:00</f3_Created_Date>        <f4_Assignee xsi:nil="true" />        <f5_Modified_By>Demo</f5_Modified_By>        <f6_Modified_Date>2026-11-01T08
+   data           : :00:00+00:00</f6_Modified_Date>        <f7_Status>New</f7_Status>        <f8_Description>CaseAssignmentMembership demo</f8_Description>        <f16
+   data           : _Notifier_Listening>Not Listening</f16_Notifier_Listening>        <f379_ID>PHJFLOJAKNHMIDCBKCEOOCMMNGHKFJ</f379_ID>        <f536870_913_MembershipId
+   data           : >14</f536870_913_MembershipId>        <f536870_914_LoginId>demo.1.10</f536870_914_LoginId>        <f536870_915_CaseAssignmentGroupId>1105</f536870_9
+   data           : 15_CaseAssignmentGroupId>        <f536870_916_Enabled>Y</f536870_916_Enabled>    </entryItem>    <entryItem>        <f1_Display_ID>000000000000015
+   data           : </f1_Display_ID>        <f2_Created_By>Demo</f2_Created_By>        <f3_Created_Date>2026-11-01T08:00:00+00:00</f3_Created_Date>        <f4_Assignee
+   data           :  xsi:nil="true" />        <f5_Modified_By>Demo</f5_Modified_By>        <f6_Modified_Date>2026-11-01T08:00:00+00:00</f6_Modified_Date>        <f7_St
+   data           : atus>New</f7_Status>        <f8_Description>CaseAssignmentMembership demo</f8_Description>        <f16_Notifier_Listening>Not Listening</f16_Notifie
+   data           : r_Listening>        <f379_ID>PCEAIHKICCCEEHNBLMOICDGAKHJJLE</f379_ID>        <f536870_913_MembershipId>15</f536870_913_MembershipId>        <f53687
+   data           : 0_914_LoginId>demo.1.11</f536870_914_LoginId>        <f536870_915_CaseAssignmentGroupId>1105</f536870_915_CaseAssignmentGroupId>        <f536870_916
+   data           : _Enabled>Y</f536870_916_Enabled>    </entryItem>    <entryItem>        <f1_Display_ID>000000000000016</f1_Display_ID>        <f2_Created_By>Demo</
+   data           : f2_Created_By>        <f3_Created_Date>2026-11-01T08:00:00+00:00</f3_Created_Date>        <f4_Assignee xsi:nil="true" />        <f5_Modified_By>Dem
+   data           : o</f5_Modified_By>        <f6_Modified_Date>2026-11-01T08:00:00+00:00</f6_Modified_Date>        <f7_Status>New</f7_Status>        <f8_Description>C
+   data           : aseAssignmentMembership demo</f8_Description>        <f16_Notifier_Listening>Not Listening</f16_Notifier_Listening>        <f379_ID>PBHNNOIMJEMHMONF
+   data           : JNCCNIIAEAIIDP</f379_ID>        <f536870_913_MembershipId>16</f536870_913_MembershipId>        <f536870_914_LoginId>demo.1.12</f536870_914_LoginId>
+   data           :         <f536870_915_CaseAssignmentGroupId>1106</f536870_915_CaseAssignmentGroupId>        <f536870_916_Enabled>N</f536870_916_Enabled>    </entryIt
+   data           : em>    <entryItem>        <f1_Display_ID>000000000000017</f1_Display_ID>        <f2_Created_By>Demo</f2_Created_By>        <f3_Created_Date>2026-1
+   data           : 1-01T08:00:00+00:00</f3_Created_Date>        <f4_Assignee xsi:nil="true" />        <f5_Modified_By>Demo</f5_Modified_By>        <f6_Modified_Date>2
+   data           : 026-11-01T08:00:00+00:00</f6_Modified_Date>        <f7_Status>New</f7_Status>        <f8_Description>CaseAssignmentMembership demo</f8_Description>
+   data           :         <f16_Notifier_Listening>Not Listening</f16_Notifier_Listening>        <f379_ID>EPKGMGLPOMMHNMMFGLNAKLOBIAIIGH</f379_ID>        <f536870_913_
+   data           : MembershipId>17</f536870_913_MembershipId>        <f536870_914_LoginId>demo.2.01</f536870_914_LoginId>        <f536870_915_CaseAssignmentGroupId>210
+   data           : 1</f536870_915_CaseAssignmentGroupId>        <f536870_916_Enabled>Y</f536870_916_Enabled>    </entryItem>    <entryItem>        <f1_Display_ID>000
+   data           : 000000000018</f1_Display_ID>        <f2_Created_By>Demo</f2_Created_By>        <f3_Created_Date>2026-11-01T08:00:00+00:00</f3_Created_Date>        
+   data           : <f4_Assignee xsi:nil="true" />        <f5_Modified_By>Demo</f5_Modified_By>        <f6_Modified_Date>2026-11-01T08:00:00+00:00</f6_Modified_Date>  
+   data           :       <f7_Status>New</f7_Status>        <f8_Description>CaseAssignmentMembership demo</f8_Description>        <f16_Notifier_Listening>Not Listening<
+   data           : /f16_Notifier_Listening>        <f379_ID>HNEKAKAIDIPDCICLMJGMIJMAGBMJEC</f379_ID>        <f536870_913_MembershipId>18</f536870_913_MembershipId>   
+   data           :      <f536870_914_LoginId>demo.2.01</f536870_914_LoginId>        <f536870_915_CaseAssignmentGroupId>2102</f536870_915_CaseAssignmentGroupId>        
+   data           : <f536870_916_Enabled>Y</f536870_916_Enabled>    </entryItem>    <entryItem>        <f1_Display_ID>000000000000019</f1_Display_ID>        <f2_Creat
+   data           : ed_By>Demo</f2_Created_By>        <f3_Created_Date>2026-11-01T08:00:00+00:00</f3_Created_Date>        <f4_Assignee xsi:nil="true" />        <f5_Mod
+   data           : ified_By>Demo</f5_Modified_By>        <f6_Modified_Date>2026-11-01T08:00:00+00:00</f6_Modified_Date>        <f7_Status>New</f7_Status>        <f8_D
+   data           : escription>CaseAssignmentMembership demo</f8_Description>        <f16_Notifier_Listening>Not Listening</f16_Notifier_Listening>        <f379_ID>NGOH
+   data           : CPCNCLOGDFGKCPHMGHEOBNFEEF</f379_ID>        <f536870_913_MembershipId>19</f536870_913_MembershipId>        <f536870_914_LoginId>demo.2.02</f536870_9
+   data           : 14_LoginId>        <f536870_915_CaseAssignmentGroupId>2102</f536870_915_CaseAssignmentGroupId>        <f536870_916_Enabled>Y</f536870_916_Enabled> 
+   data           :    </entryItem>    <entryItem>        <f1_Display_ID>000000000000020</f1_Display_ID>        <f2_Created_By>Demo</f2_Created_By>        <f3_Created
+   data           : _Date>2026-11-01T08:00:00+00:00</f3_Created_Date>        <f4_Assignee xsi:nil="true" />        <f5_Modified_By>Demo</f5_Modified_By>        <f6_Mod
+   data           : ified_Date>2026-11-01T08:00:00+00:00</f6_Modified_Date>        <f7_Status>New</f7_Status>        <f8_Description>CaseAssignmentMembership demo</f8_D
+   data           : escription>        <f16_Notifier_Listening>Not Listening</f16_Notifier_Listening>        <f379_ID>EDIDCEGFJKNBDODOGNNHBEIGIEJKKB</f379_ID>        <
+   data           : f536870_913_MembershipId>20</f536870_913_MembershipId>        <f536870_914_LoginId>demo.2.03</f536870_914_LoginId>        <f536870_915_CaseAssignmen
+   data           : tGroupId>2103</f536870_915_CaseAssignmentGroupId>        <f536870_916_Enabled>Y</f536870_916_Enabled>    </entryItem>    <entryItem>        <f1_Di
+   data           : splay_ID>000000000000021</f1_Display_ID>        <f2_Created_By>Demo</f2_Created_By>        <f3_Created_Date>2026-11-01T08:00:00+00:00</f3_Created_Da
+   data           : te>        <f4_Assignee xsi:nil="true" />        <f5_Modified_By>Demo</f5_Modified_By>        <f6_Modified_Date>2026-11-01T08:00:00+00:00</f6_Modif
+   data           : ied_Date>        <f7_Status>New</f7_Status>        <f8_Description>CaseAssignmentMembership demo</f8_Description>        <f16_Notifier_Listening>No
+   data           : t Listening</f16_Notifier_Listening>        <f379_ID>IKMLPNCLEFGFNPIHAJALLHILHHLKJG</f379_ID>        <f536870_913_MembershipId>21</f536870_913_Membe
+   data           : rshipId>        <f536870_914_LoginId>demo.2.04</f536870_914_LoginId>        <f536870_915_CaseAssignmentGroupId>2104</f536870_915_CaseAssignmentGroup
+   data           : Id>        <f536870_916_Enabled>Y</f536870_916_Enabled>    </entryItem>    <entryItem>        <f1_Display_ID>000000000000022</f1_Display_ID>     
+   data           :    <f2_Created_By>Demo</f2_Created_By>        <f3_Created_Date>2026-11-01T08:00:00+00:00</f3_Created_Date>        <f4_Assignee xsi:nil="true" />   
+   data           :      <f5_Modified_By>Demo</f5_Modified_By>        <f6_Modified_Date>2026-11-01T08:00:00+00:00</f6_Modified_Date>        <f7_Status>New</f7_Status> 
+   data           :        <f8_Description>CaseAssignmentMembership demo</f8_Description>        <f16_Notifier_Listening>Not Listening</f16_Notifier_Listening>        <
+   data           : f379_ID>AIFJINDHDEGPOLCBCENFOIOFHEACGF</f379_ID>        <f536870_913_MembershipId>22</f536870_913_MembershipId>        <f536870_914_LoginId>demo.2.0
+   data           : 4</f536870_914_LoginId>        <f536870_915_CaseAssignmentGroupId>2105</f536870_915_CaseAssignmentGroupId>        <f536870_916_Enabled>Y</f536870_91
+   data           : 6_Enabled>    </entryItem>    <entryItem>        <f1_Display_ID>000000000000023</f1_Display_ID>        <f2_Created_By>Demo</f2_Created_By>       
+   data           :  <f3_Created_Date>2026-11-01T08:00:00+00:00</f3_Created_Date>        <f4_Assignee xsi:nil="true" />        <f5_Modified_By>Demo</f5_Modified_By>   
+   data           :      <f6_Modified_Date>2026-11-01T08:00:00+00:00</f6_Modified_Date>        <f7_Status>New</f7_Status>        <f8_Description>CaseAssignmentMembershi
+   data           : p demo</f8_Description>        <f16_Notifier_Listening>Not Listening</f16_Notifier_Listening>        <f379_ID>IKFPPHGCEGBJDLDMOKLIIMMJLNFBOL</f379_I
+   data           : D>        <f536870_913_MembershipId>23</f536870_913_MembershipId>        <f536870_914_LoginId>demo.2.05</f536870_914_LoginId>        <f536870_915_C
+   data           : aseAssignmentGroupId>2105</f536870_915_CaseAssignmentGroupId>        <f536870_916_Enabled>Y</f536870_916_Enabled>    </entryItem>    <entryItem>  
+   data           :       <f1_Display_ID>000000000000024</f1_Display_ID>        <f2_Created_By>Demo</f2_Created_By>        <f3_Created_Date>2026-11-01T08:00:00+00:00</f
+   data           : 3_Created_Date>        <f4_Assignee xsi:nil="true" />        <f5_Modified_By>Demo</f5_Modified_By>        <f6_Modified_Date>2026-11-01T08:00:00+00:
+   data           : 00</f6_Modified_Date>        <f7_Status>New</f7_Status>        <f8_Description>CaseAssignmentMembership demo</f8_Description>        <f16_Notifier_
+   data           : Listening>Not Listening</f16_Notifier_Listening>        <f379_ID>MKGMMLEKMPFPNNHNFLJBAAEKIANDCJ</f379_ID>        <f536870_913_MembershipId>24</f5368
+   data           : 70_913_MembershipId>        <f536870_914_LoginId>demo.2.06</f536870_914_LoginId>        <f536870_915_CaseAssignmentGroupId>2106</f536870_915_CaseAss
+   data           : ignmentGroupId>        <f536870_916_Enabled>Y</f536870_916_Enabled>    </entryItem>    <entryItem>        <f1_Display_ID>000000000000025</f1_Displ
+   data           : ay_ID>        <f2_Created_By>Demo</f2_Created_By>        <f3_Created_Date>2026-11-01T08:00:00+00:00</f3_Created_Date>        <f4_Assignee xsi:nil="
+   data           : true" />        <f5_Modified_By>Demo</f5_Modified_By>        <f6_Modified_Date>2026-11-01T08:00:00+00:00</f6_Modified_Date>        <f7_Status>New</
+   data           : f7_Status>        <f8_Description>CaseAssignmentMembership demo</f8_Description>        <f16_Notifier_Listening>Not Listening</f16_Notifier_Listenin
+   data           : g>        <f379_ID>FMDLNBJKEKCFIBAABJEDEEKMMKCMGI</f379_ID>        <f536870_913_MembershipId>25</f536870_913_MembershipId>        <f536870_914_Logi
+   data           : nId>demo.2.07</f536870_914_LoginId>        <f536870_915_CaseAssignmentGroupId>2101</f536870_915_CaseAssignmentGroupId>        <f536870_916_Enabled>Y
+   data           : </f536870_916_Enabled>    </entryItem>    <entryItem>        <f1_Display_ID>000000000000026</f1_Display_ID>        <f2_Created_By>Demo</f2_Created
+   data           : _By>        <f3_Created_Date>2026-11-01T08:00:00+00:00</f3_Created_Date>        <f4_Assignee xsi:nil="true" />        <f5_Modified_By>Demo</f5_Modi
+   data           : fied_By>        <f6_Modified_Date>2026-11-01T08:00:00+00:00</f6_Modified_Date>        <f7_Status>New</f7_Status>        <f8_Description>CaseAssignm
+   data           : entMembership demo</f8_Description>        <f16_Notifier_Listening>Not Listening</f16_Notifier_Listening>        <f379_ID>JMHKOLHNNGHJPKGJJAIFCDGHMC
+   data           : OPAD</f379_ID>        <f536870_913_MembershipId>26</f536870_913_MembershipId>        <f536870_914_LoginId>demo.2.07</f536870_914_LoginId>        <f
+   data           : 536870_915_CaseAssignmentGroupId>2102</f536870_915_CaseAssignmentGroupId>        <f536870_916_Enabled>Y</f536870_916_Enabled>    </entryItem>    <e
+   data           : ntryItem>        <f1_Display_ID>000000000000027</f1_Display_ID>        <f2_Created_By>Demo</f2_Created_By>        <f3_Created_Date>2026-11-01T08:00
+   data           : :00+00:00</f3_Created_Date>        <f4_Assignee xsi:nil="true" />        <f5_Modified_By>Demo</f5_Modified_By>        <f6_Modified_Date>2026-11-01T
+   data           : 08:00:00+00:00</f6_Modified_Date>        <f7_Status>New</f7_Status>        <f8_Description>CaseAssignmentMembership demo</f8_Description>        <f
+   data           : 16_Notifier_Listening>Not Listening</f16_Notifier_Listening>        <f379_ID>IPKOAJAPNGOIGOFPHIOCBCINIFIBGM</f379_ID>        <f536870_913_Membership
+   data           : Id>27</f536870_913_MembershipId>        <f536870_914_LoginId>demo.2.08</f536870_914_LoginId>        <f536870_915_CaseAssignmentGroupId>2102</f536870
+   data           : _915_CaseAssignmentGroupId>        <f536870_916_Enabled>Y</f536870_916_Enabled>    </entryItem>    <entryItem>        <f1_Display_ID>0000000000000
+   data           : 28</f1_Display_ID>        <f2_Created_By>Demo</f2_Created_By>        <f3_Created_Date>2026-11-01T08:00:00+00:00</f3_Created_Date>        <f4_Assign
+   data           : ee xsi:nil="true" />        <f5_Modified_By>Demo</f5_Modified_By>        <f6_Modified_Date>2026-11-01T08:00:00+00:00</f6_Modified_Date>        <f7_
+   data           : Status>New</f7_Status>        <f8_Description>CaseAssignmentMembership demo</f8_Description>        <f16_Notifier_Listening>Not Listening</f16_Notif
+   data           : ier_Listening>        <f379_ID>GIOCNIEFNOCPAPBDJFBKNGEKGMDBMO</f379_ID>        <f536870_913_MembershipId>28</f536870_913_MembershipId>        <f536
+   data           : 870_914_LoginId>demo.2.09</f536870_914_LoginId>        <f536870_915_CaseAssignmentGroupId>2103</f536870_915_CaseAssignmentGroupId>        <f536870_9
+   data           : 16_Enabled>Y</f536870_916_Enabled>    </entryItem>    <entryItem>        <f1_Display_ID>000000000000029</f1_Display_ID>        <f2_Created_By>Demo
+   data           : </f2_Created_By>        <f3_Created_Date>2026-11-01T08:00:00+00:00</f3_Created_Date>        <f4_Assignee xsi:nil="true" />        <f5_Modified_By>D
+   data           : emo</f5_Modified_By>        <f6_Modified_Date>2026-11-01T08:00:00+00:00</f6_Modified_Date>        <f7_Status>New</f7_Status>        <f8_Description
+   data           : >CaseAssignmentMembership demo</f8_Description>        <f16_Notifier_Listening>Not Listening</f16_Notifier_Listening>        <f379_ID>EDPLBLIDNEADBD
+   data           : KCPNCEFDMOPMJGCC</f379_ID>        <f536870_913_MembershipId>29</f536870_913_MembershipId>        <f536870_914_LoginId>demo.2.10</f536870_914_LoginId
+   data           : >        <f536870_915_CaseAssignmentGroupId>2104</f536870_915_CaseAssignmentGroupId>        <f536870_916_Enabled>Y</f536870_916_Enabled>    </entry
+   data           : Item>    <entryItem>        <f1_Display_ID>000000000000030</f1_Display_ID>        <f2_Created_By>Demo</f2_Created_By>        <f3_Created_Date>2026
+   data           : -11-01T08:00:00+00:00</f3_Created_Date>        <f4_Assignee xsi:nil="true" />        <f5_Modified_By>Demo</f5_Modified_By>        <f6_Modified_Date
+   data           : >2026-11-01T08:00:00+00:00</f6_Modified_Date>        <f7_Status>New</f7_Status>        <f8_Description>CaseAssignmentMembership demo</f8_Description
+   data           : >        <f16_Notifier_Listening>Not Listening</f16_Notifier_Listening>        <f379_ID>HLJOHEKGCBCIJGFHDGCPGMCBEANOEJ</f379_ID>        <f536870_91
+   data           : 3_MembershipId>30</f536870_913_MembershipId>        <f536870_914_LoginId>demo.2.10</f536870_914_LoginId>        <f536870_915_CaseAssignmentGroupId>2
+   data           : 105</f536870_915_CaseAssignmentGroupId>        <f536870_916_Enabled>Y</f536870_916_Enabled>    </entryItem>    <entryItem>        <f1_Display_ID>0
+   data           : 00000000000031</f1_Display_ID>        <f2_Created_By>Demo</f2_Created_By>        <f3_Created_Date>2026-11-01T08:00:00+00:00</f3_Created_Date>      
+   data           :   <f4_Assignee xsi:nil="true" />        <f5_Modified_By>Demo</f5_Modified_By>        <f6_Modified_Date>2026-11-01T08:00:00+00:00</f6_Modified_Date>
+   data           :         <f7_Status>New</f7_Status>        <f8_Description>CaseAssignmentMembership demo</f8_Description>        <f16_Notifier_Listening>Not Listenin
+   data           : g</f16_Notifier_Listening>        <f379_ID>CHMOIGMMPDEIBKHHCOHAPPHIMLBLCK</f379_ID>        <f536870_913_MembershipId>31</f536870_913_MembershipId> 
+   data           :        <f536870_914_LoginId>demo.2.11</f536870_914_LoginId>        <f536870_915_CaseAssignmentGroupId>2105</f536870_915_CaseAssignmentGroupId>      
+   data           :   <f536870_916_Enabled>Y</f536870_916_Enabled>    </entryItem>    <entryItem>        <f1_Display_ID>000000000000032</f1_Display_ID>        <f2_Cre
+   data           : ated_By>Demo</f2_Created_By>        <f3_Created_Date>2026-11-01T08:00:00+00:00</f3_Created_Date>        <f4_Assignee xsi:nil="true" />        <f5_M
+   data           : odified_By>Demo</f5_Modified_By>        <f6_Modified_Date>2026-11-01T08:00:00+00:00</f6_Modified_Date>        <f7_Status>New</f7_Status>        <f8
+   data           : _Description>CaseAssignmentMembership demo</f8_Description>        <f16_Notifier_Listening>Not Listening</f16_Notifier_Listening>        <f379_ID>FA
+   data           : LIJJKPHNEDEBKOONIPHFHLKICFHE</f379_ID>        <f536870_913_MembershipId>32</f536870_913_MembershipId>        <f536870_914_LoginId>demo.2.12</f536870
+   data           : _914_LoginId>        <f536870_915_CaseAssignmentGroupId>2106</f536870_915_CaseAssignmentGroupId>        <f536870_916_Enabled>N</f536870_916_Enabled>
+   data           :     </entryItem>    <entryItem>        <f1_Display_ID>000000000000033</f1_Display_ID>        <f2_Created_By>Demo</f2_Created_By>        <f3_Creat
+   data           : ed_Date>2026-11-01T08:00:00+00:00</f3_Created_Date>        <f4_Assignee xsi:nil="true" />        <f5_Modified_By>Demo</f5_Modified_By>        <f6_M
+   data           : odified_Date>2026-11-01T08:00:00+00:00</f6_Modified_Date>        <f7_Status>New</f7_Status>        <f8_Description>CaseAssignmentMembership demo</f8
+   data           : _Description>        <f16_Notifier_Listening>Not Listening</f16_Notifier_Listening>        <f379_ID>GDCIPOEEPBLAHHPIKKAJMEMFKKMJMG</f379_ID>       
+   data           :  <f536870_913_MembershipId>33</f536870_913_MembershipId>        <f536870_914_LoginId>demo.3.01</f536870_914_LoginId>        <f536870_915_CaseAssignm
+   data           : entGroupId>3101</f536870_915_CaseAssignmentGroupId>        <f536870_916_Enabled>Y</f536870_916_Enabled>    </entryItem>    <entryItem>        <f1_
+   data           : Display_ID>000000000000034</f1_Display_ID>        <f2_Created_By>Demo</f2_Created_By>        <f3_Created_Date>2026-11-01T08:00:00+00:00</f3_Created_
+   data           : Date>        <f4_Assignee xsi:nil="true" />        <f5_Modified_By>Demo</f5_Modified_By>        <f6_Modified_Date>2026-11-01T08:00:00+00:00</f6_Mod
+   data           : ified_Date>        <f7_Status>New</f7_Status>        <f8_Description>CaseAssignmentMembership demo</f8_Description>        <f16_Notifier_Listening>
+   data           : Not Listening</f16_Notifier_Listening>        <f379_ID>POPPAFMOLFMLPFHLIGDFCIDHFBPIDG</f379_ID>        <f536870_913_MembershipId>34</f536870_913_Mem
+   data           : bershipId>        <f536870_914_LoginId>demo.3.01</f536870_914_LoginId>        <f536870_915_CaseAssignmentGroupId>3102</f536870_915_CaseAssignmentGro
+   data           : upId>        <f536870_916_Enabled>Y</f536870_916_Enabled>    </entryItem>    <entryItem>        <f1_Display_ID>000000000000035</f1_Display_ID>   
+   data           :      <f2_Created_By>Demo</f2_Created_By>        <f3_Created_Date>2026-11-01T08:00:00+00:00</f3_Created_Date>        <f4_Assignee xsi:nil="true" /> 
+   data           :        <f5_Modified_By>Demo</f5_Modified_By>        <f6_Modified_Date>2026-11-01T08:00:00+00:00</f6_Modified_Date>        <f7_Status>New</f7_Status>
+   data           :         <f8_Description>CaseAssignmentMembership demo</f8_Description>        <f16_Notifier_Listening>Not Listening</f16_Notifier_Listening>       
+   data           :  <f379_ID>AMCMFFOLEHFHBGGMOKPDHNOLBOEEHJ</f379_ID>        <f536870_913_MembershipId>35</f536870_913_MembershipId>        <f536870_914_LoginId>demo.3
+   data           : .02</f536870_914_LoginId>        <f536870_915_CaseAssignmentGroupId>3102</f536870_915_CaseAssignmentGroupId>        <f536870_916_Enabled>Y</f536870_
+   data           : 916_Enabled>    </entryItem>    <entryItem>        <f1_Display_ID>000000000000036</f1_Display_ID>        <f2_Created_By>Demo</f2_Created_By>     
+   data           :    <f3_Created_Date>2026-11-01T08:00:00+00:00</f3_Created_Date>        <f4_Assignee xsi:nil="true" />        <f5_Modified_By>Demo</f5_Modified_By> 
+   data           :        <f6_Modified_Date>2026-11-01T08:00:00+00:00</f6_Modified_Date>        <f7_Status>New</f7_Status>        <f8_Description>CaseAssignmentMembers
+   data           : hip demo</f8_Description>        <f16_Notifier_Listening>Not Listening</f16_Notifier_Listening>        <f379_ID>MMOFCJHBBHHNLOCNEKBDNMGJEGOMPH</f379
+   data           : _ID>        <f536870_913_MembershipId>36</f536870_913_MembershipId>        <f536870_914_LoginId>demo.3.03</f536870_914_LoginId>        <f536870_915
+   data           : _CaseAssignmentGroupId>3103</f536870_915_CaseAssignmentGroupId>        <f536870_916_Enabled>Y</f536870_916_Enabled>    </entryItem>    <entryItem>
+   data           :         <f1_Display_ID>000000000000037</f1_Display_ID>        <f2_Created_By>Demo</f2_Created_By>        <f3_Created_Date>2026-11-01T08:00:00+00:00<
+   data           : /f3_Created_Date>        <f4_Assignee xsi:nil="true" />        <f5_Modified_By>Demo</f5_Modified_By>        <f6_Modified_Date>2026-11-01T08:00:00+0
+   data           : 0:00</f6_Modified_Date>        <f7_Status>New</f7_Status>        <f8_Description>CaseAssignmentMembership demo</f8_Description>        <f16_Notifie
+   data           : r_Listening>Not Listening</f16_Notifier_Listening>        <f379_ID>HJJPPPHMIBHPPIPABOFMMPKMIJINAF</f379_ID>        <f536870_913_MembershipId>37</f53
+   data           : 6870_913_MembershipId>        <f536870_914_LoginId>demo.3.04</f536870_914_LoginId>        <f536870_915_CaseAssignmentGroupId>3104</f536870_915_CaseA
+   data           : ssignmentGroupId>        <f536870_916_Enabled>Y</f536870_916_Enabled>    </entryItem>    <entryItem>        <f1_Display_ID>000000000000038</f1_Dis
+   data           : play_ID>        <f2_Created_By>Demo</f2_Created_By>        <f3_Created_Date>2026-11-01T08:00:00+00:00</f3_Created_Date>        <f4_Assignee xsi:nil
+   data           : ="true" />        <f5_Modified_By>Demo</f5_Modified_By>        <f6_Modified_Date>2026-11-01T08:00:00+00:00</f6_Modified_Date>        <f7_Status>New
+   data           : </f7_Status>        <f8_Description>CaseAssignmentMembership demo</f8_Description>        <f16_Notifier_Listening>Not Listening</f16_Notifier_Listen
+   data           : ing>        <f379_ID>HJBGOIAPDOJAHMHGKLLPCINNDJADCL</f379_ID>        <f536870_913_MembershipId>38</f536870_913_MembershipId>        <f536870_914_Lo
+   data           : ginId>demo.3.04</f536870_914_LoginId>        <f536870_915_CaseAssignmentGroupId>3105</f536870_915_CaseAssignmentGroupId>        <f536870_916_Enabled
+   data           : >Y</f536870_916_Enabled>    </entryItem>    <entryItem>        <f1_Display_ID>000000000000039</f1_Display_ID>        <f2_Created_By>Demo</f2_Creat
+   data           : ed_By>        <f3_Created_Date>2026-11-01T08:00:00+00:00</f3_Created_Date>        <f4_Assignee xsi:nil="true" />        <f5_Modified_By>Demo</f5_Mo
+   data           : dified_By>        <f6_Modified_Date>2026-11-01T08:00:00+00:00</f6_Modified_Date>        <f7_Status>New</f7_Status>        <f8_Description>CaseAssig
+   data           : nmentMembership demo</f8_Description>        <f16_Notifier_Listening>Not Listening</f16_Notifier_Listening>        <f379_ID>EFMKNILICHKCCBABAICGPJPB
+   data           : AMJGMN</f379_ID>        <f536870_913_MembershipId>39</f536870_913_MembershipId>        <f536870_914_LoginId>demo.3.05</f536870_914_LoginId>        
+   data           : <f536870_915_CaseAssignmentGroupId>3105</f536870_915_CaseAssignmentGroupId>        <f536870_916_Enabled>Y</f536870_916_Enabled>    </entryItem>    
+   data           : <entryItem>        <f1_Display_ID>000000000000040</f1_Display_ID>        <f2_Created_By>Demo</f2_Created_By>        <f3_Created_Date>2026-11-01T08:
+   data           : 00:00+00:00</f3_Created_Date>        <f4_Assignee xsi:nil="true" />        <f5_Modified_By>Demo</f5_Modified_By>        <f6_Modified_Date>2026-11-0
+   data           : 1T08:00:00+00:00</f6_Modified_Date>        <f7_Status>New</f7_Status>        <f8_Description>CaseAssignmentMembership demo</f8_Description>        
+   data           : <f16_Notifier_Listening>Not Listening</f16_Notifier_Listening>        <f379_ID>OMJIDNBCDHEEEOLKKFKAIFPJPKEDLD</f379_ID>        <f536870_913_Membersh
+   data           : ipId>40</f536870_913_MembershipId>        <f536870_914_LoginId>demo.3.06</f536870_914_LoginId>        <f536870_915_CaseAssignmentGroupId>3106</f5368
+   data           : 70_915_CaseAssignmentGroupId>        <f536870_916_Enabled>Y</f536870_916_Enabled>    </entryItem>    <entryItem>        <f1_Display_ID>00000000000
+   data           : 0041</f1_Display_ID>        <f2_Created_By>Demo</f2_Created_By>        <f3_Created_Date>2026-11-01T08:00:00+00:00</f3_Created_Date>        <f4_Assi
+   data           : gnee xsi:nil="true" />        <f5_Modified_By>Demo</f5_Modified_By>        <f6_Modified_Date>2026-11-01T08:00:00+00:00</f6_Modified_Date>        <f
+   data           : 7_Status>New</f7_Status>        <f8_Description>CaseAssignmentMembership demo</f8_Description>        <f16_Notifier_Listening>Not Listening</f16_Not
+   data           : ifier_Listening>        <f379_ID>IKFEOIJFKHJKAKHEIDPCMCABLOMGEK</f379_ID>        <f536870_913_MembershipId>41</f536870_913_MembershipId>        <f5
+   data           : 36870_914_LoginId>demo.3.07</f536870_914_LoginId>        <f536870_915_CaseAssignmentGroupId>3101</f536870_915_CaseAssignmentGroupId>        <f536870
+   data           : _916_Enabled>Y</f536870_916_Enabled>    </entryItem>    <entryItem>        <f1_Display_ID>000000000000042</f1_Display_ID>        <f2_Created_By>De
+   data           : mo</f2_Created_By>        <f3_Created_Date>2026-11-01T08:00:00+00:00</f3_Created_Date>        <f4_Assignee xsi:nil="true" />        <f5_Modified_By
+   data           : >Demo</f5_Modified_By>        <f6_Modified_Date>2026-11-01T08:00:00+00:00</f6_Modified_Date>        <f7_Status>New</f7_Status>        <f8_Descripti
+   data           : on>CaseAssignmentMembership demo</f8_Description>        <f16_Notifier_Listening>Not Listening</f16_Notifier_Listening>        <f379_ID>PICEPKFCCEIM
+   data           : LAGCJCJIAMFAFCONJI</f379_ID>        <f536870_913_MembershipId>42</f536870_913_MembershipId>        <f536870_914_LoginId>demo.3.07</f536870_914_Login
+   data           : Id>        <f536870_915_CaseAssignmentGroupId>3102</f536870_915_CaseAssignmentGroupId>        <f536870_916_Enabled>Y</f536870_916_Enabled>    </ent
+   data           : ryItem>    <entryItem>        <f1_Display_ID>000000000000043</f1_Display_ID>        <f2_Created_By>Demo</f2_Created_By>        <f3_Created_Date>20
+   data           : 26-11-01T08:00:00+00:00</f3_Created_Date>        <f4_Assignee xsi:nil="true" />        <f5_Modified_By>Demo</f5_Modified_By>        <f6_Modified_Da
+   data           : te>2026-11-01T08:00:00+00:00</f6_Modified_Date>        <f7_Status>New</f7_Status>        <f8_Description>CaseAssignmentMembership demo</f8_Descripti
+   data           : on>        <f16_Notifier_Listening>Not Listening</f16_Notifier_Listening>        <f379_ID>KDEDBENOGGKBMIGOOFBKOECJEHIHNA</f379_ID>        <f536870_
+   data           : 913_MembershipId>43</f536870_913_MembershipId>        <f536870_914_LoginId>demo.3.08</f536870_914_LoginId>        <f536870_915_CaseAssignmentGroupId
+   data           : >3102</f536870_915_CaseAssignmentGroupId>        <f536870_916_Enabled>Y</f536870_916_Enabled>    </entryItem>    <entryItem>        <f1_Display_ID
+   data           : >000000000000044</f1_Display_ID>        <f2_Created_By>Demo</f2_Created_By>        <f3_Created_Date>2026-11-01T08:00:00+00:00</f3_Created_Date>    
+   data           :     <f4_Assignee xsi:nil="true" />        <f5_Modified_By>Demo</f5_Modified_By>        <f6_Modified_Date>2026-11-01T08:00:00+00:00</f6_Modified_Date
+   data           : >        <f7_Status>New</f7_Status>        <f8_Description>CaseAssignmentMembership demo</f8_Description>        <f16_Notifier_Listening>Not Listen
+   data           : ing</f16_Notifier_Listening>        <f379_ID>KOLEPMEDBOPPGLDEJPKOKMLOKKNBLO</f379_ID>        <f536870_913_MembershipId>44</f536870_913_MembershipId>
+   data           :         <f536870_914_LoginId>demo.3.09</f536870_914_LoginId>        <f536870_915_CaseAssignmentGroupId>3103</f536870_915_CaseAssignmentGroupId>    
+   data           :     <f536870_916_Enabled>Y</f536870_916_Enabled>    </entryItem>    <entryItem>        <f1_Display_ID>000000000000045</f1_Display_ID>        <f2_C
+   data           : reated_By>Demo</f2_Created_By>        <f3_Created_Date>2026-11-01T08:00:00+00:00</f3_Created_Date>        <f4_Assignee xsi:nil="true" />        <f5
+   data           : _Modified_By>Demo</f5_Modified_By>        <f6_Modified_Date>2026-11-01T08:00:00+00:00</f6_Modified_Date>        <f7_Status>New</f7_Status>        <
+   data           : f8_Description>CaseAssignmentMembership demo</f8_Description>        <f16_Notifier_Listening>Not Listening</f16_Notifier_Listening>        <f379_ID>
+   data           : KHKFHCAIFJEMJAPEFEJAEBGDJADIMI</f379_ID>        <f536870_913_MembershipId>45</f536870_913_MembershipId>        <f536870_914_LoginId>demo.3.10</f5368
+   data           : 70_914_LoginId>        <f536870_915_CaseAssignmentGroupId>3104</f536870_915_CaseAssignmentGroupId>        <f536870_916_Enabled>Y</f536870_916_Enable
+   data           : d>    </entryItem>    <entryItem>        <f1_Display_ID>000000000000046</f1_Display_ID>        <f2_Created_By>Demo</f2_Created_By>        <f3_Cre
+   data           : ated_Date>2026-11-01T08:00:00+00:00</f3_Created_Date>        <f4_Assignee xsi:nil="true" />        <f5_Modified_By>Demo</f5_Modified_By>        <f6
+   data           : _Modified_Date>2026-11-01T08:00:00+00:00</f6_Modified_Date>        <f7_Status>New</f7_Status>        <f8_Description>CaseAssignmentMembership demo</
+   data           : f8_Description>        <f16_Notifier_Listening>Not Listening</f16_Notifier_Listening>        <f379_ID>AMHLKGPKGHFPLCFAGNFMCMGEFEIGJF</f379_ID>     
+   data           :    <f536870_913_MembershipId>46</f536870_913_MembershipId>        <f536870_914_LoginId>demo.3.10</f536870_914_LoginId>        <f536870_915_CaseAssig
+   data           : nmentGroupId>3105</f536870_915_CaseAssignmentGroupId>        <f536870_916_Enabled>Y</f536870_916_Enabled>    </entryItem>    <entryItem>        <f
+   data           : 1_Display_ID>000000000000047</f1_Display_ID>        <f2_Created_By>Demo</f2_Created_By>        <f3_Created_Date>2026-11-01T08:00:00+00:00</f3_Create
+   data           : d_Date>        <f4_Assignee xsi:nil="true" />        <f5_Modified_By>Demo</f5_Modified_By>        <f6_Modified_Date>2026-11-01T08:00:00+00:00</f6_M
+   data           : odified_Date>        <f7_Status>New</f7_Status>        <f8_Description>CaseAssignmentMembership demo</f8_Description>        <f16_Notifier_Listenin
+   data           : g>Not Listening</f16_Notifier_Listening>        <f379_ID>DIHMAJOHMFOPKOPHBEDBPFLKJIMEIL</f379_ID>        <f536870_913_MembershipId>47</f536870_913_M
+   data           : embershipId>        <f536870_914_LoginId>demo.3.11</f536870_914_LoginId>        <f536870_915_CaseAssignmentGroupId>3105</f536870_915_CaseAssignmentG
+   data           : roupId>        <f536870_916_Enabled>Y</f536870_916_Enabled>    </entryItem>    <entryItem>        <f1_Display_ID>000000000000048</f1_Display_ID> 
+   data           :        <f2_Created_By>Demo</f2_Created_By>        <f3_Created_Date>2026-11-01T08:00:00+00:00</f3_Created_Date>        <f4_Assignee xsi:nil="true" />
+   data           :         <f5_Modified_By>Demo</f5_Modified_By>        <f6_Modified_Date>2026-11-01T08:00:00+00:00</f6_Modified_Date>        <f7_Status>New</f7_Statu
+   data           : s>        <f8_Description>CaseAssignmentMembership demo</f8_Description>        <f16_Notifier_Listening>Not Listening</f16_Notifier_Listening>     
+   data           :    <f379_ID>DJDLFFFNKACMIEICGGDHDAOLBPGKHI</f379_ID>        <f536870_913_MembershipId>48</f536870_913_MembershipId>        <f536870_914_LoginId>demo
+   data           : .3.12</f536870_914_LoginId>        <f536870_915_CaseAssignmentGroupId>3106</f536870_915_CaseAssignmentGroupId>        <f536870_916_Enabled>N</f53687
+   data           : 0_916_Enabled>    </entryItem>    <entryItem>        <f1_Display_ID>000000000000049</f1_Display_ID>        <f2_Created_By>Demo</f2_Created_By>   
+   data           :      <f3_Created_Date>2026-11-01T08:00:00+00:00</f3_Created_Date>        <f4_Assignee xsi:nil="true" />        <f5_Modified_By>Demo</f5_Modified_By>
+   data           :         <f6_Modified_Date>2026-11-01T08:00:00+00:00</f6_Modified_Date>        <f7_Status>New</f7_Status>        <f8_Description>CaseAssignmentMembe
+   data           : rship demo</f8_Description>        <f16_Notifier_Listening>Not Listening</f16_Notifier_Listening>        <f379_ID>IDBFFKDPHIHENDHGINKHKKNIPIKOPF</f3
+   data           : 79_ID>        <f536870_913_MembershipId>49</f536870_913_MembershipId>        <f536870_914_LoginId>demo.4.01</f536870_914_LoginId>        <f536870_9
+   data           : 15_CaseAssignmentGroupId>4101</f536870_915_CaseAssignmentGroupId>        <f536870_916_Enabled>Y</f536870_916_Enabled>    </entryItem>    <entryItem
+   data           : >        <f1_Display_ID>000000000000050</f1_Display_ID>        <f2_Created_By>Demo</f2_Created_By>        <f3_Created_Date>2026-11-01T08:00:00+00:0
+   data           : 0</f3_Created_Date>        <f4_Assignee xsi:nil="true" />        <f5_Modified_By>Demo</f5_Modified_By>        <f6_Modified_Date>2026-11-01T08:00:00
+   data           : +00:00</f6_Modified_Date>        <f7_Status>New</f7_Status>        <f8_Description>CaseAssignmentMembership demo</f8_Description>        <f16_Notif
+   data           : ier_Listening>Not Listening</f16_Notifier_Listening>        <f379_ID>EMPBEONJCBBJFJBBHOKCIMEBBPMKEC</f379_ID>        <f536870_913_MembershipId>50</f
+   data           : 536870_913_MembershipId>        <f536870_914_LoginId>demo.4.01</f536870_914_LoginId>        <f536870_915_CaseAssignmentGroupId>4102</f536870_915_Cas
+   data           : eAssignmentGroupId>        <f536870_916_Enabled>Y</f536870_916_Enabled>    </entryItem>    <entryItem>        <f1_Display_ID>000000000000051</f1_D
+   data           : isplay_ID>        <f2_Created_By>Demo</f2_Created_By>        <f3_Created_Date>2026-11-01T08:00:00+00:00</f3_Created_Date>        <f4_Assignee xsi:n
+   data           : il="true" />        <f5_Modified_By>Demo</f5_Modified_By>        <f6_Modified_Date>2026-11-01T08:00:00+00:00</f6_Modified_Date>        <f7_Status>N
+   data           : ew</f7_Status>        <f8_Description>CaseAssignmentMembership demo</f8_Description>        <f16_Notifier_Listening>Not Listening</f16_Notifier_List
+   data           : ening>        <f379_ID>CFOKMONPPLOKFOOAOHHBIEFFIGFOCN</f379_ID>        <f536870_913_MembershipId>51</f536870_913_MembershipId>        <f536870_914_
+   data           : LoginId>demo.4.02</f536870_914_LoginId>        <f536870_915_CaseAssignmentGroupId>4102</f536870_915_CaseAssignmentGroupId>        <f536870_916_Enabl
+   data           : ed>Y</f536870_916_Enabled>    </entryItem>    <entryItem>        <f1_Display_ID>000000000000052</f1_Display_ID>        <f2_Created_By>Demo</f2_Cre
+   data           : ated_By>        <f3_Created_Date>2026-11-01T08:00:00+00:00</f3_Created_Date>        <f4_Assignee xsi:nil="true" />        <f5_Modified_By>Demo</f5_
+   data           : Modified_By>        <f6_Modified_Date>2026-11-01T08:00:00+00:00</f6_Modified_Date>        <f7_Status>New</f7_Status>        <f8_Description>CaseAss
+   data           : ignmentMembership demo</f8_Description>        <f16_Notifier_Listening>Not Listening</f16_Notifier_Listening>        <f379_ID>BMBKIAHEOKBBEBNFAHHIIK
+   data           : PGGNGLJM</f379_ID>        <f536870_913_MembershipId>52</f536870_913_MembershipId>        <f536870_914_LoginId>demo.4.03</f536870_914_LoginId>      
+   data           :   <f536870_915_CaseAssignmentGroupId>4103</f536870_915_CaseAssignmentGroupId>        <f536870_916_Enabled>Y</f536870_916_Enabled>    </entryItem>  
+   data           :   <entryItem>        <f1_Display_ID>000000000000053</f1_Display_ID>        <f2_Created_By>Demo</f2_Created_By>        <f3_Created_Date>2026-11-01T0
+   data           : 8:00:00+00:00</f3_Created_Date>        <f4_Assignee xsi:nil="true" />        <f5_Modified_By>Demo</f5_Modified_By>        <f6_Modified_Date>2026-11
+   data           : -01T08:00:00+00:00</f6_Modified_Date>        <f7_Status>New</f7_Status>        <f8_Description>CaseAssignmentMembership demo</f8_Description>      
+   data           :   <f16_Notifier_Listening>Not Listening</f16_Notifier_Listening>        <f379_ID>KAOADEMKPCNEHLOFJGNMMJFPJFPAOF</f379_ID>        <f536870_913_Member
+   data           : shipId>53</f536870_913_MembershipId>        <f536870_914_LoginId>demo.4.04</f536870_914_LoginId>        <f536870_915_CaseAssignmentGroupId>4104</f53
+   data           : 6870_915_CaseAssignmentGroupId>        <f536870_916_Enabled>Y</f536870_916_Enabled>    </entryItem>    <entryItem>        <f1_Display_ID>000000000
+   data           : 000054</f1_Display_ID>        <f2_Created_By>Demo</f2_Created_By>        <f3_Created_Date>2026-11-01T08:00:00+00:00</f3_Created_Date>        <f4_As
+   data           : signee xsi:nil="true" />        <f5_Modified_By>Demo</f5_Modified_By>        <f6_Modified_Date>2026-11-01T08:00:00+00:00</f6_Modified_Date>        
+   data           : <f7_Status>New</f7_Status>        <f8_Description>CaseAssignmentMembership demo</f8_Description>        <f16_Notifier_Listening>Not Listening</f16_N
+   data           : otifier_Listening>        <f379_ID>EMGJBOIKDMDDIDPJGCGCHIIDBPLOKG</f379_ID>        <f536870_913_MembershipId>54</f536870_913_MembershipId>        <
+   data           : f536870_914_LoginId>demo.4.04</f536870_914_LoginId>        <f536870_915_CaseAssignmentGroupId>4105</f536870_915_CaseAssignmentGroupId>        <f5368
+   data           : 70_916_Enabled>Y</f536870_916_Enabled>    </entryItem>    <entryItem>        <f1_Display_ID>000000000000055</f1_Display_ID>        <f2_Created_By>
+   data           : Demo</f2_Created_By>        <f3_Created_Date>2026-11-01T08:00:00+00:00</f3_Created_Date>        <f4_Assignee xsi:nil="true" />        <f5_Modified_
+   data           : By>Demo</f5_Modified_By>        <f6_Modified_Date>2026-11-01T08:00:00+00:00</f6_Modified_Date>        <f7_Status>New</f7_Status>        <f8_Descrip
+   data           : tion>CaseAssignmentMembership demo</f8_Description>        <f16_Notifier_Listening>Not Listening</f16_Notifier_Listening>        <f379_ID>NADJKIMKKG
+   data           : CBCMEPCOPCGAEAPAGLOM</f379_ID>        <f536870_913_MembershipId>55</f536870_913_MembershipId>        <f536870_914_LoginId>demo.4.05</f536870_914_Log
+   data           : inId>        <f536870_915_CaseAssignmentGroupId>4105</f536870_915_CaseAssignmentGroupId>        <f536870_916_Enabled>Y</f536870_916_Enabled>    </e
+   data           : ntryItem>    <entryItem>        <f1_Display_ID>000000000000056</f1_Display_ID>        <f2_Created_By>Demo</f2_Created_By>        <f3_Created_Date>
+   data           : 2026-11-01T08:00:00+00:00</f3_Created_Date>        <f4_Assignee xsi:nil="true" />        <f5_Modified_By>Demo</f5_Modified_By>        <f6_Modified_
+   data           : Date>2026-11-01T08:00:00+00:00</f6_Modified_Date>        <f7_Status>New</f7_Status>        <f8_Description>CaseAssignmentMembership demo</f8_Descrip
+   data           : tion>        <f16_Notifier_Listening>Not Listening</f16_Notifier_Listening>        <f379_ID>FLAFNFOGDAKGFODGKFAAIBMFPEKPIE</f379_ID>        <f53687
+   data           : 0_913_MembershipId>56</f536870_913_MembershipId>        <f536870_914_LoginId>demo.4.06</f536870_914_LoginId>        <f536870_915_CaseAssignmentGroup
+   data           : Id>4106</f536870_915_CaseAssignmentGroupId>        <f536870_916_Enabled>Y</f536870_916_Enabled>    </entryItem>    <entryItem>        <f1_Display_
+   data           : ID>000000000000057</f1_Display_ID>        <f2_Created_By>Demo</f2_Created_By>        <f3_Created_Date>2026-11-01T08:00:00+00:00</f3_Created_Date>  
+   data           :       <f4_Assignee xsi:nil="true" />        <f5_Modified_By>Demo</f5_Modified_By>        <f6_Modified_Date>2026-11-01T08:00:00+00:00</f6_Modified_Da
+   data           : te>        <f7_Status>New</f7_Status>        <f8_Description>CaseAssignmentMembership demo</f8_Description>        <f16_Notifier_Listening>Not List
+   data           : ening</f16_Notifier_Listening>        <f379_ID>DIEAIBGAHCBKHLNGDGLHKJLGLEMCKN</f379_ID>        <f536870_913_MembershipId>57</f536870_913_MembershipI
+   data           : d>        <f536870_914_LoginId>demo.4.07</f536870_914_LoginId>        <f536870_915_CaseAssignmentGroupId>4101</f536870_915_CaseAssignmentGroupId>  
+   data           :       <f536870_916_Enabled>Y</f536870_916_Enabled>    </entryItem>    <entryItem>        <f1_Display_ID>000000000000058</f1_Display_ID>        <f2
+   data           : _Created_By>Demo</f2_Created_By>        <f3_Created_Date>2026-11-01T08:00:00+00:00</f3_Created_Date>        <f4_Assignee xsi:nil="true" />        <
+   data           : f5_Modified_By>Demo</f5_Modified_By>        <f6_Modified_Date>2026-11-01T08:00:00+00:00</f6_Modified_Date>        <f7_Status>New</f7_Status>       
+   data           :  <f8_Description>CaseAssignmentMembership demo</f8_Description>        <f16_Notifier_Listening>Not Listening</f16_Notifier_Listening>        <f379_I
+   data           : D>ENLBOGMJEPKIBIHEPMHOPJDPOLLELB</f379_ID>        <f536870_913_MembershipId>58</f536870_913_MembershipId>        <f536870_914_LoginId>demo.4.07</f53
+   data           : 6870_914_LoginId>        <f536870_915_CaseAssignmentGroupId>4102</f536870_915_CaseAssignmentGroupId>        <f536870_916_Enabled>Y</f536870_916_Enab
+   data           : led>    </entryItem>    <entryItem>        <f1_Display_ID>000000000000059</f1_Display_ID>        <f2_Created_By>Demo</f2_Created_By>        <f3_C
+   data           : reated_Date>2026-11-01T08:00:00+00:00</f3_Created_Date>        <f4_Assignee xsi:nil="true" />        <f5_Modified_By>Demo</f5_Modified_By>        <
+   data           : f6_Modified_Date>2026-11-01T08:00:00+00:00</f6_Modified_Date>        <f7_Status>New</f7_Status>        <f8_Description>CaseAssignmentMembership demo
+   data           : </f8_Description>        <f16_Notifier_Listening>Not Listening</f16_Notifier_Listening>        <f379_ID>OFJHGPAJAAIMJGJIKGIEPACJJIIEED</f379_ID>   
+   data           :      <f536870_913_MembershipId>59</f536870_913_MembershipId>        <f536870_914_LoginId>demo.4.08</f536870_914_LoginId>        <f536870_915_CaseAss
+   data           : ignmentGroupId>4102</f536870_915_CaseAssignmentGroupId>        <f536870_916_Enabled>Y</f536870_916_Enabled>    </entryItem>    <entryItem>        
+   data           : <f1_Display_ID>000000000000060</f1_Display_ID>        <f2_Created_By>Demo</f2_Created_By>        <f3_Created_Date>2026-11-01T08:00:00+00:00</f3_Crea
+   data           : ted_Date>        <f4_Assignee xsi:nil="true" />        <f5_Modified_By>Demo</f5_Modified_By>        <f6_Modified_Date>2026-11-01T08:00:00+00:00</f6
+   data           : _Modified_Date>        <f7_Status>New</f7_Status>        <f8_Description>CaseAssignmentMembership demo</f8_Description>        <f16_Notifier_Listen
+   data           : ing>Not Listening</f16_Notifier_Listening>        <f379_ID>JOMBOAPIILIFJKIDKBGNHBAIMGANKO</f379_ID>        <f536870_913_MembershipId>60</f536870_913
+   data           : _MembershipId>        <f536870_914_LoginId>demo.4.09</f536870_914_LoginId>        <f536870_915_CaseAssignmentGroupId>4103</f536870_915_CaseAssignmen
+   data           : tGroupId>        <f536870_916_Enabled>Y</f536870_916_Enabled>    </entryItem>    <entryItem>        <f1_Display_ID>000000000000061</f1_Display_ID>
+   data           :         <f2_Created_By>Demo</f2_Created_By>        <f3_Created_Date>2026-11-01T08:00:00+00:00</f3_Created_Date>        <f4_Assignee xsi:nil="true" 
+   data           : />        <f5_Modified_By>Demo</f5_Modified_By>        <f6_Modified_Date>2026-11-01T08:00:00+00:00</f6_Modified_Date>        <f7_Status>New</f7_Sta
+   data           : tus>        <f8_Description>CaseAssignmentMembership demo</f8_Description>        <f16_Notifier_Listening>Not Listening</f16_Notifier_Listening>   
+   data           :      <f379_ID>PNJJGNAFGCFABGDDBCACGFJHCLBKKL</f379_ID>        <f536870_913_MembershipId>61</f536870_913_MembershipId>        <f536870_914_LoginId>de
+   data           : mo.4.10</f536870_914_LoginId>        <f536870_915_CaseAssignmentGroupId>4104</f536870_915_CaseAssignmentGroupId>        <f536870_916_Enabled>Y</f536
+   data           : 870_916_Enabled>    </entryItem>    <entryItem>        <f1_Display_ID>000000000000062</f1_Display_ID>        <f2_Created_By>Demo</f2_Created_By> 
+   data           :        <f3_Created_Date>2026-11-01T08:00:00+00:00</f3_Created_Date>        <f4_Assignee xsi:nil="true" />        <f5_Modified_By>Demo</f5_Modified_B
+   data           : y>        <f6_Modified_Date>2026-11-01T08:00:00+00:00</f6_Modified_Date>        <f7_Status>New</f7_Status>        <f8_Description>CaseAssignmentMem
+   data           : bership demo</f8_Description>        <f16_Notifier_Listening>Not Listening</f16_Notifier_Listening>        <f379_ID>JCPECJOHDKAAJDBFGGLNGEEBIJLFNE</
+   data           : f379_ID>        <f536870_913_MembershipId>62</f536870_913_MembershipId>        <f536870_914_LoginId>demo.4.10</f536870_914_LoginId>        <f536870
+   data           : _915_CaseAssignmentGroupId>4105</f536870_915_CaseAssignmentGroupId>        <f536870_916_Enabled>Y</f536870_916_Enabled>    </entryItem>    <entryIt
+   data           : em>        <f1_Display_ID>000000000000063</f1_Display_ID>        <f2_Created_By>Demo</f2_Created_By>        <f3_Created_Date>2026-11-01T08:00:00+00
+   data           : :00</f3_Created_Date>        <f4_Assignee xsi:nil="true" />        <f5_Modified_By>Demo</f5_Modified_By>        <f6_Modified_Date>2026-11-01T08:00:
+   data           : 00+00:00</f6_Modified_Date>        <f7_Status>New</f7_Status>        <f8_Description>CaseAssignmentMembership demo</f8_Description>        <f16_Not
+   data           : ifier_Listening>Not Listening</f16_Notifier_Listening>        <f379_ID>HHPNMCONGPOBEFBCEBBLJKKBOGECLE</f379_ID>        <f536870_913_MembershipId>63<
+   data           : /f536870_913_MembershipId>        <f536870_914_LoginId>demo.4.11</f536870_914_LoginId>        <f536870_915_CaseAssignmentGroupId>4105</f536870_915_C
+   data           : aseAssignmentGroupId>        <f536870_916_Enabled>Y</f536870_916_Enabled>    </entryItem>    <entryItem>        <f1_Display_ID>000000000000064</f1
+   data           : _Display_ID>        <f2_Created_By>Demo</f2_Created_By>        <f3_Created_Date>2026-11-01T08:00:00+00:00</f3_Created_Date>        <f4_Assignee xsi
+   data           : :nil="true" />        <f5_Modified_By>Demo</f5_Modified_By>        <f6_Modified_Date>2026-11-01T08:00:00+00:00</f6_Modified_Date>        <f7_Status
+   data           : >New</f7_Status>        <f8_Description>CaseAssignmentMembership demo</f8_Description>        <f16_Notifier_Listening>Not Listening</f16_Notifier_Li
+   data           : stening>        <f379_ID>MMHPCHPIKHEKLPPLCPNEKAOMBBODOC</f379_ID>        <f536870_913_MembershipId>64</f536870_913_MembershipId>        <f536870_91
+   data           : 4_LoginId>demo.4.12</f536870_914_LoginId>        <f536870_915_CaseAssignmentGroupId>4106</f536870_915_CaseAssignmentGroupId>        <f536870_916_Ena
+   data           : bled>N</f536870_916_Enabled>    </entryItem>    <entryItem>        <f1_Display_ID>000000000000065</f1_Display_ID>        <f2_Created_By>Demo</f2_C
+   data           : reated_By>        <f3_Created_Date>2026-11-01T08:00:00+00:00</f3_Created_Date>        <f4_Assignee xsi:nil="true" />        <f5_Modified_By>Demo</f
+   data           : 5_Modified_By>        <f6_Modified_Date>2026-11-01T08:00:00+00:00</f6_Modified_Date>        <f7_Status>New</f7_Status>        <f8_Description>CaseA
+   data           : ssignmentMembership demo</f8_Description>        <f16_Notifier_Listening>Not Listening</f16_Notifier_Listening>        <f379_ID>NFBPIGDFNOOMMLKMHAFC
+   data           : ICNLHJMJGC</f379_ID>        <f536870_913_MembershipId>65</f536870_913_MembershipId>        <f536870_914_LoginId>demo.5.01</f536870_914_LoginId>    
+   data           :     <f536870_915_CaseAssignmentGroupId>5101</f536870_915_CaseAssignmentGroupId>        <f536870_916_Enabled>Y</f536870_916_Enabled>    </entryItem>
+   data           :     <entryItem>        <f1_Display_ID>000000000000066</f1_Display_ID>        <f2_Created_By>Demo</f2_Created_By>        <f3_Created_Date>2026-11-01
+   data           : T08:00:00+00:00</f3_Created_Date>        <f4_Assignee xsi:nil="true" />        <f5_Modified_By>Demo</f5_Modified_By>        <f6_Modified_Date>2026-
+   data           : 11-01T08:00:00+00:00</f6_Modified_Date>        <f7_Status>New</f7_Status>        <f8_Description>CaseAssignmentMembership demo</f8_Description>    
+   data           :     <f16_Notifier_Listening>Not Listening</f16_Notifier_Listening>        <f379_ID>KLNHBPANLHFBHPDGIJAEGHGDMJOKPP</f379_ID>        <f536870_913_Memb
+   data           : ershipId>66</f536870_913_MembershipId>        <f536870_914_LoginId>demo.5.01</f536870_914_LoginId>        <f536870_915_CaseAssignmentGroupId>5102</f
+   data           : 536870_915_CaseAssignmentGroupId>        <f536870_916_Enabled>Y</f536870_916_Enabled>    </entryItem>    <entryItem>        <f1_Display_ID>0000000
+   data           : 00000067</f1_Display_ID>        <f2_Created_By>Demo</f2_Created_By>        <f3_Created_Date>2026-11-01T08:00:00+00:00</f3_Created_Date>        <f4_
+   data           : Assignee xsi:nil="true" />        <f5_Modified_By>Demo</f5_Modified_By>        <f6_Modified_Date>2026-11-01T08:00:00+00:00</f6_Modified_Date>      
+   data           :   <f7_Status>New</f7_Status>        <f8_Description>CaseAssignmentMembership demo</f8_Description>        <f16_Notifier_Listening>Not Listening</f16
+   data           : _Notifier_Listening>        <f379_ID>LJFHIJFMJHLGCMLADKDJIIIJMLIHGF</f379_ID>        <f536870_913_MembershipId>67</f536870_913_MembershipId>       
+   data           :  <f536870_914_LoginId>demo.5.02</f536870_914_LoginId>        <f536870_915_CaseAssignmentGroupId>5102</f536870_915_CaseAssignmentGroupId>        <f53
+   data           : 6870_916_Enabled>Y</f536870_916_Enabled>    </entryItem>    <entryItem>        <f1_Display_ID>000000000000068</f1_Display_ID>        <f2_Created_B
+   data           : y>Demo</f2_Created_By>        <f3_Created_Date>2026-11-01T08:00:00+00:00</f3_Created_Date>        <f4_Assignee xsi:nil="true" />        <f5_Modifie
+   data           : d_By>Demo</f5_Modified_By>        <f6_Modified_Date>2026-11-01T08:00:00+00:00</f6_Modified_Date>        <f7_Status>New</f7_Status>        <f8_Descr
+   data           : iption>CaseAssignmentMembership demo</f8_Description>        <f16_Notifier_Listening>Not Listening</f16_Notifier_Listening>        <f379_ID>HIEMIOBG
+   data           : LAIFKAJBNEDNHBOHCPHNKA</f379_ID>        <f536870_913_MembershipId>68</f536870_913_MembershipId>        <f536870_914_LoginId>demo.5.03</f536870_914_L
+   data           : oginId>        <f536870_915_CaseAssignmentGroupId>5103</f536870_915_CaseAssignmentGroupId>        <f536870_916_Enabled>Y</f536870_916_Enabled>    <
+   data           : /entryItem>    <entryItem>        <f1_Display_ID>000000000000069</f1_Display_ID>        <f2_Created_By>Demo</f2_Created_By>        <f3_Created_Dat
+   data           : e>2026-11-01T08:00:00+00:00</f3_Created_Date>        <f4_Assignee xsi:nil="true" />        <f5_Modified_By>Demo</f5_Modified_By>        <f6_Modifie
+   data           : d_Date>2026-11-01T08:00:00+00:00</f6_Modified_Date>        <f7_Status>New</f7_Status>        <f8_Description>CaseAssignmentMembership demo</f8_Descr
+   data           : iption>        <f16_Notifier_Listening>Not Listening</f16_Notifier_Listening>        <f379_ID>PPNDHEICFFGAMEJOLDCGHDHDMBOJEM</f379_ID>        <f536
+   data           : 870_913_MembershipId>69</f536870_913_MembershipId>        <f536870_914_LoginId>demo.5.04</f536870_914_LoginId>        <f536870_915_CaseAssignmentGro
+   data           : upId>5104</f536870_915_CaseAssignmentGroupId>        <f536870_916_Enabled>Y</f536870_916_Enabled>    </entryItem>    <entryItem>        <f1_Displa
+   data           : y_ID>000000000000070</f1_Display_ID>        <f2_Created_By>Demo</f2_Created_By>        <f3_Created_Date>2026-11-01T08:00:00+00:00</f3_Created_Date>
+   data           :         <f4_Assignee xsi:nil="true" />        <f5_Modified_By>Demo</f5_Modified_By>        <f6_Modified_Date>2026-11-01T08:00:00+00:00</f6_Modified_
+   data           : Date>        <f7_Status>New</f7_Status>        <f8_Description>CaseAssignmentMembership demo</f8_Description>        <f16_Notifier_Listening>Not Li
+   data           : stening</f16_Notifier_Listening>        <f379_ID>FPNCJIHMFOOAOAPNEJOGAGACJMNODM</f379_ID>        <f536870_913_MembershipId>70</f536870_913_Membershi
+   data           : pId>        <f536870_914_LoginId>demo.5.04</f536870_914_LoginId>        <f536870_915_CaseAssignmentGroupId>5105</f536870_915_CaseAssignmentGroupId>
+   data           :         <f536870_916_Enabled>Y</f536870_916_Enabled>    </entryItem>    <entryItem>        <f1_Display_ID>000000000000071</f1_Display_ID>        <
+   data           : f2_Created_By>Demo</f2_Created_By>        <f3_Created_Date>2026-11-01T08:00:00+00:00</f3_Created_Date>        <f4_Assignee xsi:nil="true" />       
+   data           :  <f5_Modified_By>Demo</f5_Modified_By>        <f6_Modified_Date>2026-11-01T08:00:00+00:00</f6_Modified_Date>        <f7_Status>New</f7_Status>     
+   data           :    <f8_Description>CaseAssignmentMembership demo</f8_Description>        <f16_Notifier_Listening>Not Listening</f16_Notifier_Listening>        <f379
+   data           : _ID>PPGJGIILNMKMKDCANDLBNANNKNBCBE</f379_ID>        <f536870_913_MembershipId>71</f536870_913_MembershipId>        <f536870_914_LoginId>demo.5.05</f
+   data           : 536870_914_LoginId>        <f536870_915_CaseAssignmentGroupId>5105</f536870_915_CaseAssignmentGroupId>        <f536870_916_Enabled>Y</f536870_916_En
+   data           : abled>    </entryItem>    <entryItem>        <f1_Display_ID>000000000000072</f1_Display_ID>        <f2_Created_By>Demo</f2_Created_By>        <f3
+   data           : _Created_Date>2026-11-01T08:00:00+00:00</f3_Created_Date>        <f4_Assignee xsi:nil="true" />        <f5_Modified_By>Demo</f5_Modified_By>       
+   data           :  <f6_Modified_Date>2026-11-01T08:00:00+00:00</f6_Modified_Date>        <f7_Status>New</f7_Status>        <f8_Description>CaseAssignmentMembership de
+   data           : mo</f8_Description>        <f16_Notifier_Listening>Not Listening</f16_Notifier_Listening>        <f379_ID>LNLFNLFIFGJLGOHFGJNKFLFNEMNPOC</f379_ID> 
+   data           :        <f536870_913_MembershipId>72</f536870_913_MembershipId>        <f536870_914_LoginId>demo.5.06</f536870_914_LoginId>        <f536870_915_CaseA
+   data           : ssignmentGroupId>5106</f536870_915_CaseAssignmentGroupId>        <f536870_916_Enabled>Y</f536870_916_Enabled>    </entryItem>    <entryItem>      
+   data           :   <f1_Display_ID>000000000000073</f1_Display_ID>        <f2_Created_By>Demo</f2_Created_By>        <f3_Created_Date>2026-11-01T08:00:00+00:00</f3_Cr
+   data           : eated_Date>        <f4_Assignee xsi:nil="true" />        <f5_Modified_By>Demo</f5_Modified_By>        <f6_Modified_Date>2026-11-01T08:00:00+00:00</
+   data           : f6_Modified_Date>        <f7_Status>New</f7_Status>        <f8_Description>CaseAssignmentMembership demo</f8_Description>        <f16_Notifier_List
+   data           : ening>Not Listening</f16_Notifier_Listening>        <f379_ID>ACLAMBADBAIFLEOPEDOIEEJDMFKOGA</f379_ID>        <f536870_913_MembershipId>73</f536870_9
+   data           : 13_MembershipId>        <f536870_914_LoginId>demo.5.07</f536870_914_LoginId>        <f536870_915_CaseAssignmentGroupId>5101</f536870_915_CaseAssignm
+   data           : entGroupId>        <f536870_916_Enabled>Y</f536870_916_Enabled>    </entryItem>    <entryItem>        <f1_Display_ID>000000000000074</f1_Display_I
+   data           : D>        <f2_Created_By>Demo</f2_Created_By>        <f3_Created_Date>2026-11-01T08:00:00+00:00</f3_Created_Date>        <f4_Assignee xsi:nil="true
+   data           : " />        <f5_Modified_By>Demo</f5_Modified_By>        <f6_Modified_Date>2026-11-01T08:00:00+00:00</f6_Modified_Date>        <f7_Status>New</f7_S
+   data           : tatus>        <f8_Description>CaseAssignmentMembership demo</f8_Description>        <f16_Notifier_Listening>Not Listening</f16_Notifier_Listening> 
+   data           :        <f379_ID>MIMPDKKLEJLCIBEGAPBIOONBKPFHDK</f379_ID>        <f536870_913_MembershipId>74</f536870_913_MembershipId>        <f536870_914_LoginId>
+   data           : demo.5.07</f536870_914_LoginId>        <f536870_915_CaseAssignmentGroupId>5102</f536870_915_CaseAssignmentGroupId>        <f536870_916_Enabled>Y</f5
+   data           : 36870_916_Enabled>    </entryItem>    <entryItem>        <f1_Display_ID>000000000000075</f1_Display_ID>        <f2_Created_By>Demo</f2_Created_By>
+   data           :         <f3_Created_Date>2026-11-01T08:00:00+00:00</f3_Created_Date>        <f4_Assignee xsi:nil="true" />        <f5_Modified_By>Demo</f5_Modified
+   data           : _By>        <f6_Modified_Date>2026-11-01T08:00:00+00:00</f6_Modified_Date>        <f7_Status>New</f7_Status>        <f8_Description>CaseAssignmentM
+   data           : embership demo</f8_Description>        <f16_Notifier_Listening>Not Listening</f16_Notifier_Listening>        <f379_ID>HCFNPAPMLHKBHELODMBHMLEEKFDDGI
+   data           : </f379_ID>        <f536870_913_MembershipId>75</f536870_913_MembershipId>        <f536870_914_LoginId>demo.5.08</f536870_914_LoginId>        <f5368
+   data           : 70_915_CaseAssignmentGroupId>5102</f536870_915_CaseAssignmentGroupId>        <f536870_916_Enabled>Y</f536870_916_Enabled>    </entryItem>    <entry
+   data           : Item>        <f1_Display_ID>000000000000076</f1_Display_ID>        <f2_Created_By>Demo</f2_Created_By>        <f3_Created_Date>2026-11-01T08:00:00+
+   data           : 00:00</f3_Created_Date>        <f4_Assignee xsi:nil="true" />        <f5_Modified_By>Demo</f5_Modified_By>        <f6_Modified_Date>2026-11-01T08:0
+   data           : 0:00+00:00</f6_Modified_Date>        <f7_Status>New</f7_Status>        <f8_Description>CaseAssignmentMembership demo</f8_Description>        <f16_N
+   data           : otifier_Listening>Not Listening</f16_Notifier_Listening>        <f379_ID>IMDOHCCEBPFILCPDJDOHOHCIJAPNLL</f379_ID>        <f536870_913_MembershipId>7
+   data           : 6</f536870_913_MembershipId>        <f536870_914_LoginId>demo.5.09</f536870_914_LoginId>        <f536870_915_CaseAssignmentGroupId>5103</f536870_915
+   data           : _CaseAssignmentGroupId>        <f536870_916_Enabled>Y</f536870_916_Enabled>    </entryItem>    <entryItem>        <f1_Display_ID>000000000000077</
+   data           : f1_Display_ID>        <f2_Created_By>Demo</f2_Created_By>        <f3_Created_Date>2026-11-01T08:00:00+00:00</f3_Created_Date>        <f4_Assignee x
+   data           : si:nil="true" />        <f5_Modified_By>Demo</f5_Modified_By>        <f6_Modified_Date>2026-11-01T08:00:00+00:00</f6_Modified_Date>        <f7_Stat
+   data           : us>New</f7_Status>        <f8_Description>CaseAssignmentMembership demo</f8_Description>        <f16_Notifier_Listening>Not Listening</f16_Notifier_
+   data           : Listening>        <f379_ID>ECECIMEPGJICKONLOCJKHCPEJFLNCP</f379_ID>        <f536870_913_MembershipId>77</f536870_913_MembershipId>        <f536870_
+   data           : 914_LoginId>demo.5.10</f536870_914_LoginId>        <f536870_915_CaseAssignmentGroupId>5104</f536870_915_CaseAssignmentGroupId>        <f536870_916_E
+   data           : nabled>Y</f536870_916_Enabled>    </entryItem>    <entryItem>        <f1_Display_ID>000000000000078</f1_Display_ID>        <f2_Created_By>Demo</f2
+   data           : _Created_By>        <f3_Created_Date>2026-11-01T08:00:00+00:00</f3_Created_Date>        <f4_Assignee xsi:nil="true" />        <f5_Modified_By>Demo<
+   data           : /f5_Modified_By>        <f6_Modified_Date>2026-11-01T08:00:00+00:00</f6_Modified_Date>        <f7_Status>New</f7_Status>        <f8_Description>Cas
+   data           : eAssignmentMembership demo</f8_Description>        <f16_Notifier_Listening>Not Listening</f16_Notifier_Listening>        <f379_ID>DDOEPNLKJMOOINHHGE
+   data           : MLGECALJMELD</f379_ID>        <f536870_913_MembershipId>78</f536870_913_MembershipId>        <f536870_914_LoginId>demo.5.10</f536870_914_LoginId>  
+   data           :       <f536870_915_CaseAssignmentGroupId>5105</f536870_915_CaseAssignmentGroupId>        <f536870_916_Enabled>Y</f536870_916_Enabled>    </entryItem
+   data           : >    <entryItem>        <f1_Display_ID>000000000000079</f1_Display_ID>        <f2_Created_By>Demo</f2_Created_By>        <f3_Created_Date>2026-11-
+   data           : 01T08:00:00+00:00</f3_Created_Date>        <f4_Assignee xsi:nil="true" />        <f5_Modified_By>Demo</f5_Modified_By>        <f6_Modified_Date>202
+   data           : 6-11-01T08:00:00+00:00</f6_Modified_Date>        <f7_Status>New</f7_Status>        <f8_Description>CaseAssignmentMembership demo</f8_Description>  
+   data           :       <f16_Notifier_Listening>Not Listening</f16_Notifier_Listening>        <f379_ID>POGHEALJKGCBCJKPNNFFIPMHDEMAEC</f379_ID>        <f536870_913_Me
+   data           : mbershipId>79</f536870_913_MembershipId>        <f536870_914_LoginId>demo.5.11</f536870_914_LoginId>        <f536870_915_CaseAssignmentGroupId>5105<
+   data           : /f536870_915_CaseAssignmentGroupId>        <f536870_916_Enabled>Y</f536870_916_Enabled>    </entryItem>    <entryItem>        <f1_Display_ID>00000
+   data           : 0000000080</f1_Display_ID>        <f2_Created_By>Demo</f2_Created_By>        <f3_Created_Date>2026-11-01T08:00:00+00:00</f3_Created_Date>        <f
+   data           : 4_Assignee xsi:nil="true" />        <f5_Modified_By>Demo</f5_Modified_By>        <f6_Modified_Date>2026-11-01T08:00:00+00:00</f6_Modified_Date>    
+   data           :     <f7_Status>New</f7_Status>        <f8_Description>CaseAssignmentMembership demo</f8_Description>        <f16_Notifier_Listening>Not Listening</f
+   data           : 16_Notifier_Listening>        <f379_ID>ABPCNMHEILDBLJJBENILDPMIHCNOEF</f379_ID>        <f536870_913_MembershipId>80</f536870_913_MembershipId>     
+   data           :    <f536870_914_LoginId>demo.5.12</f536870_914_LoginId>        <f536870_915_CaseAssignmentGroupId>5106</f536870_915_CaseAssignmentGroupId>        <f
+   data           : 536870_916_Enabled>N</f536870_916_Enabled>    </entryItem>    <entryItem>        <f1_Display_ID>000000000000081</f1_Display_ID>        <f2_Created
+   data           : _By>Demo</f2_Created_By>        <f3_Created_Date>2026-11-01T08:00:00+00:00</f3_Created_Date>        <f4_Assignee xsi:nil="true" />        <f5_Modif
+   data           : ied_By>Demo</f5_Modified_By>        <f6_Modified_Date>2026-11-01T08:00:00+00:00</f6_Modified_Date>        <f7_Status>New</f7_Status>        <f8_Des
+   data           : cription>CaseAssignmentMembership demo</f8_Description>        <f16_Notifier_Listening>Not Listening</f16_Notifier_Listening>        <f379_ID>NDBBDC
+   data           : MAOCLOIOKIGHIMBFHCILOGAI</f379_ID>        <f536870_913_MembershipId>901101</f536870_913_MembershipId>        <f536870_914_LoginId>dice</f536870_914_
+   data           : LoginId>        <f536870_915_CaseAssignmentGroupId>1101</f536870_915_CaseAssignmentGroupId>        <f536870_916_Enabled>Y</f536870_916_Enabled>    
+   data           : </entryItem>    <entryItem>        <f1_Display_ID>000000000000082</f1_Display_ID>        <f2_Created_By>Demo</f2_Created_By>        <f3_Created_Da
+   data           : te>2026-11-01T08:00:00+00:00</f3_Created_Date>        <f4_Assignee xsi:nil="true" />        <f5_Modified_By>Demo</f5_Modified_By>        <f6_Modifi
+   data           : ed_Date>2026-11-01T08:00:00+00:00</f6_Modified_Date>        <f7_Status>New</f7_Status>        <f8_Description>CaseAssignmentMembership demo</f8_Desc
+   data           : ription>        <f16_Notifier_Listening>Not Listening</f16_Notifier_Listening>        <f379_ID>HIMBLDDCNPFLHJBLHIOJKNBAJKCDGL</f379_ID>        <f53
+   data           : 6870_913_MembershipId>901102</f536870_913_MembershipId>        <f536870_914_LoginId>dice</f536870_914_LoginId>        <f536870_915_CaseAssignmentGro
+   data           : upId>1102</f536870_915_CaseAssignmentGroupId>        <f536870_916_Enabled>Y</f536870_916_Enabled>    </entryItem>    <entryItem>        <f1_Displa
+   data           : y_ID>000000000000083</f1_Display_ID>        <f2_Created_By>Demo</f2_Created_By>        <f3_Created_Date>2026-11-01T08:00:00+00:00</f3_Created_Date>
+   data           :         <f4_Assignee xsi:nil="true" />        <f5_Modified_By>Demo</f5_Modified_By>        <f6_Modified_Date>2026-11-01T08:00:00+00:00</f6_Modified_
+   data           : Date>        <f7_Status>New</f7_Status>        <f8_Description>CaseAssignmentMembership demo</f8_Description>        <f16_Notifier_Listening>Not Li
+   data           : stening</f16_Notifier_Listening>        <f379_ID>NCKCCOCKAOINFAMDFMNAKODHJFIKCD</f379_ID>        <f536870_913_MembershipId>902101</f536870_913_Membe
+   data           : rshipId>        <f536870_914_LoginId>dice</f536870_914_LoginId>        <f536870_915_CaseAssignmentGroupId>2101</f536870_915_CaseAssignmentGroupId> 
+   data           :        <f536870_916_Enabled>Y</f536870_916_Enabled>    </entryItem>    <entryItem>        <f1_Display_ID>000000000000084</f1_Display_ID>        <f
+   data           : 2_Created_By>Demo</f2_Created_By>        <f3_Created_Date>2026-11-01T08:00:00+00:00</f3_Created_Date>        <f4_Assignee xsi:nil="true" />        
+   data           : <f5_Modified_By>Demo</f5_Modified_By>        <f6_Modified_Date>2026-11-01T08:00:00+00:00</f6_Modified_Date>        <f7_Status>New</f7_Status>      
+   data           :   <f8_Description>CaseAssignmentMembership demo</f8_Description>        <f16_Notifier_Listening>Not Listening</f16_Notifier_Listening>        <f379_
+   data           : ID>BOCNIPJDMNKABDOEHMMEIFFLOPPLNF</f379_ID>        <f536870_913_MembershipId>902102</f536870_913_MembershipId>        <f536870_914_LoginId>dice</f53
+   data           : 6870_914_LoginId>        <f536870_915_CaseAssignmentGroupId>2102</f536870_915_CaseAssignmentGroupId>        <f536870_916_Enabled>Y</f536870_916_Enab
+   data           : led>    </entryItem>    <entryItem>        <f1_Display_ID>000000000000085</f1_Display_ID>        <f2_Created_By>Demo</f2_Created_By>        <f3_C
+   data           : reated_Date>2026-11-01T08:00:00+00:00</f3_Created_Date>        <f4_Assignee xsi:nil="true" />        <f5_Modified_By>Demo</f5_Modified_By>        <
+   data           : f6_Modified_Date>2026-11-01T08:00:00+00:00</f6_Modified_Date>        <f7_Status>New</f7_Status>        <f8_Description>CaseAssignmentMembership demo
+   data           : </f8_Description>        <f16_Notifier_Listening>Not Listening</f16_Notifier_Listening>        <f379_ID>BCPOPMJCCPHHIKODFGJNLGIIKHLMIE</f379_ID>   
+   data           :      <f536870_913_MembershipId>903101</f536870_913_MembershipId>        <f536870_914_LoginId>dice</f536870_914_LoginId>        <f536870_915_CaseAssi
+   data           : gnmentGroupId>3101</f536870_915_CaseAssignmentGroupId>        <f536870_916_Enabled>Y</f536870_916_Enabled>    </entryItem>    <entryItem>        <
+   data           : f1_Display_ID>000000000000086</f1_Display_ID>        <f2_Created_By>Demo</f2_Created_By>        <f3_Created_Date>2026-11-01T08:00:00+00:00</f3_Creat
+   data           : ed_Date>        <f4_Assignee xsi:nil="true" />        <f5_Modified_By>Demo</f5_Modified_By>        <f6_Modified_Date>2026-11-01T08:00:00+00:00</f6_
+   data           : Modified_Date>        <f7_Status>New</f7_Status>        <f8_Description>CaseAssignmentMembership demo</f8_Description>        <f16_Notifier_Listeni
+   data           : ng>Not Listening</f16_Notifier_Listening>        <f379_ID>NOBFPFOOJNNBMEOGIEINMODACPOEIO</f379_ID>        <f536870_913_MembershipId>903102</f536870_
+   data           : 913_MembershipId>        <f536870_914_LoginId>dice</f536870_914_LoginId>        <f536870_915_CaseAssignmentGroupId>3102</f536870_915_CaseAssignmentG
+   data           : roupId>        <f536870_916_Enabled>Y</f536870_916_Enabled>    </entryItem>    <entryItem>        <f1_Display_ID>000000000000087</f1_Display_ID> 
+   data           :        <f2_Created_By>Demo</f2_Created_By>        <f3_Created_Date>2026-11-01T08:00:00+00:00</f3_Created_Date>        <f4_Assignee xsi:nil="true" />
+   data           :         <f5_Modified_By>Demo</f5_Modified_By>        <f6_Modified_Date>2026-11-01T08:00:00+00:00</f6_Modified_Date>        <f7_Status>New</f7_Statu
+   data           : s>        <f8_Description>CaseAssignmentMembership demo</f8_Description>        <f16_Notifier_Listening>Not Listening</f16_Notifier_Listening>     
+   data           :    <f379_ID>DMGMKHEBLNDEOODIMEFPNBFFGFLOCJ</f379_ID>        <f536870_913_MembershipId>904101</f536870_913_MembershipId>        <f536870_914_LoginId>
+   data           : dice</f536870_914_LoginId>        <f536870_915_CaseAssignmentGroupId>4101</f536870_915_CaseAssignmentGroupId>        <f536870_916_Enabled>Y</f536870
+   data           : _916_Enabled>    </entryItem>    <entryItem>        <f1_Display_ID>000000000000088</f1_Display_ID>        <f2_Created_By>Demo</f2_Created_By>    
+   data           :     <f3_Created_Date>2026-11-01T08:00:00+00:00</f3_Created_Date>        <f4_Assignee xsi:nil="true" />        <f5_Modified_By>Demo</f5_Modified_By>
+   data           :         <f6_Modified_Date>2026-11-01T08:00:00+00:00</f6_Modified_Date>        <f7_Status>New</f7_Status>        <f8_Description>CaseAssignmentMember
+   data           : ship demo</f8_Description>        <f16_Notifier_Listening>Not Listening</f16_Notifier_Listening>        <f379_ID>EEODAHFMMJAAMLGKANEAAIIGHNDKBD</f37
+   data           : 9_ID>        <f536870_913_MembershipId>904102</f536870_913_MembershipId>        <f536870_914_LoginId>dice</f536870_914_LoginId>        <f536870_915
+   data           : _CaseAssignmentGroupId>4102</f536870_915_CaseAssignmentGroupId>        <f536870_916_Enabled>Y</f536870_916_Enabled>    </entryItem>    <entryItem>
+   data           :         <f1_Display_ID>000000000000089</f1_Display_ID>        <f2_Created_By>Demo</f2_Created_By>        <f3_Created_Date>2026-11-01T08:00:00+00:00<
+   data           : /f3_Created_Date>        <f4_Assignee xsi:nil="true" />        <f5_Modified_By>Demo</f5_Modified_By>        <f6_Modified_Date>2026-11-01T08:00:00+0
+   data           : 0:00</f6_Modified_Date>        <f7_Status>New</f7_Status>        <f8_Description>CaseAssignmentMembership demo</f8_Description>        <f16_Notifie
+   data           : r_Listening>Not Listening</f16_Notifier_Listening>        <f379_ID>LDNBHIKFCPEJBCECIHFHACGIIFMILG</f379_ID>        <f536870_913_MembershipId>905101<
+   data           : /f536870_913_MembershipId>        <f536870_914_LoginId>dice</f536870_914_LoginId>        <f536870_915_CaseAssignmentGroupId>5101</f536870_915_CaseAs
+   data           : signmentGroupId>        <f536870_916_Enabled>Y</f536870_916_Enabled>    </entryItem>    <entryItem>        <f1_Display_ID>000000000000090</f1_Disp
+   data           : lay_ID>        <f2_Created_By>Demo</f2_Created_By>        <f3_Created_Date>2026-11-01T08:00:00+00:00</f3_Created_Date>        <f4_Assignee xsi:nil=
+   data           : "true" />        <f5_Modified_By>Demo</f5_Modified_By>        <f6_Modified_Date>2026-11-01T08:00:00+00:00</f6_Modified_Date>        <f7_Status>New<
+   data           : /f7_Status>        <f8_Description>CaseAssignmentMembership demo</f8_Description>        <f16_Notifier_Listening>Not Listening</f16_Notifier_Listeni
+   data           : ng>        <f379_ID>KLCPHCIGEACBJDMFAOMFIFMMEOFLCG</f379_ID>        <f536870_913_MembershipId>905102</f536870_913_MembershipId>        <f536870_914
+   data           : _LoginId>dice</f536870_914_LoginId>        <f536870_915_CaseAssignmentGroupId>5102</f536870_915_CaseAssignmentGroupId>        <f536870_916_Enabled>Y
+   data           : </f536870_916_Enabled>    </entryItem></entryList>
+end

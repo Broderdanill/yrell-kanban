@@ -1,0 +1,21 @@
+Status,CaseTypeFlagId,CaseTypeId,FlagName,Enabled
+New,101,1,Moderärende,Y
+New,102,1,Uppdrag,Y
+New,103,1,Sekretess,Y
+New,104,1,Extern uppföljning,Y
+New,201,2,Moderärende,Y
+New,202,2,Uppdrag,Y
+New,203,2,Sekretess,Y
+New,204,2,Extern uppföljning,Y
+New,301,3,Moderärende,Y
+New,302,3,Uppdrag,Y
+New,303,3,Sekretess,Y
+New,304,3,Extern uppföljning,Y
+New,401,4,Moderärende,Y
+New,402,4,Uppdrag,Y
+New,403,4,Sekretess,Y
+New,404,4,Extern uppföljning,Y
+New,501,5,Moderärende,Y
+New,502,5,Uppdrag,Y
+New,503,5,Sekretess,Y
+New,504,5,Extern uppföljning,Y

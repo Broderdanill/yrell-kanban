@@ -1,0 +1,53 @@
+begin schema data
+   name           : com.yrell.kanban:CaseRelationType
+   data-mapping   : <?xml version="1.0" encoding="utf-8"?><arDocMapping xmlns="urn:remedy:schemas:ars" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" version="1.0"
+   data-mapping   : >    <element name="entryList">        <formMapping>            <form foreignKeyId="1" formName="com.yrell.kanban:CaseRelationType" mapType="embedd
+   data-mapping   : ed" primaryKeyId="1" />            <element name="entryItem">                <element dataType="string" name="f1_Display_ID">                    <f
+   data-mapping   : ieldMapping arFieldId="1" />                </element>                <element dataType="string" name="f2_Created_By">                    <fieldMap
+   data-mapping   : ping arFieldId="2" />                </element>                <element dataType="dateTime" name="f3_Created_Date">                    <fieldMappin
+   data-mapping   : g arFieldId="3" />                </element>                <element dataType="string" name="f4_Assignee">                    <fieldMapping arField
+   data-mapping   : Id="4" />                </element>                <element dataType="string" name="f5_Modified_By">                    <fieldMapping arFieldId="5"
+   data-mapping   :  />                </element>                <element dataType="dateTime" name="f6_Modified_Date">                    <fieldMapping arFieldId="6" /
+   data-mapping   : >                </element>                <element dataType="string" name="f7_Status">                    <fieldMapping arFieldId="7" />         
+   data-mapping   :        </element>                <element dataType="string" name="f8_Description">                    <fieldMapping arFieldId="8" />               
+   data-mapping   :  </element>                <element dataType="string" name="f16_Notifier_Listening">                    <fieldMapping arFieldId="16" />            
+   data-mapping   :     </element>                <element dataType="string" name="f379_ID">                    <fieldMapping arFieldId="379" />                </eleme
+   data-mapping   : nt>                <element dataType="int" name="f536870_913_CaseRelationTypeId">                    <fieldMapping arFieldId="536870913" />        
+   data-mapping   :         </element>                <element dataType="string" name="f536870_914_RelationTypeName">                    <fieldMapping arFieldId="536870
+   data-mapping   : 914" />                </element>                <element dataType="string" name="f536870_915_ReverseName">                    <fieldMapping arFiel
+   data-mapping   : dId="536870915" />                </element>                <element dataType="string" name="f536870_916_AllowExternal">                    <fieldM
+   data-mapping   : apping arFieldId="536870916" />                </element>                <element dataType="string" name="f536870_917_Enabled">                    
+   data-mapping   : <fieldMapping arFieldId="536870917" />                </element>            </element>        </formMapping>    </element></arDocMapping>
+   data           : <?xml version="1.0" encoding="utf-8"?><entryList xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema"> 
+   data           :    <entryItem>        <f1_Display_ID>000000000000001</f1_Display_ID>        <f2_Created_By>Demo</f2_Created_By>        <f3_Created_Date>2026-11-01T
+   data           : 08:00:00+00:00</f3_Created_Date>        <f4_Assignee xsi:nil="true" />        <f5_Modified_By>Demo</f5_Modified_By>        <f6_Modified_Date>2026-1
+   data           : 1-01T08:00:00+00:00</f6_Modified_Date>        <f7_Status>New</f7_Status>        <f8_Description>CaseRelationType demo</f8_Description>        <f16_
+   data           : Notifier_Listening>Not Listening</f16_Notifier_Listening>        <f379_ID>AGLIELHOMPOJGNBBCLHNFEAMNNJNIC</f379_ID>        <f536870_913_CaseRelationT
+   data           : ypeId>1</f536870_913_CaseRelationTypeId>        <f536870_914_RelationTypeName>RELATES_TO</f536870_914_RelationTypeName>        <f536870_915_ReverseN
+   data           : ame>RELATES_TO</f536870_915_ReverseName>        <f536870_916_AllowExternal>Y</f536870_916_AllowExternal>        <f536870_917_Enabled>Y</f536870_917_
+   data           : Enabled>    </entryItem>    <entryItem>        <f1_Display_ID>000000000000002</f1_Display_ID>        <f2_Created_By>Demo</f2_Created_By>        <
+   data           : f3_Created_Date>2026-11-01T08:00:00+00:00</f3_Created_Date>        <f4_Assignee xsi:nil="true" />        <f5_Modified_By>Demo</f5_Modified_By>     
+   data           :    <f6_Modified_Date>2026-11-01T08:00:00+00:00</f6_Modified_Date>        <f7_Status>New</f7_Status>        <f8_Description>CaseRelationType demo</f8
+   data           : _Description>        <f16_Notifier_Listening>Not Listening</f16_Notifier_Listening>        <f379_ID>NMPMEDNNEJAJIJBHGCFFFPEMCGDCLP</f379_ID>       
+   data           :  <f536870_913_CaseRelationTypeId>2</f536870_913_CaseRelationTypeId>        <f536870_914_RelationTypeName>PARENT_OF</f536870_914_RelationTypeName>   
+   data           :      <f536870_915_ReverseName>CHILD_OF</f536870_915_ReverseName>        <f536870_916_AllowExternal>N</f536870_916_AllowExternal>        <f536870_917
+   data           : _Enabled>Y</f536870_917_Enabled>    </entryItem>    <entryItem>        <f1_Display_ID>000000000000003</f1_Display_ID>        <f2_Created_By>Demo</
+   data           : f2_Created_By>        <f3_Created_Date>2026-11-01T08:00:00+00:00</f3_Created_Date>        <f4_Assignee xsi:nil="true" />        <f5_Modified_By>Dem
+   data           : o</f5_Modified_By>        <f6_Modified_Date>2026-11-01T08:00:00+00:00</f6_Modified_Date>        <f7_Status>New</f7_Status>        <f8_Description>C
+   data           : aseRelationType demo</f8_Description>        <f16_Notifier_Listening>Not Listening</f16_Notifier_Listening>        <f379_ID>ILEANFNBGPMOLADHODNGCLNO
+   data           : HLEJPP</f379_ID>        <f536870_913_CaseRelationTypeId>3</f536870_913_CaseRelationTypeId>        <f536870_914_RelationTypeName>BLOCKS</f536870_914_
+   data           : RelationTypeName>        <f536870_915_ReverseName>BLOCKED_BY</f536870_915_ReverseName>        <f536870_916_AllowExternal>Y</f536870_916_AllowExterna
+   data           : l>        <f536870_917_Enabled>Y</f536870_917_Enabled>    </entryItem>    <entryItem>        <f1_Display_ID>000000000000004</f1_Display_ID>      
+   data           :   <f2_Created_By>Demo</f2_Created_By>        <f3_Created_Date>2026-11-01T08:00:00+00:00</f3_Created_Date>        <f4_Assignee xsi:nil="true" />    
+   data           :     <f5_Modified_By>Demo</f5_Modified_By>        <f6_Modified_Date>2026-11-01T08:00:00+00:00</f6_Modified_Date>        <f7_Status>New</f7_Status>  
+   data           :       <f8_Description>CaseRelationType demo</f8_Description>        <f16_Notifier_Listening>Not Listening</f16_Notifier_Listening>        <f379_ID>D
+   data           : CEKKPKKPNCACPIPEFCBPPNNJLKGPB</f379_ID>        <f536870_913_CaseRelationTypeId>4</f536870_913_CaseRelationTypeId>        <f536870_914_RelationTypeNa
+   data           : me>DUPLICATES</f536870_914_RelationTypeName>        <f536870_915_ReverseName>DUPLICATED_BY</f536870_915_ReverseName>        <f536870_916_AllowExtern
+   data           : al>Y</f536870_916_AllowExternal>        <f536870_917_Enabled>Y</f536870_917_Enabled>    </entryItem>    <entryItem>        <f1_Display_ID>00000000
+   data           : 0000005</f1_Display_ID>        <f2_Created_By>Demo</f2_Created_By>        <f3_Created_Date>2026-11-01T08:00:00+00:00</f3_Created_Date>        <f4_A
+   data           : ssignee xsi:nil="true" />        <f5_Modified_By>Demo</f5_Modified_By>        <f6_Modified_Date>2026-11-01T08:00:00+00:00</f6_Modified_Date>       
+   data           :  <f7_Status>New</f7_Status>        <f8_Description>CaseRelationType demo</f8_Description>        <f16_Notifier_Listening>Not Listening</f16_Notifier
+   data           : _Listening>        <f379_ID>LPJECIPLFFJNAENOJMLGKFMCKOAOOO</f379_ID>        <f536870_913_CaseRelationTypeId>5</f536870_913_CaseRelationTypeId>     
+   data           :    <f536870_914_RelationTypeName>REFERENCE</f536870_914_RelationTypeName>        <f536870_915_ReverseName>REFERENCE</f536870_915_ReverseName>       
+   data           :  <f536870_916_AllowExternal>Y</f536870_916_AllowExternal>        <f536870_917_Enabled>Y</f536870_917_Enabled>    </entryItem></entryList>
+end

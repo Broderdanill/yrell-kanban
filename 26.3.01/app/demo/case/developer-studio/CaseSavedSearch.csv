@@ -1,0 +1,14 @@
+Status,SearchId,SearchName,Qualification,OwnerLoginId,TargetRecord,Enabled
+New,IT-ALL,IT – alla ärenden,'536870916' = 1,DEMO_SHARED,YK:CaseDemo:Case,Y
+New,IT-HIGH,IT – hög / kritisk,('536870916' = 1) AND ('536870918' <= 102),DEMO_SHARED,YK:CaseDemo:Case,Y
+New,HR-ALL,HR – alla ärenden,'536870916' = 2,DEMO_SHARED,YK:CaseDemo:Case,Y
+New,HR-HIGH,HR – hög / kritisk,('536870916' = 2) AND ('536870918' <= 202),DEMO_SHARED,YK:CaseDemo:Case,Y
+New,EK-ALL,Ekonomi – alla ärenden,'536870916' = 3,DEMO_SHARED,YK:CaseDemo:Case,Y
+New,EK-HIGH,Ekonomi – hög / kritisk,('536870916' = 3) AND ('536870918' <= 302),DEMO_SHARED,YK:CaseDemo:Case,Y
+New,FA-ALL,Fastighet – alla ärenden,'536870916' = 4,DEMO_SHARED,YK:CaseDemo:Case,Y
+New,FA-HIGH,Fastighet – hög / kritisk,('536870916' = 4) AND ('536870918' <= 402),DEMO_SHARED,YK:CaseDemo:Case,Y
+New,SA-ALL,Säkerhet – alla ärenden,'536870916' = 5,DEMO_SHARED,YK:CaseDemo:Case,Y
+New,SA-HIGH,Säkerhet – hög / kritisk,('536870916' = 5) AND ('536870918' <= 502),DEMO_SHARED,YK:CaseDemo:Case,Y
+New,UNASSIGNED,Ej tilldelade,'536870920' = $NULL$,DEMO_SHARED,YK:CaseDemo:Case,Y
+New,MY-CASES,Mina ärenden,'536870920' = $USER$,DEMO_SHARED,YK:CaseDemo:Case,Y
+New,ACTIVE,Aktiva ärenden,'7' != 4 AND '7' != 3,DEMO_SHARED,YK:CaseDemo:Case,Y

@@ -45,25 +45,25 @@ begin view definition
    definition     :           "type": "VISIBLE"
    definition     :         }
    definition     :       ],
-   definition     :       "layout": "{\"outlets\":[{\"name\":\"DEFAULT\",\"columns\":[{\"children\":[\"f0877f2d-0926-576f-a128-07403d027db2\",\"77cae676-46ab-5c5f-b29f-82d2ca8da2c8\",\"fdf2be9a-fd2e-5a86-9541-7ae651fec9aa\",\"3eb683b9-bfeb-52f6-8786-c44061ec789d\",\"be320e2e-3e39-523d-9a50-21f7aea0e797\",\"e77a9a9f-9e8b-5ee0-8111-a57cf8abea1b\",\"72637482-6cc7-54c1-a284-894e047ea815\",\"33a523f5-11fa-5ec0-9dff-a607a7ab0e58\"]}]}]}",
+   definition     :       "layout": "{\"outlets\":[{\"name\":\"DEFAULT\",\"columns\":[{\"children\":[\"7b34dad6-601a-5ac1-9016-60272795f95f\",\"28b77a7a-42ac-571c-b402-0032854ff4ca\",\"7110c653-58bf-5569-bc27-680cc19e898c\",\"b96a8a7d-fc7c-5d60-b832-2cb2cf9a2f56\"]}]}]}",
    definition     :       "componentDefinitions": [
    definition     :         {
    definition     :           "resourceType": "com.bmc.arsys.rx.services.view.domain.ViewComponentDefinition",
    definition     :           "lastUpdateTime": 1793710000000,
    definition     :           "lastChangedBy": "ARSERVER",
    definition     :           "owner": "com.yrell",
-   definition     :           "name": "f0877f2d-0926-576f-a128-07403d027db2",
+   definition     :           "name": "7b34dad6-601a-5ac1-9016-60272795f95f",
    definition     :           "tags": null,
    definition     :           "description": null,
    definition     :           "overlayGroupId": "1",
    definition     :           "internal": false,
-   definition     :           "guid": "f0877f2d-0926-576f-a128-07403d027db2",
+   definition     :           "guid": "7b34dad6-601a-5ac1-9016-60272795f95f",
    definition     :           "type": "rx-shell-menu-item",
    definition     :           "propertiesByName": {
    definition     :             "menuItemIcon": null,
    definition     :             "hidden": "false",
-   definition     :             "menuItemName": "Uppgifter",
-   definition     :             "viewDefinitionName": "ff3c04fc-cba0-5021-962f-685708f30130",
+   definition     :             "menuItemName": "Case Kanban",
+   definition     :             "viewDefinitionName": "d3151167-9028-5c16-8d76-765df9c3e1af",
    definition     :             "styles": null,
    definition     :             "actionName": "rxShellNavigateToViewAction"
    definition     :           },
@@ -83,18 +83,18 @@ begin view definition
    definition     :           "lastUpdateTime": 1793710000000,
    definition     :           "lastChangedBy": "ARSERVER",
    definition     :           "owner": "com.yrell",
-   definition     :           "name": "77cae676-46ab-5c5f-b29f-82d2ca8da2c8",
+   definition     :           "name": "28b77a7a-42ac-571c-b402-0032854ff4ca",
    definition     :           "tags": null,
    definition     :           "description": null,
    definition     :           "overlayGroupId": "1",
    definition     :           "internal": false,
-   definition     :           "guid": "77cae676-46ab-5c5f-b29f-82d2ca8da2c8",
+   definition     :           "guid": "28b77a7a-42ac-571c-b402-0032854ff4ca",
    definition     :           "type": "rx-shell-menu-item",
    definition     :           "propertiesByName": {
    definition     :             "menuItemIcon": null,
    definition     :             "hidden": "false",
-   definition     :             "menuItemName": "Serviceärenden",
-   definition     :             "viewDefinitionName": "59396ea8-dd1f-54dd-9cba-0ab2971bfc61",
+   definition     :             "menuItemName": "Ärenden",
+   definition     :             "viewDefinitionName": "39bdb8f8-38f9-5bad-ab2c-f2e38da67aef",
    definition     :             "styles": null,
    definition     :             "actionName": "rxShellNavigateToViewAction"
    definition     :           },
@@ -114,18 +114,18 @@ begin view definition
    definition     :           "lastUpdateTime": 1793710000000,
    definition     :           "lastChangedBy": "ARSERVER",
    definition     :           "owner": "com.yrell",
-   definition     :           "name": "fdf2be9a-fd2e-5a86-9541-7ae651fec9aa",
+   definition     :           "name": "7110c653-58bf-5569-bc27-680cc19e898c",
    definition     :           "tags": null,
    definition     :           "description": null,
    definition     :           "overlayGroupId": "1",
    definition     :           "internal": false,
-   definition     :           "guid": "fdf2be9a-fd2e-5a86-9541-7ae651fec9aa",
+   definition     :           "guid": "7110c653-58bf-5569-bc27-680cc19e898c",
    definition     :           "type": "rx-shell-menu-item",
    definition     :           "propertiesByName": {
    definition     :             "menuItemIcon": null,
    definition     :             "hidden": "false",
-   definition     :             "menuItemName": "Integrationer",
-   definition     :             "viewDefinitionName": "3c6a0ea6-504d-5c58-a77e-a7c5531f0c07",
+   definition     :             "menuItemName": "Sparade sökningar",
+   definition     :             "viewDefinitionName": "8f573d08-6ad2-544c-9f4f-0c672d296a58",
    definition     :             "styles": null,
    definition     :             "actionName": "rxShellNavigateToViewAction"
    definition     :           },
@@ -145,142 +145,18 @@ begin view definition
    definition     :           "lastUpdateTime": 1793710000000,
    definition     :           "lastChangedBy": "ARSERVER",
    definition     :           "owner": "com.yrell",
-   definition     :           "name": "3eb683b9-bfeb-52f6-8786-c44061ec789d",
+   definition     :           "name": "b96a8a7d-fc7c-5d60-b832-2cb2cf9a2f56",
    definition     :           "tags": null,
    definition     :           "description": null,
    definition     :           "overlayGroupId": "1",
    definition     :           "internal": false,
-   definition     :           "guid": "3eb683b9-bfeb-52f6-8786-c44061ec789d",
-   definition     :           "type": "rx-shell-menu-item",
-   definition     :           "propertiesByName": {
-   definition     :             "menuItemIcon": null,
-   definition     :             "hidden": "true",
-   definition     :             "menuItemName": "Administration – Brädor",
-   definition     :             "viewDefinitionName": "d15b43f5-cdac-5b07-827f-071a8c6a99d6",
-   definition     :             "styles": null,
-   definition     :             "actionName": "rxShellNavigateToViewAction"
-   definition     :           },
-   definition     :           "permissions": [
-   definition     :             {
-   definition     :               "ownerId": {
-   definition     :                 "value": 0,
-   definition     :                 "type": "GROUP",
-   definition     :                 "name": "Public"
-   definition     :               },
-   definition     :               "type": "VISIBLE"
-   definition     :             }
-   definition     :           ]
-   definition     :         },
-   definition     :         {
-   definition     :           "resourceType": "com.bmc.arsys.rx.services.view.domain.ViewComponentDefinition",
-   definition     :           "lastUpdateTime": 1793710000000,
-   definition     :           "lastChangedBy": "ARSERVER",
-   definition     :           "owner": "com.yrell",
-   definition     :           "name": "be320e2e-3e39-523d-9a50-21f7aea0e797",
-   definition     :           "tags": null,
-   definition     :           "description": null,
-   definition     :           "overlayGroupId": "1",
-   definition     :           "internal": false,
-   definition     :           "guid": "be320e2e-3e39-523d-9a50-21f7aea0e797",
-   definition     :           "type": "rx-shell-menu-item",
-   definition     :           "propertiesByName": {
-   definition     :             "menuItemIcon": null,
-   definition     :             "hidden": "true",
-   definition     :             "menuItemName": "Brädmallar",
-   definition     :             "viewDefinitionName": "2285afa7-9407-59df-86e9-3c73f956a311",
-   definition     :             "styles": null,
-   definition     :             "actionName": "rxShellNavigateToViewAction"
-   definition     :           },
-   definition     :           "permissions": [
-   definition     :             {
-   definition     :               "ownerId": {
-   definition     :                 "value": 0,
-   definition     :                 "type": "GROUP",
-   definition     :                 "name": "Public"
-   definition     :               },
-   definition     :               "type": "VISIBLE"
-   definition     :             }
-   definition     :           ]
-   definition     :         },
-   definition     :         {
-   definition     :           "resourceType": "com.bmc.arsys.rx.services.view.domain.ViewComponentDefinition",
-   definition     :           "lastUpdateTime": 1793710000000,
-   definition     :           "lastChangedBy": "ARSERVER",
-   definition     :           "owner": "com.yrell",
-   definition     :           "name": "e77a9a9f-9e8b-5ee0-8111-a57cf8abea1b",
-   definition     :           "tags": null,
-   definition     :           "description": null,
-   definition     :           "overlayGroupId": "1",
-   definition     :           "internal": false,
-   definition     :           "guid": "e77a9a9f-9e8b-5ee0-8111-a57cf8abea1b",
+   definition     :           "guid": "b96a8a7d-fc7c-5d60-b832-2cb2cf9a2f56",
    definition     :           "type": "rx-shell-menu-item",
    definition     :           "propertiesByName": {
    definition     :             "menuItemIcon": null,
    definition     :             "hidden": "false",
-   definition     :             "menuItemName": "Demo – Uppgifter",
-   definition     :             "viewDefinitionName": "a0ea45e7-bdec-57ce-886d-de81b9eff637",
-   definition     :             "styles": null,
-   definition     :             "actionName": "rxShellNavigateToViewAction"
-   definition     :           },
-   definition     :           "permissions": [
-   definition     :             {
-   definition     :               "ownerId": {
-   definition     :                 "value": 0,
-   definition     :                 "type": "GROUP",
-   definition     :                 "name": "Public"
-   definition     :               },
-   definition     :               "type": "VISIBLE"
-   definition     :             }
-   definition     :           ]
-   definition     :         },
-   definition     :         {
-   definition     :           "resourceType": "com.bmc.arsys.rx.services.view.domain.ViewComponentDefinition",
-   definition     :           "lastUpdateTime": 1793710000000,
-   definition     :           "lastChangedBy": "ARSERVER",
-   definition     :           "owner": "com.yrell",
-   definition     :           "name": "72637482-6cc7-54c1-a284-894e047ea815",
-   definition     :           "tags": null,
-   definition     :           "description": null,
-   definition     :           "overlayGroupId": "1",
-   definition     :           "internal": false,
-   definition     :           "guid": "72637482-6cc7-54c1-a284-894e047ea815",
-   definition     :           "type": "rx-shell-menu-item",
-   definition     :           "propertiesByName": {
-   definition     :             "menuItemIcon": null,
-   definition     :             "hidden": "false",
-   definition     :             "menuItemName": "Demo – Service",
-   definition     :             "viewDefinitionName": "53db67ae-2259-55c5-8153-a91dc0c797f3",
-   definition     :             "styles": null,
-   definition     :             "actionName": "rxShellNavigateToViewAction"
-   definition     :           },
-   definition     :           "permissions": [
-   definition     :             {
-   definition     :               "ownerId": {
-   definition     :                 "value": 0,
-   definition     :                 "type": "GROUP",
-   definition     :                 "name": "Public"
-   definition     :               },
-   definition     :               "type": "VISIBLE"
-   definition     :             }
-   definition     :           ]
-   definition     :         },
-   definition     :         {
-   definition     :           "resourceType": "com.bmc.arsys.rx.services.view.domain.ViewComponentDefinition",
-   definition     :           "lastUpdateTime": 1793710000000,
-   definition     :           "lastChangedBy": "ARSERVER",
-   definition     :           "owner": "com.yrell",
-   definition     :           "name": "33a523f5-11fa-5ec0-9dff-a607a7ab0e58",
-   definition     :           "tags": null,
-   definition     :           "description": null,
-   definition     :           "overlayGroupId": "1",
-   definition     :           "internal": false,
-   definition     :           "guid": "33a523f5-11fa-5ec0-9dff-a607a7ab0e58",
-   definition     :           "type": "rx-shell-menu-item",
-   definition     :           "propertiesByName": {
-   definition     :             "menuItemIcon": null,
-   definition     :             "hidden": "false",
-   definition     :             "menuItemName": "Demo – Integrationer",
-   definition     :             "viewDefinitionName": "17b4cab3-3d18-530d-a9cd-a204ec07db11",
+   definition     :             "menuItemName": "Konfiguration",
+   definition     :             "viewDefinitionName": "1886ad47-adc9-51b4-b8bf-7cd4e27f2220",
    definition     :             "styles": null,
    definition     :             "actionName": "rxShellNavigateToViewAction"
    definition     :           },

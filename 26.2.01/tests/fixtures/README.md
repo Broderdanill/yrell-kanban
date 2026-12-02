@@ -1,0 +1,1 @@
+Legacy basic and isolated Case configurations/record metadata retained exclusively for offline regression tests. Not staged into SDK deployment ZIPs. The only active demo area is config/area-case-shared.json.

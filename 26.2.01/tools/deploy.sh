@@ -20,6 +20,9 @@ if [[ "$mode" == --upgrade ]];then
 else
  export YK_UPGRADE=0
 fi
+if [[ "${YK_SEED_CASE_DELTA:-0}" != 0 ]];then fail 'Clean 0.9.5 does not support delta seed; use first-deploy with full data';fi
+if [[ "$SDK_TARGET" == 26.2.01 && "$mode" != --manual ]];then fail 'SDK 26.2.01 is ZIP-only; use build.sh --all';fi
+if [[ "$selection" != --library && "$mode" != --first-deploy && "$mode" != --manual ]];then fail 'Clean 0.9.5 application must be installed with --first-deploy after removing the old app; no in-place upgrade';fi
 preflight
 # Build before password prompt, then validate the actual artifacts.
 unset HELIX_PASSWORD
@@ -46,11 +49,14 @@ fi
 printf '\nTarget: %s\nSDK target: %s\nUser: %s\nBundles: %s\nMode: %s\n' "$HELIX_URL" "$SDK_TARGET" "$HELIX_USERNAME" "${kinds[*]}" "$mode"
 if [[ "$mode" == --existing ]];then
  info 'Existing mode exports definitions first; only use for compatible split installation after independent server backup. New app definitions are not merged automatically.'
-elif [[ "$mode" == --upgrade ]];then info 'Upgrade: existing split bundles only. Backup database and export custom definitions first. Deploy reviewed source, omit seed data. No undeploy or deletion.'
+elif [[ "$mode" == --upgrade ]];then info 'Upgrade: existing split bundles only. Backup database and export custom definitions first. Deploy reviewed source. Old demo seed data omitted. No undeploy or deletion.'
 else info 'First deploy: selected bundles must not exist. No automatic undeploy or deletion.';fi
 if [[ "$trace" == yes ]];then
  [[ "$HELIX_URL" == http://* ]] || fail '--trace supports isolated HTTP sandboxes only'
  info 'Trace uses a localhost relay; no request payload or auth response bodies logged. Inspect private error logs before sharing; redaction is best effort.'
+fi
+if [[ "${YK_UPGRADE:-0}" == 1 && "${YK_SEED_CASE_DEMO:-0}" == 1 ]];then
+ info 'WARNING: new Case demo seed import enabled. MERGE may overwrite matching Case demo rows. Use ONLY when introducing Case demo for the first time.'
 fi
 read -r -p 'Confirm target and backup/absence as appropriate (type YES): ' ok </dev/tty || exit 1
 [[ "$ok" == YES ]] || fail 'Cancelled'

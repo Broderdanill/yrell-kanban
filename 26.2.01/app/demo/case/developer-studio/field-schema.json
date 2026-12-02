@@ -1,0 +1,650 @@
+{
+  "formPrefix": "YK:CaseDemo:",
+  "coreFields": "Use standard AR core fields including Request ID (1), Status (7). Status values 0 New, 1 Assigned, 2 Fixed, 3 Rejected, 4 Closed.",
+  "forms": {
+    "CaseType": [
+      {
+        "id": 536870913,
+        "name": "CaseTypeId",
+        "type": "INTEGER",
+        "required": true
+      },
+      {
+        "id": 536870914,
+        "name": "CaseTypeName",
+        "type": "CHARACTER",
+        "maxLength": 120,
+        "required": false
+      },
+      {
+        "id": 536870915,
+        "name": "CasePrefix",
+        "type": "CHARACTER",
+        "maxLength": 12,
+        "required": false
+      },
+      {
+        "id": 536870916,
+        "name": "Enabled",
+        "type": "CHARACTER",
+        "maxLength": 1,
+        "required": false
+      },
+      {
+        "id": 536870917,
+        "name": "SortOrder",
+        "type": "INTEGER",
+        "required": false
+      }
+    ],
+    "CaseTypeFlag": [
+      {
+        "id": 536870913,
+        "name": "CaseTypeFlagId",
+        "type": "INTEGER",
+        "required": true
+      },
+      {
+        "id": 536870914,
+        "name": "CaseTypeId",
+        "type": "INTEGER",
+        "required": false
+      },
+      {
+        "id": 536870915,
+        "name": "FlagName",
+        "type": "CHARACTER",
+        "maxLength": 100,
+        "required": false
+      },
+      {
+        "id": 536870916,
+        "name": "Enabled",
+        "type": "CHARACTER",
+        "maxLength": 1,
+        "required": false
+      }
+    ],
+    "CaseTypeStatus": [
+      {
+        "id": 536870913,
+        "name": "CaseTypeStatusId",
+        "type": "INTEGER",
+        "required": true
+      },
+      {
+        "id": 536870914,
+        "name": "CaseTypeId",
+        "type": "INTEGER",
+        "required": false
+      },
+      {
+        "id": 536870915,
+        "name": "StatusValue",
+        "type": "INTEGER",
+        "required": false
+      },
+      {
+        "id": 536870916,
+        "name": "StatusName",
+        "type": "CHARACTER",
+        "maxLength": 120,
+        "required": false
+      },
+      {
+        "id": 536870917,
+        "name": "BaseStatus",
+        "type": "INTEGER",
+        "required": false
+      },
+      {
+        "id": 536870918,
+        "name": "SortOrder",
+        "type": "INTEGER",
+        "required": false
+      },
+      {
+        "id": 536870919,
+        "name": "Enabled",
+        "type": "CHARACTER",
+        "maxLength": 1,
+        "required": false
+      },
+      {
+        "id": 536870920,
+        "name": "Color",
+        "type": "CHARACTER",
+        "maxLength": 7,
+        "required": false
+      }
+    ],
+    "CaseTypeStatusTransition": [
+      {
+        "id": 536870913,
+        "name": "TransitionId",
+        "type": "INTEGER",
+        "required": true
+      },
+      {
+        "id": 536870914,
+        "name": "CaseTypeId",
+        "type": "INTEGER",
+        "required": false
+      },
+      {
+        "id": 536870915,
+        "name": "FromStatusId",
+        "type": "INTEGER",
+        "required": false
+      },
+      {
+        "id": 536870916,
+        "name": "ToStatusId",
+        "type": "INTEGER",
+        "required": false
+      },
+      {
+        "id": 536870917,
+        "name": "Enabled",
+        "type": "CHARACTER",
+        "maxLength": 1,
+        "required": false
+      }
+    ],
+    "CaseRelationType": [
+      {
+        "id": 536870913,
+        "name": "CaseRelationTypeId",
+        "type": "INTEGER",
+        "required": true
+      },
+      {
+        "id": 536870914,
+        "name": "RelationTypeName",
+        "type": "CHARACTER",
+        "maxLength": 100,
+        "required": false
+      },
+      {
+        "id": 536870915,
+        "name": "ReverseName",
+        "type": "CHARACTER",
+        "maxLength": 100,
+        "required": false
+      },
+      {
+        "id": 536870916,
+        "name": "AllowExternal",
+        "type": "CHARACTER",
+        "maxLength": 1,
+        "required": false
+      },
+      {
+        "id": 536870917,
+        "name": "Enabled",
+        "type": "CHARACTER",
+        "maxLength": 1,
+        "required": false
+      }
+    ],
+    "CasePriority": [
+      {
+        "id": 536870913,
+        "name": "CasePriorityId",
+        "type": "INTEGER",
+        "required": true
+      },
+      {
+        "id": 536870914,
+        "name": "CaseTypeId",
+        "type": "INTEGER",
+        "required": false
+      },
+      {
+        "id": 536870915,
+        "name": "PriorityValue",
+        "type": "INTEGER",
+        "required": false
+      },
+      {
+        "id": 536870916,
+        "name": "PriorityName",
+        "type": "CHARACTER",
+        "maxLength": 100,
+        "required": false
+      },
+      {
+        "id": 536870917,
+        "name": "SortOrder",
+        "type": "INTEGER",
+        "required": false
+      },
+      {
+        "id": 536870918,
+        "name": "Enabled",
+        "type": "CHARACTER",
+        "maxLength": 1,
+        "required": false
+      }
+    ],
+    "CaseAssignmentGroup": [
+      {
+        "id": 536870913,
+        "name": "CaseAssignmentGroupId",
+        "type": "INTEGER",
+        "required": true
+      },
+      {
+        "id": 536870914,
+        "name": "GroupName",
+        "type": "CHARACTER",
+        "maxLength": 120,
+        "required": false
+      },
+      {
+        "id": 536870915,
+        "name": "ParentGroupId",
+        "type": "INTEGER",
+        "required": false
+      },
+      {
+        "id": 536870916,
+        "name": "GroupLevel",
+        "type": "INTEGER",
+        "required": false
+      },
+      {
+        "id": 536870917,
+        "name": "Enabled",
+        "type": "CHARACTER",
+        "maxLength": 1,
+        "required": false
+      }
+    ],
+    "CaseAssignmentUser": [
+      {
+        "id": 536870913,
+        "name": "LoginId",
+        "type": "CHARACTER",
+        "maxLength": 80,
+        "required": true
+      },
+      {
+        "id": 536870914,
+        "name": "FullName",
+        "type": "CHARACTER",
+        "maxLength": 120,
+        "required": false
+      },
+      {
+        "id": 536870915,
+        "name": "Enabled",
+        "type": "CHARACTER",
+        "maxLength": 1,
+        "required": false
+      },
+      {
+        "id": 536870916,
+        "name": "Email",
+        "type": "CHARACTER",
+        "maxLength": 160,
+        "required": false
+      }
+    ],
+    "CaseAssignmentMembership": [
+      {
+        "id": 536870913,
+        "name": "MembershipId",
+        "type": "INTEGER",
+        "required": true
+      },
+      {
+        "id": 536870914,
+        "name": "LoginId",
+        "type": "CHARACTER",
+        "maxLength": 80,
+        "required": false
+      },
+      {
+        "id": 536870915,
+        "name": "CaseAssignmentGroupId",
+        "type": "INTEGER",
+        "required": false
+      },
+      {
+        "id": 536870916,
+        "name": "Enabled",
+        "type": "CHARACTER",
+        "maxLength": 1,
+        "required": false
+      }
+    ],
+    "CaseTypeAssignmentGroup": [
+      {
+        "id": 536870913,
+        "name": "TypeGroupId",
+        "type": "INTEGER",
+        "required": true
+      },
+      {
+        "id": 536870914,
+        "name": "CaseTypeId",
+        "type": "INTEGER",
+        "required": false
+      },
+      {
+        "id": 536870915,
+        "name": "CaseAssignmentGroupId",
+        "type": "INTEGER",
+        "required": false
+      },
+      {
+        "id": 536870916,
+        "name": "Enabled",
+        "type": "CHARACTER",
+        "maxLength": 1,
+        "required": false
+      }
+    ],
+    "CaseNumberSequence": [
+      {
+        "id": 536870913,
+        "name": "SequenceId",
+        "type": "INTEGER",
+        "required": true
+      },
+      {
+        "id": 536870914,
+        "name": "CaseTypeId",
+        "type": "INTEGER",
+        "required": false
+      },
+      {
+        "id": 536870915,
+        "name": "NextNumber",
+        "type": "INTEGER",
+        "required": false
+      },
+      {
+        "id": 536870916,
+        "name": "CasePrefix",
+        "type": "CHARACTER",
+        "maxLength": 12,
+        "required": false
+      }
+    ],
+    "Case": [
+      {
+        "id": 536870913,
+        "name": "CaseId",
+        "type": "CHARACTER",
+        "maxLength": 50,
+        "required": true
+      },
+      {
+        "id": 536870914,
+        "name": "CaseNumber",
+        "type": "CHARACTER",
+        "maxLength": 40,
+        "required": false
+      },
+      {
+        "id": 536870915,
+        "name": "Summary",
+        "type": "CHARACTER",
+        "maxLength": 255,
+        "required": false
+      },
+      {
+        "id": 536870916,
+        "name": "CaseTypeId",
+        "type": "INTEGER",
+        "required": false
+      },
+      {
+        "id": 536870917,
+        "name": "CaseTypeStatusId",
+        "type": "INTEGER",
+        "required": false
+      },
+      {
+        "id": 536870918,
+        "name": "CasePriorityId",
+        "type": "INTEGER",
+        "required": false
+      },
+      {
+        "id": 536870919,
+        "name": "CaseAssignmentGroupId",
+        "type": "INTEGER",
+        "required": false
+      },
+      {
+        "id": 536870920,
+        "name": "AssigneeLoginId",
+        "type": "CHARACTER",
+        "maxLength": 80,
+        "required": false
+      },
+      {
+        "id": 536870921,
+        "name": "RequesterLoginId",
+        "type": "CHARACTER",
+        "maxLength": 80,
+        "required": false
+      },
+      {
+        "id": 536870922,
+        "name": "Details",
+        "type": "CHARACTER",
+        "maxLength": 4000,
+        "required": false
+      },
+      {
+        "id": 536870923,
+        "name": "SourceSystem",
+        "type": "CHARACTER",
+        "maxLength": 100,
+        "required": false
+      }
+    ],
+    "CaseFlag": [
+      {
+        "id": 536870913,
+        "name": "CaseFlagId",
+        "type": "INTEGER",
+        "required": true
+      },
+      {
+        "id": 536870914,
+        "name": "CaseId",
+        "type": "CHARACTER",
+        "maxLength": 50,
+        "required": false
+      },
+      {
+        "id": 536870915,
+        "name": "CaseTypeFlagId",
+        "type": "INTEGER",
+        "required": false
+      }
+    ],
+    "CaseRelation": [
+      {
+        "id": 536870913,
+        "name": "CaseRelationId",
+        "type": "INTEGER",
+        "required": true
+      },
+      {
+        "id": 536870914,
+        "name": "CaseId",
+        "type": "CHARACTER",
+        "maxLength": 50,
+        "required": false
+      },
+      {
+        "id": 536870915,
+        "name": "CaseRelationTypeId",
+        "type": "INTEGER",
+        "required": false
+      },
+      {
+        "id": 536870916,
+        "name": "RelatedCaseId",
+        "type": "CHARACTER",
+        "maxLength": 50,
+        "required": false
+      },
+      {
+        "id": 536870917,
+        "name": "ExternalSystem",
+        "type": "CHARACTER",
+        "maxLength": 80,
+        "required": false
+      },
+      {
+        "id": 536870918,
+        "name": "ExternalCaseId",
+        "type": "CHARACTER",
+        "maxLength": 120,
+        "required": false
+      },
+      {
+        "id": 536870919,
+        "name": "ExternalURL",
+        "type": "CHARACTER",
+        "maxLength": 1000,
+        "required": false
+      }
+    ],
+    "CaseWorklog": [
+      {
+        "id": 536870913,
+        "name": "WorklogId",
+        "type": "INTEGER",
+        "required": true
+      },
+      {
+        "id": 536870914,
+        "name": "CaseId",
+        "type": "CHARACTER",
+        "maxLength": 50,
+        "required": false
+      },
+      {
+        "id": 536870915,
+        "name": "AuthorLoginId",
+        "type": "CHARACTER",
+        "maxLength": 80,
+        "required": false
+      },
+      {
+        "id": 536870916,
+        "name": "WorklogText",
+        "type": "CHARACTER",
+        "maxLength": 4000,
+        "required": false
+      },
+      {
+        "id": 536870917,
+        "name": "WorklogDate",
+        "type": "DATE_TIME",
+        "required": false
+      }
+    ],
+    "CaseHistory": [
+      {
+        "id": 536870913,
+        "name": "HistoryId",
+        "type": "INTEGER",
+        "required": true
+      },
+      {
+        "id": 536870914,
+        "name": "CaseId",
+        "type": "CHARACTER",
+        "maxLength": 50,
+        "required": false
+      },
+      {
+        "id": 536870915,
+        "name": "ChangedField",
+        "type": "CHARACTER",
+        "maxLength": 100,
+        "required": false
+      },
+      {
+        "id": 536870916,
+        "name": "OldValue",
+        "type": "CHARACTER",
+        "maxLength": 1000,
+        "required": false
+      },
+      {
+        "id": 536870917,
+        "name": "NewValue",
+        "type": "CHARACTER",
+        "maxLength": 1000,
+        "required": false
+      },
+      {
+        "id": 536870918,
+        "name": "ChangedByLoginId",
+        "type": "CHARACTER",
+        "maxLength": 80,
+        "required": false
+      },
+      {
+        "id": 536870919,
+        "name": "ChangedDate",
+        "type": "DATE_TIME",
+        "required": false
+      }
+    ],
+    "CaseSavedSearch": [
+      {
+        "id": 536870913,
+        "name": "SearchId",
+        "type": "CHARACTER",
+        "maxLength": 80,
+        "required": true
+      },
+      {
+        "id": 536870914,
+        "name": "SearchName",
+        "type": "CHARACTER",
+        "maxLength": 120,
+        "required": false
+      },
+      {
+        "id": 536870915,
+        "name": "Qualification",
+        "type": "CHARACTER",
+        "maxLength": 4000,
+        "required": false
+      },
+      {
+        "id": 536870916,
+        "name": "OwnerLoginId",
+        "type": "CHARACTER",
+        "maxLength": 80,
+        "required": false
+      },
+      {
+        "id": 536870917,
+        "name": "TargetRecord",
+        "type": "CHARACTER",
+        "maxLength": 255,
+        "required": false
+      },
+      {
+        "id": 536870918,
+        "name": "Enabled",
+        "type": "CHARACTER",
+        "maxLength": 1,
+        "required": false
+      }
+    ]
+  }
+}

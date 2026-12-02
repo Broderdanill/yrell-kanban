@@ -1,0 +1,3 @@
+# 0.9.5 — consistent native move validation
+
+Library-only upgrade; no changes to app definitions or seed data. For boards with transition or membership constraints, re-read only the required fields for the exact native record ID through DataPage before planning writes. Require a unique record, all validation fields, unchanged source position and a valid transition/membership. Keep RecordInstance for the native save and confirmation. No rules are disabled, no write retry. Basic boards without rules retain the original read/write path. This is not atomic concurrency control. Actual Helix SDK behaviour must be verified in sandbox.

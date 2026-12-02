@@ -25,7 +25,7 @@ class Checks(unittest.TestCase):
   self.assertLess(html.index('2. Card appearance'),html.index('Advanced: allowed board fields'))
   self.assertIn('setEasyRole(r.role',html);self.assertLess(model.index("label:'Data source'"),model.index("label:'Board area'"))
  def test_records(self):
-  records=list((ROOT/'app/definitions/db/record').glob('*.def'));self.assertEqual(len(records),6)
+  records=list((ROOT/'app/definitions/db/record').glob('*.def'));self.assertEqual(len(records),19)
   for p in records:
    data=json.loads('\n'.join(re.findall(r'^   definition     : (.*)$',p.read_text(),re.M)));self.assertTrue(data['name'].startswith('com.yrell.kanban:'));self.assertEqual(p.with_suffix('.data').is_file(),p.stem!='YK User Preferences');self.assertEqual(p.with_suffix('.options').is_file(),p.stem!='YK User Preferences')
  def test_personal_preferences_record_contract(self):
@@ -36,7 +36,7 @@ class Checks(unittest.TestCase):
   for i in (1,2,8,379,536870913,536870917):
    f=fields[i];self.assertEqual(f['permissions'],f['explicitPermissions']);self.assertEqual({x['ownerId']['value'] for x in f['permissions']},{3});self.assertEqual(f['permissions'][0]['type'],'CHANGE' if i==536870917 else 'VIEW')
   self.assertTrue(fields[536870917]['anyUserAllowedToSubmit']);self.assertTrue(fields[536870913]['anyUserAllowedToSubmit']);self.assertEqual(fields[536870913]['maxLength'],500)
-  for view in ['YK Boards','YK Service Boards','YK Integration Boards']:
+  for view in ['Case Kanban']:
    props=definition(root/'view'/(view+'.def'))['componentDefinitions'][0]['componentDefinitions'][0]['propertiesByName'];self.assertEqual(props['personalRecordDefinitionName'],d['name'])
   ct=(root/'container/com.yrell.kanban.def').read_text();self.assertIn('object         : '+d['name'],ct);self.assertIn('4\\'+str(len(d['name']))+'\\'+d['name'],ct)
  def test_library_storage_contract(self):
@@ -63,19 +63,24 @@ class Checks(unittest.TestCase):
     r=subprocess.run(['python3',str(ROOT/'tools/verify-package.py'),str(p),'library','0.7.6'],capture_output=True,text=True);self.assertEqual(r.returncode==0,complete)
   self.assertIn('Library storage definition staging failed',(ROOT/'tools/build.sh').read_text())
  def test_views(self):
-  p=ROOT/'app/definitions/db/view';self.assertEqual(len(list(p.glob('*.def'))),19);self.assertIn('com-yrell-kanban-board',(p/'YK Boards.def').read_text());self.assertIn('DEMO-TASK-STATUS',(p/'YK Boards.def').read_text())
+  p=ROOT/'app/definitions/db/view';self.assertEqual(len(list(p.glob('*.def'))),54);self.assertIn('com-yrell-kanban-board',(p/'Case Kanban.def').read_text());self.assertNotIn('Case Kanban Shared', (p/'Case Kanban.def').read_text())
  def test_scoped_views_and_shell_links(self):
   def definition(p):return json.loads('\n'.join(re.findall(r'^   definition     : (.*)$',p.read_text(),re.M)))
   def walk(d):
    for c in d.get('componentDefinitions',[]):
     yield c;yield from walk(c)
-  root=ROOT/'app/definitions/db';view=root/'view';shell=definition(view/'BMC Modern Shell.def');menus=[c for c in walk(shell) if c.get('type')=='rx-shell-menu-item'];allguids=set()
-  for name,area in [('YK Boards','DEMO.TASKS'),('YK Service Boards','DEMO.SERVICE'),('YK Integration Boards','DEMO.INTEGRATIONS')]:
-   d=definition(view/(name+'.def'));props=next(c['propertiesByName'] for c in walk(d) if c.get('type')=='com-yrell-kanban-board');self.assertEqual(json.loads(props['areaJson'])['areaKey'],area);self.assertIn(d['guid'],[x['propertiesByName']['viewDefinitionName'] for x in menus]);ids={c['guid'] for c in [d,*walk(d)]};self.assertFalse(ids & allguids);allguids.update(ids)
-  ct=(root/'container/com.yrell.kanban.def').read_text();self.assertEqual(int(re.search(r'num-references\s*:\s*(\d+)',ct).group(1)),ct.count('reference {'));self.assertIn('com.yrell.kanban:YK Integration Boards',ct)
+  root=ROOT/'app/definitions/db';view=root/'view';shell=definition(view/'BMC Modern Shell.def');menus=[c for c in walk(shell) if c.get('type')=='rx-shell-menu-item'];self.assertEqual([x['propertiesByName']['menuItemName'] for x in menus],['Case Kanban','Ärenden','Sparade sökningar','Konfiguration'])
+  all_views=[definition(p) for p in view.glob('*.def')];ids={x['guid'] for x in all_views};self.assertTrue(all(x['propertiesByName']['viewDefinitionName'] in ids for x in menus));boards=[x for x in all_views if any(c.get('type')=='com-yrell-kanban-board' for c in walk(x))];self.assertEqual([x['name'] for x in boards],['com.yrell.kanban:Case Kanban']);self.assertEqual(menus[0]['propertiesByName']['viewDefinitionName'],boards[0]['guid'])
+  # Verify all native view action references and container entries, not just shell links.
+  for v in all_views:
+   for c in walk(v):
+    ref=c.get('propertiesByName',{}).get('viewDefinitionName');self.assertTrue(not ref or ref in ids,(v['name'],ref))
+  ct=(root/'container/com.yrell.kanban.def').read_text();self.assertEqual(int(re.search(r'num-references\s*:\s*(\d+)',ct).group(1)),ct.count('reference {'))
+  rec_names={definition(p)['name'] for p in (root/'record').glob('*.def')};view_names={x['name'] for x in all_views};self.assertEqual(set(re.findall(r'^   object         : (com\.yrell\.kanban:.*)$',ct,re.M)),rec_names);self.assertEqual(set(re.findall(r'type           : 16\n   datatype       : 1\n   value          : 4\\\d+\\(com\.yrell\.kanban:[^\\]+)\\',ct)),view_names)
+  self.assertNotIn('YK Demo',ct);self.assertNotIn('Case Kanban Shared',ct)
   registration=(ROOT/'library/src/view-components/yrell-kanban/yrell-kanban-registration.module.ts').read_text();self.assertIn('enableExpressionEvaluation:false',registration)
  def test_area_configs_match_views_and_registration(self):
-  for filename,view in [('tasks','YK Boards'),('service','YK Service Boards'),('integrations','YK Integration Boards')]:
+  for filename,view in [('case-shared','Case Kanban')]:
    a=json.loads((ROOT/'config'/('area-'+filename+'.json')).read_text());d=json.loads('\n'.join(re.findall(r'^   definition     : (.*)$',(ROOT/'app/definitions/db/view'/(view+'.def')).read_text(),re.M)))
    def walk(x):
     for c in x.get('componentDefinitions',[]):yield c;yield from walk(c)
@@ -83,7 +88,7 @@ class Checks(unittest.TestCase):
   registration=(ROOT/'library/src/view-components/yrell-kanban/yrell-kanban-registration.module.ts').read_text()
   for prop in ['cardLinkTemplate','allowLaneMove']:self.assertIn("'"+prop+"'",registration)
  def test_catalogue_mode_demo_and_registration(self):
-  for view in ['YK Boards','YK Service Boards','YK Integration Boards']:
+  for view in ['Case Kanban']:
    d=json.loads('\n'.join(re.findall(r'^   definition     : (.*)$',(ROOT/'app/definitions/db/view'/(view+'.def')).read_text(),re.M)))
    def walk(x):
     for c in x.get('componentDefinitions',[]):yield c;yield from walk(c)
@@ -92,7 +97,7 @@ class Checks(unittest.TestCase):
   template=(base/'runtime/yrell-kanban.component.html').read_text();self.assertIn("*ngIf=\"mode==='selector'\" aria-label=\"Board\"",template);self.assertIn('returnToCatalogue()',template)
  def test_native_board_deep_links(self):
   base=ROOT/'library/src/view-components/yrell-kanban';reg=(base/'yrell-kanban-registration.module.ts').read_text();model=(base/'design/yrell-kanban-design.model.ts').read_text();self.assertIn("{name:'linkedBoardKey',type:ViewComponentPropertyType.String,enableExpressionEvaluation:true}",reg);self.assertRegex(reg,r"'boardKey'.*enableExpressionEvaluation:false");self.assertIn("component:ExpressionFormControlComponent",model)
-  for view in ['YK Boards','YK Service Boards','YK Integration Boards']:
+  for view in ['Case Kanban']:
    d=json.loads('\n'.join(re.findall(r'^   definition     : (.*)$',(ROOT/'app/definitions/db/view'/(view+'.def')).read_text(),re.M)))
    self.assertEqual(d['inputParams'],[{'name':'boardKey'}]);props=d['componentDefinitions'][0]['componentDefinitions'][0]['propertiesByName'];self.assertEqual(props['linkedBoardKey'],'${view.inputParams.boardKey}');self.assertEqual(props['boardUrlTemplate'],'/helix/index.html#/com.yrell.kanban/view/com.yrell.kanban:'+view.replace(' ','%20')+'?boardKey={boardKey}')
  def test_quick_filter_toolbar_value_only(self):
@@ -106,7 +111,7 @@ class Checks(unittest.TestCase):
   template=(base/'runtime/yrell-kanban.component.html').read_text();css=(base/'runtime/yrell-kanban.component.scss').read_text();design=(base/'design/yrell-kanban-design.component.scss').read_text()
   toolbar=template.split('<div class="yk-toolbar"',1)[1].split('<p class="yk-error"',1)[0]
   self.assertNotIn('yk-filter-check',template+css);self.assertNotIn('✓',toolbar)
-  buttons=re.findall(r'<button[^>]*class="yk-filter"[^>]*>(.*?)</button>',toolbar,re.S);self.assertEqual(len(buttons),2);self.assertCountEqual(buttons,['{{filterValueLabel(f)}}',"{{tr('Mina uppgifter','My work')}}"])
+  buttons=re.findall(r'<button[^>]*class="yk-filter"[^>]*>(.*?)</button>',toolbar,re.S);self.assertEqual(len(buttons),2);self.assertCountEqual(buttons,['{{filterValueLabel(f)}}',"{{tr('Mina ärenden','My cases')}}"])
   self.assertIn('[attr.aria-pressed]="activeQuick.has(i)"',toolbar);self.assertIn('[attr.aria-pressed]="mine"',toolbar)
   style=re.search(r'\.yk-root \.yk-filter\{([^}]+)\}',css).group(1)
   for rule in ('justify-content:center','text-align:center','padding:5px 12px','font-weight:500'):self.assertIn(rule,style)
@@ -128,7 +133,7 @@ class Checks(unittest.TestCase):
   with tempfile.TemporaryDirectory() as t:
    p=Path(t)/'test.zip';j=io.BytesIO()
    with zipfile.ZipFile(j,'w') as z:z.writestr('META-INF/MANIFEST.MF','Bundle-SymbolicName: com.yrell.kanban\nBundle-Version: 0.7.6\nRxBundle-IsApplication: true\nRxBundle-Dependencies: com.yrell.kanban.lib;0.7.6\n')
-   root=ROOT/'app/definitions';env={**os.environ,'YK_UPGRADE':'1'}
+   root=ROOT/'app/definitions';env={**os.environ,'YK_UPGRADE':'1','YK_SEED_CASE_DEMO':'0'}
    for seeds in [False,True]:
     with zipfile.ZipFile(p,'w') as z:
      z.writestr('com.yrell.kanban-0.7.6.jar',j.getvalue())

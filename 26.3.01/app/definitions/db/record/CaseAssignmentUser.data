@@ -1,0 +1,391 @@
+begin schema data
+   name           : com.yrell.kanban:CaseAssignmentUser
+   data-mapping   : <?xml version="1.0" encoding="utf-8"?><arDocMapping xmlns="urn:remedy:schemas:ars" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" version="1.0"
+   data-mapping   : >    <element name="entryList">        <formMapping>            <form foreignKeyId="1" formName="com.yrell.kanban:CaseAssignmentUser" mapType="embe
+   data-mapping   : dded" primaryKeyId="1" />            <element name="entryItem">                <element dataType="string" name="f1_Display_ID">                    
+   data-mapping   : <fieldMapping arFieldId="1" />                </element>                <element dataType="string" name="f2_Created_By">                    <fieldM
+   data-mapping   : apping arFieldId="2" />                </element>                <element dataType="dateTime" name="f3_Created_Date">                    <fieldMapp
+   data-mapping   : ing arFieldId="3" />                </element>                <element dataType="string" name="f4_Assignee">                    <fieldMapping arFie
+   data-mapping   : ldId="4" />                </element>                <element dataType="string" name="f5_Modified_By">                    <fieldMapping arFieldId="
+   data-mapping   : 5" />                </element>                <element dataType="dateTime" name="f6_Modified_Date">                    <fieldMapping arFieldId="6"
+   data-mapping   :  />                </element>                <element dataType="string" name="f7_Status">                    <fieldMapping arFieldId="7" />       
+   data-mapping   :          </element>                <element dataType="string" name="f8_Description">                    <fieldMapping arFieldId="8" />             
+   data-mapping   :    </element>                <element dataType="string" name="f16_Notifier_Listening">                    <fieldMapping arFieldId="16" />          
+   data-mapping   :       </element>                <element dataType="string" name="f379_ID">                    <fieldMapping arFieldId="379" />                </ele
+   data-mapping   : ment>                <element dataType="string" name="f536870_913_LoginId">                    <fieldMapping arFieldId="536870913" />              
+   data-mapping   :   </element>                <element dataType="string" name="f536870_914_FullName">                    <fieldMapping arFieldId="536870914" />      
+   data-mapping   :           </element>                <element dataType="string" name="f536870_915_Enabled">                    <fieldMapping arFieldId="536870915" />
+   data-mapping   :                 </element>                <element dataType="string" name="f536870_916_Email">                    <fieldMapping arFieldId="53687091
+   data-mapping   : 6" />                </element>            </element>        </formMapping>    </element></arDocMapping>
+   data           : <?xml version="1.0" encoding="utf-8"?><entryList xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema"> 
+   data           :    <entryItem>        <f1_Display_ID>000000000000001</f1_Display_ID>        <f2_Created_By>Demo</f2_Created_By>        <f3_Created_Date>2026-11-01T
+   data           : 08:00:00+00:00</f3_Created_Date>        <f4_Assignee xsi:nil="true" />        <f5_Modified_By>Demo</f5_Modified_By>        <f6_Modified_Date>2026-1
+   data           : 1-01T08:00:00+00:00</f6_Modified_Date>        <f7_Status>New</f7_Status>        <f8_Description>CaseAssignmentUser demo</f8_Description>        <f1
+   data           : 6_Notifier_Listening>Not Listening</f16_Notifier_Listening>        <f379_ID>BFIHOPAFIBCIMHINOBOHIFJJILFJOB</f379_ID>        <f536870_913_LoginId>dem
+   data           : o.1.01</f536870_913_LoginId>        <f536870_914_FullName>Anna Andersson</f536870_914_FullName>        <f536870_915_Enabled>Y</f536870_915_Enabled>
+   data           :         <f536870_916_Email>demo.1.01@example.invalid</f536870_916_Email>    </entryItem>    <entryItem>        <f1_Display_ID>000000000000002</f1_D
+   data           : isplay_ID>        <f2_Created_By>Demo</f2_Created_By>        <f3_Created_Date>2026-11-01T08:00:00+00:00</f3_Created_Date>        <f4_Assignee xsi:n
+   data           : il="true" />        <f5_Modified_By>Demo</f5_Modified_By>        <f6_Modified_Date>2026-11-01T08:00:00+00:00</f6_Modified_Date>        <f7_Status>N
+   data           : ew</f7_Status>        <f8_Description>CaseAssignmentUser demo</f8_Description>        <f16_Notifier_Listening>Not Listening</f16_Notifier_Listening>
+   data           :         <f379_ID>BAJICIDJMNGJEMFDFBOKFECDOGLIOF</f379_ID>        <f536870_913_LoginId>demo.1.02</f536870_913_LoginId>        <f536870_914_FullName>
+   data           : Erik Berg</f536870_914_FullName>        <f536870_915_Enabled>Y</f536870_915_Enabled>        <f536870_916_Email>demo.1.02@example.invalid</f536870_91
+   data           : 6_Email>    </entryItem>    <entryItem>        <f1_Display_ID>000000000000003</f1_Display_ID>        <f2_Created_By>Demo</f2_Created_By>        <
+   data           : f3_Created_Date>2026-11-01T08:00:00+00:00</f3_Created_Date>        <f4_Assignee xsi:nil="true" />        <f5_Modified_By>Demo</f5_Modified_By>     
+   data           :    <f6_Modified_Date>2026-11-01T08:00:00+00:00</f6_Modified_Date>        <f7_Status>New</f7_Status>        <f8_Description>CaseAssignmentUser demo</
+   data           : f8_Description>        <f16_Notifier_Listening>Not Listening</f16_Notifier_Listening>        <f379_ID>OOMBKDMBCOEJHLMDJJFCGPHKOGNFDF</f379_ID>     
+   data           :    <f536870_913_LoginId>demo.1.03</f536870_913_LoginId>        <f536870_914_FullName>Lisa Carlsson</f536870_914_FullName>        <f536870_915_Enable
+   data           : d>Y</f536870_915_Enabled>        <f536870_916_Email>demo.1.03@example.invalid</f536870_916_Email>    </entryItem>    <entryItem>        <f1_Displa
+   data           : y_ID>000000000000004</f1_Display_ID>        <f2_Created_By>Demo</f2_Created_By>        <f3_Created_Date>2026-11-01T08:00:00+00:00</f3_Created_Date>
+   data           :         <f4_Assignee xsi:nil="true" />        <f5_Modified_By>Demo</f5_Modified_By>        <f6_Modified_Date>2026-11-01T08:00:00+00:00</f6_Modified_
+   data           : Date>        <f7_Status>New</f7_Status>        <f8_Description>CaseAssignmentUser demo</f8_Description>        <f16_Notifier_Listening>Not Listenin
+   data           : g</f16_Notifier_Listening>        <f379_ID>DDLLHEKJDHPIBCBPEAIONBBHNEPDOG</f379_ID>        <f536870_913_LoginId>demo.1.04</f536870_913_LoginId>    
+   data           :     <f536870_914_FullName>Johan Dahl</f536870_914_FullName>        <f536870_915_Enabled>Y</f536870_915_Enabled>        <f536870_916_Email>demo.1.04@
+   data           : example.invalid</f536870_916_Email>    </entryItem>    <entryItem>        <f1_Display_ID>000000000000005</f1_Display_ID>        <f2_Created_By>Dem
+   data           : o</f2_Created_By>        <f3_Created_Date>2026-11-01T08:00:00+00:00</f3_Created_Date>        <f4_Assignee xsi:nil="true" />        <f5_Modified_By>
+   data           : Demo</f5_Modified_By>        <f6_Modified_Date>2026-11-01T08:00:00+00:00</f6_Modified_Date>        <f7_Status>New</f7_Status>        <f8_Descriptio
+   data           : n>CaseAssignmentUser demo</f8_Description>        <f16_Notifier_Listening>Not Listening</f16_Notifier_Listening>        <f379_ID>AFBHJDFMGFHGBKIMCPJ
+   data           : LEOMFODAIDM</f379_ID>        <f536870_913_LoginId>demo.1.05</f536870_913_LoginId>        <f536870_914_FullName>Robin Ek</f536870_914_FullName>     
+   data           :    <f536870_915_Enabled>Y</f536870_915_Enabled>        <f536870_916_Email>demo.1.05@example.invalid</f536870_916_Email>    </entryItem>    <entryIt
+   data           : em>        <f1_Display_ID>000000000000006</f1_Display_ID>        <f2_Created_By>Demo</f2_Created_By>        <f3_Created_Date>2026-11-01T08:00:00+00
+   data           : :00</f3_Created_Date>        <f4_Assignee xsi:nil="true" />        <f5_Modified_By>Demo</f5_Modified_By>        <f6_Modified_Date>2026-11-01T08:00:
+   data           : 00+00:00</f6_Modified_Date>        <f7_Status>New</f7_Status>        <f8_Description>CaseAssignmentUser demo</f8_Description>        <f16_Notifier_
+   data           : Listening>Not Listening</f16_Notifier_Listening>        <f379_ID>OJLKFDBELEPGLJLOFFCAKMHBKNDNLI</f379_ID>        <f536870_913_LoginId>demo.1.06</f53
+   data           : 6870_913_LoginId>        <f536870_914_FullName>Sam Fors</f536870_914_FullName>        <f536870_915_Enabled>Y</f536870_915_Enabled>        <f536870_
+   data           : 916_Email>demo.1.06@example.invalid</f536870_916_Email>    </entryItem>    <entryItem>        <f1_Display_ID>000000000000007</f1_Display_ID>      
+   data           :   <f2_Created_By>Demo</f2_Created_By>        <f3_Created_Date>2026-11-01T08:00:00+00:00</f3_Created_Date>        <f4_Assignee xsi:nil="true" />    
+   data           :     <f5_Modified_By>Demo</f5_Modified_By>        <f6_Modified_Date>2026-11-01T08:00:00+00:00</f6_Modified_Date>        <f7_Status>New</f7_Status>  
+   data           :       <f8_Description>CaseAssignmentUser demo</f8_Description>        <f16_Notifier_Listening>Not Listening</f16_Notifier_Listening>        <f379_ID
+   data           : >PCNDPEMIAJBEJIEKJACNJOBOFKPCKF</f379_ID>        <f536870_913_LoginId>demo.1.07</f536870_913_LoginId>        <f536870_914_FullName>Kim Gustafsson</f
+   data           : 536870_914_FullName>        <f536870_915_Enabled>Y</f536870_915_Enabled>        <f536870_916_Email>demo.1.07@example.invalid</f536870_916_Email>   
+   data           :  </entryItem>    <entryItem>        <f1_Display_ID>000000000000008</f1_Display_ID>        <f2_Created_By>Demo</f2_Created_By>        <f3_Created_D
+   data           : ate>2026-11-01T08:00:00+00:00</f3_Created_Date>        <f4_Assignee xsi:nil="true" />        <f5_Modified_By>Demo</f5_Modified_By>        <f6_Modif
+   data           : ied_Date>2026-11-01T08:00:00+00:00</f6_Modified_Date>        <f7_Status>New</f7_Status>        <f8_Description>CaseAssignmentUser demo</f8_Descripti
+   data           : on>        <f16_Notifier_Listening>Not Listening</f16_Notifier_Listening>        <f379_ID>CHHGFLLFDFCBKJEAOFBGGKHIJJPALG</f379_ID>        <f536870_
+   data           : 913_LoginId>demo.1.08</f536870_913_LoginId>        <f536870_914_FullName>Alex Holm</f536870_914_FullName>        <f536870_915_Enabled>Y</f536870_915
+   data           : _Enabled>        <f536870_916_Email>demo.1.08@example.invalid</f536870_916_Email>    </entryItem>    <entryItem>        <f1_Display_ID>00000000000
+   data           : 0009</f1_Display_ID>        <f2_Created_By>Demo</f2_Created_By>        <f3_Created_Date>2026-11-01T08:00:00+00:00</f3_Created_Date>        <f4_Assi
+   data           : gnee xsi:nil="true" />        <f5_Modified_By>Demo</f5_Modified_By>        <f6_Modified_Date>2026-11-01T08:00:00+00:00</f6_Modified_Date>        <f
+   data           : 7_Status>New</f7_Status>        <f8_Description>CaseAssignmentUser demo</f8_Description>        <f16_Notifier_Listening>Not Listening</f16_Notifier_
+   data           : Listening>        <f379_ID>KJINPKPGCBDEOGEJIOLFAMEFCCGDFB</f379_ID>        <f536870_913_LoginId>demo.1.09</f536870_913_LoginId>        <f536870_914
+   data           : _FullName>Maja Isaksson</f536870_914_FullName>        <f536870_915_Enabled>Y</f536870_915_Enabled>        <f536870_916_Email>demo.1.09@example.inval
+   data           : id</f536870_916_Email>    </entryItem>    <entryItem>        <f1_Display_ID>000000000000010</f1_Display_ID>        <f2_Created_By>Demo</f2_Created
+   data           : _By>        <f3_Created_Date>2026-11-01T08:00:00+00:00</f3_Created_Date>        <f4_Assignee xsi:nil="true" />        <f5_Modified_By>Demo</f5_Modi
+   data           : fied_By>        <f6_Modified_Date>2026-11-01T08:00:00+00:00</f6_Modified_Date>        <f7_Status>New</f7_Status>        <f8_Description>CaseAssignm
+   data           : entUser demo</f8_Description>        <f16_Notifier_Listening>Not Listening</f16_Notifier_Listening>        <f379_ID>JIMCIGABFMEBHGJCJECLFHMDFDGKHI</
+   data           : f379_ID>        <f536870_913_LoginId>demo.1.10</f536870_913_LoginId>        <f536870_914_FullName>Elin Johansson</f536870_914_FullName>        <f53
+   data           : 6870_915_Enabled>Y</f536870_915_Enabled>        <f536870_916_Email>demo.1.10@example.invalid</f536870_916_Email>    </entryItem>    <entryItem>   
+   data           :      <f1_Display_ID>000000000000011</f1_Display_ID>        <f2_Created_By>Demo</f2_Created_By>        <f3_Created_Date>2026-11-01T08:00:00+00:00</f3
+   data           : _Created_Date>        <f4_Assignee xsi:nil="true" />        <f5_Modified_By>Demo</f5_Modified_By>        <f6_Modified_Date>2026-11-01T08:00:00+00:0
+   data           : 0</f6_Modified_Date>        <f7_Status>New</f7_Status>        <f8_Description>CaseAssignmentUser demo</f8_Description>        <f16_Notifier_Listeni
+   data           : ng>Not Listening</f16_Notifier_Listening>        <f379_ID>NMFBGNLKIBHELDEDGHFIFEAJCOHABP</f379_ID>        <f536870_913_LoginId>demo.1.11</f536870_91
+   data           : 3_LoginId>        <f536870_914_FullName>Oskar Karlsson</f536870_914_FullName>        <f536870_915_Enabled>Y</f536870_915_Enabled>        <f536870_9
+   data           : 16_Email>demo.1.11@example.invalid</f536870_916_Email>    </entryItem>    <entryItem>        <f1_Display_ID>000000000000012</f1_Display_ID>       
+   data           :  <f2_Created_By>Demo</f2_Created_By>        <f3_Created_Date>2026-11-01T08:00:00+00:00</f3_Created_Date>        <f4_Assignee xsi:nil="true" />     
+   data           :    <f5_Modified_By>Demo</f5_Modified_By>        <f6_Modified_Date>2026-11-01T08:00:00+00:00</f6_Modified_Date>        <f7_Status>New</f7_Status>   
+   data           :      <f8_Description>CaseAssignmentUser demo</f8_Description>        <f16_Notifier_Listening>Not Listening</f16_Notifier_Listening>        <f379_ID>
+   data           : PJEODBFIIDKKCDNLHABPPLCHJNBDJM</f379_ID>        <f536870_913_LoginId>demo.1.12</f536870_913_LoginId>        <f536870_914_FullName>Nora Lund</f536870
+   data           : _914_FullName>        <f536870_915_Enabled>N</f536870_915_Enabled>        <f536870_916_Email>demo.1.12@example.invalid</f536870_916_Email>    </ent
+   data           : ryItem>    <entryItem>        <f1_Display_ID>000000000000013</f1_Display_ID>        <f2_Created_By>Demo</f2_Created_By>        <f3_Created_Date>20
+   data           : 26-11-01T08:00:00+00:00</f3_Created_Date>        <f4_Assignee xsi:nil="true" />        <f5_Modified_By>Demo</f5_Modified_By>        <f6_Modified_Da
+   data           : te>2026-11-01T08:00:00+00:00</f6_Modified_Date>        <f7_Status>New</f7_Status>        <f8_Description>CaseAssignmentUser demo</f8_Description>  
+   data           :       <f16_Notifier_Listening>Not Listening</f16_Notifier_Listening>        <f379_ID>OICCEACMPBFHHHGGKFPLMLNGDHMENJ</f379_ID>        <f536870_913_Lo
+   data           : ginId>demo.2.01</f536870_913_LoginId>        <f536870_914_FullName>Anna Berg</f536870_914_FullName>        <f536870_915_Enabled>Y</f536870_915_Enabl
+   data           : ed>        <f536870_916_Email>demo.2.01@example.invalid</f536870_916_Email>    </entryItem>    <entryItem>        <f1_Display_ID>000000000000014</
+   data           : f1_Display_ID>        <f2_Created_By>Demo</f2_Created_By>        <f3_Created_Date>2026-11-01T08:00:00+00:00</f3_Created_Date>        <f4_Assignee x
+   data           : si:nil="true" />        <f5_Modified_By>Demo</f5_Modified_By>        <f6_Modified_Date>2026-11-01T08:00:00+00:00</f6_Modified_Date>        <f7_Stat
+   data           : us>New</f7_Status>        <f8_Description>CaseAssignmentUser demo</f8_Description>        <f16_Notifier_Listening>Not Listening</f16_Notifier_Listen
+   data           : ing>        <f379_ID>IKHLJPCOEMDHHMLIGCODKIFEPIHKCD</f379_ID>        <f536870_913_LoginId>demo.2.02</f536870_913_LoginId>        <f536870_914_FullN
+   data           : ame>Erik Carlsson</f536870_914_FullName>        <f536870_915_Enabled>Y</f536870_915_Enabled>        <f536870_916_Email>demo.2.02@example.invalid</f5
+   data           : 36870_916_Email>    </entryItem>    <entryItem>        <f1_Display_ID>000000000000015</f1_Display_ID>        <f2_Created_By>Demo</f2_Created_By> 
+   data           :        <f3_Created_Date>2026-11-01T08:00:00+00:00</f3_Created_Date>        <f4_Assignee xsi:nil="true" />        <f5_Modified_By>Demo</f5_Modified_B
+   data           : y>        <f6_Modified_Date>2026-11-01T08:00:00+00:00</f6_Modified_Date>        <f7_Status>New</f7_Status>        <f8_Description>CaseAssignmentUse
+   data           : r demo</f8_Description>        <f16_Notifier_Listening>Not Listening</f16_Notifier_Listening>        <f379_ID>EJMMPKAAPDKIKIJBCJFAJJJCNEHCMK</f379_I
+   data           : D>        <f536870_913_LoginId>demo.2.03</f536870_913_LoginId>        <f536870_914_FullName>Lisa Dahl</f536870_914_FullName>        <f536870_915_En
+   data           : abled>Y</f536870_915_Enabled>        <f536870_916_Email>demo.2.03@example.invalid</f536870_916_Email>    </entryItem>    <entryItem>        <f1_Di
+   data           : splay_ID>000000000000016</f1_Display_ID>        <f2_Created_By>Demo</f2_Created_By>        <f3_Created_Date>2026-11-01T08:00:00+00:00</f3_Created_Da
+   data           : te>        <f4_Assignee xsi:nil="true" />        <f5_Modified_By>Demo</f5_Modified_By>        <f6_Modified_Date>2026-11-01T08:00:00+00:00</f6_Modif
+   data           : ied_Date>        <f7_Status>New</f7_Status>        <f8_Description>CaseAssignmentUser demo</f8_Description>        <f16_Notifier_Listening>Not List
+   data           : ening</f16_Notifier_Listening>        <f379_ID>EFGLOKIFICCNLLIAKLNDGBKKOFFFHO</f379_ID>        <f536870_913_LoginId>demo.2.04</f536870_913_LoginId>
+   data           :         <f536870_914_FullName>Johan Ek</f536870_914_FullName>        <f536870_915_Enabled>Y</f536870_915_Enabled>        <f536870_916_Email>demo.2.0
+   data           : 4@example.invalid</f536870_916_Email>    </entryItem>    <entryItem>        <f1_Display_ID>000000000000017</f1_Display_ID>        <f2_Created_By>D
+   data           : emo</f2_Created_By>        <f3_Created_Date>2026-11-01T08:00:00+00:00</f3_Created_Date>        <f4_Assignee xsi:nil="true" />        <f5_Modified_B
+   data           : y>Demo</f5_Modified_By>        <f6_Modified_Date>2026-11-01T08:00:00+00:00</f6_Modified_Date>        <f7_Status>New</f7_Status>        <f8_Descript
+   data           : ion>CaseAssignmentUser demo</f8_Description>        <f16_Notifier_Listening>Not Listening</f16_Notifier_Listening>        <f379_ID>GMDKGPPNGBFANLBKP
+   data           : DDOHNPOOIENEF</f379_ID>        <f536870_913_LoginId>demo.2.05</f536870_913_LoginId>        <f536870_914_FullName>Robin Fors</f536870_914_FullName> 
+   data           :        <f536870_915_Enabled>Y</f536870_915_Enabled>        <f536870_916_Email>demo.2.05@example.invalid</f536870_916_Email>    </entryItem>    <ent
+   data           : ryItem>        <f1_Display_ID>000000000000018</f1_Display_ID>        <f2_Created_By>Demo</f2_Created_By>        <f3_Created_Date>2026-11-01T08:00:0
+   data           : 0+00:00</f3_Created_Date>        <f4_Assignee xsi:nil="true" />        <f5_Modified_By>Demo</f5_Modified_By>        <f6_Modified_Date>2026-11-01T08
+   data           : :00:00+00:00</f6_Modified_Date>        <f7_Status>New</f7_Status>        <f8_Description>CaseAssignmentUser demo</f8_Description>        <f16_Notif
+   data           : ier_Listening>Not Listening</f16_Notifier_Listening>        <f379_ID>DNMCFOFNPKOLPJKMIHLNKODJCOBKCC</f379_ID>        <f536870_913_LoginId>demo.2.06<
+   data           : /f536870_913_LoginId>        <f536870_914_FullName>Sam Gustafsson</f536870_914_FullName>        <f536870_915_Enabled>Y</f536870_915_Enabled>       
+   data           :  <f536870_916_Email>demo.2.06@example.invalid</f536870_916_Email>    </entryItem>    <entryItem>        <f1_Display_ID>000000000000019</f1_Display_
+   data           : ID>        <f2_Created_By>Demo</f2_Created_By>        <f3_Created_Date>2026-11-01T08:00:00+00:00</f3_Created_Date>        <f4_Assignee xsi:nil="tru
+   data           : e" />        <f5_Modified_By>Demo</f5_Modified_By>        <f6_Modified_Date>2026-11-01T08:00:00+00:00</f6_Modified_Date>        <f7_Status>New</f7_
+   data           : Status>        <f8_Description>CaseAssignmentUser demo</f8_Description>        <f16_Notifier_Listening>Not Listening</f16_Notifier_Listening>      
+   data           :   <f379_ID>IKADKFNIIGCAHNGFEIBIJOPELJIHML</f379_ID>        <f536870_913_LoginId>demo.2.07</f536870_913_LoginId>        <f536870_914_FullName>Kim Hol
+   data           : m</f536870_914_FullName>        <f536870_915_Enabled>Y</f536870_915_Enabled>        <f536870_916_Email>demo.2.07@example.invalid</f536870_916_Email>
+   data           :     </entryItem>    <entryItem>        <f1_Display_ID>000000000000020</f1_Display_ID>        <f2_Created_By>Demo</f2_Created_By>        <f3_Creat
+   data           : ed_Date>2026-11-01T08:00:00+00:00</f3_Created_Date>        <f4_Assignee xsi:nil="true" />        <f5_Modified_By>Demo</f5_Modified_By>        <f6_M
+   data           : odified_Date>2026-11-01T08:00:00+00:00</f6_Modified_Date>        <f7_Status>New</f7_Status>        <f8_Description>CaseAssignmentUser demo</f8_Descr
+   data           : iption>        <f16_Notifier_Listening>Not Listening</f16_Notifier_Listening>        <f379_ID>BOPMNDGLKDCNAHNMBHHMOEMNGLDGNE</f379_ID>        <f536
+   data           : 870_913_LoginId>demo.2.08</f536870_913_LoginId>        <f536870_914_FullName>Alex Isaksson</f536870_914_FullName>        <f536870_915_Enabled>Y</f53
+   data           : 6870_915_Enabled>        <f536870_916_Email>demo.2.08@example.invalid</f536870_916_Email>    </entryItem>    <entryItem>        <f1_Display_ID>000
+   data           : 000000000021</f1_Display_ID>        <f2_Created_By>Demo</f2_Created_By>        <f3_Created_Date>2026-11-01T08:00:00+00:00</f3_Created_Date>        
+   data           : <f4_Assignee xsi:nil="true" />        <f5_Modified_By>Demo</f5_Modified_By>        <f6_Modified_Date>2026-11-01T08:00:00+00:00</f6_Modified_Date>  
+   data           :       <f7_Status>New</f7_Status>        <f8_Description>CaseAssignmentUser demo</f8_Description>        <f16_Notifier_Listening>Not Listening</f16_N
+   data           : otifier_Listening>        <f379_ID>IGMOOFODHCIFJEJDIDGBNBAFGOPPGG</f379_ID>        <f536870_913_LoginId>demo.2.09</f536870_913_LoginId>        <f53
+   data           : 6870_914_FullName>Maja Johansson</f536870_914_FullName>        <f536870_915_Enabled>Y</f536870_915_Enabled>        <f536870_916_Email>demo.2.09@exam
+   data           : ple.invalid</f536870_916_Email>    </entryItem>    <entryItem>        <f1_Display_ID>000000000000022</f1_Display_ID>        <f2_Created_By>Demo</f
+   data           : 2_Created_By>        <f3_Created_Date>2026-11-01T08:00:00+00:00</f3_Created_Date>        <f4_Assignee xsi:nil="true" />        <f5_Modified_By>Demo
+   data           : </f5_Modified_By>        <f6_Modified_Date>2026-11-01T08:00:00+00:00</f6_Modified_Date>        <f7_Status>New</f7_Status>        <f8_Description>Ca
+   data           : seAssignmentUser demo</f8_Description>        <f16_Notifier_Listening>Not Listening</f16_Notifier_Listening>        <f379_ID>ILMLOAIJJDLJAPCGCGFJDLB
+   data           : MGKMLEB</f379_ID>        <f536870_913_LoginId>demo.2.10</f536870_913_LoginId>        <f536870_914_FullName>Elin Karlsson</f536870_914_FullName>    
+   data           :     <f536870_915_Enabled>Y</f536870_915_Enabled>        <f536870_916_Email>demo.2.10@example.invalid</f536870_916_Email>    </entryItem>    <entryI
+   data           : tem>        <f1_Display_ID>000000000000023</f1_Display_ID>        <f2_Created_By>Demo</f2_Created_By>        <f3_Created_Date>2026-11-01T08:00:00+0
+   data           : 0:00</f3_Created_Date>        <f4_Assignee xsi:nil="true" />        <f5_Modified_By>Demo</f5_Modified_By>        <f6_Modified_Date>2026-11-01T08:00
+   data           : :00+00:00</f6_Modified_Date>        <f7_Status>New</f7_Status>        <f8_Description>CaseAssignmentUser demo</f8_Description>        <f16_Notifier
+   data           : _Listening>Not Listening</f16_Notifier_Listening>        <f379_ID>GFDHAIEAPAIHMBGKHBHFDIBFAAHHKI</f379_ID>        <f536870_913_LoginId>demo.2.11</f5
+   data           : 36870_913_LoginId>        <f536870_914_FullName>Oskar Lund</f536870_914_FullName>        <f536870_915_Enabled>Y</f536870_915_Enabled>        <f5368
+   data           : 70_916_Email>demo.2.11@example.invalid</f536870_916_Email>    </entryItem>    <entryItem>        <f1_Display_ID>000000000000024</f1_Display_ID>   
+   data           :      <f2_Created_By>Demo</f2_Created_By>        <f3_Created_Date>2026-11-01T08:00:00+00:00</f3_Created_Date>        <f4_Assignee xsi:nil="true" /> 
+   data           :        <f5_Modified_By>Demo</f5_Modified_By>        <f6_Modified_Date>2026-11-01T08:00:00+00:00</f6_Modified_Date>        <f7_Status>New</f7_Status>
+   data           :         <f8_Description>CaseAssignmentUser demo</f8_Description>        <f16_Notifier_Listening>Not Listening</f16_Notifier_Listening>        <f379
+   data           : _ID>DIDDKPCELABKFPFMOJICJCLDMACBBM</f379_ID>        <f536870_913_LoginId>demo.2.12</f536870_913_LoginId>        <f536870_914_FullName>Nora Andersson
+   data           : </f536870_914_FullName>        <f536870_915_Enabled>N</f536870_915_Enabled>        <f536870_916_Email>demo.2.12@example.invalid</f536870_916_Email>
+   data           :     </entryItem>    <entryItem>        <f1_Display_ID>000000000000025</f1_Display_ID>        <f2_Created_By>Demo</f2_Created_By>        <f3_Create
+   data           : d_Date>2026-11-01T08:00:00+00:00</f3_Created_Date>        <f4_Assignee xsi:nil="true" />        <f5_Modified_By>Demo</f5_Modified_By>        <f6_Mo
+   data           : dified_Date>2026-11-01T08:00:00+00:00</f6_Modified_Date>        <f7_Status>New</f7_Status>        <f8_Description>CaseAssignmentUser demo</f8_Descri
+   data           : ption>        <f16_Notifier_Listening>Not Listening</f16_Notifier_Listening>        <f379_ID>EPJAIBBKJILJHMOBMDBHIOCHGOKPMO</f379_ID>        <f5368
+   data           : 70_913_LoginId>demo.3.01</f536870_913_LoginId>        <f536870_914_FullName>Anna Carlsson</f536870_914_FullName>        <f536870_915_Enabled>Y</f536
+   data           : 870_915_Enabled>        <f536870_916_Email>demo.3.01@example.invalid</f536870_916_Email>    </entryItem>    <entryItem>        <f1_Display_ID>0000
+   data           : 00000000026</f1_Display_ID>        <f2_Created_By>Demo</f2_Created_By>        <f3_Created_Date>2026-11-01T08:00:00+00:00</f3_Created_Date>        <
+   data           : f4_Assignee xsi:nil="true" />        <f5_Modified_By>Demo</f5_Modified_By>        <f6_Modified_Date>2026-11-01T08:00:00+00:00</f6_Modified_Date>   
+   data           :      <f7_Status>New</f7_Status>        <f8_Description>CaseAssignmentUser demo</f8_Description>        <f16_Notifier_Listening>Not Listening</f16_No
+   data           : tifier_Listening>        <f379_ID>MDGKAOPLIKNGGNCNJGINKLDGCBHMLJ</f379_ID>        <f536870_913_LoginId>demo.3.02</f536870_913_LoginId>        <f536
+   data           : 870_914_FullName>Erik Dahl</f536870_914_FullName>        <f536870_915_Enabled>Y</f536870_915_Enabled>        <f536870_916_Email>demo.3.02@example.in
+   data           : valid</f536870_916_Email>    </entryItem>    <entryItem>        <f1_Display_ID>000000000000027</f1_Display_ID>        <f2_Created_By>Demo</f2_Crea
+   data           : ted_By>        <f3_Created_Date>2026-11-01T08:00:00+00:00</f3_Created_Date>        <f4_Assignee xsi:nil="true" />        <f5_Modified_By>Demo</f5_M
+   data           : odified_By>        <f6_Modified_Date>2026-11-01T08:00:00+00:00</f6_Modified_Date>        <f7_Status>New</f7_Status>        <f8_Description>CaseAssi
+   data           : gnmentUser demo</f8_Description>        <f16_Notifier_Listening>Not Listening</f16_Notifier_Listening>        <f379_ID>OBFGANNCINAPNDLGGIPNDOGHDAAIL
+   data           : C</f379_ID>        <f536870_913_LoginId>demo.3.03</f536870_913_LoginId>        <f536870_914_FullName>Lisa Ek</f536870_914_FullName>        <f536870
+   data           : _915_Enabled>Y</f536870_915_Enabled>        <f536870_916_Email>demo.3.03@example.invalid</f536870_916_Email>    </entryItem>    <entryItem>       
+   data           :  <f1_Display_ID>000000000000028</f1_Display_ID>        <f2_Created_By>Demo</f2_Created_By>        <f3_Created_Date>2026-11-01T08:00:00+00:00</f3_Cre
+   data           : ated_Date>        <f4_Assignee xsi:nil="true" />        <f5_Modified_By>Demo</f5_Modified_By>        <f6_Modified_Date>2026-11-01T08:00:00+00:00</f
+   data           : 6_Modified_Date>        <f7_Status>New</f7_Status>        <f8_Description>CaseAssignmentUser demo</f8_Description>        <f16_Notifier_Listening>N
+   data           : ot Listening</f16_Notifier_Listening>        <f379_ID>GDMMICJFEJEBLMNJMFHNBKOFCALMJI</f379_ID>        <f536870_913_LoginId>demo.3.04</f536870_913_Lo
+   data           : ginId>        <f536870_914_FullName>Johan Fors</f536870_914_FullName>        <f536870_915_Enabled>Y</f536870_915_Enabled>        <f536870_916_Email
+   data           : >demo.3.04@example.invalid</f536870_916_Email>    </entryItem>    <entryItem>        <f1_Display_ID>000000000000029</f1_Display_ID>        <f2_Cre
+   data           : ated_By>Demo</f2_Created_By>        <f3_Created_Date>2026-11-01T08:00:00+00:00</f3_Created_Date>        <f4_Assignee xsi:nil="true" />        <f5_M
+   data           : odified_By>Demo</f5_Modified_By>        <f6_Modified_Date>2026-11-01T08:00:00+00:00</f6_Modified_Date>        <f7_Status>New</f7_Status>        <f8
+   data           : _Description>CaseAssignmentUser demo</f8_Description>        <f16_Notifier_Listening>Not Listening</f16_Notifier_Listening>        <f379_ID>IHPOIMHB
+   data           : OOPGKPKDJADHCOLJGNBOJO</f379_ID>        <f536870_913_LoginId>demo.3.05</f536870_913_LoginId>        <f536870_914_FullName>Robin Gustafsson</f536870_
+   data           : 914_FullName>        <f536870_915_Enabled>Y</f536870_915_Enabled>        <f536870_916_Email>demo.3.05@example.invalid</f536870_916_Email>    </entr
+   data           : yItem>    <entryItem>        <f1_Display_ID>000000000000030</f1_Display_ID>        <f2_Created_By>Demo</f2_Created_By>        <f3_Created_Date>202
+   data           : 6-11-01T08:00:00+00:00</f3_Created_Date>        <f4_Assignee xsi:nil="true" />        <f5_Modified_By>Demo</f5_Modified_By>        <f6_Modified_Dat
+   data           : e>2026-11-01T08:00:00+00:00</f6_Modified_Date>        <f7_Status>New</f7_Status>        <f8_Description>CaseAssignmentUser demo</f8_Description>   
+   data           :      <f16_Notifier_Listening>Not Listening</f16_Notifier_Listening>        <f379_ID>CJPCEGADNLCPOCJFBJDGMHGKOEMDKF</f379_ID>        <f536870_913_Log
+   data           : inId>demo.3.06</f536870_913_LoginId>        <f536870_914_FullName>Sam Holm</f536870_914_FullName>        <f536870_915_Enabled>Y</f536870_915_Enabled
+   data           : >        <f536870_916_Email>demo.3.06@example.invalid</f536870_916_Email>    </entryItem>    <entryItem>        <f1_Display_ID>000000000000031</f1
+   data           : _Display_ID>        <f2_Created_By>Demo</f2_Created_By>        <f3_Created_Date>2026-11-01T08:00:00+00:00</f3_Created_Date>        <f4_Assignee xsi
+   data           : :nil="true" />        <f5_Modified_By>Demo</f5_Modified_By>        <f6_Modified_Date>2026-11-01T08:00:00+00:00</f6_Modified_Date>        <f7_Status
+   data           : >New</f7_Status>        <f8_Description>CaseAssignmentUser demo</f8_Description>        <f16_Notifier_Listening>Not Listening</f16_Notifier_Listenin
+   data           : g>        <f379_ID>EBJGKEEIBOGAJBHGPCENGOBNEMBJGE</f379_ID>        <f536870_913_LoginId>demo.3.07</f536870_913_LoginId>        <f536870_914_FullNam
+   data           : e>Kim Isaksson</f536870_914_FullName>        <f536870_915_Enabled>Y</f536870_915_Enabled>        <f536870_916_Email>demo.3.07@example.invalid</f5368
+   data           : 70_916_Email>    </entryItem>    <entryItem>        <f1_Display_ID>000000000000032</f1_Display_ID>        <f2_Created_By>Demo</f2_Created_By>    
+   data           :     <f3_Created_Date>2026-11-01T08:00:00+00:00</f3_Created_Date>        <f4_Assignee xsi:nil="true" />        <f5_Modified_By>Demo</f5_Modified_By>
+   data           :         <f6_Modified_Date>2026-11-01T08:00:00+00:00</f6_Modified_Date>        <f7_Status>New</f7_Status>        <f8_Description>CaseAssignmentUser d
+   data           : emo</f8_Description>        <f16_Notifier_Listening>Not Listening</f16_Notifier_Listening>        <f379_ID>LPLFACCFNELKNDMNEHGGLJLPFDFBJI</f379_ID>
+   data           :         <f536870_913_LoginId>demo.3.08</f536870_913_LoginId>        <f536870_914_FullName>Alex Johansson</f536870_914_FullName>        <f536870_915_
+   data           : Enabled>Y</f536870_915_Enabled>        <f536870_916_Email>demo.3.08@example.invalid</f536870_916_Email>    </entryItem>    <entryItem>        <f1_
+   data           : Display_ID>000000000000033</f1_Display_ID>        <f2_Created_By>Demo</f2_Created_By>        <f3_Created_Date>2026-11-01T08:00:00+00:00</f3_Created_
+   data           : Date>        <f4_Assignee xsi:nil="true" />        <f5_Modified_By>Demo</f5_Modified_By>        <f6_Modified_Date>2026-11-01T08:00:00+00:00</f6_Mod
+   data           : ified_Date>        <f7_Status>New</f7_Status>        <f8_Description>CaseAssignmentUser demo</f8_Description>        <f16_Notifier_Listening>Not Li
+   data           : stening</f16_Notifier_Listening>        <f379_ID>LFAHDOKMLGJBPNIINDPBKPBAIFANPE</f379_ID>        <f536870_913_LoginId>demo.3.09</f536870_913_LoginId
+   data           : >        <f536870_914_FullName>Maja Karlsson</f536870_914_FullName>        <f536870_915_Enabled>Y</f536870_915_Enabled>        <f536870_916_Email>d
+   data           : emo.3.09@example.invalid</f536870_916_Email>    </entryItem>    <entryItem>        <f1_Display_ID>000000000000034</f1_Display_ID>        <f2_Creat
+   data           : ed_By>Demo</f2_Created_By>        <f3_Created_Date>2026-11-01T08:00:00+00:00</f3_Created_Date>        <f4_Assignee xsi:nil="true" />        <f5_Mod
+   data           : ified_By>Demo</f5_Modified_By>        <f6_Modified_Date>2026-11-01T08:00:00+00:00</f6_Modified_Date>        <f7_Status>New</f7_Status>        <f8_D
+   data           : escription>CaseAssignmentUser demo</f8_Description>        <f16_Notifier_Listening>Not Listening</f16_Notifier_Listening>        <f379_ID>MCLNHCGDBP
+   data           : DEFOHKMKKPFNDFNOMKGK</f379_ID>        <f536870_913_LoginId>demo.3.10</f536870_913_LoginId>        <f536870_914_FullName>Elin Lund</f536870_914_FullN
+   data           : ame>        <f536870_915_Enabled>Y</f536870_915_Enabled>        <f536870_916_Email>demo.3.10@example.invalid</f536870_916_Email>    </entryItem>  
+   data           :   <entryItem>        <f1_Display_ID>000000000000035</f1_Display_ID>        <f2_Created_By>Demo</f2_Created_By>        <f3_Created_Date>2026-11-01T0
+   data           : 8:00:00+00:00</f3_Created_Date>        <f4_Assignee xsi:nil="true" />        <f5_Modified_By>Demo</f5_Modified_By>        <f6_Modified_Date>2026-11
+   data           : -01T08:00:00+00:00</f6_Modified_Date>        <f7_Status>New</f7_Status>        <f8_Description>CaseAssignmentUser demo</f8_Description>        <f16
+   data           : _Notifier_Listening>Not Listening</f16_Notifier_Listening>        <f379_ID>BAODGHPFGILAHJFLDHEPPPLDHOIFPL</f379_ID>        <f536870_913_LoginId>demo
+   data           : .3.11</f536870_913_LoginId>        <f536870_914_FullName>Oskar Andersson</f536870_914_FullName>        <f536870_915_Enabled>Y</f536870_915_Enabled>
+   data           :         <f536870_916_Email>demo.3.11@example.invalid</f536870_916_Email>    </entryItem>    <entryItem>        <f1_Display_ID>000000000000036</f1_D
+   data           : isplay_ID>        <f2_Created_By>Demo</f2_Created_By>        <f3_Created_Date>2026-11-01T08:00:00+00:00</f3_Created_Date>        <f4_Assignee xsi:n
+   data           : il="true" />        <f5_Modified_By>Demo</f5_Modified_By>        <f6_Modified_Date>2026-11-01T08:00:00+00:00</f6_Modified_Date>        <f7_Status>N
+   data           : ew</f7_Status>        <f8_Description>CaseAssignmentUser demo</f8_Description>        <f16_Notifier_Listening>Not Listening</f16_Notifier_Listening>
+   data           :         <f379_ID>DPMKPDPHENPDCPFGJHEKFMBHGBLIPH</f379_ID>        <f536870_913_LoginId>demo.3.12</f536870_913_LoginId>        <f536870_914_FullName>
+   data           : Nora Berg</f536870_914_FullName>        <f536870_915_Enabled>N</f536870_915_Enabled>        <f536870_916_Email>demo.3.12@example.invalid</f536870_91
+   data           : 6_Email>    </entryItem>    <entryItem>        <f1_Display_ID>000000000000037</f1_Display_ID>        <f2_Created_By>Demo</f2_Created_By>        <
+   data           : f3_Created_Date>2026-11-01T08:00:00+00:00</f3_Created_Date>        <f4_Assignee xsi:nil="true" />        <f5_Modified_By>Demo</f5_Modified_By>     
+   data           :    <f6_Modified_Date>2026-11-01T08:00:00+00:00</f6_Modified_Date>        <f7_Status>New</f7_Status>        <f8_Description>CaseAssignmentUser demo</
+   data           : f8_Description>        <f16_Notifier_Listening>Not Listening</f16_Notifier_Listening>        <f379_ID>PIFNBNDJOJIIJMGNNGIEMEOJDMPICH</f379_ID>     
+   data           :    <f536870_913_LoginId>demo.4.01</f536870_913_LoginId>        <f536870_914_FullName>Anna Dahl</f536870_914_FullName>        <f536870_915_Enabled>Y<
+   data           : /f536870_915_Enabled>        <f536870_916_Email>demo.4.01@example.invalid</f536870_916_Email>    </entryItem>    <entryItem>        <f1_Display_ID
+   data           : >000000000000038</f1_Display_ID>        <f2_Created_By>Demo</f2_Created_By>        <f3_Created_Date>2026-11-01T08:00:00+00:00</f3_Created_Date>    
+   data           :     <f4_Assignee xsi:nil="true" />        <f5_Modified_By>Demo</f5_Modified_By>        <f6_Modified_Date>2026-11-01T08:00:00+00:00</f6_Modified_Date
+   data           : >        <f7_Status>New</f7_Status>        <f8_Description>CaseAssignmentUser demo</f8_Description>        <f16_Notifier_Listening>Not Listening</f
+   data           : 16_Notifier_Listening>        <f379_ID>LEMPOMCJENBPGIAMNDNLHLNCKLCCBN</f379_ID>        <f536870_913_LoginId>demo.4.02</f536870_913_LoginId>        
+   data           : <f536870_914_FullName>Erik Ek</f536870_914_FullName>        <f536870_915_Enabled>Y</f536870_915_Enabled>        <f536870_916_Email>demo.4.02@example
+   data           : .invalid</f536870_916_Email>    </entryItem>    <entryItem>        <f1_Display_ID>000000000000039</f1_Display_ID>        <f2_Created_By>Demo</f2_C
+   data           : reated_By>        <f3_Created_Date>2026-11-01T08:00:00+00:00</f3_Created_Date>        <f4_Assignee xsi:nil="true" />        <f5_Modified_By>Demo</f
+   data           : 5_Modified_By>        <f6_Modified_Date>2026-11-01T08:00:00+00:00</f6_Modified_Date>        <f7_Status>New</f7_Status>        <f8_Description>CaseA
+   data           : ssignmentUser demo</f8_Description>        <f16_Notifier_Listening>Not Listening</f16_Notifier_Listening>        <f379_ID>FFHEBBCMBHLMCPIJENJOGOEEBG
+   data           : FDBL</f379_ID>        <f536870_913_LoginId>demo.4.03</f536870_913_LoginId>        <f536870_914_FullName>Lisa Fors</f536870_914_FullName>        <f5
+   data           : 36870_915_Enabled>Y</f536870_915_Enabled>        <f536870_916_Email>demo.4.03@example.invalid</f536870_916_Email>    </entryItem>    <entryItem>  
+   data           :       <f1_Display_ID>000000000000040</f1_Display_ID>        <f2_Created_By>Demo</f2_Created_By>        <f3_Created_Date>2026-11-01T08:00:00+00:00</f
+   data           : 3_Created_Date>        <f4_Assignee xsi:nil="true" />        <f5_Modified_By>Demo</f5_Modified_By>        <f6_Modified_Date>2026-11-01T08:00:00+00:
+   data           : 00</f6_Modified_Date>        <f7_Status>New</f7_Status>        <f8_Description>CaseAssignmentUser demo</f8_Description>        <f16_Notifier_Listen
+   data           : ing>Not Listening</f16_Notifier_Listening>        <f379_ID>IDBOIFEGINGDMKKJAHJJIJECGPPDOJ</f379_ID>        <f536870_913_LoginId>demo.4.04</f536870_9
+   data           : 13_LoginId>        <f536870_914_FullName>Johan Gustafsson</f536870_914_FullName>        <f536870_915_Enabled>Y</f536870_915_Enabled>        <f53687
+   data           : 0_916_Email>demo.4.04@example.invalid</f536870_916_Email>    </entryItem>    <entryItem>        <f1_Display_ID>000000000000041</f1_Display_ID>    
+   data           :     <f2_Created_By>Demo</f2_Created_By>        <f3_Created_Date>2026-11-01T08:00:00+00:00</f3_Created_Date>        <f4_Assignee xsi:nil="true" />  
+   data           :       <f5_Modified_By>Demo</f5_Modified_By>        <f6_Modified_Date>2026-11-01T08:00:00+00:00</f6_Modified_Date>        <f7_Status>New</f7_Status>
+   data           :         <f8_Description>CaseAssignmentUser demo</f8_Description>        <f16_Notifier_Listening>Not Listening</f16_Notifier_Listening>        <f379_
+   data           : ID>LJIGEBJBIHJGMOBNJFEKHJCJMJBJKA</f379_ID>        <f536870_913_LoginId>demo.4.05</f536870_913_LoginId>        <f536870_914_FullName>Robin Holm</f53
+   data           : 6870_914_FullName>        <f536870_915_Enabled>Y</f536870_915_Enabled>        <f536870_916_Email>demo.4.05@example.invalid</f536870_916_Email>    <
+   data           : /entryItem>    <entryItem>        <f1_Display_ID>000000000000042</f1_Display_ID>        <f2_Created_By>Demo</f2_Created_By>        <f3_Created_Dat
+   data           : e>2026-11-01T08:00:00+00:00</f3_Created_Date>        <f4_Assignee xsi:nil="true" />        <f5_Modified_By>Demo</f5_Modified_By>        <f6_Modifie
+   data           : d_Date>2026-11-01T08:00:00+00:00</f6_Modified_Date>        <f7_Status>New</f7_Status>        <f8_Description>CaseAssignmentUser demo</f8_Description
+   data           : >        <f16_Notifier_Listening>Not Listening</f16_Notifier_Listening>        <f379_ID>MMAELMPJKBKGNKKEMACEAAKHOPPKED</f379_ID>        <f536870_91
+   data           : 3_LoginId>demo.4.06</f536870_913_LoginId>        <f536870_914_FullName>Sam Isaksson</f536870_914_FullName>        <f536870_915_Enabled>Y</f536870_91
+   data           : 5_Enabled>        <f536870_916_Email>demo.4.06@example.invalid</f536870_916_Email>    </entryItem>    <entryItem>        <f1_Display_ID>0000000000
+   data           : 00043</f1_Display_ID>        <f2_Created_By>Demo</f2_Created_By>        <f3_Created_Date>2026-11-01T08:00:00+00:00</f3_Created_Date>        <f4_Ass
+   data           : ignee xsi:nil="true" />        <f5_Modified_By>Demo</f5_Modified_By>        <f6_Modified_Date>2026-11-01T08:00:00+00:00</f6_Modified_Date>        <
+   data           : f7_Status>New</f7_Status>        <f8_Description>CaseAssignmentUser demo</f8_Description>        <f16_Notifier_Listening>Not Listening</f16_Notifier
+   data           : _Listening>        <f379_ID>AHHCKCANFPDJKDNGOJKHKCECCCIPJD</f379_ID>        <f536870_913_LoginId>demo.4.07</f536870_913_LoginId>        <f536870_91
+   data           : 4_FullName>Kim Johansson</f536870_914_FullName>        <f536870_915_Enabled>Y</f536870_915_Enabled>        <f536870_916_Email>demo.4.07@example.inva
+   data           : lid</f536870_916_Email>    </entryItem>    <entryItem>        <f1_Display_ID>000000000000044</f1_Display_ID>        <f2_Created_By>Demo</f2_Create
+   data           : d_By>        <f3_Created_Date>2026-11-01T08:00:00+00:00</f3_Created_Date>        <f4_Assignee xsi:nil="true" />        <f5_Modified_By>Demo</f5_Mod
+   data           : ified_By>        <f6_Modified_Date>2026-11-01T08:00:00+00:00</f6_Modified_Date>        <f7_Status>New</f7_Status>        <f8_Description>CaseAssign
+   data           : mentUser demo</f8_Description>        <f16_Notifier_Listening>Not Listening</f16_Notifier_Listening>        <f379_ID>NGMJBCMIEEDGCKOHGDJDFABKMGAFHA<
+   data           : /f379_ID>        <f536870_913_LoginId>demo.4.08</f536870_913_LoginId>        <f536870_914_FullName>Alex Karlsson</f536870_914_FullName>        <f53
+   data           : 6870_915_Enabled>Y</f536870_915_Enabled>        <f536870_916_Email>demo.4.08@example.invalid</f536870_916_Email>    </entryItem>    <entryItem>   
+   data           :      <f1_Display_ID>000000000000045</f1_Display_ID>        <f2_Created_By>Demo</f2_Created_By>        <f3_Created_Date>2026-11-01T08:00:00+00:00</f3
+   data           : _Created_Date>        <f4_Assignee xsi:nil="true" />        <f5_Modified_By>Demo</f5_Modified_By>        <f6_Modified_Date>2026-11-01T08:00:00+00:0
+   data           : 0</f6_Modified_Date>        <f7_Status>New</f7_Status>        <f8_Description>CaseAssignmentUser demo</f8_Description>        <f16_Notifier_Listeni
+   data           : ng>Not Listening</f16_Notifier_Listening>        <f379_ID>GMMEGJNIAJAADKKJDPODMJCCOPOOCL</f379_ID>        <f536870_913_LoginId>demo.4.09</f536870_91
+   data           : 3_LoginId>        <f536870_914_FullName>Maja Lund</f536870_914_FullName>        <f536870_915_Enabled>Y</f536870_915_Enabled>        <f536870_916_Em
+   data           : ail>demo.4.09@example.invalid</f536870_916_Email>    </entryItem>    <entryItem>        <f1_Display_ID>000000000000046</f1_Display_ID>        <f2_
+   data           : Created_By>Demo</f2_Created_By>        <f3_Created_Date>2026-11-01T08:00:00+00:00</f3_Created_Date>        <f4_Assignee xsi:nil="true" />        <f
+   data           : 5_Modified_By>Demo</f5_Modified_By>        <f6_Modified_Date>2026-11-01T08:00:00+00:00</f6_Modified_Date>        <f7_Status>New</f7_Status>        
+   data           : <f8_Description>CaseAssignmentUser demo</f8_Description>        <f16_Notifier_Listening>Not Listening</f16_Notifier_Listening>        <f379_ID>BMCBK
+   data           : DNAGOMNKLKAMIAFNEPJCCHAAB</f379_ID>        <f536870_913_LoginId>demo.4.10</f536870_913_LoginId>        <f536870_914_FullName>Elin Andersson</f536870
+   data           : _914_FullName>        <f536870_915_Enabled>Y</f536870_915_Enabled>        <f536870_916_Email>demo.4.10@example.invalid</f536870_916_Email>    </ent
+   data           : ryItem>    <entryItem>        <f1_Display_ID>000000000000047</f1_Display_ID>        <f2_Created_By>Demo</f2_Created_By>        <f3_Created_Date>20
+   data           : 26-11-01T08:00:00+00:00</f3_Created_Date>        <f4_Assignee xsi:nil="true" />        <f5_Modified_By>Demo</f5_Modified_By>        <f6_Modified_Da
+   data           : te>2026-11-01T08:00:00+00:00</f6_Modified_Date>        <f7_Status>New</f7_Status>        <f8_Description>CaseAssignmentUser demo</f8_Description>  
+   data           :       <f16_Notifier_Listening>Not Listening</f16_Notifier_Listening>        <f379_ID>HCHGJEHMMLOKMANOCNAMPAEOOPOHLB</f379_ID>        <f536870_913_Lo
+   data           : ginId>demo.4.11</f536870_913_LoginId>        <f536870_914_FullName>Oskar Berg</f536870_914_FullName>        <f536870_915_Enabled>Y</f536870_915_Enab
+   data           : led>        <f536870_916_Email>demo.4.11@example.invalid</f536870_916_Email>    </entryItem>    <entryItem>        <f1_Display_ID>000000000000048<
+   data           : /f1_Display_ID>        <f2_Created_By>Demo</f2_Created_By>        <f3_Created_Date>2026-11-01T08:00:00+00:00</f3_Created_Date>        <f4_Assignee 
+   data           : xsi:nil="true" />        <f5_Modified_By>Demo</f5_Modified_By>        <f6_Modified_Date>2026-11-01T08:00:00+00:00</f6_Modified_Date>        <f7_Sta
+   data           : tus>New</f7_Status>        <f8_Description>CaseAssignmentUser demo</f8_Description>        <f16_Notifier_Listening>Not Listening</f16_Notifier_Liste
+   data           : ning>        <f379_ID>EEFKLNMHEEBCGIAJGHLMLABJIADCPH</f379_ID>        <f536870_913_LoginId>demo.4.12</f536870_913_LoginId>        <f536870_914_Full
+   data           : Name>Nora Carlsson</f536870_914_FullName>        <f536870_915_Enabled>N</f536870_915_Enabled>        <f536870_916_Email>demo.4.12@example.invalid</f
+   data           : 536870_916_Email>    </entryItem>    <entryItem>        <f1_Display_ID>000000000000049</f1_Display_ID>        <f2_Created_By>Demo</f2_Created_By>
+   data           :         <f3_Created_Date>2026-11-01T08:00:00+00:00</f3_Created_Date>        <f4_Assignee xsi:nil="true" />        <f5_Modified_By>Demo</f5_Modified_
+   data           : By>        <f6_Modified_Date>2026-11-01T08:00:00+00:00</f6_Modified_Date>        <f7_Status>New</f7_Status>        <f8_Description>CaseAssignmentUs
+   data           : er demo</f8_Description>        <f16_Notifier_Listening>Not Listening</f16_Notifier_Listening>        <f379_ID>BMOHBDEEPCKALDLEFEEKAEKNNEAMOH</f379_
+   data           : ID>        <f536870_913_LoginId>demo.5.01</f536870_913_LoginId>        <f536870_914_FullName>Anna Ek</f536870_914_FullName>        <f536870_915_Ena
+   data           : bled>Y</f536870_915_Enabled>        <f536870_916_Email>demo.5.01@example.invalid</f536870_916_Email>    </entryItem>    <entryItem>        <f1_Dis
+   data           : play_ID>000000000000050</f1_Display_ID>        <f2_Created_By>Demo</f2_Created_By>        <f3_Created_Date>2026-11-01T08:00:00+00:00</f3_Created_Dat
+   data           : e>        <f4_Assignee xsi:nil="true" />        <f5_Modified_By>Demo</f5_Modified_By>        <f6_Modified_Date>2026-11-01T08:00:00+00:00</f6_Modifi
+   data           : ed_Date>        <f7_Status>New</f7_Status>        <f8_Description>CaseAssignmentUser demo</f8_Description>        <f16_Notifier_Listening>Not Liste
+   data           : ning</f16_Notifier_Listening>        <f379_ID>NMEJOLEKONIDODBBHKAFFKILKCCMPF</f379_ID>        <f536870_913_LoginId>demo.5.02</f536870_913_LoginId> 
+   data           :        <f536870_914_FullName>Erik Fors</f536870_914_FullName>        <f536870_915_Enabled>Y</f536870_915_Enabled>        <f536870_916_Email>demo.5.0
+   data           : 2@example.invalid</f536870_916_Email>    </entryItem>    <entryItem>        <f1_Display_ID>000000000000051</f1_Display_ID>        <f2_Created_By>D
+   data           : emo</f2_Created_By>        <f3_Created_Date>2026-11-01T08:00:00+00:00</f3_Created_Date>        <f4_Assignee xsi:nil="true" />        <f5_Modified_B
+   data           : y>Demo</f5_Modified_By>        <f6_Modified_Date>2026-11-01T08:00:00+00:00</f6_Modified_Date>        <f7_Status>New</f7_Status>        <f8_Descript
+   data           : ion>CaseAssignmentUser demo</f8_Description>        <f16_Notifier_Listening>Not Listening</f16_Notifier_Listening>        <f379_ID>EALJGLCACPEMDGAEJ
+   data           : BMFDAGPEDEAAE</f379_ID>        <f536870_913_LoginId>demo.5.03</f536870_913_LoginId>        <f536870_914_FullName>Lisa Gustafsson</f536870_914_FullNa
+   data           : me>        <f536870_915_Enabled>Y</f536870_915_Enabled>        <f536870_916_Email>demo.5.03@example.invalid</f536870_916_Email>    </entryItem>   
+   data           :  <entryItem>        <f1_Display_ID>000000000000052</f1_Display_ID>        <f2_Created_By>Demo</f2_Created_By>        <f3_Created_Date>2026-11-01T08
+   data           : :00:00+00:00</f3_Created_Date>        <f4_Assignee xsi:nil="true" />        <f5_Modified_By>Demo</f5_Modified_By>        <f6_Modified_Date>2026-11-
+   data           : 01T08:00:00+00:00</f6_Modified_Date>        <f7_Status>New</f7_Status>        <f8_Description>CaseAssignmentUser demo</f8_Description>        <f16_
+   data           : Notifier_Listening>Not Listening</f16_Notifier_Listening>        <f379_ID>MKCKLIGKAICEJMKJHAGGAHMDHPKPKM</f379_ID>        <f536870_913_LoginId>demo.
+   data           : 5.04</f536870_913_LoginId>        <f536870_914_FullName>Johan Holm</f536870_914_FullName>        <f536870_915_Enabled>Y</f536870_915_Enabled>      
+   data           :   <f536870_916_Email>demo.5.04@example.invalid</f536870_916_Email>    </entryItem>    <entryItem>        <f1_Display_ID>000000000000053</f1_Display
+   data           : _ID>        <f2_Created_By>Demo</f2_Created_By>        <f3_Created_Date>2026-11-01T08:00:00+00:00</f3_Created_Date>        <f4_Assignee xsi:nil="tr
+   data           : ue" />        <f5_Modified_By>Demo</f5_Modified_By>        <f6_Modified_Date>2026-11-01T08:00:00+00:00</f6_Modified_Date>        <f7_Status>New</f7
+   data           : _Status>        <f8_Description>CaseAssignmentUser demo</f8_Description>        <f16_Notifier_Listening>Not Listening</f16_Notifier_Listening>     
+   data           :    <f379_ID>POODLCAGELGMCOECHEOCKIBAGIFFDF</f379_ID>        <f536870_913_LoginId>demo.5.05</f536870_913_LoginId>        <f536870_914_FullName>Robin 
+   data           : Isaksson</f536870_914_FullName>        <f536870_915_Enabled>Y</f536870_915_Enabled>        <f536870_916_Email>demo.5.05@example.invalid</f536870_916
+   data           : _Email>    </entryItem>    <entryItem>        <f1_Display_ID>000000000000054</f1_Display_ID>        <f2_Created_By>Demo</f2_Created_By>        <f
+   data           : 3_Created_Date>2026-11-01T08:00:00+00:00</f3_Created_Date>        <f4_Assignee xsi:nil="true" />        <f5_Modified_By>Demo</f5_Modified_By>      
+   data           :   <f6_Modified_Date>2026-11-01T08:00:00+00:00</f6_Modified_Date>        <f7_Status>New</f7_Status>        <f8_Description>CaseAssignmentUser demo</f
+   data           : 8_Description>        <f16_Notifier_Listening>Not Listening</f16_Notifier_Listening>        <f379_ID>MFHIJEPAMBBIHDPHOPKGNECDAPHDBL</f379_ID>      
+   data           :   <f536870_913_LoginId>demo.5.06</f536870_913_LoginId>        <f536870_914_FullName>Sam Johansson</f536870_914_FullName>        <f536870_915_Enabled
+   data           : >Y</f536870_915_Enabled>        <f536870_916_Email>demo.5.06@example.invalid</f536870_916_Email>    </entryItem>    <entryItem>        <f1_Display
+   data           : _ID>000000000000055</f1_Display_ID>        <f2_Created_By>Demo</f2_Created_By>        <f3_Created_Date>2026-11-01T08:00:00+00:00</f3_Created_Date> 
+   data           :        <f4_Assignee xsi:nil="true" />        <f5_Modified_By>Demo</f5_Modified_By>        <f6_Modified_Date>2026-11-01T08:00:00+00:00</f6_Modified_D
+   data           : ate>        <f7_Status>New</f7_Status>        <f8_Description>CaseAssignmentUser demo</f8_Description>        <f16_Notifier_Listening>Not Listening
+   data           : </f16_Notifier_Listening>        <f379_ID>IFLHNFHGDNKPNPBLFMGKGMFDGKJFHD</f379_ID>        <f536870_913_LoginId>demo.5.07</f536870_913_LoginId>     
+   data           :    <f536870_914_FullName>Kim Karlsson</f536870_914_FullName>        <f536870_915_Enabled>Y</f536870_915_Enabled>        <f536870_916_Email>demo.5.07
+   data           : @example.invalid</f536870_916_Email>    </entryItem>    <entryItem>        <f1_Display_ID>000000000000056</f1_Display_ID>        <f2_Created_By>De
+   data           : mo</f2_Created_By>        <f3_Created_Date>2026-11-01T08:00:00+00:00</f3_Created_Date>        <f4_Assignee xsi:nil="true" />        <f5_Modified_By
+   data           : >Demo</f5_Modified_By>        <f6_Modified_Date>2026-11-01T08:00:00+00:00</f6_Modified_Date>        <f7_Status>New</f7_Status>        <f8_Descripti
+   data           : on>CaseAssignmentUser demo</f8_Description>        <f16_Notifier_Listening>Not Listening</f16_Notifier_Listening>        <f379_ID>BHPFKJPNKHMAHOLANF
+   data           : JEOCDMCBJHMG</f379_ID>        <f536870_913_LoginId>demo.5.08</f536870_913_LoginId>        <f536870_914_FullName>Alex Lund</f536870_914_FullName>   
+   data           :      <f536870_915_Enabled>Y</f536870_915_Enabled>        <f536870_916_Email>demo.5.08@example.invalid</f536870_916_Email>    </entryItem>    <entry
+   data           : Item>        <f1_Display_ID>000000000000057</f1_Display_ID>        <f2_Created_By>Demo</f2_Created_By>        <f3_Created_Date>2026-11-01T08:00:00+
+   data           : 00:00</f3_Created_Date>        <f4_Assignee xsi:nil="true" />        <f5_Modified_By>Demo</f5_Modified_By>        <f6_Modified_Date>2026-11-01T08:0
+   data           : 0:00+00:00</f6_Modified_Date>        <f7_Status>New</f7_Status>        <f8_Description>CaseAssignmentUser demo</f8_Description>        <f16_Notifie
+   data           : r_Listening>Not Listening</f16_Notifier_Listening>        <f379_ID>JAIMGGOHPKIHKBDIGDDOFNLGHNDCAM</f379_ID>        <f536870_913_LoginId>demo.5.09</f
+   data           : 536870_913_LoginId>        <f536870_914_FullName>Maja Andersson</f536870_914_FullName>        <f536870_915_Enabled>Y</f536870_915_Enabled>        <
+   data           : f536870_916_Email>demo.5.09@example.invalid</f536870_916_Email>    </entryItem>    <entryItem>        <f1_Display_ID>000000000000058</f1_Display_ID
+   data           : >        <f2_Created_By>Demo</f2_Created_By>        <f3_Created_Date>2026-11-01T08:00:00+00:00</f3_Created_Date>        <f4_Assignee xsi:nil="true"
+   data           :  />        <f5_Modified_By>Demo</f5_Modified_By>        <f6_Modified_Date>2026-11-01T08:00:00+00:00</f6_Modified_Date>        <f7_Status>New</f7_St
+   data           : atus>        <f8_Description>CaseAssignmentUser demo</f8_Description>        <f16_Notifier_Listening>Not Listening</f16_Notifier_Listening>        
+   data           : <f379_ID>MIEKDCNPJFFKBPKADNHJIGDGJBHKPI</f379_ID>        <f536870_913_LoginId>demo.5.10</f536870_913_LoginId>        <f536870_914_FullName>Elin Berg
+   data           : </f536870_914_FullName>        <f536870_915_Enabled>Y</f536870_915_Enabled>        <f536870_916_Email>demo.5.10@example.invalid</f536870_916_Email>
+   data           :     </entryItem>    <entryItem>        <f1_Display_ID>000000000000059</f1_Display_ID>        <f2_Created_By>Demo</f2_Created_By>        <f3_Create
+   data           : d_Date>2026-11-01T08:00:00+00:00</f3_Created_Date>        <f4_Assignee xsi:nil="true" />        <f5_Modified_By>Demo</f5_Modified_By>        <f6_Mo
+   data           : dified_Date>2026-11-01T08:00:00+00:00</f6_Modified_Date>        <f7_Status>New</f7_Status>        <f8_Description>CaseAssignmentUser demo</f8_Descri
+   data           : ption>        <f16_Notifier_Listening>Not Listening</f16_Notifier_Listening>        <f379_ID>MCIIGJDJNLDAGMOOMJOJJLCNOKIIIH</f379_ID>        <f5368
+   data           : 70_913_LoginId>demo.5.11</f536870_913_LoginId>        <f536870_914_FullName>Oskar Carlsson</f536870_914_FullName>        <f536870_915_Enabled>Y</f53
+   data           : 6870_915_Enabled>        <f536870_916_Email>demo.5.11@example.invalid</f536870_916_Email>    </entryItem>    <entryItem>        <f1_Display_ID>000
+   data           : 000000000060</f1_Display_ID>        <f2_Created_By>Demo</f2_Created_By>        <f3_Created_Date>2026-11-01T08:00:00+00:00</f3_Created_Date>        
+   data           : <f4_Assignee xsi:nil="true" />        <f5_Modified_By>Demo</f5_Modified_By>        <f6_Modified_Date>2026-11-01T08:00:00+00:00</f6_Modified_Date>  
+   data           :       <f7_Status>New</f7_Status>        <f8_Description>CaseAssignmentUser demo</f8_Description>        <f16_Notifier_Listening>Not Listening</f16_N
+   data           : otifier_Listening>        <f379_ID>OKINJECAAHBHCLGDPKFACEBBFLKAOO</f379_ID>        <f536870_913_LoginId>demo.5.12</f536870_913_LoginId>        <f53
+   data           : 6870_914_FullName>Nora Dahl</f536870_914_FullName>        <f536870_915_Enabled>N</f536870_915_Enabled>        <f536870_916_Email>demo.5.12@example.i
+   data           : nvalid</f536870_916_Email>    </entryItem>    <entryItem>        <f1_Display_ID>000000000000061</f1_Display_ID>        <f2_Created_By>Demo</f2_Cre
+   data           : ated_By>        <f3_Created_Date>2026-11-01T08:00:00+00:00</f3_Created_Date>        <f4_Assignee xsi:nil="true" />        <f5_Modified_By>Demo</f5_
+   data           : Modified_By>        <f6_Modified_Date>2026-11-01T08:00:00+00:00</f6_Modified_Date>        <f7_Status>New</f7_Status>        <f8_Description>CaseAss
+   data           : ignmentUser demo</f8_Description>        <f16_Notifier_Listening>Not Listening</f16_Notifier_Listening>        <f379_ID>IKAIMOICCJMGAGEGKHAFHJJENONK
+   data           : CD</f379_ID>        <f536870_913_LoginId>demo.no.group.1</f536870_913_LoginId>        <f536870_914_FullName>Demo utan grupp 1</f536870_914_FullName>
+   data           :         <f536870_915_Enabled>Y</f536870_915_Enabled>        <f536870_916_Email>no.group.1@example.invalid</f536870_916_Email>    </entryItem>    <
+   data           : entryItem>        <f1_Display_ID>000000000000062</f1_Display_ID>        <f2_Created_By>Demo</f2_Created_By>        <f3_Created_Date>2026-11-01T08:0
+   data           : 0:00+00:00</f3_Created_Date>        <f4_Assignee xsi:nil="true" />        <f5_Modified_By>Demo</f5_Modified_By>        <f6_Modified_Date>2026-11-01
+   data           : T08:00:00+00:00</f6_Modified_Date>        <f7_Status>New</f7_Status>        <f8_Description>CaseAssignmentUser demo</f8_Description>        <f16_No
+   data           : tifier_Listening>Not Listening</f16_Notifier_Listening>        <f379_ID>LEOJOOPOIOMFEMJHEBACDPBBAIPFGJ</f379_ID>        <f536870_913_LoginId>demo.no
+   data           : .group.2</f536870_913_LoginId>        <f536870_914_FullName>Demo utan grupp 2</f536870_914_FullName>        <f536870_915_Enabled>Y</f536870_915_Enab
+   data           : led>        <f536870_916_Email>no.group.2@example.invalid</f536870_916_Email>    </entryItem>    <entryItem>        <f1_Display_ID>000000000000063
+   data           : </f1_Display_ID>        <f2_Created_By>Demo</f2_Created_By>        <f3_Created_Date>2026-11-01T08:00:00+00:00</f3_Created_Date>        <f4_Assignee
+   data           :  xsi:nil="true" />        <f5_Modified_By>Demo</f5_Modified_By>        <f6_Modified_Date>2026-11-01T08:00:00+00:00</f6_Modified_Date>        <f7_St
+   data           : atus>New</f7_Status>        <f8_Description>CaseAssignmentUser demo</f8_Description>        <f16_Notifier_Listening>Not Listening</f16_Notifier_List
+   data           : ening>        <f379_ID>BPNDKJFIHIKDFIMKAJIKALFNEJAPAD</f379_ID>        <f536870_913_LoginId>demo.no.group.3</f536870_913_LoginId>        <f536870_9
+   data           : 14_FullName>Demo utan grupp 3</f536870_914_FullName>        <f536870_915_Enabled>Y</f536870_915_Enabled>        <f536870_916_Email>no.group.3@exampl
+   data           : e.invalid</f536870_916_Email>    </entryItem>    <entryItem>        <f1_Display_ID>000000000000064</f1_Display_ID>        <f2_Created_By>Demo</f2_
+   data           : Created_By>        <f3_Created_Date>2026-11-01T08:00:00+00:00</f3_Created_Date>        <f4_Assignee xsi:nil="true" />        <f5_Modified_By>Demo</
+   data           : f5_Modified_By>        <f6_Modified_Date>2026-11-01T08:00:00+00:00</f6_Modified_Date>        <f7_Status>New</f7_Status>        <f8_Description>Case
+   data           : AssignmentUser demo</f8_Description>        <f16_Notifier_Listening>Not Listening</f16_Notifier_Listening>        <f379_ID>JKPLKBGLOBDBPEOJHCFOLKFHG
+   data           : NBHPN</f379_ID>        <f536870_913_LoginId>demo.no.group.4</f536870_913_LoginId>        <f536870_914_FullName>Demo utan grupp 4</f536870_914_FullNa
+   data           : me>        <f536870_915_Enabled>Y</f536870_915_Enabled>        <f536870_916_Email>no.group.4@example.invalid</f536870_916_Email>    </entryItem>  
+   data           :   <entryItem>        <f1_Display_ID>000000000000065</f1_Display_ID>        <f2_Created_By>Demo</f2_Created_By>        <f3_Created_Date>2026-11-01T0
+   data           : 8:00:00+00:00</f3_Created_Date>        <f4_Assignee xsi:nil="true" />        <f5_Modified_By>Demo</f5_Modified_By>        <f6_Modified_Date>2026-11
+   data           : -01T08:00:00+00:00</f6_Modified_Date>        <f7_Status>New</f7_Status>        <f8_Description>CaseAssignmentUser demo</f8_Description>        <f16
+   data           : _Notifier_Listening>Not Listening</f16_Notifier_Listening>        <f379_ID>PJDPIEIPPJAJCDFKKJEFBAMKPKLHKF</f379_ID>        <f536870_913_LoginId>demo
+   data           : .no.group.5</f536870_913_LoginId>        <f536870_914_FullName>Demo utan grupp 5</f536870_914_FullName>        <f536870_915_Enabled>Y</f536870_915_E
+   data           : nabled>        <f536870_916_Email>no.group.5@example.invalid</f536870_916_Email>    </entryItem>    <entryItem>        <f1_Display_ID>000000000000
+   data           : 066</f1_Display_ID>        <f2_Created_By>Demo</f2_Created_By>        <f3_Created_Date>2026-11-01T08:00:00+00:00</f3_Created_Date>        <f4_Assig
+   data           : nee xsi:nil="true" />        <f5_Modified_By>Demo</f5_Modified_By>        <f6_Modified_Date>2026-11-01T08:00:00+00:00</f6_Modified_Date>        <f7
+   data           : _Status>New</f7_Status>        <f8_Description>CaseAssignmentUser demo</f8_Description>        <f16_Notifier_Listening>Not Listening</f16_Notifier_L
+   data           : istening>        <f379_ID>HCJMDAEPICIAHHKEEPLMFFPHDLPPBB</f379_ID>        <f536870_913_LoginId>dice</f536870_913_LoginId>        <f536870_914_FullN
+   data           : ame>dice (Sandbox)</f536870_914_FullName>        <f536870_915_Enabled>Y</f536870_915_Enabled>        <f536870_916_Email xsi:nil="true" />    </entr
+   data           : yItem></entryList>
+end

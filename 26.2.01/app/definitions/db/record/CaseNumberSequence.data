@@ -1,0 +1,49 @@
+begin schema data
+   name           : com.yrell.kanban:CaseNumberSequence
+   data-mapping   : <?xml version="1.0" encoding="utf-8"?><arDocMapping xmlns="urn:remedy:schemas:ars" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" version="1.0"
+   data-mapping   : >    <element name="entryList">        <formMapping>            <form foreignKeyId="1" formName="com.yrell.kanban:CaseNumberSequence" mapType="embe
+   data-mapping   : dded" primaryKeyId="1" />            <element name="entryItem">                <element dataType="string" name="f1_Display_ID">                    
+   data-mapping   : <fieldMapping arFieldId="1" />                </element>                <element dataType="string" name="f2_Created_By">                    <fieldM
+   data-mapping   : apping arFieldId="2" />                </element>                <element dataType="dateTime" name="f3_Created_Date">                    <fieldMapp
+   data-mapping   : ing arFieldId="3" />                </element>                <element dataType="string" name="f4_Assignee">                    <fieldMapping arFie
+   data-mapping   : ldId="4" />                </element>                <element dataType="string" name="f5_Modified_By">                    <fieldMapping arFieldId="
+   data-mapping   : 5" />                </element>                <element dataType="dateTime" name="f6_Modified_Date">                    <fieldMapping arFieldId="6"
+   data-mapping   :  />                </element>                <element dataType="string" name="f7_Status">                    <fieldMapping arFieldId="7" />       
+   data-mapping   :          </element>                <element dataType="string" name="f8_Description">                    <fieldMapping arFieldId="8" />             
+   data-mapping   :    </element>                <element dataType="string" name="f16_Notifier_Listening">                    <fieldMapping arFieldId="16" />          
+   data-mapping   :       </element>                <element dataType="string" name="f379_ID">                    <fieldMapping arFieldId="379" />                </ele
+   data-mapping   : ment>                <element dataType="int" name="f536870_913_SequenceId">                    <fieldMapping arFieldId="536870913" />              
+   data-mapping   :   </element>                <element dataType="int" name="f536870_914_CaseTypeId">                    <fieldMapping arFieldId="536870914" />       
+   data-mapping   :          </element>                <element dataType="int" name="f536870_915_NextNumber">                    <fieldMapping arFieldId="536870915" />
+   data-mapping   :                 </element>                <element dataType="string" name="f536870_916_CasePrefix">                    <fieldMapping arFieldId="5368
+   data-mapping   : 70916" />                </element>            </element>        </formMapping>    </element></arDocMapping>
+   data           : <?xml version="1.0" encoding="utf-8"?><entryList xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema"> 
+   data           :    <entryItem>        <f1_Display_ID>000000000000001</f1_Display_ID>        <f2_Created_By>Demo</f2_Created_By>        <f3_Created_Date>2026-11-01T
+   data           : 08:00:00+00:00</f3_Created_Date>        <f4_Assignee xsi:nil="true" />        <f5_Modified_By>Demo</f5_Modified_By>        <f6_Modified_Date>2026-1
+   data           : 1-01T08:00:00+00:00</f6_Modified_Date>        <f7_Status>New</f7_Status>        <f8_Description>CaseNumberSequence demo</f8_Description>        <f1
+   data           : 6_Notifier_Listening>Not Listening</f16_Notifier_Listening>        <f379_ID>OMOMOHDEONBHKFINDCABADDAAOHKLB</f379_ID>        <f536870_913_SequenceId>
+   data           : 1</f536870_913_SequenceId>        <f536870_914_CaseTypeId>1</f536870_914_CaseTypeId>        <f536870_915_NextNumber>1061</f536870_915_NextNumber>  
+   data           :       <f536870_916_CasePrefix>IT</f536870_916_CasePrefix>    </entryItem>    <entryItem>        <f1_Display_ID>000000000000002</f1_Display_ID>    
+   data           :     <f2_Created_By>Demo</f2_Created_By>        <f3_Created_Date>2026-11-01T08:00:00+00:00</f3_Created_Date>        <f4_Assignee xsi:nil="true" />  
+   data           :       <f5_Modified_By>Demo</f5_Modified_By>        <f6_Modified_Date>2026-11-01T08:00:00+00:00</f6_Modified_Date>        <f7_Status>New</f7_Status>
+   data           :         <f8_Description>CaseNumberSequence demo</f8_Description>        <f16_Notifier_Listening>Not Listening</f16_Notifier_Listening>        <f379_
+   data           : ID>JPAHDCHEDKNNMLFEMJFINLAOJIOHMP</f379_ID>        <f536870_913_SequenceId>2</f536870_913_SequenceId>        <f536870_914_CaseTypeId>2</f536870_914_
+   data           : CaseTypeId>        <f536870_915_NextNumber>1061</f536870_915_NextNumber>        <f536870_916_CasePrefix>HR</f536870_916_CasePrefix>    </entryItem>
+   data           :     <entryItem>        <f1_Display_ID>000000000000003</f1_Display_ID>        <f2_Created_By>Demo</f2_Created_By>        <f3_Created_Date>2026-11-0
+   data           : 1T08:00:00+00:00</f3_Created_Date>        <f4_Assignee xsi:nil="true" />        <f5_Modified_By>Demo</f5_Modified_By>        <f6_Modified_Date>2026
+   data           : -11-01T08:00:00+00:00</f6_Modified_Date>        <f7_Status>New</f7_Status>        <f8_Description>CaseNumberSequence demo</f8_Description>        <
+   data           : f16_Notifier_Listening>Not Listening</f16_Notifier_Listening>        <f379_ID>BEHDAGCHBGOMDBCMNKMKFBDCPMMFEK</f379_ID>        <f536870_913_SequenceI
+   data           : d>3</f536870_913_SequenceId>        <f536870_914_CaseTypeId>3</f536870_914_CaseTypeId>        <f536870_915_NextNumber>1061</f536870_915_NextNumber>
+   data           :         <f536870_916_CasePrefix>EK</f536870_916_CasePrefix>    </entryItem>    <entryItem>        <f1_Display_ID>000000000000004</f1_Display_ID>  
+   data           :       <f2_Created_By>Demo</f2_Created_By>        <f3_Created_Date>2026-11-01T08:00:00+00:00</f3_Created_Date>        <f4_Assignee xsi:nil="true" />
+   data           :         <f5_Modified_By>Demo</f5_Modified_By>        <f6_Modified_Date>2026-11-01T08:00:00+00:00</f6_Modified_Date>        <f7_Status>New</f7_Status
+   data           : >        <f8_Description>CaseNumberSequence demo</f8_Description>        <f16_Notifier_Listening>Not Listening</f16_Notifier_Listening>        <f37
+   data           : 9_ID>FEAMEMLHMMAIAIMHKBEMBGGAMOBPHJ</f379_ID>        <f536870_913_SequenceId>4</f536870_913_SequenceId>        <f536870_914_CaseTypeId>4</f536870_91
+   data           : 4_CaseTypeId>        <f536870_915_NextNumber>1061</f536870_915_NextNumber>        <f536870_916_CasePrefix>FA</f536870_916_CasePrefix>    </entryIte
+   data           : m>    <entryItem>        <f1_Display_ID>000000000000005</f1_Display_ID>        <f2_Created_By>Demo</f2_Created_By>        <f3_Created_Date>2026-11
+   data           : -01T08:00:00+00:00</f3_Created_Date>        <f4_Assignee xsi:nil="true" />        <f5_Modified_By>Demo</f5_Modified_By>        <f6_Modified_Date>20
+   data           : 26-11-01T08:00:00+00:00</f6_Modified_Date>        <f7_Status>New</f7_Status>        <f8_Description>CaseNumberSequence demo</f8_Description>       
+   data           :  <f16_Notifier_Listening>Not Listening</f16_Notifier_Listening>        <f379_ID>ILPHJJEEALABAPJBBJNHFOBABPECIH</f379_ID>        <f536870_913_Sequenc
+   data           : eId>5</f536870_913_SequenceId>        <f536870_914_CaseTypeId>5</f536870_914_CaseTypeId>        <f536870_915_NextNumber>1061</f536870_915_NextNumber
+   data           : >        <f536870_916_CasePrefix>SA</f536870_916_CasePrefix>    </entryItem></entryList>
+end

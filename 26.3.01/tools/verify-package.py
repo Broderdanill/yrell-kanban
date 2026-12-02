@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 from pathlib import Path
 from zipfile import ZipFile
-import sys, io, os
+import sys, io, os, runpy
+seed_helpers=runpy.run_path(str(Path(__file__).with_name("stage-demo-seeds.py")));omitted_seed=seed_helpers["omitted_seed"]
 p=Path(sys.argv[1]);kind=sys.argv[2];version=sys.argv[3]
 expected='com.yrell.kanban.lib' if kind=='library' else 'com.yrell.kanban'
 with ZipFile(p) as z:
@@ -25,7 +26,10 @@ with ZipFile(p) as z:
   root=Path(__file__).resolve().parents[1]/'app/definitions'
   upgrade=os.environ.get('YK_UPGRADE')=='1'
   seed=[f for f in root.rglob('*') if f.is_file() and f.suffix in {'.data','.options'}]
-  if upgrade:assert not any(n.endswith(str(f.relative_to(root))) for f in seed for n in names),'Upgrade ZIP contains demo seed data'
-  missing=[str(f.relative_to(root)) for f in root.rglob('*') if f.is_file() and not (upgrade and f in seed) and not any(n.endswith(str(f.relative_to(root))) for n in names)]
+  if upgrade:assert not any(n.endswith(str(f.relative_to(root))) for f in seed if omitted_seed(f) for n in names),'Upgrade ZIP contains demo seed data'
+  missing=[str(f.relative_to(root)) for f in root.rglob('*') if f.is_file() and not omitted_seed(f) and not any(n.endswith(str(f.relative_to(root))) for n in names)]
   assert not missing,('App definitions missing from SDK package',missing)
+  for n in names:
+   if 'db/view/' in n or 'db/record/' in n:
+    relative=n[n.index('db/'):]; assert (root/relative).is_file() or not n.endswith(('.def','.data','.options')), ('Unexpected app definition in clean package',relative)
 print('[YK] Package identity and content PASS:',p)

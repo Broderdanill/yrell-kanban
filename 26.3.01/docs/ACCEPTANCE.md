@@ -1,3 +1,7 @@
+# 0.9.5 fresh-install acceptance
+
+Use the fresh-install test order in [RELEASE-0.9.5.md](RELEASE-0.9.5.md) before the historical acceptance checklist below. Retired catalogues/seed paths do not apply.
+
 # 0.7.6 security gate
 
 For direct AR forms use the mandatory two-user live acceptance in [RELEASE-0.7.6.md](RELEASE-0.7.6.md). Old AR REST/JWT instructions in historical notes are superseded; those routes are disabled.

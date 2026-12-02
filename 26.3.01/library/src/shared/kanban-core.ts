@@ -1,9 +1,12 @@
 /** Pure board configuration, mapping and validation; independent of Helix. */
 export type Field = number|string;
 export interface KanbanValue {key:string;label:string;value?:string|number|boolean|null}
-export interface KanbanGrouping {fieldId:Field;values:KanbanValue[];labelFieldId?:Field;labelFieldValues?:KanbanValue[]}
+export interface KanbanGrouping {fieldId:Field;values:KanbanValue[];labelFieldId?:Field;labelFieldValues?:KanbanValue[];strictValues?:boolean}
 export interface AdditionalMoveField {field:Field;value:string|number|boolean|null}
 export interface KanbanConfiguration {
+ /** Runtime-only field metadata for safe comparison of native values. */
+ relatedFieldTypes?:Record<string, {numeric?:boolean;integer?:boolean;boolean?:boolean;values?:KanbanValue[]}>;
+ transitionFields?:Field[];transitionRules?:import("./related-values").TransitionRule[];membershipRules?:import("./related-values").MembershipRule[];destinationUpdates?:import("./related-values").DestinationUpdate[];relatedLabels?:import("./related-values").ResolvedValues[];
  additionalMoveField?:AdditionalMoveField;
  additionalFields?:Field[]; schemaVersion:1; boardKey:string;name:string;templateKey?:string;
  dataset:{adapter:'HELIX_RECORD';recordDefinition?:string;idFieldId:Field;titleFieldId:Field;recordIdField?:Field;pageSize:number;maxRows:number;qualification?:string};
@@ -23,6 +26,7 @@ export function fieldValue(row:any,id:Field):any {
 }
 export function keyOf(v:unknown):string{return v==null?'':String(v);}
 export function groupValues(rows:any[],group:KanbanGrouping):KanbanValue[]{
+ if(group.strictValues)return group.values.slice();
  const existing=group.values.slice(); const seen=new Set(existing.map(x=>x.key));
  const labels=new Map<string,Set<string>>();if(group.labelFieldId!==undefined){const names=new Map((group.labelFieldValues||[]).map(v=>[v.key,v.label]));for(const row of rows){const key=keyOf(fieldValue(row,group.fieldId)),raw=fieldValue(row,group.labelFieldId),display=raw==null?undefined:names.get(keyOf(raw))??(typeof raw==='string'?raw:undefined);if(!key||!display?.trim())continue;const set=labels.get(key)||new Set<string>();set.add(display.trim().slice(0,120));labels.set(key,set);}}
  const label=(key:string)=>{const set=labels.get(key);return set?.size===1?[...set][0]:key||'—';};
