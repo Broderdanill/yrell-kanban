@@ -1,6 +1,8 @@
 #!/usr/bin/env bash
 source "$(dirname "${BASH_SOURCE[0]}")/common.sh" || exit 1
 case "${1:---all}" in --all) kinds=(library app);; --library) kinds=(library);; --app) kinds=(app);; *) fail 'Usage: build.sh [--all|--library|--app]';; esac
+[[ "${YK_SEED_AVATARS:-0}" =~ ^[01]$ ]] || fail 'Invalid avatar demo seed flag'
+[[ "${YK_SEED_AVATARS:-0}" != 1 || "${YK_UPGRADE:-0}" != 1 ]] || fail 'Avatar demo seed requires a fresh installation'
 preflight
 mkdir -p "$RELEASE_DIR" || exit 1
 # Environment references in generated POMs; build normally requires no server access.
@@ -22,7 +24,7 @@ for kind in "${kinds[@]}"; do
  if [[ "$kind" == library ]];then
   web="$p/bundle/src/main/webapp"
   previous_lock=""
-  for prior in 0.9.4 0.9.3 0.9.2 0.9.1 0.9.0 0.8.10 0.8.9 0.8.8 0.8.7 0.8.6 0.8.5 0.8.4 0.8.3 0.8.2 0.8.1 0.8.0;do
+  for prior in 0.9.7 0.9.6 0.9.5 0.9.4 0.9.3 0.9.2 0.9.1 0.9.0 0.8.10 0.8.9 0.8.8 0.8.7 0.8.6 0.8.5 0.8.4 0.8.3 0.8.2 0.8.1 0.8.0;do
    candidate="$ROOT/.sdk-build/$SDK_TARGET-$prior/library/lib/bundle/src/main/webapp/yarn.lock"
    if [[ -s "$candidate" && ! -L "$candidate" ]];then previous_lock="$candidate";break;fi
   done
@@ -38,6 +40,11 @@ for kind in "${kinds[@]}"; do
   dest="$p/package/src/main/definitions"
   mkdir -p "$dest" || exit 1
   cp -a "$ROOT/library/definitions/." "$dest/" || fail 'Library storage definition staging failed'
+  rm -f -- "$dest/db/record/YK User Avatar.data" "$dest/db/record/YK User Avatar.options" || fail 'Could not clear previous avatar seed'
+  if [[ "${YK_SEED_AVATARS:-0}" == 1 ]];then
+   [[ "${YK_UPGRADE:-0}" != 1 ]] || fail 'Avatar demo seed is only allowed on fresh installations'
+   cp "$ROOT/app/demo/avatars/YK User Avatar.data" "$ROOT/app/demo/avatars/YK User Avatar.options" "$dest/db/record/" || fail 'Avatar seed staging failed'
+  fi
   mapfile -t metadata_files < <(find "$web/libs" -path '*/view-components/yrell-kanban/design/sdk-metadata.ts' -type f)
   [[ "${#metadata_files[@]}" == 1 ]] || fail 'Expected one generated metadata bridge'
   node "$ROOT/tools/resolve-metadata-sdk.cjs" "$web" "${metadata_files[0]}" || fail 'Native metadata SDK exports not verified; no deployment attempted' 

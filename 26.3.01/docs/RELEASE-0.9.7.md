@@ -1,0 +1,7 @@
+# 0.9.7 — calm card presentation
+
+Library-only upgrade for existing installations; native adapter, moves, data and stored preferences stay intact. Ordinary labels and edges are neutral unless opted in. Existing color rules are preserved. Priority icon mapping is optional and Area-owned (`priority`); use the View Designer → Card appearance → Priority icon mapping. For the existing Case Kanban view choose CasePriorityId (536870918), match against Resolved display value, use default mappings, Apply mapping and save the view. New installations include this mapping in the Case Kanban definition. No app reinstallation or seed import is necessary. For other apps choose any mapped field; default Swedish values are editable, including technical IDs or prefixes. Unmatched priorities retain their ordinary label if configured as a label or extra field; no icon is guessed.
+
+Board card settings expose Show priority icon, Show colored card edge, and Use colored labels. Default is neutral, icon enabled if area configured. Color rules use exact first, then longest prefix, with no automatic fallback color. Avatar colors use a deterministic muted palette. Preview uses the same visibility and color helpers as live cards.
+
+Build SDK 26.2.01 with `YK_UPGRADE=1 bash build.sh --library` (ZIP only). SDK 26.3.01: `bash deploy.sh --library --upgrade --reactor`. No Git operations. Actual BMC SDK compilation and Helix browser validation must be done in the target environment.

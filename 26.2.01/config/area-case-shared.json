@@ -391,5 +391,41 @@
     "expression": 536870915,
     "qualification": "'536870918' = \"Y\" AND '536870917' = \"com.yrell.kanban:Case\" AND ('536870916' = \"DEMO_SHARED\" OR '536870916' = $USER$)"
   },
-  "linkTemplate": "/helix/index.html#/com.yrell.kanban/view/com.yrell.kanban:Case%20Edit?RecordId={recordId}"
+  "linkTemplate": "/helix/index.html#/com.yrell.kanban/view/com.yrell.kanban:Case%20Edit?RecordId={recordId}",
+  "priority": {
+    "field": 536870918,
+    "matchAgainst": "label",
+    "rules": [
+      {
+        "value": "Kritisk",
+        "match": "exact",
+        "icon": "highest",
+        "color": "#a63d40"
+      },
+      {
+        "value": "Hög",
+        "match": "exact",
+        "icon": "high",
+        "color": "#a15e32"
+      },
+      {
+        "value": "Normal",
+        "match": "exact",
+        "icon": "medium",
+        "color": "#687482"
+      },
+      {
+        "value": "Låg",
+        "match": "exact",
+        "icon": "low",
+        "color": "#47769a"
+      },
+      {
+        "value": "Mycket låg",
+        "match": "exact",
+        "icon": "lowest",
+        "color": "#47769a"
+      }
+    ]
+  }
 }

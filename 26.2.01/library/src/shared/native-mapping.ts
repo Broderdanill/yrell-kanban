@@ -93,7 +93,7 @@ export function buildNativeArea(d:NativeDraft,metadata:NativeField[],existing:Bo
  for(const [k,r] of [['label','labelRole'],['color','colorRole'],['assignee','assignee'],['avatar','avatar']] as const){if(d.presentation&&Object.prototype.hasOwnProperty.call(d.presentation,k)){const id=d.presentation[k]??null;if(id!==null&&!fields.some(f=>f.id===id&&f[r]))throw Error('Presentation field not allowed: '+k);appearance[k]=id;}else if(!(existing?.defaultAppearance&&oldAppearance?.[k]===null)&&!fields.some(f=>f.id===appearance[k]&&f[r]))appearance[k]=fields.find(f=>f[r])?.id??null;}
  if(d.titleMaxLength!==undefined&&!validTitleLength(d.titleMaxLength))throw Error('Card title length must be 0 or 10–2000');
  if(d.titleMaxLength!==undefined)appearance.titleMaxLength=d.titleMaxLength;
- if(oldAppearance?.color!==appearance.color)delete appearance.colors;
+ if(oldAppearance?.color!==appearance.color&&appearance.colors)appearance.colors=appearance.colors.filter(r=>r.field!==undefined);if(appearance.colors)appearance.colors=appearance.colors.filter(r=>r.field===undefined||fields.some(f=>f.id===r.field&&(f.card||f.id===appearance.color||f.id===appearance.label)));if(appearance.colors?.length===0)delete appearance.colors;
  b.fields=fields;b.defaultAppearance=appearance;b.allowLaneMove=d.allowLaneMove;b.name=d.areaName.trim()||d.areaKey;if(!existing)b.defaultBoard.name=b.name.slice(0,120);
  if(existing?.allowCreate!==undefined||d.allowCreate===false)b.allowCreate=d.allowCreate;if(existing?.allowEdit!==undefined||d.allowEdit===false)b.allowEdit=d.allowEdit;if(existing?.allowArchive!==undefined||d.allowArchive===true)b.allowArchive=d.allowArchive;
  if(d.myAssigneeField!==undefined)b.myAssigneeField=d.myAssigneeField;else delete b.myAssigneeField;

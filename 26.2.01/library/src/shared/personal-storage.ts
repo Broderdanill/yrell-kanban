@@ -1,14 +1,15 @@
+import {ColorMode,colorMode} from './area-theme';
 import {PersonalBoards,readPersonal,emptyPersonal,refreshSeconds} from './personal-boards';
 import {Field} from './kanban-core';
 import {ManualOrder,decodeOrder} from './manual-order';
 export const PERSONAL_FIELDS={id:379,owner:2,scope:536870913,json:536870917} as const;
 export interface ViewPreference {quick:string[];lanes:string[];laneField?:Field;mine:boolean;manualOrder?:ManualOrder}
-export interface PersonalSettings extends PersonalBoards {version:1;width:number;max:string;auto:number;views:[string,ViewPreference][]}
+export interface PersonalSettings extends PersonalBoards {version:1;theme?:ColorMode;width:number;max:string;auto:number;views:[string,ViewPreference][]}
 export const defaultSettings=():PersonalSettings=>({...emptyPersonal(),version:1,width:230,max:'1fr',auto:0,views:[]});
 export const validWidth=(v:unknown)=>[190,230,300].includes(Number(v))?Number(v):230;
 export const validMax=(v:unknown)=>typeof v==='string'&&['1fr','340px','440px'].includes(v)?v:'1fr';
 const strings=(v:unknown,limit:number)=>Array.isArray(v)?[...new Set(v.filter((s):s is string=>typeof s==='string'&&s.length<=500))].slice(0,limit):[];
-export function decodeSettings(raw:string):PersonalSettings{const v=JSON.parse(raw);if(!v||v.version!==1)throw Error('Unsupported personal preferences version');const views:PersonalSettings['views']=[];if(Array.isArray(v.views))for(const x of v.views.slice(-50)){if(!Array.isArray(x)||typeof x[0]!=='string'||x[0].length>200||!x[1]||typeof x[1]!=='object')continue;const p=x[1];views.push([x[0],{quick:strings(p.quick,100),lanes:strings(p.lanes,100),laneField:typeof p.laneField==='string'||typeof p.laneField==='number'?p.laneField:undefined,mine:p.mine===true,...(p.manualOrder!==undefined?{manualOrder:decodeOrder(p.manualOrder)}:{})}]);}return {...readPersonal(raw),version:1,width:validWidth(v.width),max:validMax(v.max),auto:refreshSeconds(v.auto),views};}
+export function decodeSettings(raw:string):PersonalSettings{const v=JSON.parse(raw);if(!v||v.version!==1)throw Error('Unsupported personal preferences version');const views:PersonalSettings['views']=[];if(Array.isArray(v.views))for(const x of v.views.slice(-50)){if(!Array.isArray(x)||typeof x[0]!=='string'||x[0].length>200||!x[1]||typeof x[1]!=='object')continue;const p=x[1];views.push([x[0],{quick:strings(p.quick,100),lanes:strings(p.lanes,100),laneField:typeof p.laneField==='string'||typeof p.laneField==='number'?p.laneField:undefined,mine:p.mine===true,...(p.manualOrder!==undefined?{manualOrder:decodeOrder(p.manualOrder)}:{})}]);}return {...readPersonal(raw),version:1,...(v.theme!==undefined?{theme:colorMode(v.theme)}:{}),width:validWidth(v.width),max:validMax(v.max),auto:refreshSeconds(v.auto),views};}
 export function preferenceScope(store:string,area:string):string{const scope=encodeURIComponent(store)+'|'+encodeURIComponent(area);if(!store||!area||scope.length>500)throw Error('Invalid preference scope');return scope;}
 export function preferenceQuery(scope:string):string{if(!/^[A-Za-z0-9_.!~*'()%|:-]+$/.test(scope)||scope.includes('"'))throw Error('Invalid preference scope');return `'2' = $USER$ AND '${PERSONAL_FIELDS.scope}' = "${scope}"`;}
 export type PreferenceEdit=(p:PersonalSettings)=>PersonalSettings;

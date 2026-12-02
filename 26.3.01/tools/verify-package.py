@@ -17,9 +17,11 @@ with ZipFile(p) as z:
   if kind=='library':
    # Runtime frontend must be present somewhere inside bundle or package, not just generated on disk.
    assets=[n for n in j.namelist()+names if n.endswith('.js')];assert assets,'No JavaScript in package or bundle'
-   for f in ('YK Stored Board.def','YK Stored Preferences.def'):
+   for f in ('YK Stored Board.def','YK Stored Preferences.def','YK User Avatar.def'):
     assert any(n.endswith('db/record/'+f) for n in names),('Library storage definition missing',f)
-   assert not any(n.endswith(('.data','.options')) and 'db/record/' in n for n in names),'Library archive must not include record seed data'
+   seeded={n.rsplit('/',1)[-1] for n in names if n.endswith(('.data','.options')) and 'db/record/' in n}
+   expected_seed={'YK User Avatar.data','YK User Avatar.options'} if os.environ.get('YK_SEED_AVATARS')=='1' and os.environ.get('YK_UPGRADE')!='1' else set()
+   assert seeded==expected_seed,('Unexpected library avatar seed content',seeded,expected_seed)
   else:
    assert 'com.yrell.kanban.lib;'+version in attrs.get('RxBundle-Dependencies',''),attrs
  if kind=='app':

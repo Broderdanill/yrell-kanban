@@ -1,14 +1,16 @@
+import {AvatarMapping,assertAvatarMapping} from './user-avatars';
+import {ManualOrder,decodeOrder} from './manual-order';
 import {assertRelated,ValueLookup,TransitionSource,SavedSearchSource,MembershipSource,CardRelationSource} from './related-values';
 import {compileQualification} from './qualification';
 import {sortableFields,SortPreference,FilterMode} from './board-projection';
-import {CardAppearance,emptyAppearance,validColor,cardLink,linkFields,validTitleLength} from './card-presentation';
+import {CardAppearance,emptyAppearance,validColor,cardLink,linkFields,validTitleLength,PriorityMapping,priorityPaths,ExtraFieldDisplay} from './card-presentation';
 import {ColumnAlias,WipLimit,assertLayout} from './board-layout';
 import {KanbanConfiguration,KanbanValue,Field,assertConfig,assertAdditionalMoveField,keyOf,fieldValue,groupValues,fieldsFor} from './kanban-core';
 export interface AreaField {lookup?:ValueLookup;transitions?:TransitionSource;membership?:MembershipSource;id:Field;label:string;group?:boolean;lane?:boolean;card?:boolean;filter?:boolean;write?:boolean;labelRole?:boolean;colorRole?:boolean;assignee?:boolean;avatar?:boolean;values?:KanbanValue[];groupLabelField?:Field;numeric?:boolean;boolean?:boolean;integer?:boolean}
-export interface BoardArea {cardRelations?:CardRelationSource;scopeField?:Field;myAssigneeField?:Field;retention?:{modifiedField:number;terminalField:Field;terminalKeys:string[];defaultDays:number};savedSearch?:SavedSearchSource;areaKey:string;name:string;defaultBoard:KanbanConfiguration;fields:AreaField[];legacyKeys?:string[];defaultAppearance?:CardAppearance;linkTemplate?:string;allowLaneMove?:boolean;allowCreate?:boolean;allowEdit?:boolean;allowArchive?:boolean;requireBoardFilter?:boolean}
+export interface BoardArea {avatarLookup?:AvatarMapping|false;priority?:PriorityMapping;cardRelations?:CardRelationSource;scopeField?:Field;myAssigneeField?:Field;retention?:{modifiedField:number;terminalField:Field;terminalKeys:string[];minimumStatus?:number;defaultDays:number};savedSearch?:SavedSearchSource;areaKey:string;name:string;defaultBoard:KanbanConfiguration;fields:AreaField[];legacyKeys?:string[];defaultAppearance?:CardAppearance;linkTemplate?:string;allowLaneMove?:boolean;allowCreate?:boolean;allowEdit?:boolean;allowArchive?:boolean;requireBoardFilter?:boolean}
 export function validRetentionDays(v:unknown){return typeof v==='number'&&Number.isInteger(v)&&v>=0&&v<=3650;}
 export interface BoardFilter {field:Field;value:string;label?:string;qualification?:string;savedSearchId?:string}
-export interface BoardPreferences {terminalDays?:number;savedSearchId?:string;schemaVersion:2;areaKey:string;boardKey:string;name:string;column:Field|null;lane:Field|null;columns:KanbanValue[];cards:Field[];filters:BoardFilter[];quickFilters:BoardFilter[];density:'compact'|'comfortable';hideEmptyLanes:boolean;move:boolean;appearance?:CardAppearance;aliases?:ColumnAlias[];wip?:WipLimit[];moveLane?:boolean;sort?:SortPreference;filterMode?:FilterMode;columnVisibility?:{column:string;mode:'session'|'hidden'}[]}
+export interface BoardPreferences {cardFieldDisplay?:ExtraFieldDisplay[];description?:string;manualOrder?:ManualOrder;terminalDays?:number;savedSearchId?:string;schemaVersion:2;areaKey:string;boardKey:string;name:string;column:Field|null;lane:Field|null;columns:KanbanValue[];cards:Field[];filters:BoardFilter[];quickFilters:BoardFilter[];density:'compact'|'comfortable';hideEmptyLanes:boolean;move:boolean;appearance?:CardAppearance;aliases?:ColumnAlias[];wip?:WipLimit[];moveLane?:boolean;sort?:SortPreference;filterMode?:FilterMode;columnVisibility?:{column:string;mode:'session'|'hidden'}[]}
 const copy=<T>(v:T):T=>JSON.parse(JSON.stringify(v));
 export function areaField(a:BoardArea,id:Field|null){return a.fields.find(f=>f.id===id);}
 export function assertArea(a:any):asserts a is BoardArea{
@@ -20,9 +22,11 @@ export function assertArea(a:any):asserts a is BoardArea{
  for(const f of a.fields){if(['numeric','integer','boolean'].some(k=>(f as any)[k]!==undefined&&typeof (f as any)[k]!=='boolean'))throw Error('Invalid field type flag');if(f.groupLabelField!==undefined&&(!native||(!f.group&&!f.lane)||f.groupLabelField===f.id||!areaField(a,f.groupLabelField)))throw Error('Invalid grouping label field');if(f.values!==undefined){const v=f.values;if(!Array.isArray(v)||v.length>100||v.some((x:KanbanValue)=>!x||typeof x.key!=='string'||typeof x.label!=='string'||(x.value!==undefined&&(x.value!==null&&!['string','number','boolean'].includes(typeof x.value)||keyOf(x.value)!==x.key)))||new Set(v.map(x=>x.key)).size!==v.length)throw Error('Invalid area values');}}
  if(a.scopeField!==undefined){const f=areaField(a,a.scopeField);if(!f?.filter||(!f.lookup&&!f.values?.length))throw Error('Board scope field must have a configured value source and filter role');}
  if(a.myAssigneeField!==undefined&&(!native||!areaField(a,a.myAssigneeField)?.filter||!areaField(a,a.myAssigneeField)?.assignee))throw Error('Invalid personal assignee mapping');
- if(a.retention){const x=a.retention;if(!native||!Number.isSafeInteger(x.modifiedField)||x.modifiedField<=0||!areaField(a,x.terminalField)?.group||!Array.isArray(x.terminalKeys)||!x.terminalKeys.length||x.terminalKeys.length>100||x.terminalKeys.some((k:unknown)=>typeof k!=='string'||!k||k.length>200)||!validRetentionDays(x.defaultDays))throw Error('Invalid terminal retention mapping');}
+ if(a.retention){const x=a.retention;if(!native||!Number.isSafeInteger(x.modifiedField)||x.modifiedField<=0||!areaField(a,x.terminalField)?.group||!Array.isArray(x.terminalKeys)||(!x.terminalKeys.length&&x.minimumStatus===undefined)||x.terminalKeys.length>100||(x.minimumStatus!==undefined&&(!Number.isSafeInteger(x.minimumStatus)||!areaField(a,x.terminalField)?.numeric))||x.terminalKeys.some((k:unknown)=>typeof k!=='string'||!k||k.length>200)||!validRetentionDays(x.defaultDays))throw Error('Invalid terminal retention mapping');}
+ if(a.avatarLookup!==undefined&&a.avatarLookup!==false)assertAvatarMapping(a,a.avatarLookup);
  assertRelated(a);
  if(a.requireBoardFilter&& !native)throw Error('Required board filters need a native Helix data source');
+ if(a.priority!==undefined){const p=a.priority;if(!p||!areaField(a,p.field)||areaField(a,p.field)?.avatar||!['value','label'].includes(p.matchAgainst)||!Array.isArray(p.rules)||!p.rules.length||p.rules.length>100||p.rules.some((r:any)=>!r||typeof r.value!=='string'||!r.value||r.value.length>200||!['exact','prefix'].includes(r.match)||!Object.prototype.hasOwnProperty.call(priorityPaths,r.icon)||!validColor(r.color))||new Set(p.rules.map((r:any)=>JSON.stringify([r.match,r.value]))).size!==p.rules.length)throw Error('Invalid priority mapping');}
  if(a.defaultAppearance!==undefined)assertAppearance(a,a.defaultAppearance);
  if(a.linkTemplate!==undefined){
   if(typeof a.linkTemplate!=='string')throw Error('Invalid card link template');
@@ -38,8 +42,9 @@ export function assertAppearance(a:BoardArea,p:any):asserts p is CardAppearance{
  if(!p||typeof p!=='object')throw Error('Invalid card appearance');
  for(const [key,role] of [['label','labelRole'],['color','colorRole'],['assignee','assignee'],['avatar','avatar']] as const){if(p[key]!==null&&!areaField(a,p[key])?.[role])throw Error('Card presentation field not allowed: '+key);}
  if(p.titleMaxLength!==undefined&&!validTitleLength(p.titleMaxLength))throw Error('Invalid card title length (0 or 10–2000)');
+ if(['showEdge','coloredLabels','showPriority'].some(k=>p[k]!==undefined&&typeof p[k]!=='boolean'))throw Error('Invalid card visual setting');
  if(p.showLink!==undefined&&typeof p.showLink!=='boolean')throw Error('Invalid card link setting');
- if(p.colors!==undefined&&(!Array.isArray(p.colors)||p.colors.length>100||p.colors.some((x:any)=>!x||typeof x.value!=='string'||x.value.length>200||!validColor(x.color))||new Set(p.colors.map((x:any)=>x.value)).size!==p.colors.length))throw Error('Invalid card colors');
+ if(p.colors!==undefined&&(!Array.isArray(p.colors)||p.colors.length>100||p.colors.some((x:any)=>!x||typeof x.value!=='string'||x.value.length>200||!validColor(x.color)||(x.match!==undefined&&!['exact','prefix'].includes(x.match))||(x.match==='prefix'&&!x.value)||(x.field!==undefined&&(!areaField(a,x.field)||(x.field!==p.color&&x.field!==p.label&&!areaField(a,x.field)?.card))))||new Set(p.colors.map((x:any)=>JSON.stringify([x.field??p.color,x.match??'exact',x.value]))).size!==p.colors.length))throw Error('Invalid card colors');
 }
 export function resolvedAppearance(a:BoardArea,p?:BoardPreferences):CardAppearance{return copy(p?.appearance??a.defaultAppearance??emptyAppearance());}
 export function canMoveLane(a:BoardArea,p:BoardPreferences):boolean{return !!a.allowLaneMove&&p.lane!==null&&canWrite(a,p.lane);}
@@ -51,6 +56,7 @@ export function fromLegacy(a:BoardArea,b:KanbanConfiguration):BoardPreferences{
 }
 export function assertPreferences(a:BoardArea,p:any):asserts p is BoardPreferences{
  if(!p||p.schemaVersion!==2||p.areaKey!==a.areaKey||typeof p.boardKey!=='string'||!/^[-A-Za-z0-9_.:]{1,120}$/.test(p.boardKey)||typeof p.name!=='string'||!p.name.trim()||p.name.length>120)throw Error('Invalid board identity');
+ if(p.description!==undefined&&(typeof p.description!=='string'||p.description.length>1000))throw Error('Invalid board description');
  if(p.terminalDays!==undefined&&(!a.retention||!validRetentionDays(p.terminalDays)))throw Error('Invalid completed-card retention days');
  if(p.savedSearchId!==undefined&&(typeof p.savedSearchId!=='string'||!p.savedSearchId||p.savedSearchId.length>200))throw Error('Invalid saved search selection');
  const f=areaField(a,p.column);if((p.column!==null&&!f?.group)||(p.lane!==null&&(!areaField(a,p.lane)?.lane||p.lane===p.column)))throw Error('Grouping not allowed in area');
@@ -59,14 +65,18 @@ export function assertPreferences(a:BoardArea,p:any):asserts p is BoardPreferenc
  if(f&&!f.values?.length&&(f.numeric||f.boolean))for(const v of p.columns){if(explicitColumn(v.key,v.label,f).key!==v.key)throw Error('Column value has the wrong native type');}
  if(p.column===null&&(p.columns.length||p.move||p.aliases?.length||p.wip?.length))throw Error('Ungrouped board cannot have column mappings or moves');
  if(!Array.isArray(p.cards)||p.cards.length>8||new Set(p.cards).size!==p.cards.length||p.cards.some((x:Field)=>!areaField(a,x)?.card))throw Error('Card fields not allowed');
+ if(p.cardFieldDisplay!==undefined&&(!Array.isArray(p.cardFieldDisplay)||p.cardFieldDisplay.length>8||new Set(p.cardFieldDisplay.map((x:any)=>x?.field)).size!==p.cardFieldDisplay.length||p.cardFieldDisplay.some((x:any)=>!x||!p.cards.includes(x.field)||!areaField(a,x.field)?.card||areaField(a,x.field)?.avatar||!['badge','text','field'].includes(x.mode)||x.label!==undefined&&(typeof x.label!=='string'||x.label.length>80||!x.label.trim()))))throw Error('Invalid additional card field presentation');
  for(const list of [p.filters,p.quickFilters]){if(!Array.isArray(list)||list.length>12)throw Error('Filter not allowed');for(const x of list){if(!x||(x.label!==undefined&&(typeof x.label!=='string'||!x.label.trim()||x.label.length>80)))throw Error('Invalid filter label');if(x.savedSearchId!==undefined){if(list!==p.quickFilters||!a.savedSearch||x.qualification!==undefined||x.field!==0||x.value!==''||typeof x.savedSearchId!=='string'||!x.savedSearchId||x.savedSearchId.length>200)throw Error('Invalid saved search filter');}else if(x.qualification!==undefined){if(x.field!==0||x.value!==''||!x.label)throw Error('Invalid qualification filter');compileQualification(a,x.qualification);}else if(!areaField(a,x.field)?.filter||typeof x.value!=='string'||x.value.length>200)throw Error('Filter not allowed');}}
+ for(const list of [p.filters,p.quickFilters]){const seen=new Set<string>();for(const f of list){const key=JSON.stringify(f.savedSearchId!==undefined?['saved',f.savedSearchId]:f.qualification!==undefined?['qual',f.qualification]:[f.field,f.value]);if(seen.has(key))throw Error('Duplicate filter');seen.add(key);}}
+ if(p.filterMode==='all'||p.filterMode===undefined){const fixed=new Map<Field,string>();for(const f of p.filters as BoardFilter[]){if(f.qualification!==undefined||f.field===a.scopeField)continue;if(fixed.has(f.field)&&fixed.get(f.field)!==f.value)throw Error('Conflicting base filters: use OR within the same field');fixed.set(f.field,f.value);}}
+ if(p.manualOrder!==undefined&&(p.column===null||JSON.stringify(decodeOrder(p.manualOrder))!==JSON.stringify(p.manualOrder)))throw Error('Invalid board card order');
  if(p.sort!==undefined&&(!p.sort||!sortableFields(a).includes(p.sort.field)||!['asc','desc'].includes(p.sort.direction)))throw Error('Sort field not allowed');
  if(p.filterMode!==undefined&&!['all','anyPerField'].includes(p.filterMode))throw Error('Invalid filter combination');
  if(p.appearance!==undefined)assertAppearance(a,p.appearance);
  if(a.scopeField!==undefined&&f?.membership?.primaryContextField===a.scopeField&&p.lane!==a.scopeField&&new Set(p.filters.filter((x:BoardFilter)=>x.field===a.scopeField&&x.qualification===undefined).map((x:BoardFilter)=>x.value)).size!==1)throw Error('Use the scope field as swimlane, choose a single scope, or use a common column field');
  if(f?.membership?.primaryContextField===p.lane&&p.aliases?.length)throw Error('Column aliases are not supported for lane-specific columns');
  assertLayout(p.columns,p.aliases,p.wip);
- if(p.columnVisibility!==undefined&&(!Array.isArray(p.columnVisibility)||p.columnVisibility.length>100||p.columnVisibility.some((v:any)=>!v||!['session','hidden'].includes(v.mode)||!p.columns.some((c:KanbanValue)=>c.key===v.column)||p.aliases?.some((x:ColumnAlias)=>x.source===v.column))||new Set(p.columnVisibility.map((v:any)=>v.column)).size!==p.columnVisibility.length))throw Error('Invalid column visibility');
+ if(p.columnVisibility!==undefined&&(!Array.isArray(p.columnVisibility)||p.columnVisibility.length>100||p.columnVisibility.some((v:any)=>!v||!['session','hidden'].includes(v.mode)||(typeof v.column!=='string'||v.column.length>200||(!f?.lookup||f.lookup.mode!=='all')&&!p.columns.some((c:KanbanValue)=>c.key===v.column))||p.aliases?.some((x:ColumnAlias)=>x.source===v.column))||new Set(p.columnVisibility.map((v:any)=>v.column)).size!==p.columnVisibility.length))throw Error('Invalid column visibility');
  if(p.columns.length&&p.columns.filter((c:KanbanValue)=>!p.aliases?.some((v:ColumnAlias)=>v.source===c.key)).every((c:KanbanValue)=>p.columnVisibility?.some((v:any)=>v.column===c.key&&v.mode==='hidden')))throw Error('At least one column must remain visible');
  if(p.moveLane!==undefined&&(typeof p.moveLane!=='boolean'||(p.moveLane&&!canMoveLane(a,p))))throw Error('Lane move not allowed');
  if(!['compact','comfortable'].includes(p.density)||typeof p.hideEmptyLanes!=='boolean'||typeof p.move!=='boolean'||(p.move&&!canWrite(a,p.column)))throw Error('Invalid layout or move permission');
@@ -97,6 +107,8 @@ export function reconcilePreferences(a:BoardArea,input:BoardPreferences):{pref:B
  if(!p||p.schemaVersion!==2||p.areaKey!==a.areaKey)throw Error('Invalid board identity');
  // Retire the obsolete layout preference without changing persisted records on read.
  if(Object.prototype.hasOwnProperty.call(p,'viewLayout')){delete (p as BoardPreferences & {viewLayout?:unknown}).viewLayout;adjusted=true;}
+ if(p.terminalDays!==undefined){delete p.terminalDays;adjusted=true;}
+ if(Array.isArray(p.columnVisibility)&&p.columnVisibility.some(v=>v?.mode==='session')){p.columnVisibility=p.columnVisibility.filter(v=>v?.mode!=='session');adjusted=true;}
  // Revoked write permissions must take effect immediately without making the whole board invisible.
  if(p.move===true&&!canWrite(a,p.column)){p.move=false;adjusted=true;}
  if(p.moveLane===true&&!canMoveLane(a,p)){p.moveLane=false;adjusted=true;}

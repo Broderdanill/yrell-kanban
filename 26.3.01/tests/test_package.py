@@ -40,7 +40,7 @@ class Checks(unittest.TestCase):
    props=definition(root/'view'/(view+'.def'))['componentDefinitions'][0]['componentDefinitions'][0]['propertiesByName'];self.assertEqual(props['personalRecordDefinitionName'],d['name'])
   ct=(root/'container/com.yrell.kanban.def').read_text();self.assertIn('object         : '+d['name'],ct);self.assertIn('4\\'+str(len(d['name']))+'\\'+d['name'],ct)
  def test_library_storage_contract(self):
-  root=ROOT/'library/definitions/db/record';files=list(root.glob('*.def'));self.assertEqual(len(files),2);self.assertEqual(len(list(root.iterdir())),2)
+  root=ROOT/'library/definitions/db/record';files=[p for p in root.glob('*.def') if p.name!='YK User Avatar.def'];self.assertEqual(len(files),2);self.assertEqual(len(list(root.iterdir())),3)
   defs=[json.loads('\n'.join(re.findall(r'^   definition     : (.*)$',p.read_text(),re.M))) for p in files]
   appguids={json.loads('\n'.join(re.findall(r'^   definition     : (.*)$',p.read_text(),re.M)))['guid'] for p in (ROOT/'app/definitions/db/record').glob('*.def')}
   for d in defs:
@@ -111,7 +111,7 @@ class Checks(unittest.TestCase):
   template=(base/'runtime/yrell-kanban.component.html').read_text();css=(base/'runtime/yrell-kanban.component.scss').read_text();design=(base/'design/yrell-kanban-design.component.scss').read_text()
   toolbar=template.split('<div class="yk-toolbar"',1)[1].split('<p class="yk-error"',1)[0]
   self.assertNotIn('yk-filter-check',template+css);self.assertNotIn('✓',toolbar)
-  buttons=re.findall(r'<button[^>]*class="yk-filter"[^>]*>(.*?)</button>',toolbar,re.S);self.assertEqual(len(buttons),2);self.assertCountEqual(buttons,['{{filterValueLabel(f)}}',"{{tr('Mina ärenden','My cases')}}"])
+  buttons=re.findall(r'<button[^>]*class="yk-filter(?: yk-filter-item)?"[^>]*>(.*?)</button>',toolbar,re.S);self.assertEqual(len(buttons),2);self.assertCountEqual(buttons,['{{filterValueLabel(f)}}',"{{tr('Mina','Mine')}}"])
   self.assertIn('[attr.aria-pressed]="activeQuick.has(i)"',toolbar);self.assertIn('[attr.aria-pressed]="mine"',toolbar)
   style=re.search(r'\.yk-root \.yk-filter\{([^}]+)\}',css).group(1)
   for rule in ('justify-content:center','text-align:center','padding:5px 12px','font-weight:500'):self.assertIn(rule,style)

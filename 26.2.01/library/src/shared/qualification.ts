@@ -33,7 +33,7 @@ export function boardQualification(area:BoardArea,base:string|undefined,filters:
   if(field.numeric&&f.value!==''&&typeof v!=='number'&&(!/^-?\d+(?:\.\d+)?$/.test(f.value)||!Number.isFinite(Number(f.value))))throw Error('Invalid numeric filter value');
   const literal=f.value===''?'$NULL$':typeof v==='number'?String(v):field.numeric?String(Number(f.value)):typeof v==='boolean'?(v?'1':'0'):'"'+f.value+'"';
   const expr="'"+field.id+"' = "+literal;
-  if(mode==='all')clauses.push(expr);else{const group=groups.get(field.id)||[];group.push(expr);groups.set(field.id,group);}
+  if(mode==='all'&&field.id!==area.scopeField)clauses.push(expr);else{const group=groups.get(field.id)||[];group.push(expr);groups.set(field.id,group);}
  }
  for(const group of groups.values())clauses.push(group.length>1?'('+group.join(' OR ')+')':group[0]);
  return [...(base?.trim()?[base]:[]),...clauses].map(q=>'('+q+')').join(' AND ')||'';

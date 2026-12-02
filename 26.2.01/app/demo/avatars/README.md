@@ -1,0 +1,1 @@
+Optional fictional demo avatar seed for fresh sandbox installation only. No real user photographs. Created By matches demo login, not a system User record. Do not enable for production or upgrades. 12 pictures.

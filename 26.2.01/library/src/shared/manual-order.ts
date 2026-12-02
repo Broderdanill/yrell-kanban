@@ -8,3 +8,6 @@ export function decodeOrder(raw:unknown):ManualOrder{if(!Array.isArray(raw))retu
 export function applyOrder<T>(rows:T[],ids:string[]|undefined,identity:(r:T)=>string):T[]{if(!ids?.length)return rows;const rank=new Map(ids.map((id,i)=>[id,i]));const ranked=rows.filter(r=>rank.has(identity(r))).sort((a,b)=>rank.get(identity(a))!-rank.get(identity(b))!);let i=0;return rows.map(r=>rank.has(identity(r))?ranked[i++]:r);}
 /** Rearrange visible identities in the full cell without moving hidden cards out of their slots. */
 export function reorderVisible(all:string[],visible:string[],id:string,target:string,after:boolean):string[]{if(id===target||!visible.includes(id)||!visible.includes(target)||!all.includes(id)||!all.includes(target))return all;const next=visible.filter(v=>v!==id);next.splice(next.indexOf(target)+(after?1:0),0,id);const set=new Set(visible);let i=0;return all.map(v=>set.has(v)?next[i++]:v);}
+
+/** Replace observed ranks without forgetting ranks hidden by a server-side filter. */
+export function mergeCellOrder(previous:string[]|undefined,observed:string[]):string[]{const known=new Set(observed);const out=[...(previous??[])];let i=0;for(let n=0;n<out.length;n++)if(known.has(out[n]))out[n]=observed[i++];out.push(...observed.slice(i));return [...new Set(out)];}

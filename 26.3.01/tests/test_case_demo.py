@@ -45,6 +45,13 @@ class CaseDemo(unittest.TestCase):
   self.assertEqual(len(boards),12);self.assertEqual(len({p['boardKey'] for p in boards}),12)
   self.assertEqual({p['boardKey'].split('CASE.SHARED-')[1] for p in boards},{'ALL','IT','HR','EK','FA','SA','IT-EK','BASE','DISPATCH','HYBRID','IT-HIGH','BASIC'})
   self.assertFalse((DEMO/'upgrade-seeds').exists())
+ def test_avatar_demo_and_descriptions(self):
+  import base64
+  p=ROOT/'library/definitions/db/record/YK User Avatar.def';d=json.loads('\n'.join(re.findall(r'^   definition     : (.*)$',p.read_text(),re.M)));fields={f['id']:f for f in d['fieldDefinitions']};self.assertTrue(d['indexDefinitions'][0]['unique']);self.assertEqual(d['indexDefinitions'][0]['indexFieldIds'],[2]);self.assertEqual(fields[2]['defaultValue'],'$USER$');self.assertFalse(fields[2]['anyUserAllowedToSubmit']);self.assertEqual({(v['ownerId']['value'],v['type']) for v in fields[536870917]['permissions']},{(0,'VIEW'),(3,'CHANGE')});self.assertFalse(d['allowNonAdminToDeleteRecordInstances']);self.assertFalse(d['shouldExportData']);
+  raw=(ROOT/'app/demo/avatars/YK User Avatar.data').read_text();rows=ET.fromstring(''.join(re.findall(r'^   data           : (.*)$',raw,re.M)).replace('\x01','\n'));self.assertEqual(len(rows),12);logins={r['LoginId'] for r in csvrows('CaseAssignmentUser')};owners=set()
+  for row in rows:
+   owner=next(e.text for e in row if e.tag.endswith('Created_By'));image=next(e.text for e in row if e.tag.endswith('Avatar_Base64'));self.assertIn(owner,logins);self.assertNotIn(owner,owners);owners.add(owner);self.assertTrue(base64.b64decode(image.split(',',1)[1],validate=True).startswith(b'\x89PNG\r\n\x1a\n'))
+  self.assertTrue(all(json.loads(next(e.text for e in row if e.tag.endswith('Board_JSON')))['description'] for row in data('CaseBoard')))
  def test_seed_staging_modes(self):
   for upgrade,seed in [('0','0'),('1','0'),('1','1')]:
    with tempfile.TemporaryDirectory() as t:

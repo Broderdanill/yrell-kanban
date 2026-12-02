@@ -31,3 +31,8 @@ export function themeVariables(p:ThemeSettings|undefined):Record<string,string>{
  if(button){v['--yk-button-bg']=button;v['--yk-button-fg']=foreground(button);}
  return v;
 }
+
+export type ColorMode='auto'|'light'|'dark';
+export function colorMode(v:unknown):ColorMode{return v==='light'||v==='dark'?v:'auto';}
+export const darkTheme:Record<string,string>={'--yk-surface':'#252b34','--yk-canvas':'#1c2129','--yk-muted':'#2e3642','--yk-track':'#222933','--yk-soft':'#343d49','--yk-card-bg':'#303844','--yk-card-fg':'#e0e5ed','--yk-border':'#414b59','--yk-canvas-fg':'#e0e5ed','--yk-track-fg':'#e0e5ed','--yk-text':'#e0e5ed','--yk-accent':'#a5a5e0','--yk-link':'#b0c1ef','--yk-canvas-link':'#b0c1ef','--yk-card-link':'#b0c1ef','--yk-primary-fg':'#20232d','--yk-filter-bg':'#303844','--yk-filter-fg':'#e0e5ed','--yk-filter-active-bg':'#a5a5e0','--yk-filter-active-fg':'#20232d','--yk-button-bg':'#a5a5e0','--yk-button-fg':'#20232d','--yk-danger':'#f1a2a3','--primary-fg-color':'#e0e5ed','--primary-bg-color':'#252b34','--secondary-bg-color':'#2e3642','--color-border':'#414b59','--color-primary':'#a5a5e0','--color-danger':'#f1a2a3'};
+export const lightTheme:Record<string,string>={'--yk-surface':'#ffffff','--yk-canvas':'#f6f7f9','--yk-muted':'#eef1f5','--yk-track':'#e9edf2','--yk-soft':'#f0f2f5','--yk-card-bg':'#ffffff','--yk-card-fg':'#253045','--yk-border':'#d8dde6','--yk-canvas-fg':'#253045','--yk-track-fg':'#253045','--yk-accent':'#5551b6','--yk-link':'#47439e','--yk-primary-fg':'#ffffff','--primary-fg-color':'#253045','--primary-bg-color':'#ffffff','--secondary-bg-color':'#eef1f5','--color-border':'#d8dde6','--color-primary':'#5551b6'};

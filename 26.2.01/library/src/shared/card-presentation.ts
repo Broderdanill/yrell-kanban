@@ -1,5 +1,5 @@
 import {Field,fieldValue,keyOf} from './kanban-core';
-export interface CardAppearance {label:Field|null;color:Field|null;assignee:Field|null;avatar:Field|null;colors?:{value:string;color:string}[];showLink?:boolean;titleMaxLength?:number}
+export interface CardAppearance {label:Field|null;color:Field|null;assignee:Field|null;avatar:Field|null;colors?:{value:string;color:string;match?:'exact'|'prefix';field?:Field}[];showLink?:boolean;showEdge?:boolean;coloredLabels?:boolean;showPriority?:boolean;titleMaxLength?:number}
 export const emptyAppearance=():CardAppearance=>({label:null,color:null,assignee:null,avatar:null,showLink:true});
 export const DEFAULT_TITLE_LENGTH=120;
 export function validTitleLength(v:unknown):v is number{return typeof v==='number'&&Number.isInteger(v)&&(v===0||(v>=10&&v<=2000));}
@@ -8,7 +8,7 @@ export function titleLength(override?:number,defaultValue?:number):number{return
 export function truncateTitle(value:string,limit:number):string{if(!validTitleLength(limit)||limit===0)return value;const chars=Array.from(value);return chars.length<=limit?value:chars.slice(0,limit-1).join('').trimEnd()+'…';}
 export function validColor(s:unknown):s is string{return typeof s==='string'&&/^#[0-9a-f]{6}$/i.test(s);}
 const palette=['#0c66e4','#00875a','#6554c0','#b65c02','#ae2e24','#006c80','#44546f'];
-export function colorFor(value:unknown,rules:CardAppearance['colors']=[]):string|null{const k=keyOf(value);if(!k)return null;const rule=rules.find(r=>r.value===k);if(rule&&validColor(rule.color))return rule.color;let h=0;for(const c of k)h=(Math.imul(h,31)+c.charCodeAt(0))>>>0;return palette[h%palette.length];}
+export function colorFor(value:unknown,rules:CardAppearance['colors']=[]):string|null{const k=keyOf(value);if(!k)return null;const rule=matchingRule(k,rules);if(rule&&validColor(rule.color))return rule.color;let h=0;for(const c of k)h=(Math.imul(h,31)+c.charCodeAt(0))>>>0;return palette[h%palette.length];}
 export function initials(name:unknown):string{return keyOf(name).trim().split(/\s+/).filter(Boolean).slice(0,2).map(s=>Array.from(s)[0]).join('').toUpperCase()||'?';}
 /** Inline raster images only. Reject SVG, external URLs, HTML and oversized payloads. */
 export function avatarSource(value:unknown):string|null{
@@ -50,3 +50,33 @@ export function cardLink(template:string|undefined,key:unknown,recordId:unknown,
  }catch{return null;}
 }
 export function appearanceValue(row:any,field:Field|null|undefined):string{return field==null?'':keyOf(fieldValue(row,field));}
+
+/** Old unscoped rules apply only to the selected card color field. */
+export function rulesForField(a:CardAppearance,field:Field|null):NonNullable<CardAppearance['colors']>{return (a.colors||[]).filter(r=>r.field===field||(r.field===undefined&&a.color===field));}
+/** Choose the higher contrast foreground (WCAG relative luminance). */
+export function contrastingText(color:string|null):string|null{if(!validColor(color))return null;const [r,g,b]=[1,3,5].map(i=>{const v=parseInt(color.slice(i,i+2),16)/255;return v<=0.04045?v/12.92:((v+0.055)/1.055)**2.4;});return 0.2126*r+0.7152*g+0.0722*b>0.179?'#000000':'#ffffff';}
+/** Stable color for the full assignee identity, not initials. Finite colors can collide. */
+export function assigneeColor(identity:unknown):string|null{const k=keyOf(identity).trim();if(!k)return null;let h=2166136261;for(const c of k)h=Math.imul(h^c.codePointAt(0)!,16777619)>>>0;const colors=['#5b7085','#55786e','#77698c','#8a6c58','#806277','#61734e','#526c94','#826d42','#596b70','#875e59','#586782','#6f7152'];return colors[h%colors.length];}
+
+/** Priority mapping is owned by the area; no assumptions about application field names. */
+export const priorityPaths={highest:'M5 12l7-7 7 7 M5 19l7-7 7 7',high:'M5 15l7-7 7 7',medium:'M5 9h14 M5 15h14',low:'M5 9l7 7 7-7',lowest:'M5 5l7 7 7-7 M5 12l7 7 7-7'} as const;
+export type PriorityIcon=keyof typeof priorityPaths;
+export interface PriorityRule {value:string;match:'exact'|'prefix';icon:PriorityIcon;color:string}
+export interface PriorityMapping {field:Field;matchAgainst:'value'|'label';rules:PriorityRule[]}
+export const defaultPriorityRules=():PriorityRule[]=>[
+ {value:'Kritisk',match:'exact',icon:'highest',color:'#a63d40'},
+ {value:'Hög',match:'exact',icon:'high',color:'#a15e32'},
+ {value:'Normal',match:'exact',icon:'medium',color:'#687482'},
+ {value:'Låg',match:'exact',icon:'low',color:'#47769a'},
+ {value:'Mycket låg',match:'exact',icon:'lowest',color:'#47769a'}];
+export function priorityFor(mapping:PriorityMapping|undefined,raw:unknown,label:string){if(!mapping)return null;const value=mapping.matchAgainst==='label'?label:keyOf(raw);if(!value)return null;const rule=matchingRule(value,mapping.rules);return rule?{path:priorityPaths[rule.icon],color:rule.color,label:label||value}:null;}
+export function matchingRule<T extends {value:string;match?:'exact'|'prefix'}>(value:string,rules:readonly T[]):T|undefined{let prefix:T|undefined;for(const rule of rules){if(rule.match!=='prefix'&&rule.value===value)return rule;if(rule.match==='prefix'&&rule.value&&value.startsWith(rule.value)&&(!prefix||rule.value.length>prefix.value.length))prefix=rule;}return prefix;}
+/** Color is opt-in. Unlike legacy colorFor, do not invent colors for unconfigured values. */
+export function explicitColor(value:unknown,rules:CardAppearance['colors']=[]):string|null{const k=keyOf(value);const r=k?matchingRule(k,rules):undefined;return r&&validColor(r.color)?r.color:null;}
+export function visibleCardFields(fields:Field[],a:CardAppearance,column:Field|null|undefined,lane:Field|null|undefined,priority:Field|null,identity?:Field|null):Field[]{return [...new Set(fields)].filter(f=>![a.label,a.assignee,a.avatar,column,lane,priority,...(a.assignee!==null?[identity]:[])].includes(f));}
+export function visibleCardLabel(a:CardAppearance,column:Field|null|undefined,lane:Field|null|undefined,priority:Field|null,identity?:Field|null):Field|null{return a.label!==null&&![column,lane,a.assignee,a.avatar,priority,...(a.assignee!==null?[identity]:[])].includes(a.label)?a.label:null;}
+
+/** Per-board presentation of a selected extra field. Missing settings keep the legacy neutral badge. */
+export type ExtraFieldMode='badge'|'text'|'field';
+export interface ExtraFieldDisplay {field:Field;mode:ExtraFieldMode;label?:string}
+export function extraFieldDisplay(field:Field,defaultLabel:string,settings:readonly ExtraFieldDisplay[]|undefined){const config=settings?.find(x=>x.field===field);return {mode:config?.mode??'badge',label:config?.label?.trim()||defaultLabel};}
