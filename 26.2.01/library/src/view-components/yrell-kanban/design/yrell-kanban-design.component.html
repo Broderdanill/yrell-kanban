@@ -75,7 +75,7 @@
   </div>
  </ng-container>
  <details class="area-options"><summary>Area theme / branding</summary>
-  <p>Applies to the entire component and all boards in this area. Empty settings follow the native Helix theme. Existing field-based card colors take precedence over the default edge.</p>
+  <p>Applies to the entire component and all boards in this area. Empty settings use the default Kanban palette. In dark mode, dark surfaces are used with the configured accent and action colors. Existing field-based card colors take precedence over the default edge.</p>
   <div class="grid"><label *ngFor="let opt of themeOptions">{{opt.label}}<span class="theme-control"><input type="color" [attr.aria-label]="opt.label" [value]="themeValue(opt.key,opt.fallback)" (change)="setThemeColor(opt.key,$any($event.target).value)"><input class="hex" [attr.aria-label]="opt.label+' HEX'" [value]="props[opt.key]||''" placeholder="Default" (change)="setThemeColor(opt.key,$any($event.target).value.trim())"><button type="button" (click)="setThemeColor(opt.key,'')">Reset</button></span></label></div>
   <div class="theme-preview" [ngStyle]="themePreview"><header><strong>Board preview</strong><span class="theme-primary">+ Create board</span></header><div class="theme-filter-preview"><span>Quick filter</span><span class="active">Selected filter</span></div><div class="theme-track">IN PROGRESS<div class="theme-card"><strong>YK-101</strong><p>Example card</p></div></div></div>
   <p>Save the view to persist these colors. Test branded colors in both light and dark mode.</p><button type="button" (click)="resetTheme()">Reset all theme colors</button>

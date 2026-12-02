@@ -116,6 +116,9 @@ class Checks(unittest.TestCase):
   style=re.search(r'\.yk-root \.yk-filter\{([^}]+)\}',css).group(1)
   for rule in ('justify-content:center','text-align:center','padding:5px 12px','font-weight:500'):self.assertIn(rule,style)
   self.assertIn('justify-content:center;text-align:center',design);self.assertIn('[aria-busy="true"] .yk-filter:disabled{opacity:1;cursor:wait}',css)
+  final=css.split('/* 0.9.9: Jira-style text actions',1)[1]
+  self.assertIn('border-radius:3px',final);self.assertIn('background:var(--yk-filter-active-bg,var(--yk-accent))',final);self.assertIn('color:var(--yk-filter-active-fg,var(--yk-primary-fg,#fff))',final)
+  self.assertNotIn('<option value="auto">',template)
  def test_toolbar_count_and_static_title(self):
   base=ROOT/'library/src/view-components/yrell-kanban/runtime';html=(base/'yrell-kanban.component.html').read_text();css=(base/'yrell-kanban.component.scss').read_text()
   meta=html.split('<div class="yk-toolbar-meta">',1)[1].split('</div>',1)[0];self.assertLess(meta.index('yk-filter-status'),meta.index('yk-count'))

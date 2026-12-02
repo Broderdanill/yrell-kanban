@@ -1,5 +1,5 @@
 import {BUILTIN_BOARD,BUILTIN_PERSONAL,suggestedAreaKey,mappingProblems} from '../../../shared/default-storage';
-import {themeColor,themeVariables,ThemeField,themeFields} from '../../../shared/area-theme';
+import {themeColor,appearanceTheme,ThemeField,themeFields} from '../../../shared/area-theme';
 import {personalStorageIssues} from '../../../shared/personal-storage';
 import {storageIssues} from '../../../shared/board-storage';
 import {CommonModule} from '@angular/common';
@@ -69,8 +69,8 @@ export class YrellKanbanDesignComponent implements OnInit,OnDestroy {
  roles=roles;
  presentationRoles=[{key:'label',role:'labelRole',label:'Label'},{key:'color',role:'colorRole',label:'Card color'},{key:'assignee',role:'assignee',label:'Assignee'},{key:'avatar',role:'avatar',label:'Avatar'}] as const;
 
- themeOptions=themeFields.map((key,i)=>({key,label:['Primary color','Board background','Column background','Card background','Default card edge','Quick filter background','Selected quick filter background','Primary button background'][i],fallback:['#3266a8','#f1f2f5','#e1e5eb','#ffffff','#3266a8','#ffffff','#3266a8','#3266a8'][i]}));
- get themePreview(){return themeVariables(this.props);}
+ themeOptions=themeFields.map((key,i)=>({key,label:['Primary color','Board background','Column background','Card background','Default card edge','Quick filter hover background','Selected quick filter background','Primary button background'][i],fallback:['#3266a8','#f1f2f5','#e1e5eb','#ffffff','#3266a8','#ffffff','#3266a8','#3266a8'][i]}));
+ get themePreview(){return appearanceTheme(this.props,'light');}
  themeValue(key:ThemeField,fallback:string){return themeColor(this.props[key])??fallback;}
  setThemeColor(key:ThemeField,value:string){if(!themeFields.includes(key))return;if(value!==''&&!themeColor(value)){this.error='Use a six-digit HEX color (#RRGGBB).';this.cdr.markForCheck();return;}this.error='';this.props={...this.props,[key]:value};this.model.designSandbox.updateComponentProperties(this.props);this.cdr.markForCheck();}
  resetTheme(){const next={...this.props};for(const key of themeFields)next[key]='';this.props=next;this.model.designSandbox.updateComponentProperties(next);this.cdr.markForCheck();}

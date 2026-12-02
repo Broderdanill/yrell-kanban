@@ -131,7 +131,7 @@ Verify the owner-only write permission with two ordinary users on your actual se
 
 Dragging a card within the same cell persists its rank in the board's stored configuration (up to 500 ranked IDs). It does not change the Case record. The reset-to-default button is removed. New/unranked cards still use the configured base sort. The board must be writable and stale/uncertain writes require refresh. Read/compare/save/read is optimistic conflict detection, not an atomic server lock.
 
-Under `...` → **View → Appearance**, choose System, Light or Dark. This is a personal preference scoped to the user/Area, not a change to the shared board or the surrounding Helix application. Favorites and display settings are also personal.
+Under `...` → **View → Appearance**, choose Light or Dark. Light is the default; stored System/auto preferences are interpreted as Light. Dark is scoped to Kanban; the Helix shell remains unchanged. Use Fullscreen for an entirely dark workspace. Quick filters use text links and a filled selection from the configured theme; the Filter color is used for hover. This is a personal preference scoped to the user/Area, not a change to the shared board or the surrounding Helix application. Favorites and display settings are also personal.
 
 ## 9. Acceptance checklist
 

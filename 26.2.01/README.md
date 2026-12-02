@@ -1,6 +1,6 @@
-# Yrell Kanban 0.9.8 — clean Case demo and generic library
+# Yrell Kanban 0.9.9 — clean Case demo and generic library
 
-Fresh installation of app and library, with one catalogue containing all 12 boards. See [0.9.8 release and configuration guide](docs/RELEASE-0.9.8.md). Java 17, Maven 3.9.8, Node 22.23.2, Yarn 1.22.22. SDK 26.2.01 is ZIP-only, 26.3.01 supports deployment. The dual installer preserves `.git`, builds and release files; no Git operations. No native SDK/server available in the offline test environment.
+Fresh installation of app and library, with one catalogue containing all 12 boards. See [0.9.9 release notes](docs/RELEASE-0.9.9.md) and [0.9.8 setup guide](docs/RELEASE-0.9.8.md). Java 17, Maven 3.9.8, Node 22.23.2, Yarn 1.22.22. SDK 26.2.01 is ZIP-only, 26.3.01 supports deployment. The dual installer preserves `.git`, builds and release files; no Git operations. No native SDK/server available in the offline test environment.
 
 For **each** SDK folder, run `bash doctor.sh && bash test.sh && YK_UPGRADE=0 YK_SEED_AVATARS=1 bash build.sh --all`. Unset inherited `YK_UPGRADE`, `YK_SEED_CASE_DEMO`, `YK_SEED_CASE_DELTA` first. The optional avatar demo seed requires a fresh installation. Both native ZIP files are generated in `release/<SDK>/0.9.8/`. After successful build and backup, remove old app then library in Helix Workspace. Check that other apps do not depend on the library. SDK 26.3.01 only: `export HELIX_URL=http://ars.sandbox:8008 HELIX_USERNAME=dice` then `YK_SEED_AVATARS=1 bash deploy.sh --all --first-deploy --built --reactor`. No server changes from 26.2.01. No automatic deletion or Git operations.
 
