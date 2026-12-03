@@ -73,10 +73,15 @@ export function normalizeNativeValue(f:FieldType|undefined,v:unknown):unknown{
  if(v===null||v===undefined||!f)return v;
  const numeric=!!(f.numeric||f.integer||f.values?.length&&f.values.every(x=>x.value===null||typeof x.value==='number'));
  if(f.character&&typeof v==='number'&&Number.isFinite(v))return String(v);
- if(numeric&&typeof v==='string'&&/^[+-]?(?:\d+(?:\.\d*)?|\.\d+)$/.test(v)){const n=Number(v);if(Number.isFinite(n)&&(!f.integer||Number.isSafeInteger(n)))return n;}
+ if(numeric&&typeof v==='string'&&/^[+-]?(?:\d+(?:\.\d*)?|\.\d+)$/.test(v.trim())){const n=Number(v.trim());if(Number.isFinite(n)&&(!f.integer||Number.isSafeInteger(n)))return n;}
  return v;
 }
-function sameValue(c:KanbanConfiguration,field:Field,a:unknown,b:unknown):boolean{const meta=c.relatedFieldTypes?.[String(field)];const x=normalizeNativeValue(meta,a),y=normalizeNativeValue(meta,b);return x!==undefined&&y!==undefined&&(x===y||(typeof x==='number'&&typeof y==='string'||typeof x==='string'&&typeof y==='number')&&keyOf(x)===keyOf(y));}
+// Share one scalar comparison between transition and membership checks.
+function comparisonKey(meta:FieldType|undefined,value:unknown):string|null|undefined{
+ const v=normalizeNativeValue(meta,value);if(!scalar(v)||meta&&!typedValue(meta,v))return undefined;
+ if(v===null)return null;return typeof v==='boolean'?'boolean:'+String(v):'key:'+keyOf(v);
+}
+function sameValue(c:KanbanConfiguration,field:Field,a:unknown,b:unknown):boolean{const meta=c.relatedFieldTypes?.[String(field)];const x=comparisonKey(meta,a),y=comparisonKey(meta,b);return x!==undefined&&y!==undefined&&x===y;}
 function lookupMeta(f:FieldType):FieldType{return f.character!==undefined||f.numeric||f.integer||f.boolean||f.values?.some(v=>v.value!==null&&v.value!==undefined&&typeof v.value!=='string')?f:{...f,character:true};}
 const equivalentScalar=(a:unknown,b:unknown)=>a===b||(typeof a==='number'&&typeof b==='string'||typeof a==='string'&&typeof b==='number')&&keyOf(a)===keyOf(b);
 const scalar=(v:unknown):v is string|number|boolean|null=>v===null||typeof v==='string'||typeof v==='boolean'||typeof v==='number'&&Number.isFinite(v);
@@ -120,16 +125,16 @@ export async function myGroupKeys(a:BoardArea,read:LookupReader,s:AbortSignal,co
 export function searchBase(a:BoardArea,base:string|undefined,p:BoardPreferences|undefined,searches:SavedSearch[]):string{if(!p?.savedSearchId)return base||'';if(!a.savedSearch)throw Error('Saved searches not configured');const selected=searches.find(x=>x.id===p.savedSearchId);if(!selected)throw Error('Selected saved search unavailable; select a new search');if(selected.error||!selected.qualification)throw Error('Saved search not supported: '+(selected.error||'empty qualification'));return [base,selected.qualification].filter(Boolean).map(x=>'('+x+')').join(' AND ');}
 /** Scope-dependent columns with a different swimlane require a single explicit board scope. */
 export function applyColumnScope(a:BoardArea,b:KanbanConfiguration,p:BoardPreferences|undefined):KanbanConfiguration{
- if(a.scopeField===undefined||!p||!b.grouping.column||b.grouping.swimlane?.fieldId===a.scopeField)return b;
+ if(a.scopeField===undefined||!p||!b.grouping.column||((b.grouping.section??b.grouping.swimlane)?.fieldId===a.scopeField))return b;
  const rule=b.membershipRules?.find(r=>r.field===b.grouping.column!.fieldId&&r.contextField===a.scopeField);if(!rule)return b;
- const keys=[...new Set(p.filters.filter(f=>f.field===a.scopeField&&f.qualification===undefined).map(f=>f.value))];if(keys.length!==1)throw Error('Select one scope or group swimlanes by scope');
+ const keys=[...new Set(p.filters.filter(f=>f.field===a.scopeField&&f.qualification===undefined).map(f=>f.value))];if(keys.length!==1)throw Error('Select one scope or group sections by scope');
  const allowed=new Set(rule.pairs.filter(x=>keyOf(x.context)===keys[0]).map(x=>keyOf(x.value)));if(rule.allowEmpty)allowed.add('');
  return {...b,grouping:{...b.grouping,column:{...b.grouping.column,values:b.grouping.column.values.filter(v=>allowed.has(v.key))}}};
 }
 export async function resolveBoardLookups(a:BoardArea,b:KanbanConfiguration,read:LookupReader,s:AbortSignal,contexts:Map<string,unknown>,boardRows?:any[],displayCache?:DisplayLookupCache,preferences?:BoardPreferences):Promise<KanbanConfiguration>{
  const c=structuredClone(b),rules:TransitionRule[]=[],ruleFields:Field[]=[],memberships:MembershipRule[]=[],updates:DestinationUpdate[]=[],labels:ResolvedValues[]=[];
  c.relatedFieldTypes=Object.fromEntries(a.fields.map(f=>[String(f.id),{numeric:f.numeric,integer:f.integer,boolean:f.boolean,character:(f.lookup||f.transitions||f.membership?lookupMeta(f).character:f.character),values:f.values}]));
- const axes=[c.grouping.column,c.grouping.swimlane].filter(g=>g!==null);const active=new Set(axes.map(g=>g!.fieldId));
+ const axes=[c.grouping.column,c.grouping.swimlane,c.grouping.section].filter(Boolean);const active=new Set(axes.map(g=>g!.fieldId));
  type Source={record:string;recordId:1|379;qualification?:string;maxRows?:number};
  const requests=new Map<string,{source:Source;fields:Set<number>;fresh:boolean;pending?:Promise<any[]>}>();
  const sourceKey=(source:Source)=>JSON.stringify(query(source,[],contexts).dataset);
@@ -147,19 +152,32 @@ export async function resolveBoardLookups(a:BoardArea,b:KanbanConfiguration,read
  for(const f of a.fields){const g=axes.find(x=>x!.fieldId===f.id);if(f.lookup){const l=f.lookup,rows=await loadMany(scoped.get(f.id)!,[l.key,l.label,...(l.sort?[l.sort]:[]),...(l.updates||[]).map(u=>u.source)]);const found=lookupValues(rows,l,f),wanted=l.usedOnly&&boardRows?new Set(keysFor(f.id)):undefined;const values=wanted?found.filter(v=>wanted.has(v.key)):found;if(values.some(v=>!typedValue(f,v.value)))throw Error('Lookup value type does not match primary field: '+f.label);if(l.includeEmpty)values.push({key:'',label:'—',value:null});labels.push({field:f.id,values});
   if(g){const selected=new Map(g.values.map(v=>[v.key,v])),available=new Map(values.map(v=>[v.key,v]));g.values=l.mode==='all'&&(g!==c.grouping.column||!g.values.length)?values:l.mode==='all'?values.filter(v=>selected.has(v.key)).map(v=>({...v,label:selected.get(v.key)!.label})):g.values.map(v=>{const match=available.get(v.key);return match?{...match,label:v.label}:null;}).filter((v):v is KanbanValue=>v!==null);g.strictValues=true;
    if(l.usedOnly&&boardRows)g.observedOnly=true;
-   if(g.values.length>100){if(!boardRows)throw Error('Large grouping catalogue: load board rows or select a smaller set of columns');const observed=new Set(boardRows.map(r=>keyOf(fieldValue(r,g.fieldId))));const explicit=new Set((g===c.grouping.column?b.grouping.column:b.grouping.swimlane)?.values.map(v=>v.key)||[]);g.values=g.values.filter(v=>observed.has(v.key)||explicit.has(v.key)||v.key==='');g.observedOnly=true;}
+   if(g.values.length>100){if(!boardRows)throw Error('Large grouping catalogue: load board rows or select a smaller set of columns');const observed=new Set(boardRows.map(r=>keyOf(fieldValue(r,g.fieldId))));const explicit=new Set((g===c.grouping.column?b.grouping.column:g===c.grouping.section?b.grouping.section:b.grouping.swimlane)?.values.map(v=>v.key)||[]);g.values=g.values.filter(v=>observed.has(v.key)||explicit.has(v.key)||v.key==='');g.observedOnly=true;}
    if(l.updates?.length){const byKey=new Map(rows.map(row=>[keyOf(normalizeNativeValue(lookupMeta(f),fieldValue(row,l.key))),row]));for(const v of g.values){const row=byKey.get(v.key);if(!row)throw Error('Related update requires a destination row');updates.push({field:f.id,key:v.key,updates:l.updates.map(u=>{const target=a.fields.find(x=>x.id===u.field)!,value=normalizeNativeValue(target,fieldValue(row,u.source));if(!scalar(value)||!typedValue(target,value))throw Error('Invalid related update value: '+target.label);return {field:u.field,value};})});}}
   }
  }
- if(active.has(f.id)&&f.transitions){const t=f.transitions,rows=await load(t,[t.from,t.to,...(t.contextField?[t.contextField]:[])]);ruleFields.push(f.id);for(const row of rows){const from=normalizeNativeValue(lookupMeta(f),fieldValue(row,t.from)),to=normalizeNativeValue(lookupMeta(f),fieldValue(row,t.to)),context=t.contextField?normalizeNativeValue(a.fields.find(x=>x.id===t.primaryContextField),fieldValue(row,t.contextField)):undefined;if(!scalar(from)||!scalar(to)||!typedValue(f,from)||!typedValue(f,to)||t.contextField&&!scalar(context))throw Error('Invalid transition row');rules.push({field:f.id,from,to,contextField:t.primaryContextField,context});}}
+ if(active.has(f.id)&&f.transitions){const t=f.transitions,rows=await load(t,[t.from,t.to,...(t.contextField?[t.contextField]:[])]);ruleFields.push(f.id);for(const row of rows){
+  const from=transitionValue(row,t,t.from,'From',lookupMeta(f),f.label),to=transitionValue(row,t,t.to,'To',lookupMeta(f),f.label);
+  const primaryContext=a.fields.find(x=>x.id===t.primaryContextField),context=t.contextField?transitionValue(row,t,t.contextField,'Context',primaryContext,primaryContext?.label??String(t.primaryContextField)):undefined;
+  rules.push({field:f.id,from,to,contextField:t.primaryContextField,context});}}
  if(f.membership&&(active.has(f.id)||active.has(f.membership.primaryContextField))){const m=f.membership,rows=await loadMany(scopedMembership.get(f.id)!,[m.valueField,m.contextField]);memberships.push({field:f.id,contextField:m.primaryContextField,allowEmpty:!!m.allowEmpty,pairs:rows.flatMap(row=>{const value=normalizeNativeValue(lookupMeta(f),fieldValue(row,m.valueField));if(!scalar(value)||!typedValue(f,value))throw Error('Invalid membership row');return membershipContexts(fieldValue(row,m.contextField),a.fields.find(x=>x.id===m.primaryContextField),m.contextDelimiter).map(context=>({value,context}));})});}
  }
  c.transitionFields=ruleFields;c.transitionRules=rules;c.membershipRules=memberships.map(r=>({...r,pairs:[...new Map(r.pairs.map(p=>[JSON.stringify([keyOf(p.value),keyOf(p.context)]),p])).values()]}));c.destinationUpdates=updates;c.relatedLabels=labels;return c;
 }
-function typedValue(f:{numeric?:boolean;boolean?:boolean;integer?:boolean;values?:KanbanValue[]},v:unknown){return v===null||scalar(v)&&(!f.numeric||typeof v==='number')&&(!f.boolean||typeof v==='boolean')&&(!f.integer||Number.isSafeInteger(v))&&(!f.values?.length||f.values.some(x=>x.key===keyOf(v)));}
+/** Include source record and field in invalid transition diagnostics. */
+function transitionValue(row:any,source:TransitionSource,field:number,role:string,meta:FieldType|undefined,label:string):unknown{
+ const raw=fieldValue(row,field),value=normalizeNativeValue(meta,raw);
+ if(!scalar(value)||meta&&!typedValue(meta,value)){
+  const describe=(x:unknown)=>x===undefined?'undefined':x===null?'null':typeof x==='string'?JSON.stringify(x.slice(0,120)):typeof x==='number'||typeof x==='boolean'?String(x):'['+typeof x+']';
+  const expected=meta?.integer?'INT':meta?.numeric?'numeric':meta?.character?'CHAR':meta?.boolean?'boolean':'scalar';
+  throw Error('Invalid transition row: '+source.record+' [record '+describe(fieldValue(row,source.recordId))+'] '+role+' field '+field+' = '+describe(raw)+' ('+typeof raw+'); expected '+expected+' compatible with '+label);
+ }
+ return value;
+}
+function typedValue(f:FieldType,v:unknown){return v===null||scalar(v)&&(!f.character||typeof v==='string')&&(!f.numeric||typeof v==='number')&&(!f.boolean||typeof v==='boolean')&&(!f.integer||Number.isSafeInteger(v))&&(!f.values?.length||f.values.some(x=>x.key===keyOf(v)));}
 const membershipIndex=new WeakMap<MembershipRule,Set<string>>();
 function containsMembership(c:KanbanConfiguration,r:MembershipRule,value:unknown,context:unknown):boolean{
- const key=(f:Field,v:unknown)=>{const x=normalizeNativeValue(c.relatedFieldTypes?.[String(f)],v);return x===undefined?undefined:x===null?null:typeof x==='boolean'?['boolean',x]:['key',keyOf(x)];};
+ const key=(f:Field,v:unknown)=>comparisonKey(c.relatedFieldTypes?.[String(f)],v);
  const valueKey=key(r.field,value),contextKey=key(r.contextField,context);if(valueKey===undefined||contextKey===undefined)return false;
  let set=membershipIndex.get(r);if(!set){set=new Set(r.pairs.map(p=>JSON.stringify([key(r.field,p.value),key(r.contextField,p.context)])));membershipIndex.set(r,set);}return set.has(JSON.stringify([valueKey,contextKey]));
 }
@@ -170,6 +188,7 @@ export function plannedUpdates(c:KanbanConfiguration,changes:{field:Field;value:
  const assignments=new Map<Field,string|number|boolean|null>();const put=(field:Field,input:unknown)=>{const meta=c.relatedFieldTypes?.[String(field)],value=normalizeNativeValue(meta,input);if(!safeUpdateField(c,field)||!scalar(value)||meta&&!typedValue(meta,value))throw Error('Invalid move update field or value');if(assignments.has(field)&&assignments.get(field)!==value)throw Error('Conflicting destination updates for field '+field);assignments.set(field,value);};
  for(const change of changes){if(!allowedTransition(c,change.field,read(change.field),change.value,read))throw Error('Transition not permitted');put(change.field,change.value);for(const u of c.destinationUpdates?.find(x=>x.field===change.field&&x.key===keyOf(change.value))?.updates||[])put(u.field,u.value);}
  if(changes.length&&c.additionalMoveField)put(c.additionalMoveField.field,c.additionalMoveField.value);
+ if(c.grouping.section&&assignments.has(c.grouping.section.fieldId)&&keyOf(assignments.get(c.grouping.section.fieldId))!==keyOf(read(c.grouping.section.fieldId)))throw Error('Moving between sections is not permitted');
  // Indirect updates of another mapped transition field must obey that field's rules as well.
  for(const [field,value] of assignments)if(!allowedTransition(c,field,read(field),value,read))throw Error('Transition not permitted');
  const proposed=(field:Field)=>assignments.has(field)?assignments.get(field):read(field);

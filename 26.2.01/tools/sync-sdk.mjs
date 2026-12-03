@@ -1,3 +1,4 @@
+import adaptIcon from './adapt-icon.cjs';
 import fs from 'node:fs';import path from 'node:path';import {fileURLToPath} from 'node:url';
 const root=path.join(fileURLToPath(new URL('..',import.meta.url)),'library');
 if(!process.argv[2])throw Error('Usage: node tools/sync-sdk.mjs <absolute path to official BMC SDK library>');
@@ -13,7 +14,9 @@ for(const ent of fs.readdirSync(libs,{withFileTypes:true})){
 if(moduleFiles.length!==1)throw Error('Expected one generated BMC SDK library module, got '+moduleFiles.length);
 const {file,dir}=moduleFiles[0];
 const src=path.join(root,'src/view-components/yrell-kanban');const dest=path.join(dir,'view-components/yrell-kanban');
-fs.cpSync(src,dest,{recursive:true,force:true});fs.mkdirSync(path.join(dir,'shared'),{recursive:true});
+fs.cpSync(src,dest,{recursive:true,force:true});
+const icon=adaptIcon.selectAdaptIcon(path.dirname(libs));const registration=path.join(dest,'yrell-kanban-registration.module.ts');const registrationCode=fs.readFileSync(registration,'utf8');fs.writeFileSync(registration,registrationCode.replace("icon:'wall'",`icon:'${icon}'`));console.log('[YK] Native Adapt palette icon:',icon);
+fs.mkdirSync(path.join(dir,'shared'),{recursive:true});
 fs.cpSync(path.join(root,'src/shared'),path.join(dir,'shared'),{recursive:true,force:true});
 let code=fs.readFileSync(file,'utf8');const cls='YrellKanbanRegistrationModule';
 const imp=`import {${cls}} from './view-components/yrell-kanban/yrell-kanban-registration.module';`;

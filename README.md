@@ -1,6 +1,6 @@
 # Yrell Kanban
 
-**Version 0.9.11 · BMC Helix Innovation Suite · Dual SDK**
+**Version 0.9.15 · BMC Helix Innovation Suite · Dual SDK**
 
 A reusable, native Helix Kanban view component and a separate Case Management reference application. Build simple boards from one form or compose related status, assignment and search data without writing case-specific code in the library.
 
@@ -20,6 +20,7 @@ A reusable, native Helix Kanban view component and a separate Case Management re
 
 - [Board setup and mapping guide](docs/BOARD-CONFIGURATION.md) — start here for Basic, Advanced and Hybrid boards, AR forms, filters and card configuration.
 - [Installation and SDK details](README-SDK.md) — local toolchain and deployment commands.
+- [0.9.15 release notes](26.3.01/docs/RELEASE-0.9.15.md) — collapsible sections, nested swimlanes and sticky headers.
 - [0.9.11 release notes](26.3.01/docs/RELEASE-0.9.11.md) — explicit per-card relations, separate own-card role and scoped lookups.
 - [0.9.8 release notes and limitations](26.3.01/docs/RELEASE-0.9.8.md) — changes, persistence, avatar permissions and verification boundary.
 - [Acceptance checklist](26.3.01/docs/ACCEPTANCE.md) — earlier regression checklist; use the current setup guide for 0.9.8-specific checks.
@@ -47,11 +48,11 @@ The library is independent of the reference application. The Case demo contains 
 
 Prerequisites: matching proprietary BMC SDK installed locally, Java 17, Maven 3.9.8 recommended, Node 22.23.2, Yarn 1.22.22. Keep the SDKs and generated dependency trees separate.
 
-Extract `Yrell-Kanban-0.9.11-INSTALL.zip` and run the enclosed installer. It installs the source, backs up replaced files and never runs Git or deploys to Helix.
+Extract `Yrell-Kanban-0.9.15-INSTALL.zip` and run the enclosed installer. It installs the source, backs up replaced files and never runs Git or deploys to Helix.
 
 ```bash
-unzip -o ~/Downloads/Yrell-Kanban-0.9.11-INSTALL.zip -d ~/Downloads
-bash ~/Downloads/install-yrell-kanban-0.9.11.sh
+unzip -o ~/Downloads/Yrell-Kanban-0.9.15-INSTALL.zip -d ~/Downloads
+bash ~/Downloads/install-yrell-kanban-0.9.15.sh
 ```
 
 Build from the chosen SDK directory:
@@ -60,7 +61,7 @@ Build from the chosen SDK directory:
 bash doctor.sh && bash test.sh && YK_UPGRADE=0 YK_SEED_AVATARS=1 bash build.sh --all
 ```
 
-Omit `YK_SEED_AVATARS=1` if you do not want fictional profile pictures. The Case seed is included on a fresh install. See the [installation guide](README-SDK.md) before deploying. **For the new reference app schema, perform a clean installation of both bundles.** Existing custom applications can keep legacy relations through a reviewed library-only upgrade. For a clean install: Build and back up first; remove the previous app before its library, and install the new library before the app. Never remove a library that is in use by other applications.
+Omit `YK_SEED_AVATARS=1` if you do not want fictional profile pictures. The Case seed is included on a fresh install. See the [installation guide](README-SDK.md) before deploying. **For an existing 0.9.11–0.9.14 installation, upgrade the library only; a clean installation of both bundles is optional.** Existing custom applications can keep legacy relations through a reviewed library-only upgrade. For a clean install: Build and back up first; remove the previous app before its library, and install the new library before the app. Never remove a library that is in use by other applications.
 
 ## Architecture and security
 
@@ -68,4 +69,8 @@ View Designer defines the permitted Area, primary source, relationships, qualifi
 
 The offline suite uses mocked SDK interfaces. Actual SDK compilation, Helix imports, browser rendering, non-admin avatar permissions and multi-user persistence must be verified on a real matching environment before production use.
 
-Generated release ZIPs are stored in `release/<SDK>/0.9.11/` inside each SDK tree. Git is managed by the repository owner; the tooling does not commit, push or modify Git history.
+Generated release ZIPs are stored in `release/<SDK>/0.9.15/` inside each SDK tree. Git is managed by the repository owner; the tooling does not commit, push or modify Git history.
+
+## Guided View Designer (0.9.15)
+
+See [release notes and configuration workflow](26.3.01/docs/RELEASE-0.9.15.md).

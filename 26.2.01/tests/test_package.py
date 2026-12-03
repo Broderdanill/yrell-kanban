@@ -21,8 +21,8 @@ class Checks(unittest.TestCase):
   ts=(base/'yrell-kanban-design.component.ts').read_text();html=(base/'yrell-kanban-design.component.html').read_text();model=(base/'yrell-kanban-design.model.ts').read_text()
   self.assertIn('expanded=true',ts);self.assertIn('suggestNativeMapping(this.draft!',ts)
   self.assertIn('chooseNativePresentation(this.draft',ts);self.assertIn('setGroupingWrite',html)
-  self.assertLess(html.index('1. Data source and field mapping'),html.index('Area theme / branding'))
-  self.assertLess(html.index('2. Card appearance'),html.index('Advanced: allowed board fields'))
+  self.assertLess(html.index('Data source and field mapping'),html.index('Area theme / branding'))
+  self.assertLess(html.index('Card appearance'),html.index('Advanced: allowed board fields'))
   self.assertIn('setEasyRole(r.role',html);self.assertLess(model.index("label:'Data source'"),model.index("label:'Board area'"))
  def test_records(self):
   records=list((ROOT/'app/definitions/db/record').glob('*.def'));self.assertEqual(len(records),19)

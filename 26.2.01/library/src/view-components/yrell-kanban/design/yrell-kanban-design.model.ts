@@ -7,7 +7,7 @@ import {RxDefinitionPickerComponent,RxDefinitionPickerType} from './sdk-metadata
 import {readNativeArea} from '../../../shared/native-mapping';
 import {takeUntil} from 'rxjs/operators';
 import {IYrellKanbanProperties} from '../yrell-kanban.types';
-const defaults:IYrellKanbanProperties={...RX_STANDARD_PROPS_DEFAULT_VALUES,...Object.fromEntries(Array.from({length:8},(_,i)=>i+1).flatMap(i=>[['contextName'+i,''],['contextValue'+i,'']])),name:'Yrell Kanban Board',displayMode:'selector',linkedBoardKey:'',boardUrlTemplate:'',selectedBoardKey:'',boardJson:'',boardKey:'',areaJson:'',areaKey:'',sourceRecord:'',arFormName:'',keyField:'',titleField:'',columnField:'',fieldMap:'',columnValues:'',cardLinkTemplate:'',allowLaneMove:'false',
+const defaults:IYrellKanbanProperties={...RX_STANDARD_PROPS_DEFAULT_VALUES,...Object.fromEntries(Array.from({length:8},(_,i)=>i+1).flatMap(i=>[['contextName'+i,''],['contextValue'+i,'']])),name:'Yrell Kanban Board',assignmentGroupField:'',displayMode:'selector',linkedBoardKey:'',boardUrlTemplate:'',selectedBoardKey:'',boardJson:'',boardKey:'',areaJson:'',areaKey:'',sourceRecord:'',arFormName:'',keyField:'',titleField:'',columnField:'',fieldMap:'',columnValues:'',cardLinkTemplate:'',allowLaneMove:'false',
  boardRecordDefinitionName:'',templateRecordDefinitionName:'',preferredLanguage:'sv',themePrimary:'',themeBoard:'',themeColumn:'',themeCard:'',themeCardEdge:'',themeFilter:'',themeFilterActive:'',themeButton:'',selectedRecordId:'',lastMoveStatus:'idle',errorText:''};
 export class YrellKanbanDesignModel extends ViewDesignerComponentModel implements IViewDesignerComponentModel<IYrellKanbanProperties> {
  constructor(protected injector:Injector,protected sandbox:IViewComponentDesignSandbox){super(injector,sandbox);

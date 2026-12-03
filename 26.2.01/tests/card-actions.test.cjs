@@ -1,0 +1,13 @@
+const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path');
+const [build,root]=process.argv.slice(2);const {assertCardActions,cardActionQualification,actionMatches,hasCardAvatar}=require(path.join(build,'card-actions.js'));
+const {assertArea}=require(path.join(build,'board-area.js'));const area=JSON.parse(fs.readFileSync(path.join(root,'tests/fixtures/config/area-tasks.json')));const field=area.fields.find(f=>f.filter);const q=`'${field.id}' = "X" OR '${field.id}' = "Y"`; 
+const action={label:'Edit',qualification:q,link:'/helix/index.html#/edit?RecordId={recordId}'};const a={...area,cardActions:[action]};assertArea(a);const native=a.defaultBoard.dataset.recordIdField??379;
+assert.equal(cardActionQualification(a,action,{[native]:'00001'},new Map()),`('${native}' = "00001") AND (${q})`);
+assert.equal(cardActionQualification(a,{label:'All',qualification:''},{[native]:'00001'},new Map()),`'${native}' = "00001"`);
+const ar={...a,defaultBoard:{...a.defaultBoard,dataset:{...a.defaultBoard.dataset,recordIdField:1}}};assert.equal(cardActionQualification(ar,action,{1:'000000000000001'},new Map()),`('1' = "000000000000001") AND (${q})`);
+for(const v of [undefined,null,'',' ',1,'a"b','a\\b'])assert.throws(()=>cardActionQualification(a,action,{[native]:v},new Map()));
+for(const bad of [{label:'',qualification:''},{label:'X',qualification:"'99999999' = 1"},{label:'X',qualification:'',link:'javascript:{id}'},{label:'X',qualification:'',link:'https://{id}.evil.test/'},{label:'X',qualification:'',link:'/foo/{field:1}'}])assert.throws(()=>assertCardActions(a,[bad]));
+assert.throws(()=>assertCardActions(a,[action,{...action,label:'edit'}]));assert.throws(()=>assertCardActions(a,Array.from({length:13},(_,i)=>({...action,label:String(i)}))));
+assert(actionMatches([{[native]:'00001'}],native,'00001'));assert(!actionMatches([],native,'00001'));assert(!actionMatches([{[native]:'other'}],native,'00001'));assert.throws(()=>actionMatches([{},{}],native,'00001'));
+for(const v of [null,undefined,'',' '])assert(!hasCardAvatar(v,true,'image'));assert(hasCardAvatar('dice',true,null));assert(!hasCardAvatar('',false,null));assert(hasCardAvatar('',false,'image'));
+const template=fs.readFileSync(path.join(root,'library/src/view-components/yrell-kanban/runtime/yrell-kanban.component.html'),'utf8');assert(!template.includes('moveForItem(item'));assert(!template.includes('moveLaneForItem(item'));assert(!template.includes('nudge(item'));assert(template.includes('showCardAvatar(item)'));assert(template.includes('showCardAvatar(sample,true)'));assert(template.includes('openActions(item)'));console.log('Card actions qualification, identity, validation, links and empty avatar PASS');

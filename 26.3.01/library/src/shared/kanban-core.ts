@@ -13,7 +13,7 @@ export interface KanbanConfiguration {
  additionalMoveField?:AdditionalMoveField;
  additionalFields?:Field[]; schemaVersion:1; boardKey:string;name:string;templateKey?:string;
  dataset:{adapter:'HELIX_RECORD';recordDefinition?:string;idFieldId:Field;titleFieldId:Field;recordIdField?:Field;pageSize:number;maxRows:number;qualification?:string;relatedRead?:true};
- grouping:{column:KanbanGrouping|null;swimlane:KanbanGrouping|null};
+ grouping:{column:KanbanGrouping|null;swimlane:KanbanGrouping|null;section?:KanbanGrouping|null};
  card:{badges:{fieldId:Field;label:string}[]};layout?:{density:'comfortable'|'compact';cardClickable?:boolean};
  laneMoveEnabled?:boolean;move:{enabled:boolean;type:'none'|'fieldUpdate';fieldId:Field|null};filters:{searchFieldIds:Field[]};readOnly:boolean;
 }
@@ -36,14 +36,14 @@ export function groupValues(rows:any[],group:KanbanGrouping):KanbanValue[]{
  for(const row of rows){const val=fieldValue(row,group.fieldId);if(group.labelFieldId!==undefined&&val===undefined)continue;const key=keyOf(val);if(!seen.has(key)){existing.push({key,label:label(key),value:val==null?null:val});seen.add(key);}}
  const resolved=existing.map(v=>group.labelFieldId!==undefined&&labels.has(v.key)?{...v,label:label(v.key)}:v);if(group.labelFieldId===undefined)return resolved;const counts=new Map<string,number>();for(const v of resolved)counts.set(v.label,(counts.get(v.label)||0)+1);return resolved.map(v=>(counts.get(v.label)||0)>1?{...v,label:v.label+' ('+(v.key||'—')+')'}:v);
 }
-export function fieldsFor(c:KanbanConfiguration):Field[]{return [...new Set([c.dataset.recordIdField??379,c.dataset.idFieldId,c.dataset.titleFieldId,...(c.grouping.column?[c.grouping.column.fieldId,...(c.grouping.column.labelFieldId===undefined?[]:[c.grouping.column.labelFieldId])]:[]),...(c.grouping.swimlane?[c.grouping.swimlane.fieldId,...(c.grouping.swimlane.labelFieldId===undefined?[]:[c.grouping.swimlane.labelFieldId])]:[]),...c.card.badges.map(b=>b.fieldId),...c.filters.searchFieldIds,...(c.additionalFields||[])])];}
+export function fieldsFor(c:KanbanConfiguration):Field[]{return [...new Set([c.dataset.recordIdField??379,c.dataset.idFieldId,c.dataset.titleFieldId,...(c.grouping.column?[c.grouping.column.fieldId,...(c.grouping.column.labelFieldId===undefined?[]:[c.grouping.column.labelFieldId])]:[]),...(c.grouping.swimlane?[c.grouping.swimlane.fieldId,...(c.grouping.swimlane.labelFieldId===undefined?[]:[c.grouping.swimlane.labelFieldId])]:[]),...(c.grouping.section?[c.grouping.section.fieldId,...(c.grouping.section.labelFieldId===undefined?[]:[c.grouping.section.labelFieldId])]:[]),...c.card.badges.map(b=>b.fieldId),...c.filters.searchFieldIds,...(c.additionalFields||[])])];}
 /** Developer-owned marker; never derived from the user's saved board preferences. */
 export function assertAdditionalMoveField(c:KanbanConfiguration, extraGrouping:Field[]=[]):void{
  const e=c.additionalMoveField;if(e===undefined)return;
  if(!e||typeof e!=='object'||!Object.prototype.hasOwnProperty.call(e,'value')||!(e.value===null||typeof e.value==='string'||typeof e.value==='boolean'||(typeof e.value==='number'&&Number.isFinite(e.value))))throw Error('Invalid additional move value');
  const d=c.dataset;const f=e.field;
  if(!Number.isSafeInteger(f)||Number(f)<=0)throw Error('Invalid additional move field');
- const conflicts=[d.recordIdField,d.idFieldId,c.grouping.column?.fieldId,c.grouping.swimlane?.fieldId,c.grouping.column?.labelFieldId,c.grouping.swimlane?.labelFieldId,...extraGrouping];
+ const conflicts=[d.recordIdField,d.idFieldId,c.grouping.column?.fieldId,c.grouping.swimlane?.fieldId,c.grouping.column?.labelFieldId,c.grouping.swimlane?.labelFieldId,c.grouping.section?.fieldId,c.grouping.section?.labelFieldId,...extraGrouping];
  if(conflicts.some(x=>x!==undefined&&String(x)===String(f)))throw Error('Additional move field must be separate from identity and grouping fields');
  if(['1','2','3','5','6','379','Request ID','Entry ID','Submitter','Created By','Create Date','Modified By','Modified Date','Last Modified By','Last Modified Date','Display ID','ID'].some(x=>x.toLowerCase()===String(f).toLowerCase()))throw Error('Additional move field must not be a system identity or audit field');
 }
@@ -55,7 +55,8 @@ export function assertConfig(v:any):asserts v is KanbanConfiguration{
  if(!v.grouping||(v.grouping.column!==null&&(!v.grouping.column||typeof v.grouping.column!=='object'))||!v.card||!Array.isArray(v.card.badges)||!v.filters||!Array.isArray(v.filters.searchFieldIds)||!v.move||typeof v.move.enabled!=='boolean'||typeof v.readOnly!=='boolean')throw Error('Incomplete board configuration');
  const validField=(x:any)=>native?Number.isSafeInteger(x)&&x>0:typeof x==='string'&&!!x.trim()&&!x.split('.').some(k=>['__proto__','prototype','constructor'].includes(k));
  for(const f of fieldsFor(v))if(!validField(f))throw Error('Invalid field mapping: '+String(f));
- for(const g of [v.grouping.column,v.grouping.swimlane].filter(Boolean)){if(g.labelFieldId!==undefined&&(!native||g.labelFieldId===g.fieldId))throw Error('Invalid grouping label mapping');if(!Array.isArray(g.values)||g.values.length>(g.observedOnly===true&&g.strictValues===true?MAX_BOARD_ROWS+101:100)||g.values.some((x:any)=>typeof x.key!=='string'||typeof x.label!=='string'||(x.value!==undefined&&x.value!==null&&!['string','number','boolean'].includes(typeof x.value)))||new Set(g.values.map((x:any)=>x.key)).size!==g.values.length)throw Error('Invalid grouping values');}
+ if(v.grouping.section&&(v.grouping.section.fieldId===v.grouping.column?.fieldId||v.grouping.section.fieldId===v.grouping.swimlane?.fieldId))throw Error('Section, column and swimlane must be distinct');
+ for(const g of [v.grouping.column,v.grouping.swimlane,v.grouping.section].filter(Boolean)){if(g.labelFieldId!==undefined&&(!native||g.labelFieldId===g.fieldId))throw Error('Invalid grouping label mapping');if(!Array.isArray(g.values)||g.values.length>(g.observedOnly===true&&g.strictValues===true?MAX_BOARD_ROWS+101:100)||g.values.some((x:any)=>typeof x.key!=='string'||typeof x.label!=='string'||(x.value!==undefined&&x.value!==null&&!['string','number','boolean'].includes(typeof x.value)))||new Set(g.values.map((x:any)=>x.key)).size!==g.values.length)throw Error('Invalid grouping values');}
  if(v.laneMoveEnabled!==undefined&&(typeof v.laneMoveEnabled!=='boolean'||(v.laneMoveEnabled&&(v.readOnly||!v.grouping.swimlane||v.grouping.swimlane.fieldId===v.grouping.column?.fieldId))))throw Error('Invalid swimlane move configuration');
  if(v.move.enabled&&(!v.grouping.column||v.readOnly||v.move.type!=='fieldUpdate'||v.move.fieldId!==v.grouping.column?.fieldId))throw Error('Invalid move configuration');
  assertAdditionalMoveField(v);

@@ -1,5 +1,7 @@
 # Board configuration guide
 
+**0.9.13:** The View Designer now uses eight guided sections. See [the new configuration workflow](../26.3.01/docs/RELEASE-0.9.13.md) for the corresponding controls. The following reference describes the underlying mapping concepts retained for compatibility.
+
 [Back to project overview](../README.md) · [Installation](../README-SDK.md) · [0.9.8 release notes](../26.3.01/docs/RELEASE-0.9.8.md)
 
 ## 1. Configuration layers
@@ -50,7 +52,7 @@ The table uses business field names; select actual fields and IDs from the metad
 
 - Use **All matching values** for a status flow owned by the source. Use **Explicit saved values** when the application should select only a defined subset. Configure the sort field for stable order.
 - To limit status values to a case type, use **Restrict by related values** on the status field. Map the related status key, related CaseTypeId and primary CaseTypeId. Set the **Board scope** to CaseTypeId.
-- In Board settings select one or several types. Use CaseTypeId as swimlane and CaseTypeStatusId as columns for independent status flows. If choosing a type-specific status without scope lanes, select exactly one type. Alternatively use common base status across types; the supplied all-types base-status board is read-only.
+- In Board settings select one or several types. Use CaseTypeId as section grouping and CaseTypeStatusId as columns for independent status flows. Optionally select a separate inner swimlane field. If choosing type-specific statuses without section grouping (or legacy scope lanes), select exactly one type. Alternatively use common base status across types; the supplied all-types base-status board is read-only.
 - Source-owned columns are grouped by scope and can be hidden or shown, but not renamed/reordered/deleted as arbitrary manual values. Keep at least one visible column in each selected scope.
 
 ### Example board combinations
@@ -152,3 +154,29 @@ The code and regression tests in this repository are not a replacement for serve
 ## Large directories and normalized membership (0.9.10)
 
 See [release notes and configuration example](../26.3.01/docs/RELEASE-0.9.10.md). The card limit remains separate from the lookup limit. Use a single normalized directory with one row per user/group membership and the optional designer helper, or keep separate User and Group forms.
+
+## Mixed status and case-type keys (0.9.12)
+
+Map the technical IDs, not their labels. From/To and rule context can be either CHAR or INT; normalization follows the primary field metadata. Numeric text with surrounding whitespace is accepted for numeric primary fields; character keys stay exact (including leading zeros). See [release notes](../26.3.01/docs/RELEASE-0.9.12.md).
+
+
+# 0.9.14 — Conditional card actions
+
+Library-only upgrade from 0.9.13; no new records or seed changes.
+
+## View Designer → Card actions
+
+1. Add action and enter a name (max 80 characters).
+2. Enter **Show when (qualification)** on the primary case form. Use the same supported grammar as quick filters; enable any additional fields with the selector in this section. Field names or numeric IDs in single quotes, strings in double quotes, numbers, `$USER$`, `$NULL$`, AND/OR/NOT and comparisons. Empty qualification means all readable cards.
+3. Optionally enter a trusted HTTP(S) or relative link template, e.g. `/helix/index.html#/com.example.app/view/com.example.app:Edit?RecordId={recordId}`. `{recordId}` is the native record identity; `{id}` is the displayed case key. No URL means an intentionally disabled placeholder, not a save operation.
+4. Apply mapping and save the view. Up to 12 actions per component, shared across its boards.
+
+Example: **Edit IT case** with `'IDCaseMode' = "IT"`; **Assign to user** with `'AssignedLogin' = $NULL$`. Replace names with actual allowed field names/IDs.
+
+The old move/reorder menu is removed. Drag-and-drop and shared manual card ordering are unchanged. No configured actions means the button is hidden. Opening a configured menu queries each action against only the current native record identity with the current Helix session; there are no per-card qualification queries on board load. Unmatched and failed checks do not expose the corresponding option. Results are not cached across openings. If no rules match, the menu shows a short empty state. A link opens in another tab; the destination still enforces its own permissions and workflow. No inline editing or arbitrary write/execute actions are implemented.
+
+Unassigned cards no longer render an empty question-mark avatar. A configured assignee must have a nonblank identity; image-only layouts may show a valid explicit image. The card-layout preview uses the same visibility rule.
+
+# 0.9.15 — Board structure
+
+See [release notes and configuration examples](../26.3.01/docs/RELEASE-0.9.15.md). Under **Case types and scope → Board structure** choose Section grouping (usually the scope field), then an optional separate default swimlane field. Board owners can override both in **Structure**. Sections are not writable drop destinations; the status and assignment movement rules still apply. The selected CaseMode/CaseType scope and section grouping are independent.
