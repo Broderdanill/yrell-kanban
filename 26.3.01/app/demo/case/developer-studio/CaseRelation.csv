@@ -1,161 +1,291 @@
-Status,CaseRelationId,CaseId,CaseRelationTypeId,RelatedCaseId,ExternalSystem,ExternalCaseId,ExternalURL
-New,1,C010001,2,C010002,,,
-New,2,C010003,1,C010004,,,
-New,3,C010005,1,C010006,,,
-New,4,C010007,1,C010008,,,
-New,5,C010009,2,C010010,,,
-New,6,C010011,1,C010012,,,
-New,7,C010013,1,C010014,,,
-New,8,C010015,1,C010016,,,
-New,9,C010017,2,C010018,,,
-New,10,C010019,1,C010020,,,
-New,11,C010021,1,C010022,,,
-New,12,C010023,1,C010024,,,
-New,13,C010025,2,C010026,,,
-New,14,C010027,1,C010028,,,
-New,15,C010029,1,C010030,,,
-New,16,C010031,1,C010032,,,
-New,17,C010033,2,C010034,,,
-New,18,C010035,1,C010036,,,
-New,19,C010037,1,C010038,,,
-New,20,C010039,1,C010040,,,
-New,21,C010041,2,C010042,,,
-New,22,C010043,1,C010044,,,
-New,23,C010045,1,C010046,,,
-New,24,C010047,1,C010048,,,
-New,25,C010001,5,,External demo,EXT-1000,https://example.invalid/case/EXT-1000
-New,26,C010002,5,,External demo,EXT-1001,https://example.invalid/case/EXT-1001
-New,27,C010003,5,,External demo,EXT-1002,https://example.invalid/case/EXT-1002
-New,28,C010004,5,,External demo,EXT-1003,https://example.invalid/case/EXT-1003
-New,29,C010005,5,,External demo,EXT-1004,https://example.invalid/case/EXT-1004
-New,30,C010006,5,,External demo,EXT-1005,https://example.invalid/case/EXT-1005
-New,31,C020001,2,C020002,,,
-New,32,C020003,1,C020004,,,
-New,33,C020005,1,C020006,,,
-New,34,C020007,1,C020008,,,
-New,35,C020009,2,C020010,,,
-New,36,C020011,1,C020012,,,
-New,37,C020013,1,C020014,,,
-New,38,C020015,1,C020016,,,
-New,39,C020017,2,C020018,,,
-New,40,C020019,1,C020020,,,
-New,41,C020021,1,C020022,,,
-New,42,C020023,1,C020024,,,
-New,43,C020025,2,C020026,,,
-New,44,C020027,1,C020028,,,
-New,45,C020029,1,C020030,,,
-New,46,C020031,1,C020032,,,
-New,47,C020033,2,C020034,,,
-New,48,C020035,1,C020036,,,
-New,49,C020037,1,C020038,,,
-New,50,C020039,1,C020040,,,
-New,51,C020041,2,C020042,,,
-New,52,C020043,1,C020044,,,
-New,53,C020045,1,C020046,,,
-New,54,C020047,1,C020048,,,
-New,55,C020001,5,,External demo,EXT-2000,https://example.invalid/case/EXT-2000
-New,56,C020002,5,,External demo,EXT-2001,https://example.invalid/case/EXT-2001
-New,57,C020003,5,,External demo,EXT-2002,https://example.invalid/case/EXT-2002
-New,58,C020004,5,,External demo,EXT-2003,https://example.invalid/case/EXT-2003
-New,59,C020005,5,,External demo,EXT-2004,https://example.invalid/case/EXT-2004
-New,60,C020006,5,,External demo,EXT-2005,https://example.invalid/case/EXT-2005
-New,61,C030001,2,C030002,,,
-New,62,C030003,1,C030004,,,
-New,63,C030005,1,C030006,,,
-New,64,C030007,1,C030008,,,
-New,65,C030009,2,C030010,,,
-New,66,C030011,1,C030012,,,
-New,67,C030013,1,C030014,,,
-New,68,C030015,1,C030016,,,
-New,69,C030017,2,C030018,,,
-New,70,C030019,1,C030020,,,
-New,71,C030021,1,C030022,,,
-New,72,C030023,1,C030024,,,
-New,73,C030025,2,C030026,,,
-New,74,C030027,1,C030028,,,
-New,75,C030029,1,C030030,,,
-New,76,C030031,1,C030032,,,
-New,77,C030033,2,C030034,,,
-New,78,C030035,1,C030036,,,
-New,79,C030037,1,C030038,,,
-New,80,C030039,1,C030040,,,
-New,81,C030041,2,C030042,,,
-New,82,C030043,1,C030044,,,
-New,83,C030045,1,C030046,,,
-New,84,C030047,1,C030048,,,
-New,85,C030001,5,,External demo,EXT-3000,https://example.invalid/case/EXT-3000
-New,86,C030002,5,,External demo,EXT-3001,https://example.invalid/case/EXT-3001
-New,87,C030003,5,,External demo,EXT-3002,https://example.invalid/case/EXT-3002
-New,88,C030004,5,,External demo,EXT-3003,https://example.invalid/case/EXT-3003
-New,89,C030005,5,,External demo,EXT-3004,https://example.invalid/case/EXT-3004
-New,90,C030006,5,,External demo,EXT-3005,https://example.invalid/case/EXT-3005
-New,91,C040001,2,C040002,,,
-New,92,C040003,1,C040004,,,
-New,93,C040005,1,C040006,,,
-New,94,C040007,1,C040008,,,
-New,95,C040009,2,C040010,,,
-New,96,C040011,1,C040012,,,
-New,97,C040013,1,C040014,,,
-New,98,C040015,1,C040016,,,
-New,99,C040017,2,C040018,,,
-New,100,C040019,1,C040020,,,
-New,101,C040021,1,C040022,,,
-New,102,C040023,1,C040024,,,
-New,103,C040025,2,C040026,,,
-New,104,C040027,1,C040028,,,
-New,105,C040029,1,C040030,,,
-New,106,C040031,1,C040032,,,
-New,107,C040033,2,C040034,,,
-New,108,C040035,1,C040036,,,
-New,109,C040037,1,C040038,,,
-New,110,C040039,1,C040040,,,
-New,111,C040041,2,C040042,,,
-New,112,C040043,1,C040044,,,
-New,113,C040045,1,C040046,,,
-New,114,C040047,1,C040048,,,
-New,115,C040001,5,,External demo,EXT-4000,https://example.invalid/case/EXT-4000
-New,116,C040002,5,,External demo,EXT-4001,https://example.invalid/case/EXT-4001
-New,117,C040003,5,,External demo,EXT-4002,https://example.invalid/case/EXT-4002
-New,118,C040004,5,,External demo,EXT-4003,https://example.invalid/case/EXT-4003
-New,119,C040005,5,,External demo,EXT-4004,https://example.invalid/case/EXT-4004
-New,120,C040006,5,,External demo,EXT-4005,https://example.invalid/case/EXT-4005
-New,121,C050001,2,C050002,,,
-New,122,C050003,1,C050004,,,
-New,123,C050005,1,C050006,,,
-New,124,C050007,1,C050008,,,
-New,125,C050009,2,C050010,,,
-New,126,C050011,1,C050012,,,
-New,127,C050013,1,C050014,,,
-New,128,C050015,1,C050016,,,
-New,129,C050017,2,C050018,,,
-New,130,C050019,1,C050020,,,
-New,131,C050021,1,C050022,,,
-New,132,C050023,1,C050024,,,
-New,133,C050025,2,C050026,,,
-New,134,C050027,1,C050028,,,
-New,135,C050029,1,C050030,,,
-New,136,C050031,1,C050032,,,
-New,137,C050033,2,C050034,,,
-New,138,C050035,1,C050036,,,
-New,139,C050037,1,C050038,,,
-New,140,C050039,1,C050040,,,
-New,141,C050041,2,C050042,,,
-New,142,C050043,1,C050044,,,
-New,143,C050045,1,C050046,,,
-New,144,C050047,1,C050048,,,
-New,145,C050001,5,,External demo,EXT-5000,https://example.invalid/case/EXT-5000
-New,146,C050002,5,,External demo,EXT-5001,https://example.invalid/case/EXT-5001
-New,147,C050003,5,,External demo,EXT-5002,https://example.invalid/case/EXT-5002
-New,148,C050004,5,,External demo,EXT-5003,https://example.invalid/case/EXT-5003
-New,149,C050005,5,,External demo,EXT-5004,https://example.invalid/case/EXT-5004
-New,150,C050006,5,,External demo,EXT-5005,https://example.invalid/case/EXT-5005
-New,900001,DICE0101,2,DICE0102,,,
-New,930001,DICE0101,2,DICE0103,,,
-New,900002,DICE0201,2,DICE0202,,,
-New,930002,DICE0201,2,DICE0203,,,
-New,900003,DICE0301,2,DICE0302,,,
-New,930003,DICE0301,2,DICE0303,,,
-New,900004,DICE0401,2,DICE0402,,,
-New,930004,DICE0401,2,DICE0403,,,
-New,900005,DICE0501,2,DICE0502,,,
-New,930005,DICE0501,2,DICE0503,,,
+Status,CaseRelationId,CaseId,CaseRelationTypeId,RelatedCaseId,ExternalSystem,ExternalCaseId,ExternalURL,RelationTypeName
+New,1,C010001,2,C010002,,,,Uppdrag
+New,2,C010003,1,C010004,,,,Relaterat
+New,3,C010005,1,C010006,,,,Relaterat
+New,4,C010007,1,C010008,,,,Relaterat
+New,5,C010009,2,C010010,,,,Uppdrag
+New,6,C010011,1,C010012,,,,Relaterat
+New,7,C010013,1,C010014,,,,Relaterat
+New,8,C010015,1,C010016,,,,Relaterat
+New,9,C010017,2,C010018,,,,Uppdrag
+New,10,C010019,1,C010020,,,,Relaterat
+New,11,C010021,1,C010022,,,,Relaterat
+New,12,C010023,1,C010024,,,,Relaterat
+New,13,C010025,2,C010026,,,,Uppdrag
+New,14,C010027,1,C010028,,,,Relaterat
+New,15,C010029,1,C010030,,,,Relaterat
+New,16,C010031,1,C010032,,,,Relaterat
+New,17,C010033,2,C010034,,,,Uppdrag
+New,18,C010035,1,C010036,,,,Relaterat
+New,19,C010037,1,C010038,,,,Relaterat
+New,20,C010039,1,C010040,,,,Relaterat
+New,21,C010041,2,C010042,,,,Uppdrag
+New,22,C010043,1,C010044,,,,Relaterat
+New,23,C010045,1,C010046,,,,Relaterat
+New,24,C010047,1,C010048,,,,Relaterat
+New,25,C010001,5,,External demo,EXT-1000,https://example.invalid/case/EXT-1000,Referens
+New,26,C010002,5,,External demo,EXT-1001,https://example.invalid/case/EXT-1001,Referens
+New,27,C010003,5,,External demo,EXT-1002,https://example.invalid/case/EXT-1002,Referens
+New,28,C010004,5,,External demo,EXT-1003,https://example.invalid/case/EXT-1003,Referens
+New,29,C010005,5,,External demo,EXT-1004,https://example.invalid/case/EXT-1004,Referens
+New,30,C010006,5,,External demo,EXT-1005,https://example.invalid/case/EXT-1005,Referens
+New,31,C020001,2,C020002,,,,Uppdrag
+New,32,C020003,1,C020004,,,,Relaterat
+New,33,C020005,1,C020006,,,,Relaterat
+New,34,C020007,1,C020008,,,,Relaterat
+New,35,C020009,2,C020010,,,,Uppdrag
+New,36,C020011,1,C020012,,,,Relaterat
+New,37,C020013,1,C020014,,,,Relaterat
+New,38,C020015,1,C020016,,,,Relaterat
+New,39,C020017,2,C020018,,,,Uppdrag
+New,40,C020019,1,C020020,,,,Relaterat
+New,41,C020021,1,C020022,,,,Relaterat
+New,42,C020023,1,C020024,,,,Relaterat
+New,43,C020025,2,C020026,,,,Uppdrag
+New,44,C020027,1,C020028,,,,Relaterat
+New,45,C020029,1,C020030,,,,Relaterat
+New,46,C020031,1,C020032,,,,Relaterat
+New,47,C020033,2,C020034,,,,Uppdrag
+New,48,C020035,1,C020036,,,,Relaterat
+New,49,C020037,1,C020038,,,,Relaterat
+New,50,C020039,1,C020040,,,,Relaterat
+New,51,C020041,2,C020042,,,,Uppdrag
+New,52,C020043,1,C020044,,,,Relaterat
+New,53,C020045,1,C020046,,,,Relaterat
+New,54,C020047,1,C020048,,,,Relaterat
+New,55,C020001,5,,External demo,EXT-2000,https://example.invalid/case/EXT-2000,Referens
+New,56,C020002,5,,External demo,EXT-2001,https://example.invalid/case/EXT-2001,Referens
+New,57,C020003,5,,External demo,EXT-2002,https://example.invalid/case/EXT-2002,Referens
+New,58,C020004,5,,External demo,EXT-2003,https://example.invalid/case/EXT-2003,Referens
+New,59,C020005,5,,External demo,EXT-2004,https://example.invalid/case/EXT-2004,Referens
+New,60,C020006,5,,External demo,EXT-2005,https://example.invalid/case/EXT-2005,Referens
+New,61,C030001,2,C030002,,,,Uppdrag
+New,62,C030003,1,C030004,,,,Relaterat
+New,63,C030005,1,C030006,,,,Relaterat
+New,64,C030007,1,C030008,,,,Relaterat
+New,65,C030009,2,C030010,,,,Uppdrag
+New,66,C030011,1,C030012,,,,Relaterat
+New,67,C030013,1,C030014,,,,Relaterat
+New,68,C030015,1,C030016,,,,Relaterat
+New,69,C030017,2,C030018,,,,Uppdrag
+New,70,C030019,1,C030020,,,,Relaterat
+New,71,C030021,1,C030022,,,,Relaterat
+New,72,C030023,1,C030024,,,,Relaterat
+New,73,C030025,2,C030026,,,,Uppdrag
+New,74,C030027,1,C030028,,,,Relaterat
+New,75,C030029,1,C030030,,,,Relaterat
+New,76,C030031,1,C030032,,,,Relaterat
+New,77,C030033,2,C030034,,,,Uppdrag
+New,78,C030035,1,C030036,,,,Relaterat
+New,79,C030037,1,C030038,,,,Relaterat
+New,80,C030039,1,C030040,,,,Relaterat
+New,81,C030041,2,C030042,,,,Uppdrag
+New,82,C030043,1,C030044,,,,Relaterat
+New,83,C030045,1,C030046,,,,Relaterat
+New,84,C030047,1,C030048,,,,Relaterat
+New,85,C030001,5,,External demo,EXT-3000,https://example.invalid/case/EXT-3000,Referens
+New,86,C030002,5,,External demo,EXT-3001,https://example.invalid/case/EXT-3001,Referens
+New,87,C030003,5,,External demo,EXT-3002,https://example.invalid/case/EXT-3002,Referens
+New,88,C030004,5,,External demo,EXT-3003,https://example.invalid/case/EXT-3003,Referens
+New,89,C030005,5,,External demo,EXT-3004,https://example.invalid/case/EXT-3004,Referens
+New,90,C030006,5,,External demo,EXT-3005,https://example.invalid/case/EXT-3005,Referens
+New,91,C040001,2,C040002,,,,Uppdrag
+New,92,C040003,1,C040004,,,,Relaterat
+New,93,C040005,1,C040006,,,,Relaterat
+New,94,C040007,1,C040008,,,,Relaterat
+New,95,C040009,2,C040010,,,,Uppdrag
+New,96,C040011,1,C040012,,,,Relaterat
+New,97,C040013,1,C040014,,,,Relaterat
+New,98,C040015,1,C040016,,,,Relaterat
+New,99,C040017,2,C040018,,,,Uppdrag
+New,100,C040019,1,C040020,,,,Relaterat
+New,101,C040021,1,C040022,,,,Relaterat
+New,102,C040023,1,C040024,,,,Relaterat
+New,103,C040025,2,C040026,,,,Uppdrag
+New,104,C040027,1,C040028,,,,Relaterat
+New,105,C040029,1,C040030,,,,Relaterat
+New,106,C040031,1,C040032,,,,Relaterat
+New,107,C040033,2,C040034,,,,Uppdrag
+New,108,C040035,1,C040036,,,,Relaterat
+New,109,C040037,1,C040038,,,,Relaterat
+New,110,C040039,1,C040040,,,,Relaterat
+New,111,C040041,2,C040042,,,,Uppdrag
+New,112,C040043,1,C040044,,,,Relaterat
+New,113,C040045,1,C040046,,,,Relaterat
+New,114,C040047,1,C040048,,,,Relaterat
+New,115,C040001,5,,External demo,EXT-4000,https://example.invalid/case/EXT-4000,Referens
+New,116,C040002,5,,External demo,EXT-4001,https://example.invalid/case/EXT-4001,Referens
+New,117,C040003,5,,External demo,EXT-4002,https://example.invalid/case/EXT-4002,Referens
+New,118,C040004,5,,External demo,EXT-4003,https://example.invalid/case/EXT-4003,Referens
+New,119,C040005,5,,External demo,EXT-4004,https://example.invalid/case/EXT-4004,Referens
+New,120,C040006,5,,External demo,EXT-4005,https://example.invalid/case/EXT-4005,Referens
+New,121,C050001,2,C050002,,,,Uppdrag
+New,122,C050003,1,C050004,,,,Relaterat
+New,123,C050005,1,C050006,,,,Relaterat
+New,124,C050007,1,C050008,,,,Relaterat
+New,125,C050009,2,C050010,,,,Uppdrag
+New,126,C050011,1,C050012,,,,Relaterat
+New,127,C050013,1,C050014,,,,Relaterat
+New,128,C050015,1,C050016,,,,Relaterat
+New,129,C050017,2,C050018,,,,Uppdrag
+New,130,C050019,1,C050020,,,,Relaterat
+New,131,C050021,1,C050022,,,,Relaterat
+New,132,C050023,1,C050024,,,,Relaterat
+New,133,C050025,2,C050026,,,,Uppdrag
+New,134,C050027,1,C050028,,,,Relaterat
+New,135,C050029,1,C050030,,,,Relaterat
+New,136,C050031,1,C050032,,,,Relaterat
+New,137,C050033,2,C050034,,,,Uppdrag
+New,138,C050035,1,C050036,,,,Relaterat
+New,139,C050037,1,C050038,,,,Relaterat
+New,140,C050039,1,C050040,,,,Relaterat
+New,141,C050041,2,C050042,,,,Uppdrag
+New,142,C050043,1,C050044,,,,Relaterat
+New,143,C050045,1,C050046,,,,Relaterat
+New,144,C050047,1,C050048,,,,Relaterat
+New,145,C050001,5,,External demo,EXT-5000,https://example.invalid/case/EXT-5000,Referens
+New,146,C050002,5,,External demo,EXT-5001,https://example.invalid/case/EXT-5001,Referens
+New,147,C050003,5,,External demo,EXT-5002,https://example.invalid/case/EXT-5002,Referens
+New,148,C050004,5,,External demo,EXT-5003,https://example.invalid/case/EXT-5003,Referens
+New,149,C050005,5,,External demo,EXT-5004,https://example.invalid/case/EXT-5004,Referens
+New,150,C050006,5,,External demo,EXT-5005,https://example.invalid/case/EXT-5005,Referens
+New,900001,DICE0101,2,DICE0102,,,,Uppdrag
+New,930001,DICE0101,2,DICE0103,,,,Uppdrag
+New,900002,DICE0201,2,DICE0202,,,,Uppdrag
+New,930002,DICE0201,2,DICE0203,,,,Uppdrag
+New,900003,DICE0301,2,DICE0302,,,,Uppdrag
+New,930003,DICE0301,2,DICE0303,,,,Uppdrag
+New,900004,DICE0401,2,DICE0402,,,,Uppdrag
+New,930004,DICE0401,2,DICE0403,,,,Uppdrag
+New,900005,DICE0501,2,DICE0502,,,,Uppdrag
+New,930005,DICE0501,2,DICE0503,,,,Uppdrag
+New,1000001,C010002,2,C010001,,,,Moder
+New,1000002,C010004,1,C010003,,,,Relaterat
+New,1000003,C010006,1,C010005,,,,Relaterat
+New,1000004,C010008,1,C010007,,,,Relaterat
+New,1000005,C010010,2,C010009,,,,Moder
+New,1000006,C010012,1,C010011,,,,Relaterat
+New,1000007,C010014,1,C010013,,,,Relaterat
+New,1000008,C010016,1,C010015,,,,Relaterat
+New,1000009,C010018,2,C010017,,,,Moder
+New,1000010,C010020,1,C010019,,,,Relaterat
+New,1000011,C010022,1,C010021,,,,Relaterat
+New,1000012,C010024,1,C010023,,,,Relaterat
+New,1000013,C010026,2,C010025,,,,Moder
+New,1000014,C010028,1,C010027,,,,Relaterat
+New,1000015,C010030,1,C010029,,,,Relaterat
+New,1000016,C010032,1,C010031,,,,Relaterat
+New,1000017,C010034,2,C010033,,,,Moder
+New,1000018,C010036,1,C010035,,,,Relaterat
+New,1000019,C010038,1,C010037,,,,Relaterat
+New,1000020,C010040,1,C010039,,,,Relaterat
+New,1000021,C010042,2,C010041,,,,Moder
+New,1000022,C010044,1,C010043,,,,Relaterat
+New,1000023,C010046,1,C010045,,,,Relaterat
+New,1000024,C010048,1,C010047,,,,Relaterat
+New,1000025,C020002,2,C020001,,,,Moder
+New,1000026,C020004,1,C020003,,,,Relaterat
+New,1000027,C020006,1,C020005,,,,Relaterat
+New,1000028,C020008,1,C020007,,,,Relaterat
+New,1000029,C020010,2,C020009,,,,Moder
+New,1000030,C020012,1,C020011,,,,Relaterat
+New,1000031,C020014,1,C020013,,,,Relaterat
+New,1000032,C020016,1,C020015,,,,Relaterat
+New,1000033,C020018,2,C020017,,,,Moder
+New,1000034,C020020,1,C020019,,,,Relaterat
+New,1000035,C020022,1,C020021,,,,Relaterat
+New,1000036,C020024,1,C020023,,,,Relaterat
+New,1000037,C020026,2,C020025,,,,Moder
+New,1000038,C020028,1,C020027,,,,Relaterat
+New,1000039,C020030,1,C020029,,,,Relaterat
+New,1000040,C020032,1,C020031,,,,Relaterat
+New,1000041,C020034,2,C020033,,,,Moder
+New,1000042,C020036,1,C020035,,,,Relaterat
+New,1000043,C020038,1,C020037,,,,Relaterat
+New,1000044,C020040,1,C020039,,,,Relaterat
+New,1000045,C020042,2,C020041,,,,Moder
+New,1000046,C020044,1,C020043,,,,Relaterat
+New,1000047,C020046,1,C020045,,,,Relaterat
+New,1000048,C020048,1,C020047,,,,Relaterat
+New,1000049,C030002,2,C030001,,,,Moder
+New,1000050,C030004,1,C030003,,,,Relaterat
+New,1000051,C030006,1,C030005,,,,Relaterat
+New,1000052,C030008,1,C030007,,,,Relaterat
+New,1000053,C030010,2,C030009,,,,Moder
+New,1000054,C030012,1,C030011,,,,Relaterat
+New,1000055,C030014,1,C030013,,,,Relaterat
+New,1000056,C030016,1,C030015,,,,Relaterat
+New,1000057,C030018,2,C030017,,,,Moder
+New,1000058,C030020,1,C030019,,,,Relaterat
+New,1000059,C030022,1,C030021,,,,Relaterat
+New,1000060,C030024,1,C030023,,,,Relaterat
+New,1000061,C030026,2,C030025,,,,Moder
+New,1000062,C030028,1,C030027,,,,Relaterat
+New,1000063,C030030,1,C030029,,,,Relaterat
+New,1000064,C030032,1,C030031,,,,Relaterat
+New,1000065,C030034,2,C030033,,,,Moder
+New,1000066,C030036,1,C030035,,,,Relaterat
+New,1000067,C030038,1,C030037,,,,Relaterat
+New,1000068,C030040,1,C030039,,,,Relaterat
+New,1000069,C030042,2,C030041,,,,Moder
+New,1000070,C030044,1,C030043,,,,Relaterat
+New,1000071,C030046,1,C030045,,,,Relaterat
+New,1000072,C030048,1,C030047,,,,Relaterat
+New,1000073,C040002,2,C040001,,,,Moder
+New,1000074,C040004,1,C040003,,,,Relaterat
+New,1000075,C040006,1,C040005,,,,Relaterat
+New,1000076,C040008,1,C040007,,,,Relaterat
+New,1000077,C040010,2,C040009,,,,Moder
+New,1000078,C040012,1,C040011,,,,Relaterat
+New,1000079,C040014,1,C040013,,,,Relaterat
+New,1000080,C040016,1,C040015,,,,Relaterat
+New,1000081,C040018,2,C040017,,,,Moder
+New,1000082,C040020,1,C040019,,,,Relaterat
+New,1000083,C040022,1,C040021,,,,Relaterat
+New,1000084,C040024,1,C040023,,,,Relaterat
+New,1000085,C040026,2,C040025,,,,Moder
+New,1000086,C040028,1,C040027,,,,Relaterat
+New,1000087,C040030,1,C040029,,,,Relaterat
+New,1000088,C040032,1,C040031,,,,Relaterat
+New,1000089,C040034,2,C040033,,,,Moder
+New,1000090,C040036,1,C040035,,,,Relaterat
+New,1000091,C040038,1,C040037,,,,Relaterat
+New,1000092,C040040,1,C040039,,,,Relaterat
+New,1000093,C040042,2,C040041,,,,Moder
+New,1000094,C040044,1,C040043,,,,Relaterat
+New,1000095,C040046,1,C040045,,,,Relaterat
+New,1000096,C040048,1,C040047,,,,Relaterat
+New,1000097,C050002,2,C050001,,,,Moder
+New,1000098,C050004,1,C050003,,,,Relaterat
+New,1000099,C050006,1,C050005,,,,Relaterat
+New,1000100,C050008,1,C050007,,,,Relaterat
+New,1000101,C050010,2,C050009,,,,Moder
+New,1000102,C050012,1,C050011,,,,Relaterat
+New,1000103,C050014,1,C050013,,,,Relaterat
+New,1000104,C050016,1,C050015,,,,Relaterat
+New,1000105,C050018,2,C050017,,,,Moder
+New,1000106,C050020,1,C050019,,,,Relaterat
+New,1000107,C050022,1,C050021,,,,Relaterat
+New,1000108,C050024,1,C050023,,,,Relaterat
+New,1000109,C050026,2,C050025,,,,Moder
+New,1000110,C050028,1,C050027,,,,Relaterat
+New,1000111,C050030,1,C050029,,,,Relaterat
+New,1000112,C050032,1,C050031,,,,Relaterat
+New,1000113,C050034,2,C050033,,,,Moder
+New,1000114,C050036,1,C050035,,,,Relaterat
+New,1000115,C050038,1,C050037,,,,Relaterat
+New,1000116,C050040,1,C050039,,,,Relaterat
+New,1000117,C050042,2,C050041,,,,Moder
+New,1000118,C050044,1,C050043,,,,Relaterat
+New,1000119,C050046,1,C050045,,,,Relaterat
+New,1000120,C050048,1,C050047,,,,Relaterat
+New,1000121,DICE0102,2,DICE0101,,,,Moder
+New,1000122,DICE0103,2,DICE0101,,,,Moder
+New,1000123,DICE0202,2,DICE0201,,,,Moder
+New,1000124,DICE0203,2,DICE0201,,,,Moder
+New,1000125,DICE0302,2,DICE0301,,,,Moder
+New,1000126,DICE0303,2,DICE0301,,,,Moder
+New,1000127,DICE0402,2,DICE0401,,,,Moder
+New,1000128,DICE0403,2,DICE0401,,,,Moder
+New,1000129,DICE0502,2,DICE0501,,,,Moder
+New,1000130,DICE0503,2,DICE0501,,,,Moder

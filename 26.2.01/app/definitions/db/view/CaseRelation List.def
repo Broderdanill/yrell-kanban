@@ -169,7 +169,7 @@ begin view definition
    definition     :           "type": "VISIBLE"
    definition     :         }
    definition     :       ],
-   definition     :       "layout": "{\"outlets\":[{\"name\":\"DEFAULT\",\"columns\":[{\"children\":[\"8a43b353-2a4f-5ce6-88c4-72b69005248b\",\"0fbfe531-1667-5081-8d20-f7d600647fe3\",\"0ed1aeb8-1bf8-54a2-9af5-098a222c830f\",\"ae85565e-ee22-514f-89fc-70e21b5dcbd5\",\"4c610a96-2659-517e-a47d-ebf9f0636e51\",\"097c160b-2831-5b5d-a7e2-675aacfef9f9\",\"d305791b-0d5f-5e6d-a3ac-2a73275f7161\"]}]}]}",
+   definition     :       "layout": "{\"outlets\":[{\"name\":\"DEFAULT\",\"columns\":[{\"children\":[\"8a43b353-2a4f-5ce6-88c4-72b69005248b\",\"0fbfe531-1667-5081-8d20-f7d600647fe3\",\"0ed1aeb8-1bf8-54a2-9af5-098a222c830f\",\"ae85565e-ee22-514f-89fc-70e21b5dcbd5\",\"4c610a96-2659-517e-a47d-ebf9f0636e51\",\"097c160b-2831-5b5d-a7e2-675aacfef9f9\",\"d305791b-0d5f-5e6d-a3ac-2a73275f7161\",\"651d73ba-ac7e-5bf2-aae0-ee6cd68cd2aa\"]}]}]}",
    definition     :       "componentDefinitions": [
    definition     :         {
    definition     :           "resourceType": "com.bmc.arsys.rx.services.view.domain.ContainerViewComponentDefinition",
@@ -489,6 +489,49 @@ begin view definition
    definition     :             "wrapText": "false",
    definition     :             "additionalQueryCriteria": null,
    definition     :             "fieldId": "536870919",
+   definition     :             "typeaheadKeystrokeCount": "1"
+   definition     :           },
+   definition     :           "permissions": [
+   definition     :             {
+   definition     :               "ownerId": {
+   definition     :                 "value": 1,
+   definition     :                 "type": "GROUP",
+   definition     :                 "name": "Administrator"
+   definition     :               },
+   definition     :               "type": "VISIBLE"
+   definition     :             }
+   definition     :           ],
+   definition     :           "layout": null,
+   definition     :           "componentDefinitions": []
+   definition     :         },
+   definition     :         {
+   definition     :           "resourceType": "com.bmc.arsys.rx.services.view.domain.ContainerViewComponentDefinition",
+   definition     :           "lastUpdateTime": 1793354213993,
+   definition     :           "lastChangedBy": "ARSERVER",
+   definition     :           "owner": "com.yrell",
+   definition     :           "name": "651d73ba-ac7e-5bf2-aae0-ee6cd68cd2aa",
+   definition     :           "tags": null,
+   definition     :           "description": null,
+   definition     :           "overlayGroupId": "1",
+   definition     :           "internal": false,
+   definition     :           "guid": "651d73ba-ac7e-5bf2-aae0-ee6cd68cd2aa",
+   definition     :           "type": "rx-record-grid-column",
+   definition     :           "propertiesByName": {
+   definition     :             "namedListDefinitionName": null,
+   definition     :             "filterable": "always",
+   definition     :             "visible": "true",
+   definition     :             "index": "7",
+   definition     :             "sortable": "true",
+   definition     :             "label": "RelationTypeName",
+   definition     :             "title": "RelationTypeName",
+   definition     :             "searchable": "true",
+   definition     :             "cellDisplayProperties": null,
+   definition     :             "width": null,
+   definition     :             "alignment": "false",
+   definition     :             "filterType": null,
+   definition     :             "wrapText": "false",
+   definition     :             "additionalQueryCriteria": null,
+   definition     :             "fieldId": "536870920",
    definition     :             "typeaheadKeystrokeCount": "1"
    definition     :           },
    definition     :           "permissions": [

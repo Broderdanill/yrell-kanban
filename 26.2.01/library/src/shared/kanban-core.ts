@@ -1,15 +1,18 @@
 /** Pure board configuration, mapping and validation; independent of Helix. */
 export type Field = number|string;
+export const MAX_BOARD_ROWS=500;
+export const MAX_LOOKUP_ROWS=50000;
+export const DEFAULT_LOOKUP_ROWS=20000;
 export interface KanbanValue {key:string;label:string;value?:string|number|boolean|null}
-export interface KanbanGrouping {fieldId:Field;values:KanbanValue[];labelFieldId?:Field;labelFieldValues?:KanbanValue[];strictValues?:boolean}
+export interface KanbanGrouping {fieldId:Field;values:KanbanValue[];labelFieldId?:Field;labelFieldValues?:KanbanValue[];strictValues?:boolean;observedOnly?:boolean}
 export interface AdditionalMoveField {field:Field;value:string|number|boolean|null}
 export interface KanbanConfiguration {
  /** Runtime-only field metadata for safe comparison of native values. */
- relatedFieldTypes?:Record<string, {numeric?:boolean;integer?:boolean;boolean?:boolean;values?:KanbanValue[]}>;
+ relatedFieldTypes?:Record<string, {numeric?:boolean;integer?:boolean;boolean?:boolean;character?:boolean;values?:KanbanValue[]}>;
  transitionFields?:Field[];transitionRules?:import("./related-values").TransitionRule[];membershipRules?:import("./related-values").MembershipRule[];destinationUpdates?:import("./related-values").DestinationUpdate[];relatedLabels?:import("./related-values").ResolvedValues[];
  additionalMoveField?:AdditionalMoveField;
  additionalFields?:Field[]; schemaVersion:1; boardKey:string;name:string;templateKey?:string;
- dataset:{adapter:'HELIX_RECORD';recordDefinition?:string;idFieldId:Field;titleFieldId:Field;recordIdField?:Field;pageSize:number;maxRows:number;qualification?:string};
+ dataset:{adapter:'HELIX_RECORD';recordDefinition?:string;idFieldId:Field;titleFieldId:Field;recordIdField?:Field;pageSize:number;maxRows:number;qualification?:string;relatedRead?:true};
  grouping:{column:KanbanGrouping|null;swimlane:KanbanGrouping|null};
  card:{badges:{fieldId:Field;label:string}[]};layout?:{density:'comfortable'|'compact';cardClickable?:boolean};
  laneMoveEnabled?:boolean;move:{enabled:boolean;type:'none'|'fieldUpdate';fieldId:Field|null};filters:{searchFieldIds:Field[]};readOnly:boolean;
@@ -48,11 +51,11 @@ export function assertConfig(v:any):asserts v is KanbanConfiguration{
  if(!v||v.schemaVersion!==1||typeof v.boardKey!=='string'||!v.boardKey||typeof v.name!=='string'||!v.dataset||v.dataset.adapter!=='HELIX_RECORD')throw Error('Unsupported board configuration: only native Helix records and AR System Forms are supported');
  const d=v.dataset;const native=d.adapter==='HELIX_RECORD';
  if(native&&(typeof d.recordDefinition!=='string'||!d.recordDefinition.trim()))throw Error('Record definition required');
- if(!Number.isInteger(d.pageSize)||d.pageSize<1||d.pageSize>100||!Number.isInteger(d.maxRows)||d.maxRows<1||d.maxRows>500)throw Error('Invalid page limits');
+ if(!Number.isInteger(d.pageSize)||d.pageSize<1||d.pageSize>100||!Number.isInteger(d.maxRows)||d.maxRows<1||d.maxRows>(d.relatedRead===true&&v.boardKey==='lookup'&&v.readOnly===true&&v.grouping?.column===null&&v.grouping?.swimlane===null&&!v.move?.enabled?MAX_LOOKUP_ROWS:MAX_BOARD_ROWS))throw Error('Invalid page limits');
  if(!v.grouping||(v.grouping.column!==null&&(!v.grouping.column||typeof v.grouping.column!=='object'))||!v.card||!Array.isArray(v.card.badges)||!v.filters||!Array.isArray(v.filters.searchFieldIds)||!v.move||typeof v.move.enabled!=='boolean'||typeof v.readOnly!=='boolean')throw Error('Incomplete board configuration');
  const validField=(x:any)=>native?Number.isSafeInteger(x)&&x>0:typeof x==='string'&&!!x.trim()&&!x.split('.').some(k=>['__proto__','prototype','constructor'].includes(k));
  for(const f of fieldsFor(v))if(!validField(f))throw Error('Invalid field mapping: '+String(f));
- for(const g of [v.grouping.column,v.grouping.swimlane].filter(Boolean)){if(g.labelFieldId!==undefined&&(!native||g.labelFieldId===g.fieldId))throw Error('Invalid grouping label mapping');if(!Array.isArray(g.values)||g.values.length>100||g.values.some((x:any)=>typeof x.key!=='string'||typeof x.label!=='string'||(x.value!==undefined&&x.value!==null&&!['string','number','boolean'].includes(typeof x.value)))||new Set(g.values.map((x:any)=>x.key)).size!==g.values.length)throw Error('Invalid grouping values');}
+ for(const g of [v.grouping.column,v.grouping.swimlane].filter(Boolean)){if(g.labelFieldId!==undefined&&(!native||g.labelFieldId===g.fieldId))throw Error('Invalid grouping label mapping');if(!Array.isArray(g.values)||g.values.length>(g.observedOnly===true&&g.strictValues===true?MAX_BOARD_ROWS+101:100)||g.values.some((x:any)=>typeof x.key!=='string'||typeof x.label!=='string'||(x.value!==undefined&&x.value!==null&&!['string','number','boolean'].includes(typeof x.value)))||new Set(g.values.map((x:any)=>x.key)).size!==g.values.length)throw Error('Invalid grouping values');}
  if(v.laneMoveEnabled!==undefined&&(typeof v.laneMoveEnabled!=='boolean'||(v.laneMoveEnabled&&(v.readOnly||!v.grouping.swimlane||v.grouping.swimlane.fieldId===v.grouping.column?.fieldId))))throw Error('Invalid swimlane move configuration');
  if(v.move.enabled&&(!v.grouping.column||v.readOnly||v.move.type!=='fieldUpdate'||v.move.fieldId!==v.grouping.column?.fieldId))throw Error('Invalid move configuration');
  assertAdditionalMoveField(v);

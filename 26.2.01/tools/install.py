@@ -12,7 +12,7 @@ for line in (src/'SHA256SUMS').read_text().splitlines():
  if not path.is_file() or hashlib.sha256(path.read_bytes()).hexdigest()!=digest:raise SystemExit('Release integrity failure: '+name)
 print('Destination:',dst)
 print('Old project files will be moved to a sibling backup; .git stays intact. --keep-builds retains generated builds and release archives.')
-backup=pathlib.Path(tempfile.mkdtemp(prefix=dst.name+'-before-0.9.9-'+datetime.datetime.now().strftime('%Y%m%d-%H%M%S')+'-',dir=dst.parent))
+backup=pathlib.Path(tempfile.mkdtemp(prefix=dst.name+'-before-0.9.11-'+datetime.datetime.now().strftime('%Y%m%d-%H%M%S')+'-',dir=dst.parent))
 stage=pathlib.Path(tempfile.mkdtemp(prefix=dst.name+'-install-stage-',dir=dst.parent))
 preserve_builds=len(sys.argv)>3 and sys.argv[3]=='--keep-builds'
 keep={'.git'} | ({'.sdk-build','release'} if preserve_builds else set())

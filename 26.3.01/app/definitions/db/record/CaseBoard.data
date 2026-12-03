@@ -1,164 +1,165 @@
 begin schema data
    name           : com.yrell.kanban:CaseBoard
-   data-mapping   : <?xml version="1.0" encoding="utf-8"?><arDocMapping xmlns="urn:remedy:schemas:ars" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" version="1.0"
-   data-mapping   : >    <element name="entryList">        <formMapping>            <form foreignKeyId="1" formName="com.yrell.kanban:CaseBoard" mapType="embedded" pri
-   data-mapping   : maryKeyId="1" />            <element name="entryItem">                <element dataType="string" name="f1_Display_ID">                    <fieldMap
-   data-mapping   : ping arFieldId="1" />                </element>                <element dataType="string" name="f2_Created_By">                    <fieldMapping ar
-   data-mapping   : FieldId="2" />                </element>                <element dataType="dateTime" name="f3_Created_Date">                    <fieldMapping arFie
-   data-mapping   : ldId="3" />                </element>                <element dataType="string" name="f4_Assignee">                    <fieldMapping arFieldId="4" 
-   data-mapping   : />                </element>                <element dataType="string" name="f5_Modified_By">                    <fieldMapping arFieldId="5" />   
-   data-mapping   :              </element>                <element dataType="dateTime" name="f6_Modified_Date">                    <fieldMapping arFieldId="6" />     
-   data-mapping   :            </element>                <element dataType="string" name="f7_Status">                    <fieldMapping arFieldId="7" />                
-   data-mapping   : </element>                <element dataType="string" name="f8_Description">                    <fieldMapping arFieldId="8" />                </elem
-   data-mapping   : ent>                <element dataType="string" name="f16_Notifier_Listening">                    <fieldMapping arFieldId="16" />                </e
-   data-mapping   : lement>                <element dataType="string" name="f379_ID">                    <fieldMapping arFieldId="379" />                </element>   
-   data-mapping   :              <element dataType="string" name="f536870_913_Board_Key">                    <fieldMapping arFieldId="536870913" />                </ele
-   data-mapping   : ment>                <element dataType="string" name="f536870_914_Name">                    <fieldMapping arFieldId="536870914" />                <
-   data-mapping   : /element>                <element dataType="string" name="f536870_915_Template_Key">                    <fieldMapping arFieldId="536870915" />     
-   data-mapping   :            </element>                <element dataType="string" name="f536870_916_Dataset_Record">                    <fieldMapping arFieldId="53687
-   data-mapping   : 0916" />                </element>                <element dataType="string" name="f536870_917_Board_JSON">                    <fieldMapping arFiel
-   data-mapping   : dId="536870917" />                </element>                <element dataType="int" name="f536870_918_Version">                    <fieldMapping ar
-   data-mapping   : FieldId="536870918" />                </element>                <element dataType="string" name="f536870_919_Enabled">                    <fieldMap
-   data-mapping   : ping arFieldId="536870919" />                </element>            </element>        </formMapping>    </element></arDocMapping>
-   data           : <?xml version="1.0" encoding="utf-8"?><entryList xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">    <entryItem>        <f1_Display_ID>0
-   data           : 00000000000001</f1_Display_ID>        <f2_Created_By>Demo</f2_Created_By>        <f3_Created_Date>2026-11-01T08:00:00+00:00</f3_Created_Date>
-   data           :         <f4_Assignee xsi:nil="true" />        <f5_Modified_By>Demo</f5_Modified_By>        <f6_Modified_Date>2026-11-01T08:00:00+00:00</f6_Mod
-   data           : ified_Date>        <f7_Status>New</f7_Status>        <f8_Description>CaseBoard demo</f8_Description>        <f16_Notifier_Listening>Not Liste
-   data           : ning</f16_Notifier_Listening>        <f379_ID>MGNAPLNCDGFDFPMMJPCJKLLBIEKHHK</f379_ID>        <f536870_913_Board_Key>CASE.SHARED-ALL</f536870_
-   data           : 913_Board_Key>        <f536870_914_Name>Alla ärendetyper</f536870_914_Name>        <f536870_915_Template_Key>CASE-DEMO</f536870_915_Template_K
-   data           : ey>        <f536870_916_Dataset_Record>area:CASE.SHARED</f536870_916_Dataset_Record>        <f536870_917_Board_JSON>{"schemaVersion":2,"areaKe
-   data           : y":"CASE.SHARED","boardKey":"CASE.SHARED-ALL","name":"Alla ärendetyper","column":536870917,"lane":536870916,"columns":[],"cards":[536870916,5368
-   data           : 70917,536870918,536870919,536870920],"filters":[],"quickFilters":[{"field":536870920,"value":"","label":"Ej tilldelade"},{"field":0,"value":"","
-   data           : savedSearchId":"ACTIVE","label":"Aktiva ärenden"}],"density":"comfortable","hideEmptyLanes":false,"move":true,"moveLane":false,"filterMode":"any
-   data           : PerField","columnVisibility":[],"description":"Gemensam överblick över samtliga ärendetyper med respektive statusflöde."}</f536870_917_Board_JSO
-   data           : N>        <f536870_918_Version>1</f536870_918_Version>        <f536870_919_Enabled>Y</f536870_919_Enabled>    </entryItem>    <entryItem>  
-   data           :       <f1_Display_ID>000000000000002</f1_Display_ID>        <f2_Created_By>Demo</f2_Created_By>        <f3_Created_Date>2026-11-01T08:00:00+00
-   data           : :00</f3_Created_Date>        <f4_Assignee xsi:nil="true" />        <f5_Modified_By>Demo</f5_Modified_By>        <f6_Modified_Date>2026-11-01T
-   data           : 08:00:00+00:00</f6_Modified_Date>        <f7_Status>New</f7_Status>        <f8_Description>CaseBoard demo</f8_Description>        <f16_Notifi
-   data           : er_Listening>Not Listening</f16_Notifier_Listening>        <f379_ID>FEOLBAOHOHIODABGHDEAADEGNGHIFP</f379_ID>        <f536870_913_Board_Key>CAS
-   data           : E.SHARED-IT</f536870_913_Board_Key>        <f536870_914_Name>IT</f536870_914_Name>        <f536870_915_Template_Key>CASE-DEMO</f536870_915_Tem
-   data           : plate_Key>        <f536870_916_Dataset_Record>area:CASE.SHARED</f536870_916_Dataset_Record>        <f536870_917_Board_JSON>{"schemaVersion":2,
-   data           : "areaKey":"CASE.SHARED","boardKey":"CASE.SHARED-IT","name":"IT","column":536870917,"lane":536870916,"columns":[],"cards":[536870916,536870917,53
-   data           : 6870918,536870919,536870920],"filters":[{"field":536870916,"value":"1"}],"quickFilters":[{"field":536870920,"value":"","label":"Ej tilldelade"},
-   data           : {"field":0,"value":"","savedSearchId":"ACTIVE","label":"Aktiva ärenden"}],"density":"comfortable","hideEmptyLanes":false,"move":true,"moveLane":
-   data           : false,"filterMode":"anyPerField","columnVisibility":[],"description":"IT – exempelbräda för Case Management."}</f536870_917_Board_JSON>        
-   data           : <f536870_918_Version>1</f536870_918_Version>        <f536870_919_Enabled>Y</f536870_919_Enabled>    </entryItem>    <entryItem>        <f1_D
-   data           : isplay_ID>000000000000003</f1_Display_ID>        <f2_Created_By>Demo</f2_Created_By>        <f3_Created_Date>2026-11-01T08:00:00+00:00</f3_Cre
-   data           : ated_Date>        <f4_Assignee xsi:nil="true" />        <f5_Modified_By>Demo</f5_Modified_By>        <f6_Modified_Date>2026-11-01T08:00:00+00
-   data           : :00</f6_Modified_Date>        <f7_Status>New</f7_Status>        <f8_Description>CaseBoard demo</f8_Description>        <f16_Notifier_Listenin
-   data           : g>Not Listening</f16_Notifier_Listening>        <f379_ID>ODFHIAIKJFEFGEJGHCJEEFEPICNLCG</f379_ID>        <f536870_913_Board_Key>CASE.SHARED-HR
-   data           : </f536870_913_Board_Key>        <f536870_914_Name>HR</f536870_914_Name>        <f536870_915_Template_Key>CASE-DEMO</f536870_915_Template_Key>
-   data           :         <f536870_916_Dataset_Record>area:CASE.SHARED</f536870_916_Dataset_Record>        <f536870_917_Board_JSON>{"schemaVersion":2,"areaKey":"
-   data           : CASE.SHARED","boardKey":"CASE.SHARED-HR","name":"HR","column":536870917,"lane":536870916,"columns":[],"cards":[536870916,536870917,536870918,536
-   data           : 870919,536870920],"filters":[{"field":536870916,"value":"2"}],"quickFilters":[{"field":536870920,"value":"","label":"Ej tilldelade"},{"field":0,
-   data           : "value":"","savedSearchId":"ACTIVE","label":"Aktiva ärenden"}],"density":"comfortable","hideEmptyLanes":false,"move":true,"moveLane":false,"filt
-   data           : erMode":"anyPerField","columnVisibility":[],"description":"HR – exempelbräda för Case Management."}</f536870_917_Board_JSON>        <f536870_91
-   data           : 8_Version>1</f536870_918_Version>        <f536870_919_Enabled>Y</f536870_919_Enabled>    </entryItem>    <entryItem>        <f1_Display_ID>0
-   data           : 00000000000004</f1_Display_ID>        <f2_Created_By>Demo</f2_Created_By>        <f3_Created_Date>2026-11-01T08:00:00+00:00</f3_Created_Date>
-   data           :         <f4_Assignee xsi:nil="true" />        <f5_Modified_By>Demo</f5_Modified_By>        <f6_Modified_Date>2026-11-01T08:00:00+00:00</f6_Mod
-   data           : ified_Date>        <f7_Status>New</f7_Status>        <f8_Description>CaseBoard demo</f8_Description>        <f16_Notifier_Listening>Not Liste
-   data           : ning</f16_Notifier_Listening>        <f379_ID>JFPLEMCAHIGIFKPKGFMAALFGNKNPLO</f379_ID>        <f536870_913_Board_Key>CASE.SHARED-EK</f536870_9
-   data           : 13_Board_Key>        <f536870_914_Name>Ekonomi</f536870_914_Name>        <f536870_915_Template_Key>CASE-DEMO</f536870_915_Template_Key>      
-   data           :   <f536870_916_Dataset_Record>area:CASE.SHARED</f536870_916_Dataset_Record>        <f536870_917_Board_JSON>{"schemaVersion":2,"areaKey":"CASE.S
-   data           : HARED","boardKey":"CASE.SHARED-EK","name":"Ekonomi","column":536870917,"lane":536870916,"columns":[],"cards":[536870916,536870917,536870918,5368
-   data           : 70919,536870920],"filters":[{"field":536870916,"value":"3"}],"quickFilters":[{"field":536870920,"value":"","label":"Ej tilldelade"},{"field":0,"
-   data           : value":"","savedSearchId":"ACTIVE","label":"Aktiva ärenden"}],"density":"comfortable","hideEmptyLanes":false,"move":true,"moveLane":false,"filte
-   data           : rMode":"anyPerField","columnVisibility":[],"description":"Ekonomi – exempelbräda för Case Management."}</f536870_917_Board_JSON>        <f53687
-   data           : 0_918_Version>1</f536870_918_Version>        <f536870_919_Enabled>Y</f536870_919_Enabled>    </entryItem>    <entryItem>        <f1_Display_
-   data           : ID>000000000000005</f1_Display_ID>        <f2_Created_By>Demo</f2_Created_By>        <f3_Created_Date>2026-11-01T08:00:00+00:00</f3_Created_Da
-   data           : te>        <f4_Assignee xsi:nil="true" />        <f5_Modified_By>Demo</f5_Modified_By>        <f6_Modified_Date>2026-11-01T08:00:00+00:00</f6
-   data           : _Modified_Date>        <f7_Status>New</f7_Status>        <f8_Description>CaseBoard demo</f8_Description>        <f16_Notifier_Listening>Not L
-   data           : istening</f16_Notifier_Listening>        <f379_ID>HHODOOANBOHKFNAOIIPAIFNBFGNGCM</f379_ID>        <f536870_913_Board_Key>CASE.SHARED-FA</f5368
-   data           : 70_913_Board_Key>        <f536870_914_Name>Fastighet</f536870_914_Name>        <f536870_915_Template_Key>CASE-DEMO</f536870_915_Template_Key>
-   data           :         <f536870_916_Dataset_Record>area:CASE.SHARED</f536870_916_Dataset_Record>        <f536870_917_Board_JSON>{"schemaVersion":2,"areaKey":"
-   data           : CASE.SHARED","boardKey":"CASE.SHARED-FA","name":"Fastighet","column":536870917,"lane":536870916,"columns":[],"cards":[536870916,536870917,536870
-   data           : 918,536870919,536870920],"filters":[{"field":536870916,"value":"4"}],"quickFilters":[{"field":536870920,"value":"","label":"Ej tilldelade"},{"fi
-   data           : eld":0,"value":"","savedSearchId":"ACTIVE","label":"Aktiva ärenden"}],"density":"comfortable","hideEmptyLanes":false,"move":true,"moveLane":fals
-   data           : e,"filterMode":"anyPerField","columnVisibility":[],"description":"Fastighet – exempelbräda för Case Management."}</f536870_917_Board_JSON>     
-   data           :    <f536870_918_Version>1</f536870_918_Version>        <f536870_919_Enabled>Y</f536870_919_Enabled>    </entryItem>    <entryItem>        <f
-   data           : 1_Display_ID>000000000000006</f1_Display_ID>        <f2_Created_By>Demo</f2_Created_By>        <f3_Created_Date>2026-11-01T08:00:00+00:00</f3_
-   data           : Created_Date>        <f4_Assignee xsi:nil="true" />        <f5_Modified_By>Demo</f5_Modified_By>        <f6_Modified_Date>2026-11-01T08:00:00
-   data           : +00:00</f6_Modified_Date>        <f7_Status>New</f7_Status>        <f8_Description>CaseBoard demo</f8_Description>        <f16_Notifier_Liste
-   data           : ning>Not Listening</f16_Notifier_Listening>        <f379_ID>GECMINHBMBJEJOFDNIPLOLFABPHHPE</f379_ID>        <f536870_913_Board_Key>CASE.SHARED
-   data           : -SA</f536870_913_Board_Key>        <f536870_914_Name>Säkerhet</f536870_914_Name>        <f536870_915_Template_Key>CASE-DEMO</f536870_915_Templ
-   data           : ate_Key>        <f536870_916_Dataset_Record>area:CASE.SHARED</f536870_916_Dataset_Record>        <f536870_917_Board_JSON>{"schemaVersion":2,"a
-   data           : reaKey":"CASE.SHARED","boardKey":"CASE.SHARED-SA","name":"Säkerhet","column":536870917,"lane":536870916,"columns":[],"cards":[536870916,53687091
-   data           : 7,536870918,536870919,536870920],"filters":[{"field":536870916,"value":"5"}],"quickFilters":[{"field":536870920,"value":"","label":"Ej tilldelad
-   data           : e"},{"field":0,"value":"","savedSearchId":"ACTIVE","label":"Aktiva ärenden"}],"density":"comfortable","hideEmptyLanes":false,"move":true,"moveLa
-   data           : ne":false,"filterMode":"anyPerField","columnVisibility":[],"description":"Säkerhet – exempelbräda för Case Management."}</f536870_917_Board_JSON
-   data           : >        <f536870_918_Version>1</f536870_918_Version>        <f536870_919_Enabled>Y</f536870_919_Enabled>    </entryItem>    <entryItem>   
-   data           :      <f1_Display_ID>000000000000007</f1_Display_ID>        <f2_Created_By>Demo</f2_Created_By>        <f3_Created_Date>2026-11-01T08:00:00+00:
-   data           : 00</f3_Created_Date>        <f4_Assignee xsi:nil="true" />        <f5_Modified_By>Demo</f5_Modified_By>        <f6_Modified_Date>2026-11-01T0
-   data           : 8:00:00+00:00</f6_Modified_Date>        <f7_Status>New</f7_Status>        <f8_Description>CaseBoard demo</f8_Description>        <f16_Notifie
-   data           : r_Listening>Not Listening</f16_Notifier_Listening>        <f379_ID>HBOKNKGDFNGFEOPOLGLGNMOCALIAFP</f379_ID>        <f536870_913_Board_Key>CASE
-   data           : .SHARED-IT-EK</f536870_913_Board_Key>        <f536870_914_Name>IT och Ekonomi</f536870_914_Name>        <f536870_915_Template_Key>CASE-DEMO</f
-   data           : 536870_915_Template_Key>        <f536870_916_Dataset_Record>area:CASE.SHARED</f536870_916_Dataset_Record>        <f536870_917_Board_JSON>{"sch
-   data           : emaVersion":2,"areaKey":"CASE.SHARED","boardKey":"CASE.SHARED-IT-EK","name":"IT och Ekonomi","column":536870917,"lane":536870916,"columns":[],"c
-   data           : ards":[536870916,536870917,536870918,536870919,536870920],"filters":[{"field":536870916,"value":"1"},{"field":536870916,"value":"3"}],"quickFilt
-   data           : ers":[{"field":536870920,"value":"","label":"Ej tilldelade"},{"field":0,"value":"","savedSearchId":"ACTIVE","label":"Aktiva ärenden"}],"density"
-   data           : :"comfortable","hideEmptyLanes":false,"move":true,"moveLane":false,"filterMode":"anyPerField","columnVisibility":[],"description":"IT och Ekonom
-   data           : i – exempelbräda för Case Management."}</f536870_917_Board_JSON>        <f536870_918_Version>1</f536870_918_Version>        <f536870_919_Enabl
-   data           : ed>Y</f536870_919_Enabled>    </entryItem>    <entryItem>        <f1_Display_ID>000000000000008</f1_Display_ID>        <f2_Created_By>Demo</
-   data           : f2_Created_By>        <f3_Created_Date>2026-11-01T08:00:00+00:00</f3_Created_Date>        <f4_Assignee xsi:nil="true" />        <f5_Modified_
-   data           : By>Demo</f5_Modified_By>        <f6_Modified_Date>2026-11-01T08:00:00+00:00</f6_Modified_Date>        <f7_Status>New</f7_Status>        <f8_D
-   data           : escription>CaseBoard demo</f8_Description>        <f16_Notifier_Listening>Not Listening</f16_Notifier_Listening>        <f379_ID>CGMPGPNHFADAF
-   data           : FPJJFEJKBGOJLNFDF</f379_ID>        <f536870_913_Board_Key>CASE.SHARED-BASE</f536870_913_Board_Key>        <f536870_914_Name>Alla – basstatus</
-   data           : f536870_914_Name>        <f536870_915_Template_Key>CASE-DEMO</f536870_915_Template_Key>        <f536870_916_Dataset_Record>area:CASE.SHARED</f
-   data           : 536870_916_Dataset_Record>        <f536870_917_Board_JSON>{"schemaVersion":2,"areaKey":"CASE.SHARED","boardKey":"CASE.SHARED-BASE","name":"Alla
-   data           :  – basstatus","column":7,"lane":536870916,"columns":[{"key":"0","label":"New","value":0},{"key":"1","label":"Assigned","value":1},{"key":"2","la
-   data           : bel":"Fixed","value":2},{"key":"3","label":"Rejected","value":3},{"key":"4","label":"Closed","value":4}],"cards":[536870916,536870917,536870918,
-   data           : 536870919,536870920],"filters":[],"quickFilters":[{"field":536870920,"value":"","label":"Ej tilldelade"},{"field":0,"value":"","savedSearchId":"
-   data           : ACTIVE","label":"Aktiva ärenden"}],"density":"comfortable","hideEmptyLanes":false,"move":false,"moveLane":false,"filterMode":"anyPerField","colu
-   data           : mnVisibility":[],"description":"Överblick över ärendetyper utifrån gemensam basstatus."}</f536870_917_Board_JSON>        <f536870_918_Version>1
-   data           : </f536870_918_Version>        <f536870_919_Enabled>Y</f536870_919_Enabled>    </entryItem>    <entryItem>        <f1_Display_ID>000000000000
-   data           : 009</f1_Display_ID>        <f2_Created_By>Demo</f2_Created_By>        <f3_Created_Date>2026-11-01T08:00:00+00:00</f3_Created_Date>        <f4
-   data           : _Assignee xsi:nil="true" />        <f5_Modified_By>Demo</f5_Modified_By>        <f6_Modified_Date>2026-11-01T08:00:00+00:00</f6_Modified_Date>
-   data           :         <f7_Status>New</f7_Status>        <f8_Description>CaseBoard demo</f8_Description>        <f16_Notifier_Listening>Not Listening</f16_N
-   data           : otifier_Listening>        <f379_ID>PEGJKLDNMHKMLCNLKOOAGIJJPDPKED</f379_ID>        <f536870_913_Board_Key>CASE.SHARED-DISPATCH</f536870_913_Bo
-   data           : ard_Key>        <f536870_914_Name>Dispatcher – IT</f536870_914_Name>        <f536870_915_Template_Key>CASE-DEMO</f536870_915_Template_Key>   
-   data           :      <f536870_916_Dataset_Record>area:CASE.SHARED</f536870_916_Dataset_Record>        <f536870_917_Board_JSON>{"schemaVersion":2,"areaKey":"CAS
-   data           : E.SHARED","boardKey":"CASE.SHARED-DISPATCH","name":"Dispatcher – IT","column":536870919,"lane":536870920,"columns":[],"cards":[536870916,5368709
-   data           : 17,536870918,536870919,536870920],"filters":[{"field":536870916,"value":"1"}],"quickFilters":[{"field":536870920,"value":"","label":"Ej tilldela
-   data           : de"},{"field":0,"value":"","savedSearchId":"ACTIVE","label":"Aktiva ärenden"}],"density":"comfortable","hideEmptyLanes":true,"move":true,"moveLa
-   data           : ne":true,"filterMode":"anyPerField","columnVisibility":[],"description":"Fördela IT-ärenden mellan grupper och handläggare."}</f536870_917_Board
-   data           : _JSON>        <f536870_918_Version>1</f536870_918_Version>        <f536870_919_Enabled>Y</f536870_919_Enabled>    </entryItem>    <entryItem
-   data           : >        <f1_Display_ID>000000000000010</f1_Display_ID>        <f2_Created_By>Demo</f2_Created_By>        <f3_Created_Date>2026-11-01T08:00:0
-   data           : 0+00:00</f3_Created_Date>        <f4_Assignee xsi:nil="true" />        <f5_Modified_By>Demo</f5_Modified_By>        <f6_Modified_Date>2026-11
-   data           : -01T08:00:00+00:00</f6_Modified_Date>        <f7_Status>New</f7_Status>        <f8_Description>CaseBoard demo</f8_Description>        <f16_No
-   data           : tifier_Listening>Not Listening</f16_Notifier_Listening>        <f379_ID>BMIDAAAKOHCACAGJFPKHBFMFBOABEM</f379_ID>        <f536870_913_Board_Key
-   data           : >CASE.SHARED-HYBRID</f536870_913_Board_Key>        <f536870_914_Name>Hybrid – IT</f536870_914_Name>        <f536870_915_Template_Key>CASE-DEMO
-   data           : </f536870_915_Template_Key>        <f536870_916_Dataset_Record>area:CASE.SHARED</f536870_916_Dataset_Record>        <f536870_917_Board_JSON>{"
-   data           : schemaVersion":2,"areaKey":"CASE.SHARED","boardKey":"CASE.SHARED-HYBRID","name":"Hybrid – IT","column":536870918,"lane":536870917,"columns":[{"k
-   data           : ey":"101","value":101,"label":"Kritisk"},{"key":"102","value":102,"label":"Hög"},{"key":"103","value":103,"label":"Normal"},{"key":"104","value"
-   data           : :104,"label":"Låg"}],"cards":[536870916,536870917,536870918,536870919,536870920],"filters":[{"field":536870916,"value":"1"}],"quickFilters":[{"f
-   data           : ield":536870920,"value":"","label":"Ej tilldelade"},{"field":0,"value":"","savedSearchId":"ACTIVE","label":"Aktiva ärenden"}],"density":"comfort
-   data           : able","hideEmptyLanes":true,"move":true,"moveLane":false,"filterMode":"anyPerField","columnVisibility":[],"description":"Hybrid – IT – exempelbr
-   data           : äda för Case Management.","cardFieldDisplay":[{"field":536870919,"mode":"field","label":"Grupp"}]}</f536870_917_Board_JSON>        <f536870_918
-   data           : _Version>1</f536870_918_Version>        <f536870_919_Enabled>Y</f536870_919_Enabled>    </entryItem>    <entryItem>        <f1_Display_ID>00
-   data           : 0000000000011</f1_Display_ID>        <f2_Created_By>Demo</f2_Created_By>        <f3_Created_Date>2026-11-01T08:00:00+00:00</f3_Created_Date> 
-   data           :        <f4_Assignee xsi:nil="true" />        <f5_Modified_By>Demo</f5_Modified_By>        <f6_Modified_Date>2026-11-01T08:00:00+00:00</f6_Modi
-   data           : fied_Date>        <f7_Status>New</f7_Status>        <f8_Description>CaseBoard demo</f8_Description>        <f16_Notifier_Listening>Not Listen
-   data           : ing</f16_Notifier_Listening>        <f379_ID>DOBCBLJNNMHPDIKHAEGAOPCGPCEKNK</f379_ID>        <f536870_913_Board_Key>CASE.SHARED-IT-HIGH</f5368
-   data           : 70_913_Board_Key>        <f536870_914_Name>IT – hög prioritet</f536870_914_Name>        <f536870_915_Template_Key>CASE-DEMO</f536870_915_Templ
-   data           : ate_Key>        <f536870_916_Dataset_Record>area:CASE.SHARED</f536870_916_Dataset_Record>        <f536870_917_Board_JSON>{"schemaVersion":2,"a
-   data           : reaKey":"CASE.SHARED","boardKey":"CASE.SHARED-IT-HIGH","name":"IT – hög prioritet","column":536870917,"lane":536870916,"columns":[],"cards":[536
-   data           : 870916,536870917,536870918,536870919,536870920],"filters":[{"field":536870916,"value":"1"}],"quickFilters":[{"field":536870920,"value":"","label
-   data           : ":"Ej tilldelade"},{"field":0,"value":"","savedSearchId":"ACTIVE","label":"Aktiva ärenden"},{"field":0,"value":"","savedSearchId":"IT-HIGH","lab
-   data           : el":"Hög / kritisk"}],"density":"comfortable","hideEmptyLanes":false,"move":true,"moveLane":false,"filterMode":"anyPerField","savedSearchId":"IT
-   data           : -HIGH","columnVisibility":[],"description":"IT-ärenden med hög eller kritisk prioritet."}</f536870_917_Board_JSON>        <f536870_918_Version>
-   data           : 1</f536870_918_Version>        <f536870_919_Enabled>Y</f536870_919_Enabled>    </entryItem>    <entryItem>        <f1_Display_ID>00000000000
-   data           : 0012</f1_Display_ID>        <f2_Created_By>Demo</f2_Created_By>        <f3_Created_Date>2026-11-01T08:00:00+00:00</f3_Created_Date>        <f
-   data           : 4_Assignee xsi:nil="true" />        <f5_Modified_By>Demo</f5_Modified_By>        <f6_Modified_Date>2026-11-01T08:00:00+00:00</f6_Modified_Date
-   data           : >        <f7_Status>New</f7_Status>        <f8_Description>CaseBoard demo</f8_Description>        <f16_Notifier_Listening>Not Listening</f16_
-   data           : Notifier_Listening>        <f379_ID>KGLHPBBDLBCIJOANDILFLCGCIEOLOG</f379_ID>        <f536870_913_Board_Key>CASE.SHARED-BASIC</f536870_913_Boar
-   data           : d_Key>        <f536870_914_Name>IT – fasta statuskolumner</f536870_914_Name>        <f536870_915_Template_Key>CASE-DEMO</f536870_915_Template_
-   data           : Key>        <f536870_916_Dataset_Record>area:CASE.SHARED</f536870_916_Dataset_Record>        <f536870_917_Board_JSON>{"schemaVersion":2,"areaK
-   data           : ey":"CASE.SHARED","boardKey":"CASE.SHARED-BASIC","name":"IT – fasta statuskolumner","column":536870917,"lane":null,"columns":[{"key":"101","valu
-   data           : e":101,"label":"Registrerad"},{"key":"102","value":102,"label":"Tilldelad"},{"key":"103","value":103,"label":"Under arbete"},{"key":"104","value
-   data           : ":104,"label":"Väntar på kund"},{"key":"105","value":105,"label":"Löst"},{"key":"106","value":106,"label":"Stängd"},{"key":"107","value":107,"la
-   data           : bel":"Avbruten"}],"cards":[536870916,536870917,536870918,536870919,536870920],"filters":[{"field":536870916,"value":"1"}],"quickFilters":[{"fiel
-   data           : d":536870920,"value":"","label":"Ej tilldelade"},{"field":0,"value":"","savedSearchId":"ACTIVE","label":"Aktiva ärenden"}],"density":"comfortabl
-   data           : e","hideEmptyLanes":false,"move":true,"moveLane":false,"filterMode":"anyPerField","columnVisibility":[],"description":"IT-ärenden med manuellt k
-   data           : onfigurerade statuskolumner."}</f536870_917_Board_JSON>        <f536870_918_Version>1</f536870_918_Version>        <f536870_919_Enabled>Y</f53
-   data           : 6870_919_Enabled>    </entryItem></entryList>
+   data-mapping   : <?xml version="1.0" encoding="utf-8"?><arDocMapping xmlns="urn:remedy:schemas:ars" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" version=
+   data-mapping   : "1.0">    <element name="entryList">        <formMapping>            <form foreignKeyId="1" formName="com.yrell.kanban:CaseBoard" mapType="emb
+   data-mapping   : edded" primaryKeyId="1" />            <element name="entryItem">                <element dataType="string" name="f1_Display_ID">              
+   data-mapping   :       <fieldMapping arFieldId="1" />                </element>                <element dataType="string" name="f2_Created_By">                
+   data-mapping   :     <fieldMapping arFieldId="2" />                </element>                <element dataType="dateTime" name="f3_Created_Date">              
+   data-mapping   :       <fieldMapping arFieldId="3" />                </element>                <element dataType="string" name="f4_Assignee">                  
+   data-mapping   :   <fieldMapping arFieldId="4" />                </element>                <element dataType="string" name="f5_Modified_By">                   
+   data-mapping   :  <fieldMapping arFieldId="5" />                </element>                <element dataType="dateTime" name="f6_Modified_Date">                
+   data-mapping   :     <fieldMapping arFieldId="6" />                </element>                <element dataType="string" name="f7_Status">                    <f
+   data-mapping   : ieldMapping arFieldId="7" />                </element>                <element dataType="string" name="f8_Description">                    <fi
+   data-mapping   : eldMapping arFieldId="8" />                </element>                <element dataType="string" name="f16_Notifier_Listening">                
+   data-mapping   :     <fieldMapping arFieldId="16" />                </element>                <element dataType="string" name="f379_ID">                    <fi
+   data-mapping   : eldMapping arFieldId="379" />                </element>                <element dataType="string" name="f536870_913_Board_Key">               
+   data-mapping   :      <fieldMapping arFieldId="536870913" />                </element>                <element dataType="string" name="f536870_914_Name">      
+   data-mapping   :               <fieldMapping arFieldId="536870914" />                </element>                <element dataType="string" name="f536870_915_Temp
+   data-mapping   : late_Key">                    <fieldMapping arFieldId="536870915" />                </element>                <element dataType="string" name=
+   data-mapping   : "f536870_916_Dataset_Record">                    <fieldMapping arFieldId="536870916" />                </element>                <element data
+   data-mapping   : Type="string" name="f536870_917_Board_JSON">                    <fieldMapping arFieldId="536870917" />                </element>              
+   data-mapping   :   <element dataType="int" name="f536870_918_Version">                    <fieldMapping arFieldId="536870918" />                </element>     
+   data-mapping   :            <element dataType="string" name="f536870_919_Enabled">                    <fieldMapping arFieldId="536870919" />                </el
+   data-mapping   : ement>            </element>        </formMapping>    </element></arDocMapping>
+   data           : <?xml version="1.0" encoding="utf-8"?><entryList xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">    <entryItem>        <f1_Display_ID>00
+   data           : 0000000000001</f1_Display_ID>        <f2_Created_By>Demo</f2_Created_By>        <f3_Created_Date>2026-11-01T08:00:00+00:00</f3_Created_Date>  
+   data           :       <f4_Assignee xsi:nil="true" />        <f5_Modified_By>Demo</f5_Modified_By>        <f6_Modified_Date>2026-11-01T08:00:00+00:00</f6_Modifi
+   data           : ed_Date>        <f7_Status>New</f7_Status>        <f8_Description>CaseBoard demo</f8_Description>        <f16_Notifier_Listening>Not Listening
+   data           : </f16_Notifier_Listening>        <f379_ID>MGNAPLNCDGFDFPMMJPCJKLLBIEKHHK</f379_ID>        <f536870_913_Board_Key>CASE.SHARED-ALL</f536870_913_B
+   data           : oard_Key>        <f536870_914_Name>Alla ärendetyper</f536870_914_Name>        <f536870_915_Template_Key>CASE-DEMO</f536870_915_Template_Key>  
+   data           :       <f536870_916_Dataset_Record>area:CASE.SHARED</f536870_916_Dataset_Record>        <f536870_917_Board_JSON>{"schemaVersion":2,"areaKey":"CAS
+   data           : E.SHARED","boardKey":"CASE.SHARED-ALL","name":"Alla ärendetyper","column":536870917,"lane":536870916,"columns":[],"cards":[536870916,536870917,53
+   data           : 6870918,536870919,536870920,536870924],"filters":[],"quickFilters":[{"field":536870920,"value":"","label":"Ej tilldelade"},{"field":0,"value":"",
+   data           : "savedSearchId":"ACTIVE","label":"Aktiva ärenden"}],"density":"comfortable","hideEmptyLanes":false,"move":true,"moveLane":false,"filterMode":"any
+   data           : PerField","columnVisibility":[],"description":"Gemensam överblick över samtliga ärendetyper med respektive statusflöde."}</f536870_917_Board_JSON
+   data           : >        <f536870_918_Version>1</f536870_918_Version>        <f536870_919_Enabled>Y</f536870_919_Enabled>    </entryItem>    <entryItem>    
+   data           :     <f1_Display_ID>000000000000002</f1_Display_ID>        <f2_Created_By>Demo</f2_Created_By>        <f3_Created_Date>2026-11-01T08:00:00+00:00
+   data           : </f3_Created_Date>        <f4_Assignee xsi:nil="true" />        <f5_Modified_By>Demo</f5_Modified_By>        <f6_Modified_Date>2026-11-01T08:0
+   data           : 0:00+00:00</f6_Modified_Date>        <f7_Status>New</f7_Status>        <f8_Description>CaseBoard demo</f8_Description>        <f16_Notifier_Li
+   data           : stening>Not Listening</f16_Notifier_Listening>        <f379_ID>FEOLBAOHOHIODABGHDEAADEGNGHIFP</f379_ID>        <f536870_913_Board_Key>CASE.SHAR
+   data           : ED-IT</f536870_913_Board_Key>        <f536870_914_Name>IT</f536870_914_Name>        <f536870_915_Template_Key>CASE-DEMO</f536870_915_Template_K
+   data           : ey>        <f536870_916_Dataset_Record>area:CASE.SHARED</f536870_916_Dataset_Record>        <f536870_917_Board_JSON>{"schemaVersion":2,"areaKey
+   data           : ":"CASE.SHARED","boardKey":"CASE.SHARED-IT","name":"IT","column":536870917,"lane":536870916,"columns":[],"cards":[536870916,536870917,536870918,5
+   data           : 36870919,536870920,536870924],"filters":[{"field":536870916,"value":"1"}],"quickFilters":[{"field":536870920,"value":"","label":"Ej tilldelade"},
+   data           : {"field":0,"value":"","savedSearchId":"ACTIVE","label":"Aktiva ärenden"}],"density":"comfortable","hideEmptyLanes":false,"move":true,"moveLane":f
+   data           : alse,"filterMode":"anyPerField","columnVisibility":[],"description":"IT – exempelbräda för Case Management."}</f536870_917_Board_JSON>        <f
+   data           : 536870_918_Version>1</f536870_918_Version>        <f536870_919_Enabled>Y</f536870_919_Enabled>    </entryItem>    <entryItem>        <f1_Disp
+   data           : lay_ID>000000000000003</f1_Display_ID>        <f2_Created_By>Demo</f2_Created_By>        <f3_Created_Date>2026-11-01T08:00:00+00:00</f3_Created
+   data           : _Date>        <f4_Assignee xsi:nil="true" />        <f5_Modified_By>Demo</f5_Modified_By>        <f6_Modified_Date>2026-11-01T08:00:00+00:00</
+   data           : f6_Modified_Date>        <f7_Status>New</f7_Status>        <f8_Description>CaseBoard demo</f8_Description>        <f16_Notifier_Listening>Not 
+   data           : Listening</f16_Notifier_Listening>        <f379_ID>ODFHIAIKJFEFGEJGHCJEEFEPICNLCG</f379_ID>        <f536870_913_Board_Key>CASE.SHARED-HR</f5368
+   data           : 70_913_Board_Key>        <f536870_914_Name>HR</f536870_914_Name>        <f536870_915_Template_Key>CASE-DEMO</f536870_915_Template_Key>        
+   data           : <f536870_916_Dataset_Record>area:CASE.SHARED</f536870_916_Dataset_Record>        <f536870_917_Board_JSON>{"schemaVersion":2,"areaKey":"CASE.SHAR
+   data           : ED","boardKey":"CASE.SHARED-HR","name":"HR","column":536870917,"lane":536870916,"columns":[],"cards":[536870916,536870917,536870918,536870919,536
+   data           : 870920,536870924],"filters":[{"field":536870916,"value":"2"}],"quickFilters":[{"field":536870920,"value":"","label":"Ej tilldelade"},{"field":0,"
+   data           : value":"","savedSearchId":"ACTIVE","label":"Aktiva ärenden"}],"density":"comfortable","hideEmptyLanes":false,"move":true,"moveLane":false,"filter
+   data           : Mode":"anyPerField","columnVisibility":[],"description":"HR – exempelbräda för Case Management."}</f536870_917_Board_JSON>        <f536870_918_V
+   data           : ersion>1</f536870_918_Version>        <f536870_919_Enabled>Y</f536870_919_Enabled>    </entryItem>    <entryItem>        <f1_Display_ID>00000
+   data           : 0000000004</f1_Display_ID>        <f2_Created_By>Demo</f2_Created_By>        <f3_Created_Date>2026-11-01T08:00:00+00:00</f3_Created_Date>     
+   data           :    <f4_Assignee xsi:nil="true" />        <f5_Modified_By>Demo</f5_Modified_By>        <f6_Modified_Date>2026-11-01T08:00:00+00:00</f6_Modified_
+   data           : Date>        <f7_Status>New</f7_Status>        <f8_Description>CaseBoard demo</f8_Description>        <f16_Notifier_Listening>Not Listening</f
+   data           : 16_Notifier_Listening>        <f379_ID>JFPLEMCAHIGIFKPKGFMAALFGNKNPLO</f379_ID>        <f536870_913_Board_Key>CASE.SHARED-EK</f536870_913_Board
+   data           : _Key>        <f536870_914_Name>Ekonomi</f536870_914_Name>        <f536870_915_Template_Key>CASE-DEMO</f536870_915_Template_Key>        <f53687
+   data           : 0_916_Dataset_Record>area:CASE.SHARED</f536870_916_Dataset_Record>        <f536870_917_Board_JSON>{"schemaVersion":2,"areaKey":"CASE.SHARED","bo
+   data           : ardKey":"CASE.SHARED-EK","name":"Ekonomi","column":536870917,"lane":536870916,"columns":[],"cards":[536870916,536870917,536870918,536870919,53687
+   data           : 0920,536870924],"filters":[{"field":536870916,"value":"3"}],"quickFilters":[{"field":536870920,"value":"","label":"Ej tilldelade"},{"field":0,"va
+   data           : lue":"","savedSearchId":"ACTIVE","label":"Aktiva ärenden"}],"density":"comfortable","hideEmptyLanes":false,"move":true,"moveLane":false,"filterMo
+   data           : de":"anyPerField","columnVisibility":[],"description":"Ekonomi – exempelbräda för Case Management."}</f536870_917_Board_JSON>        <f536870_91
+   data           : 8_Version>1</f536870_918_Version>        <f536870_919_Enabled>Y</f536870_919_Enabled>    </entryItem>    <entryItem>        <f1_Display_ID>00
+   data           : 0000000000005</f1_Display_ID>        <f2_Created_By>Demo</f2_Created_By>        <f3_Created_Date>2026-11-01T08:00:00+00:00</f3_Created_Date>  
+   data           :       <f4_Assignee xsi:nil="true" />        <f5_Modified_By>Demo</f5_Modified_By>        <f6_Modified_Date>2026-11-01T08:00:00+00:00</f6_Modifi
+   data           : ed_Date>        <f7_Status>New</f7_Status>        <f8_Description>CaseBoard demo</f8_Description>        <f16_Notifier_Listening>Not Listening
+   data           : </f16_Notifier_Listening>        <f379_ID>HHODOOANBOHKFNAOIIPAIFNBFGNGCM</f379_ID>        <f536870_913_Board_Key>CASE.SHARED-FA</f536870_913_Bo
+   data           : ard_Key>        <f536870_914_Name>Fastighet</f536870_914_Name>        <f536870_915_Template_Key>CASE-DEMO</f536870_915_Template_Key>        <f
+   data           : 536870_916_Dataset_Record>area:CASE.SHARED</f536870_916_Dataset_Record>        <f536870_917_Board_JSON>{"schemaVersion":2,"areaKey":"CASE.SHARED
+   data           : ","boardKey":"CASE.SHARED-FA","name":"Fastighet","column":536870917,"lane":536870916,"columns":[],"cards":[536870916,536870917,536870918,53687091
+   data           : 9,536870920,536870924],"filters":[{"field":536870916,"value":"4"}],"quickFilters":[{"field":536870920,"value":"","label":"Ej tilldelade"},{"field
+   data           : ":0,"value":"","savedSearchId":"ACTIVE","label":"Aktiva ärenden"}],"density":"comfortable","hideEmptyLanes":false,"move":true,"moveLane":false,"f
+   data           : ilterMode":"anyPerField","columnVisibility":[],"description":"Fastighet – exempelbräda för Case Management."}</f536870_917_Board_JSON>        <f
+   data           : 536870_918_Version>1</f536870_918_Version>        <f536870_919_Enabled>Y</f536870_919_Enabled>    </entryItem>    <entryItem>        <f1_Disp
+   data           : lay_ID>000000000000006</f1_Display_ID>        <f2_Created_By>Demo</f2_Created_By>        <f3_Created_Date>2026-11-01T08:00:00+00:00</f3_Created
+   data           : _Date>        <f4_Assignee xsi:nil="true" />        <f5_Modified_By>Demo</f5_Modified_By>        <f6_Modified_Date>2026-11-01T08:00:00+00:00</
+   data           : f6_Modified_Date>        <f7_Status>New</f7_Status>        <f8_Description>CaseBoard demo</f8_Description>        <f16_Notifier_Listening>Not 
+   data           : Listening</f16_Notifier_Listening>        <f379_ID>GECMINHBMBJEJOFDNIPLOLFABPHHPE</f379_ID>        <f536870_913_Board_Key>CASE.SHARED-SA</f5368
+   data           : 70_913_Board_Key>        <f536870_914_Name>Säkerhet</f536870_914_Name>        <f536870_915_Template_Key>CASE-DEMO</f536870_915_Template_Key>  
+   data           :       <f536870_916_Dataset_Record>area:CASE.SHARED</f536870_916_Dataset_Record>        <f536870_917_Board_JSON>{"schemaVersion":2,"areaKey":"CAS
+   data           : E.SHARED","boardKey":"CASE.SHARED-SA","name":"Säkerhet","column":536870917,"lane":536870916,"columns":[],"cards":[536870916,536870917,536870918,5
+   data           : 36870919,536870920,536870924],"filters":[{"field":536870916,"value":"5"}],"quickFilters":[{"field":536870920,"value":"","label":"Ej tilldelade"},
+   data           : {"field":0,"value":"","savedSearchId":"ACTIVE","label":"Aktiva ärenden"}],"density":"comfortable","hideEmptyLanes":false,"move":true,"moveLane":f
+   data           : alse,"filterMode":"anyPerField","columnVisibility":[],"description":"Säkerhet – exempelbräda för Case Management."}</f536870_917_Board_JSON>    
+   data           :     <f536870_918_Version>1</f536870_918_Version>        <f536870_919_Enabled>Y</f536870_919_Enabled>    </entryItem>    <entryItem>        <f
+   data           : 1_Display_ID>000000000000007</f1_Display_ID>        <f2_Created_By>Demo</f2_Created_By>        <f3_Created_Date>2026-11-01T08:00:00+00:00</f3_C
+   data           : reated_Date>        <f4_Assignee xsi:nil="true" />        <f5_Modified_By>Demo</f5_Modified_By>        <f6_Modified_Date>2026-11-01T08:00:00+0
+   data           : 0:00</f6_Modified_Date>        <f7_Status>New</f7_Status>        <f8_Description>CaseBoard demo</f8_Description>        <f16_Notifier_Listenin
+   data           : g>Not Listening</f16_Notifier_Listening>        <f379_ID>HBOKNKGDFNGFEOPOLGLGNMOCALIAFP</f379_ID>        <f536870_913_Board_Key>CASE.SHARED-IT-
+   data           : EK</f536870_913_Board_Key>        <f536870_914_Name>IT och Ekonomi</f536870_914_Name>        <f536870_915_Template_Key>CASE-DEMO</f536870_915_T
+   data           : emplate_Key>        <f536870_916_Dataset_Record>area:CASE.SHARED</f536870_916_Dataset_Record>        <f536870_917_Board_JSON>{"schemaVersion":2
+   data           : ,"areaKey":"CASE.SHARED","boardKey":"CASE.SHARED-IT-EK","name":"IT och Ekonomi","column":536870917,"lane":536870916,"columns":[],"cards":[5368709
+   data           : 16,536870917,536870918,536870919,536870920,536870924],"filters":[{"field":536870916,"value":"1"},{"field":536870916,"value":"3"}],"quickFilters":
+   data           : [{"field":536870920,"value":"","label":"Ej tilldelade"},{"field":0,"value":"","savedSearchId":"ACTIVE","label":"Aktiva ärenden"}],"density":"comf
+   data           : ortable","hideEmptyLanes":false,"move":true,"moveLane":false,"filterMode":"anyPerField","columnVisibility":[],"description":"IT och Ekonomi – exe
+   data           : mpelbräda för Case Management."}</f536870_917_Board_JSON>        <f536870_918_Version>1</f536870_918_Version>        <f536870_919_Enabled>Y</f5
+   data           : 36870_919_Enabled>    </entryItem>    <entryItem>        <f1_Display_ID>000000000000008</f1_Display_ID>        <f2_Created_By>Demo</f2_Create
+   data           : d_By>        <f3_Created_Date>2026-11-01T08:00:00+00:00</f3_Created_Date>        <f4_Assignee xsi:nil="true" />        <f5_Modified_By>Demo</f
+   data           : 5_Modified_By>        <f6_Modified_Date>2026-11-01T08:00:00+00:00</f6_Modified_Date>        <f7_Status>New</f7_Status>        <f8_Description>
+   data           : CaseBoard demo</f8_Description>        <f16_Notifier_Listening>Not Listening</f16_Notifier_Listening>        <f379_ID>CGMPGPNHFADAFFPJJFEJKBGOJ
+   data           : LNFDF</f379_ID>        <f536870_913_Board_Key>CASE.SHARED-BASE</f536870_913_Board_Key>        <f536870_914_Name>Alla – basstatus</f536870_914_N
+   data           : ame>        <f536870_915_Template_Key>CASE-DEMO</f536870_915_Template_Key>        <f536870_916_Dataset_Record>area:CASE.SHARED</f536870_916_Dat
+   data           : aset_Record>        <f536870_917_Board_JSON>{"schemaVersion":2,"areaKey":"CASE.SHARED","boardKey":"CASE.SHARED-BASE","name":"Alla – basstatus","
+   data           : column":7,"lane":536870916,"columns":[{"key":"0","label":"New","value":0},{"key":"1","label":"Assigned","value":1},{"key":"2","label":"Fixed","va
+   data           : lue":2},{"key":"3","label":"Rejected","value":3},{"key":"4","label":"Closed","value":4}],"cards":[536870916,536870917,536870918,536870919,5368709
+   data           : 20,536870924],"filters":[],"quickFilters":[{"field":536870920,"value":"","label":"Ej tilldelade"},{"field":0,"value":"","savedSearchId":"ACTIVE",
+   data           : "label":"Aktiva ärenden"}],"density":"comfortable","hideEmptyLanes":false,"move":false,"moveLane":false,"filterMode":"anyPerField","columnVisibil
+   data           : ity":[],"description":"Överblick över ärendetyper utifrån gemensam basstatus."}</f536870_917_Board_JSON>        <f536870_918_Version>1</f536870_
+   data           : 918_Version>        <f536870_919_Enabled>Y</f536870_919_Enabled>    </entryItem>    <entryItem>        <f1_Display_ID>000000000000009</f1_Dis
+   data           : play_ID>        <f2_Created_By>Demo</f2_Created_By>        <f3_Created_Date>2026-11-01T08:00:00+00:00</f3_Created_Date>        <f4_Assignee xs
+   data           : i:nil="true" />        <f5_Modified_By>Demo</f5_Modified_By>        <f6_Modified_Date>2026-11-01T08:00:00+00:00</f6_Modified_Date>        <f7_
+   data           : Status>New</f7_Status>        <f8_Description>CaseBoard demo</f8_Description>        <f16_Notifier_Listening>Not Listening</f16_Notifier_Listen
+   data           : ing>        <f379_ID>PEGJKLDNMHKMLCNLKOOAGIJJPDPKED</f379_ID>        <f536870_913_Board_Key>CASE.SHARED-DISPATCH</f536870_913_Board_Key>      
+   data           :   <f536870_914_Name>Dispatcher – IT</f536870_914_Name>        <f536870_915_Template_Key>CASE-DEMO</f536870_915_Template_Key>        <f536870_91
+   data           : 6_Dataset_Record>area:CASE.SHARED</f536870_916_Dataset_Record>        <f536870_917_Board_JSON>{"schemaVersion":2,"areaKey":"CASE.SHARED","boardK
+   data           : ey":"CASE.SHARED-DISPATCH","name":"Dispatcher – IT","column":536870919,"lane":536870920,"columns":[],"cards":[536870916,536870917,536870918,53687
+   data           : 0919,536870920,536870924],"filters":[{"field":536870916,"value":"1"}],"quickFilters":[{"field":536870920,"value":"","label":"Ej tilldelade"},{"fi
+   data           : eld":0,"value":"","savedSearchId":"ACTIVE","label":"Aktiva ärenden"}],"density":"comfortable","hideEmptyLanes":true,"move":true,"moveLane":true,"
+   data           : filterMode":"anyPerField","columnVisibility":[],"description":"Fördela IT-ärenden mellan grupper och handläggare."}</f536870_917_Board_JSON>    
+   data           :     <f536870_918_Version>1</f536870_918_Version>        <f536870_919_Enabled>Y</f536870_919_Enabled>    </entryItem>    <entryItem>        <f
+   data           : 1_Display_ID>000000000000010</f1_Display_ID>        <f2_Created_By>Demo</f2_Created_By>        <f3_Created_Date>2026-11-01T08:00:00+00:00</f3_C
+   data           : reated_Date>        <f4_Assignee xsi:nil="true" />        <f5_Modified_By>Demo</f5_Modified_By>        <f6_Modified_Date>2026-11-01T08:00:00+0
+   data           : 0:00</f6_Modified_Date>        <f7_Status>New</f7_Status>        <f8_Description>CaseBoard demo</f8_Description>        <f16_Notifier_Listenin
+   data           : g>Not Listening</f16_Notifier_Listening>        <f379_ID>BMIDAAAKOHCACAGJFPKHBFMFBOABEM</f379_ID>        <f536870_913_Board_Key>CASE.SHARED-HYB
+   data           : RID</f536870_913_Board_Key>        <f536870_914_Name>Hybrid – IT</f536870_914_Name>        <f536870_915_Template_Key>CASE-DEMO</f536870_915_Tem
+   data           : plate_Key>        <f536870_916_Dataset_Record>area:CASE.SHARED</f536870_916_Dataset_Record>        <f536870_917_Board_JSON>{"schemaVersion":2,"
+   data           : areaKey":"CASE.SHARED","boardKey":"CASE.SHARED-HYBRID","name":"Hybrid – IT","column":536870918,"lane":536870917,"columns":[{"key":"101","value":1
+   data           : 01,"label":"Kritisk"},{"key":"102","value":102,"label":"Hög"},{"key":"103","value":103,"label":"Normal"},{"key":"104","value":104,"label":"Låg"}]
+   data           : ,"cards":[536870916,536870917,536870918,536870919,536870920,536870924],"filters":[{"field":536870916,"value":"1"}],"quickFilters":[{"field":53687
+   data           : 0920,"value":"","label":"Ej tilldelade"},{"field":0,"value":"","savedSearchId":"ACTIVE","label":"Aktiva ärenden"}],"density":"comfortable","hideE
+   data           : mptyLanes":true,"move":true,"moveLane":false,"filterMode":"anyPerField","columnVisibility":[],"description":"Hybrid – IT – exempelbräda för Case 
+   data           : Management.","cardFieldDisplay":[{"field":536870919,"mode":"field","label":"Grupp"}]}</f536870_917_Board_JSON>        <f536870_918_Version>1</f5
+   data           : 36870_918_Version>        <f536870_919_Enabled>Y</f536870_919_Enabled>    </entryItem>    <entryItem>        <f1_Display_ID>000000000000011</
+   data           : f1_Display_ID>        <f2_Created_By>Demo</f2_Created_By>        <f3_Created_Date>2026-11-01T08:00:00+00:00</f3_Created_Date>        <f4_Assig
+   data           : nee xsi:nil="true" />        <f5_Modified_By>Demo</f5_Modified_By>        <f6_Modified_Date>2026-11-01T08:00:00+00:00</f6_Modified_Date>      
+   data           :   <f7_Status>New</f7_Status>        <f8_Description>CaseBoard demo</f8_Description>        <f16_Notifier_Listening>Not Listening</f16_Notifier_
+   data           : Listening>        <f379_ID>DOBCBLJNNMHPDIKHAEGAOPCGPCEKNK</f379_ID>        <f536870_913_Board_Key>CASE.SHARED-IT-HIGH</f536870_913_Board_Key> 
+   data           :        <f536870_914_Name>IT – hög prioritet</f536870_914_Name>        <f536870_915_Template_Key>CASE-DEMO</f536870_915_Template_Key>        <f5
+   data           : 36870_916_Dataset_Record>area:CASE.SHARED</f536870_916_Dataset_Record>        <f536870_917_Board_JSON>{"schemaVersion":2,"areaKey":"CASE.SHARED"
+   data           : ,"boardKey":"CASE.SHARED-IT-HIGH","name":"IT – hög prioritet","column":536870917,"lane":536870916,"columns":[],"cards":[536870916,536870917,53687
+   data           : 0918,536870919,536870920,536870924],"filters":[{"field":536870916,"value":"1"}],"quickFilters":[{"field":536870920,"value":"","label":"Ej tilldel
+   data           : ade"},{"field":0,"value":"","savedSearchId":"ACTIVE","label":"Aktiva ärenden"},{"field":0,"value":"","savedSearchId":"IT-HIGH","label":"Hög / kri
+   data           : tisk"}],"density":"comfortable","hideEmptyLanes":false,"move":true,"moveLane":false,"filterMode":"anyPerField","savedSearchId":"IT-HIGH","columnV
+   data           : isibility":[],"description":"IT-ärenden med hög eller kritisk prioritet."}</f536870_917_Board_JSON>        <f536870_918_Version>1</f536870_918_V
+   data           : ersion>        <f536870_919_Enabled>Y</f536870_919_Enabled>    </entryItem>    <entryItem>        <f1_Display_ID>000000000000012</f1_Display_
+   data           : ID>        <f2_Created_By>Demo</f2_Created_By>        <f3_Created_Date>2026-11-01T08:00:00+00:00</f3_Created_Date>        <f4_Assignee xsi:nil
+   data           : ="true" />        <f5_Modified_By>Demo</f5_Modified_By>        <f6_Modified_Date>2026-11-01T08:00:00+00:00</f6_Modified_Date>        <f7_Statu
+   data           : s>New</f7_Status>        <f8_Description>CaseBoard demo</f8_Description>        <f16_Notifier_Listening>Not Listening</f16_Notifier_Listening>
+   data           :         <f379_ID>KGLHPBBDLBCIJOANDILFLCGCIEOLOG</f379_ID>        <f536870_913_Board_Key>CASE.SHARED-BASIC</f536870_913_Board_Key>        <f5368
+   data           : 70_914_Name>IT – fasta statuskolumner</f536870_914_Name>        <f536870_915_Template_Key>CASE-DEMO</f536870_915_Template_Key>        <f536870_
+   data           : 916_Dataset_Record>area:CASE.SHARED</f536870_916_Dataset_Record>        <f536870_917_Board_JSON>{"schemaVersion":2,"areaKey":"CASE.SHARED","boar
+   data           : dKey":"CASE.SHARED-BASIC","name":"IT – fasta statuskolumner","column":536870917,"lane":null,"columns":[{"key":"101","value":101,"label":"Registre
+   data           : rad"},{"key":"102","value":102,"label":"Tilldelad"},{"key":"103","value":103,"label":"Under arbete"},{"key":"104","value":104,"label":"Väntar på 
+   data           : kund"},{"key":"105","value":105,"label":"Löst"},{"key":"106","value":106,"label":"Stängd"},{"key":"107","value":107,"label":"Avbruten"}],"cards":
+   data           : [536870916,536870917,536870918,536870919,536870920,536870924],"filters":[{"field":536870916,"value":"1"}],"quickFilters":[{"field":536870920,"val
+   data           : ue":"","label":"Ej tilldelade"},{"field":0,"value":"","savedSearchId":"ACTIVE","label":"Aktiva ärenden"}],"density":"comfortable","hideEmptyLanes
+   data           : ":false,"move":true,"moveLane":false,"filterMode":"anyPerField","columnVisibility":[],"description":"IT-ärenden med manuellt konfigurerade status
+   data           : kolumner."}</f536870_917_Board_JSON>        <f536870_918_Version>1</f536870_918_Version>        <f536870_919_Enabled>Y</f536870_919_Enabled>  
+   data           :   </entryItem></entryList>
 end

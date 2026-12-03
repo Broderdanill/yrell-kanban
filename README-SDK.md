@@ -18,8 +18,8 @@ Use the matching SDK archetype, installed in the appropriate Maven repository. `
 ## Install local source
 
 ```bash
-unzip -o ~/Downloads/Yrell-Kanban-0.9.9-INSTALL.zip -d ~/Downloads
-bash ~/Downloads/install-yrell-kanban-0.9.9.sh
+unzip -o ~/Downloads/Yrell-Kanban-0.9.11-INSTALL.zip -d ~/Downloads
+bash ~/Downloads/install-yrell-kanban-0.9.11.sh
 ```
 
 Default existing project directory: `/mnt/storage_disk/projects/git/yrell-kanban`. An alternative existing directory may be passed as the second argument, after the source ZIP path. The installer verifies SHA-256 manifests, backs up replaced source and documents, preserves unrelated root files, `.git`, builds and release artifacts. It does not install SDKs, run Git, build or deploy.
@@ -51,9 +51,9 @@ No network deployment is performed. The deployment script rejects automated depl
 Both packages are produced under the respective SDK tree:
 
 ```text
-release/<SDK>/0.9.9/
-├── com.yrell.kanban.lib-0.9.9.zip
-└── com.yrell.kanban-0.9.9.zip
+release/<SDK>/0.9.11/
+├── com.yrell.kanban.lib-0.9.11.zip
+└── com.yrell.kanban-0.9.11.zip
 ```
 
 These are native deployment ZIPs, unlike the distributed FULL-SOURCE archive. For a fresh install, the app includes the complete Case seed; `YK_SEED_AVATARS=1` additionally includes fictional avatars. Keep this flag consistent for build and deployment. Leave it unset for a deployment without avatar demo data.
@@ -81,6 +81,6 @@ The script prompts for confirmation and password; it does not delete bundles. `-
 
 Open the application from the Workspace and select **Case Kanban**. All 12 example boards appear in one catalogue. Follow the [setup guide](docs/BOARD-CONFIGURATION.md#acceptance-checklist) to test permissions, card movement, personal preferences, relations and images. The offline tests do not establish native SDK build or deployment success.
 
-## Upgrade an existing 0.9.8 installation to 0.9.9
+## Existing custom installations
 
-No data migration or app redeployment is necessary. For SDK 26.2.01 use `YK_UPGRADE=1 bash build.sh --library` (ZIP only). For 26.3.01 use `bash deploy.sh --library --upgrade --reactor` after `doctor.sh` and `test.sh`. Do not enable seed flags for an upgrade.
+0.9.11 changes the reference app's schema and seed data. Do not deploy the reference app as an in-place upgrade. Existing custom views can retain legacy relations through a reviewed library-only upgrade (`--library --upgrade` for 26.3.01; `YK_UPGRADE=1 bash build.sh --library` for 26.2.01). No seed flags on upgrades. To use the explicit relation model, update the view mapping using the [release notes](26.3.01/docs/RELEASE-0.9.11.md).

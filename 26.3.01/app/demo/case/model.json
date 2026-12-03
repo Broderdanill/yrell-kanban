@@ -346,6 +346,11 @@
       "id": 536870923,
       "name": "SourceSystem",
       "type": "C"
+    },
+    {
+      "id": 536870924,
+      "name": "CaseRole",
+      "type": "C"
     }
   ],
   "CaseFlag": [
@@ -399,6 +404,11 @@
     {
       "id": 536870919,
       "name": "ExternalURL",
+      "type": "C"
+    },
+    {
+      "id": 536870920,
+      "name": "RelationTypeName",
       "type": "C"
     }
   ],

@@ -7,7 +7,7 @@ def csvrows(n):
 def data(n):return ET.fromstring(''.join(re.findall(r'^   data           : (.*)$',(REC/(n+'.data')).read_text(),re.M)).replace('\x01','\n'))
 class CaseDemo(unittest.TestCase):
  def test_counts_xml_and_csv(self):
-  self.assertEqual(len(NAMES),18);self.assertEqual(sum(COUNTS.values()),3431)
+  self.assertEqual(len(NAMES),18);self.assertEqual(sum(COUNTS.values()),3561)
   for n in NAMES:
    self.assertEqual(len(data(n)),COUNTS[n],n)
    if n!='CaseBoard':self.assertEqual(len(csvrows(n)),COUNTS[n],n)
@@ -35,8 +35,23 @@ class CaseDemo(unittest.TestCase):
  def test_parent_child_fixtures(self):
   cases={r['CaseId']:r for r in csvrows('Case')};flags={(r['CaseId'],r['CaseTypeFlagId']) for r in csvrows('CaseFlag')};rels=csvrows('CaseRelation')
   for t in range(1,6):
-   parent=f'DICE{t:02d}01';children=[r['RelatedCaseId'] for r in rels if r['CaseId']==parent and r['CaseRelationTypeId']=='2'];self.assertEqual(len(children),2);self.assertIn((parent,str(t*100+1)),flags)
+   parent=f'DICE{t:02d}01';children=[r['RelatedCaseId'] for r in rels if r['CaseId']==parent and r['RelationTypeName']=='Uppdrag'];self.assertEqual(len(children),2);self.assertIn((parent,str(t*100+1)),flags)
    self.assertEqual({cases[c]['CaseTypeStatusId'] for c in children},{str(t*100+3),str(t*100+6)});self.assertTrue(all((c,str(t*100+2)) in flags for c in children))
+ def test_explicit_relation_rows_and_own_role(self):
+  cases={r['CaseId']:r for r in csvrows('Case')};rels=csvrows('CaseRelation');self.assertEqual(len(rels),290)
+  pairs={(r['CaseId'],r['RelatedCaseId'],r['RelationTypeName']) for r in rels if r['RelatedCaseId']}
+  for current,other,kind in pairs:
+   self.assertIn((other,current,{'Uppdrag':'Moder','Moder':'Uppdrag','Relaterat':'Relaterat'}[kind]),pairs)
+  self.assertEqual(len({r['CaseRelationId'] for r in rels}),len(rels))
+  for name in ['Case','CaseRelation']:
+   xml=data(name);self.assertEqual(len({r.find('f379_ID').text for r in xml}),len(xml));self.assertEqual(len({r.find('f1_Display_ID').text for r in xml}),len(xml))
+   model=json.loads((DEMO/'model.json').read_text());schema={x['name']:x['id'] for x in model[name]};field='CaseRole' if name=='Case' else 'RelationTypeName';key='CaseId' if name=='Case' else 'CaseRelationId';fid=schema[field];kid=schema[key]
+   values={r.find(f'f{kid//1000}_{kid%1000:03d}_{key}').text:r.find(f'f{fid//1000}_{fid%1000:03d}_{field}').text or '' for r in xml}
+   self.assertEqual(values,{r[key]:r[field] for r in csvrows(name)})
+  for t in range(1,6):
+   self.assertEqual(cases[f'DICE{t:02d}01']['CaseRole'],'Moderärende');self.assertEqual(cases[f'DICE{t:02d}02']['CaseRole'],'Uppdrag');self.assertEqual(cases[f'DICE{t:02d}03']['CaseRole'],'Uppdrag')
+  for row in data('CaseBoard'):
+   p=json.loads(next(e.text for e in row if e.tag.endswith('Board_JSON')));self.assertIn(536870924,p['cards'])
  def test_all_boards_in_one_catalogue(self):
   boards=[]
   for row in data('CaseBoard'):

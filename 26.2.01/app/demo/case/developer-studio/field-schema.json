@@ -446,6 +446,11 @@
         "type": "CHARACTER",
         "maxLength": 100,
         "required": false
+      },
+      {
+        "id": 536870924,
+        "name": "CaseRole",
+        "type": "C"
       }
     ],
     "CaseFlag": [
@@ -516,6 +521,11 @@
         "type": "CHARACTER",
         "maxLength": 1000,
         "required": false
+      },
+      {
+        "id": 536870920,
+        "name": "RelationTypeName",
+        "type": "C"
       }
     ],
     "CaseWorklog": [

@@ -15,8 +15,8 @@ export function scopedFilterChoices(values:KanbanValue[],pairs:ScopePair[]|undef
  const groups=scopedSettingsGroups(values,pairs,scopes,selected,'');
  const names=new Map<string,string[]>();for(const g of groups)for(const v of g.values){const labels=names.get(v.key)??[];if(g.label&&!labels.includes(g.label))labels.push(g.label);names.set(v.key,labels);}
  const available=pairs?values.filter(v=>names.has(v.key)):values;
- const counts=new Map<string,number>();for(const v of available)counts.set(v.label,(counts.get(v.label)??0)+1);
- return available.map(v=>{const context=names.get(v.key)?.join(', ');return {...v,label:context&&(selected.length!==1||counts.get(v.label)!>1)?`${v.label} — ${context}${counts.get(v.label)!>1&&groups.some(g=>g.values.filter(x=>x.label===v.label).length>1)?` (${v.key})`:''}`:counts.get(v.label)!>1?`${v.label} (${v.key})`:v.label};});
+ const counts=new Map<string,number>(),duplicateInGroup=new Set<string>();for(const v of available)counts.set(v.label,(counts.get(v.label)??0)+1);for(const g of groups){const seen=new Set<string>();for(const v of g.values){if(seen.has(v.label))duplicateInGroup.add(v.label);seen.add(v.label);}}
+ return available.map(v=>{const context=names.get(v.key)?.join(', ');return {...v,label:context&&(selected.length!==1||counts.get(v.label)!>1)?`${v.label} — ${context}${counts.get(v.label)!>1&&duplicateInGroup.has(v.label)?` (${v.key})`:''}`:counts.get(v.label)!>1?`${v.label} (${v.key})`:v.label};});
 }
 export function visibleGroupsValid(groups:ValueGroup[],hidden:(key:string)=>boolean):boolean{return groups.length>0&&groups.every(g=>g.values.some(v=>!hidden(v.key)));}
 

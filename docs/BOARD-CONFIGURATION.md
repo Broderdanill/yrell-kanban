@@ -111,7 +111,7 @@ The optional name is presentation only. Grouping fields, mapped priority and ass
 
 ### Relationships
 
-Map the relation source, primary business key, from and to keys and a relation-type value. Choose outgoing/incoming labels and icons centrally. The demo uses CaseRelation and PARENT_OF for parent/assignment links. An incoming parent reference is compact; outgoing assignments expand on demand. Links use the configured card URL and the related native record ID. The relation source is read-only. Progress reflects accessible related records; it is not an authoritative total when permissions hide some records.
+Choose **Related cards → Per card – explicit relation rows**. Map the current card key on the primary form, the field that matches it in the relation form (e.g. ToRID), the related key (e.g. FromRID) and RelationTypeName. Map each exact type name to a display label, icon and compact or expandable style. The own-card type is a separate primary card field, not derived from relations. See [the full mapping example](../26.3.01/docs/RELEASE-0.9.11.md). Legacy inferred-direction mappings remain supported. Links use the configured card URL and the related native record ID. Relations are read-only. Progress reflects accessible related records; it is not an authoritative total when permissions hide some records.
 
 ### Completed-card retention
 
@@ -148,3 +148,7 @@ Run this on a matching Helix SDK/server after the offline suite:
 - Verify record ID handling and read/write permissions for Developer Studio forms separately. The provided AR schema/CSV/config fixtures require native form creation; they are not ready-to-import AR `.def` exports.
 
 The code and regression tests in this repository are not a replacement for server-side business rules, permissions or production acceptance testing. Older versioned release notes are historical, not current setup instructions.
+
+## Large directories and normalized membership (0.9.10)
+
+See [release notes and configuration example](../26.3.01/docs/RELEASE-0.9.10.md). The card limit remains separate from the lookup limit. Use a single normalized directory with one row per user/group membership and the optional designer helper, or keep separate User and Group forms.

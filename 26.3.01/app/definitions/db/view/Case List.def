@@ -169,7 +169,7 @@ begin view definition
    definition     :           "type": "VISIBLE"
    definition     :         }
    definition     :       ],
-   definition     :       "layout": "{\"outlets\":[{\"name\":\"DEFAULT\",\"columns\":[{\"children\":[\"e6df5500-f1bc-5d2b-8fff-5988e01ca75a\",\"91527a60-9079-518d-9702-01e98417c0b3\",\"04a630a5-bc2d-5836-a93b-0b9ad301f257\",\"0511d6cc-a0ec-5d13-b431-c6fdfc41b2ac\",\"7b883ebb-124a-5734-a286-927e69dfbb88\",\"cc4667d5-5108-5c5d-86b2-42b45cc9f8f5\",\"4b6b23ce-85f3-54f7-aa93-91199dea3f77\",\"76d0ca41-57d0-5f63-9865-2d65c5999d5e\",\"a9efee81-d1c7-584f-9883-f0088fb74afd\",\"78cf089c-c3bc-5194-b38a-cc2a0084269a\",\"70969fbf-f756-5efc-baba-aadc85786bec\",\"2e98bceb-25b3-5160-b772-6ca6ba704665\"]}]}]}",
+   definition     :       "layout": "{\"outlets\":[{\"name\":\"DEFAULT\",\"columns\":[{\"children\":[\"e6df5500-f1bc-5d2b-8fff-5988e01ca75a\",\"91527a60-9079-518d-9702-01e98417c0b3\",\"04a630a5-bc2d-5836-a93b-0b9ad301f257\",\"0511d6cc-a0ec-5d13-b431-c6fdfc41b2ac\",\"7b883ebb-124a-5734-a286-927e69dfbb88\",\"cc4667d5-5108-5c5d-86b2-42b45cc9f8f5\",\"4b6b23ce-85f3-54f7-aa93-91199dea3f77\",\"76d0ca41-57d0-5f63-9865-2d65c5999d5e\",\"a9efee81-d1c7-584f-9883-f0088fb74afd\",\"78cf089c-c3bc-5194-b38a-cc2a0084269a\",\"70969fbf-f756-5efc-baba-aadc85786bec\",\"2e98bceb-25b3-5160-b772-6ca6ba704665\",\"49d37184-d4bc-570d-86d3-fa8ca6b5b791\"]}]}]}",
    definition     :       "componentDefinitions": [
    definition     :         {
    definition     :           "resourceType": "com.bmc.arsys.rx.services.view.domain.ContainerViewComponentDefinition",
@@ -704,6 +704,49 @@ begin view definition
    definition     :             "wrapText": "false",
    definition     :             "additionalQueryCriteria": null,
    definition     :             "fieldId": "7",
+   definition     :             "typeaheadKeystrokeCount": "1"
+   definition     :           },
+   definition     :           "permissions": [
+   definition     :             {
+   definition     :               "ownerId": {
+   definition     :                 "value": 1,
+   definition     :                 "type": "GROUP",
+   definition     :                 "name": "Administrator"
+   definition     :               },
+   definition     :               "type": "VISIBLE"
+   definition     :             }
+   definition     :           ],
+   definition     :           "layout": null,
+   definition     :           "componentDefinitions": []
+   definition     :         },
+   definition     :         {
+   definition     :           "resourceType": "com.bmc.arsys.rx.services.view.domain.ContainerViewComponentDefinition",
+   definition     :           "lastUpdateTime": 1793354213993,
+   definition     :           "lastChangedBy": "ARSERVER",
+   definition     :           "owner": "com.yrell",
+   definition     :           "name": "49d37184-d4bc-570d-86d3-fa8ca6b5b791",
+   definition     :           "tags": null,
+   definition     :           "description": null,
+   definition     :           "overlayGroupId": "1",
+   definition     :           "internal": false,
+   definition     :           "guid": "49d37184-d4bc-570d-86d3-fa8ca6b5b791",
+   definition     :           "type": "rx-record-grid-column",
+   definition     :           "propertiesByName": {
+   definition     :             "namedListDefinitionName": null,
+   definition     :             "filterable": "always",
+   definition     :             "visible": "true",
+   definition     :             "index": "12",
+   definition     :             "sortable": "true",
+   definition     :             "label": "CaseRole",
+   definition     :             "title": "CaseRole",
+   definition     :             "searchable": "true",
+   definition     :             "cellDisplayProperties": null,
+   definition     :             "width": null,
+   definition     :             "alignment": "false",
+   definition     :             "filterType": null,
+   definition     :             "wrapText": "false",
+   definition     :             "additionalQueryCriteria": null,
+   definition     :             "fieldId": "536870924",
    definition     :             "typeaheadKeystrokeCount": "1"
    definition     :           },
    definition     :           "permissions": [

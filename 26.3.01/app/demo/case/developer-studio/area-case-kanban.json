@@ -45,6 +45,10 @@
         {
           "fieldId": 536870920,
           "label": "AssigneeLoginId"
+        },
+        {
+          "fieldId": 536870924,
+          "label": "Ärenderoll"
         }
       ]
     },
@@ -256,6 +260,13 @@
     {
       "id": 536870913,
       "label": "CaseId"
+    },
+    {
+      "id": 536870924,
+      "label": "Ärenderoll",
+      "card": true,
+      "filter": true,
+      "character": true
     }
   ],
   "defaultAppearance": {
@@ -354,16 +365,33 @@
     "primaryKey": 536870913,
     "from": 536870914,
     "to": 536870916,
-    "type": 536870915,
-    "qualification": "'536870915' = 2",
+    "type": 536870920,
     "types": [
       {
-        "key": "2",
-        "outgoing": "Moderärende · uppdrag",
-        "incoming": "Moderärende",
-        "progress": true
+        "key": "Uppdrag",
+        "outgoing": "Uppdrag",
+        "incoming": "",
+        "outgoingIcon": "branch",
+        "progress": true,
+        "display": "expand"
+      },
+      {
+        "key": "Moder",
+        "outgoing": "Moderärende",
+        "incoming": "",
+        "outgoingIcon": "layers",
+        "display": "inline"
+      },
+      {
+        "key": "Relaterat",
+        "outgoing": "Relaterade ärenden",
+        "incoming": "",
+        "outgoingIcon": "link",
+        "display": "expand"
       }
-    ]
+    ],
+    "mode": "perRecord",
+    "matchKeyType": "text"
   },
   "scopeField": 536870916,
   "myAssigneeField": 536870920,
