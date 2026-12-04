@@ -94,7 +94,8 @@
             "source": 536870917
           }
         ],
-        "allowRepeatedKeys": true
+        "allowRepeatedKeys": true,
+        "statusCatalogue": true
       },
       "transitions": {
         "record": "com.yrell.kanban:CaseStatusWorkflow",

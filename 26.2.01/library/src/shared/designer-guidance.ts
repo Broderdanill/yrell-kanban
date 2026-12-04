@@ -10,11 +10,11 @@ export function requiredQualification(base:string|undefined,ids:(number|undefine
 
 /** Simple status configuration: definitions and membership are one native source. */
 export function syncStatusDirectory(f:AreaField,sourceContext:number,primaryContext:number):void{
- if(!f.lookup)throw Error('Connect the status definitions first');const l=f.lookup;
+ if(!f.lookup)throw Error('Connect the status definitions first');const l=f.lookup;l.statusCatalogue=true;l.mode='all';delete l.usedOnly;delete l.keyType;
  if(!sourceContext){delete f.membership;return;}
  f.membership={...copyStatusMembership(l,primaryContext),contextField:sourceContext};l.mode='all';delete l.usedOnly;delete l.keyType;delete l.includeEmpty;
  if(f.transitions?.contextField)f.transitions.primaryContextField=primaryContext;
 }
 
 /** Keep the combined transition mapping tied to the status source. */
-export function syncCombinedStatus(f:AreaField):void{const l=f.lookup,t=f.transitions;if(!l||!t?.combined)return;l.allowRepeatedKeys=true;Object.assign(t,{record:l.record,recordId:l.recordId,from:l.key,qualification:l.qualification,maxRows:l.maxRows,contextField:f.membership?.contextField,primaryContextField:f.membership?.primaryContextField});}
+export function syncCombinedStatus(f:AreaField):void{const l=f.lookup,t=f.transitions;if(!l||!t?.combined)return;l.allowRepeatedKeys=true;l.statusCatalogue=true;Object.assign(t,{record:l.record,recordId:l.recordId,from:l.key,qualification:l.qualification,maxRows:l.maxRows,contextField:f.membership?.contextField,primaryContextField:f.membership?.primaryContextField});}
