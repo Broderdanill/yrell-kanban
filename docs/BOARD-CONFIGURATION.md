@@ -1,3 +1,7 @@
+# Current status mapping (0.9.19)
+
+See [0.9.19 release notes](../26.3.01/docs/RELEASE-0.9.19.md) for the recommended three-source configuration. Earlier transition-derived instructions below are for Advanced / legacy mapping only.
+
 # Board configuration guide
 
 **0.9.13:** The View Designer now uses eight guided sections. See [the new configuration workflow](../26.3.01/docs/RELEASE-0.9.13.md) for the corresponding controls. The following reference describes the underlying mapping concepts retained for compatibility.

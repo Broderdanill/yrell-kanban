@@ -14,8 +14,8 @@ export function membershipSource(f:AreaField):MembershipSource|undefined{
  return {record:t.record,recordId:t.recordId,valueField:t.from,additionalValueField:t.to,contextField:t.contextField,primaryContextField:t.primaryContextField,qualification:t.qualification,maxRows:t.maxRows,allowEmpty:false};
 }
 export interface MembershipRule {field:Field;contextField:Field;allowEmpty:boolean;pairs:{value:unknown;context:unknown}[]}
-export interface DestinationUpdate {field:Field;key:string;updates:{field:Field;value:string|number|boolean|null}[]}
-export interface ResolvedValues {field:Field;values:KanbanValue[]}
+export interface DestinationUpdate {field:Field;key:string;contextField?:Field;contextKey?:string;updates:{field:Field;value:string|number|boolean|null}[]}
+export interface ResolvedValues {field:Field;values:KanbanValue[];contextField?:Field;byContext?:Record<string,KanbanValue[]>}
 export interface SavedSearchSource extends NativeLookup {expression:number}
 export interface TransitionSource {record:string;recordId:1|379;from:number;to:number;qualification?:string;contextField?:number;primaryContextField?:number;maxRows?:number}
 export interface TransitionRule {field:Field;from:unknown;to:unknown;contextField?:number;context?:unknown}
@@ -97,10 +97,30 @@ function sorted(rows:any[],s:NativeLookup){return [...rows].sort((a,b)=>{const x
 export function lookupValues(rows:any[],s:NativeLookup,meta?:FieldType):KanbanValue[]{
  const seen=new Map<string,{value:KanbanValue;row:any}>();for(const row of sorted(rows,s)){const value=normalizeNativeValue(meta?lookupMeta(meta):meta,fieldValue(row,s.key)),label=fieldValue(row,s.label),key=keyOf(value);if(!scalar(value)||!key||typeof label!=='string'||!label.trim()||label.length>120)throw Error('Missing lookup key/label: '+s.record+' [record '+JSON.stringify(keyOf(fieldValue(row,s.recordId)))+'] — key field '+s.key+', label field '+s.label+'; expected non-empty scalar ID and CHAR display name (max 120 characters)');const previous=seen.get(key);if(previous){const updates=(s as ValueLookup).updates||[];if(!s.allowRepeatedKeys||previous.value.label!==label||s.sort!==undefined&&!equivalentScalar(fieldValue(previous.row,s.sort),fieldValue(row,s.sort))||updates.some(u=>!equivalentScalar(fieldValue(previous.row,u.source),fieldValue(row,u.source))))throw Error('Missing or duplicate lookup key/label (conflicting or non-unique key '+key+'): '+s.record);continue;}seen.set(key,{value:{key,label,value},row});}return [...seen.values()].map(x=>x.value);
 }
+/** Same-source status membership: status IDs are unique only within their case type. */
+export function contextualStatusSource(f:AreaField):MembershipSource|undefined{
+ const l=f.lookup,m=f.membership;return l&&m&&!f.membershipFromTransitions&&!m.contextDelimiter&&!m.additionalValueField&&!m.allowEmpty&&!l.includeEmpty&&l.record===m.record&&l.recordId===m.recordId&&l.key===m.valueField&&(l.qualification||'')===(m.qualification||'')&&(l.maxRows??DEFAULT_LOOKUP_ROWS)===(m.maxRows??DEFAULT_LOOKUP_ROWS)?m:undefined;
+}
+function contextualValues(a:BoardArea,f:AreaField,m:MembershipSource,rows:any[]):{values:KanbanValue[];byContext:Record<string,KanbanValue[]>;rowsByContext:Map<string,any[]>}{
+ const l=f.lookup!,meta=a.fields.find(x=>x.id===m.primaryContextField),buckets=new Map<string,any[]>();
+ for(const row of rows){const raw=fieldValue(row,m.contextField),keys=membershipContexts(raw,meta);if(keys.length!==1)throw Error('Missing or invalid case type ID in '+l.record+' [record '+keyOf(fieldValue(row,l.recordId))+']');const key=keyOf(keys[0]);const bucket=buckets.get(key)||[];bucket.push(row);buckets.set(key,bucket);}
+ const byContext:Record<string,KanbanValue[]>=Object.create(null),global=new Map<string,{value:KanbanValue;names:Set<string>}>();
+ for(const [context,items] of buckets){const values=lookupValues(items,l,f);byContext[context]=values;for(const v of values){const item=global.get(v.key)||{value:v,names:new Set<string>()};item.names.add(v.label);global.set(v.key,item);}}
+ // Global selectors are deliberately neutral for ambiguous IDs; headers/card labels use case context.
+ return {values:[...global.values()].map(({value,names})=>({...value,label:names.size===1?value.label:value.key+' (multiple case types)'})),byContext,rowsByContext:buckets};
+}
+const contextualIndexes=new WeakMap<ResolvedValues,Map<string,Map<string,KanbanValue>>>();
+export function contextualValue(c:KanbanConfiguration,field:Field,context:string,key:string):KanbanValue|undefined{
+ const source=c.relatedLabels?.find(x=>x.field===field&&x.byContext);if(!source)return undefined;let index=contextualIndexes.get(source);if(!index){index=new Map(Object.entries(source.byContext!).map(([k,vs])=>[k,new Map(vs.map(v=>[v.key,v]))]));contextualIndexes.set(source,index);}return index.get(context)?.get(key);
+}
+export function contextualColumns(c:KanbanConfiguration,field:Field,context:string,values:KanbanValue[]):KanbanValue[]{
+ const source=c.relatedLabels?.find(x=>x.field===field&&x.byContext);if(!source)return values;const allowed=new Map(values.map(v=>[v.key,v]));const scoped=Object.prototype.hasOwnProperty.call(source.byContext,context)?source.byContext![context]:[];return scoped.filter(v=>allowed.has(v.key)).map(v=>({...allowed.get(v.key)!,label:v.label}));
+}
+export function contextualRowLabel(c:KanbanConfiguration|undefined|null,field:Field,row:any):string|undefined{const source=c?.relatedLabels?.find(x=>x.field===field&&x.byContext);return source&&c?contextualValue(c,field,keyOf(fieldValue(row,source.contextField!)),keyOf(fieldValue(row,field)))?.label:undefined;}
 /** Read only the optional catalogue scope source, without fetching cases or other lookups. */
 export async function boardScopeValues(a:BoardArea,read:LookupReader,s:AbortSignal,contexts:Map<string,unknown>):Promise<KanbanValue[]>{
  const f=a.fields.find(f=>f.id===a.scopeField);if(!f)return [];const l=f.lookup;if(!l)return f.values||[];
- const rows=await read(query(l,[l.key,l.label,...(l.sort?[l.sort]:[])],contexts),s);const values=lookupValues(rows,l,f);if(values.some(v=>!typedValue(f,v.value)))throw Error('Scope value type does not match primary field');return values;
+ const m=contextualStatusSource(f);const rows=await read(query(l,[l.key,l.label,...(l.sort?[l.sort]:[]),...(m?[m.contextField]:[])],contexts),s);const values=m?contextualValues(a,f,m,rows).values:lookupValues(rows,l,f);if(values.some(v=>!typedValue(f,v.value)))throw Error('Scope value type does not match primary field');return values;
 }
 function membershipFields(m:MembershipSource):number[]{return [m.valueField,...(m.additionalValueField?[m.additionalValueField]:[]),m.contextField];}
 function membershipPairs(a:BoardArea,f:AreaField,m:MembershipSource,rows:any[]):MembershipRule['pairs']{
@@ -113,13 +133,13 @@ function membershipPairs(a:BoardArea,f:AreaField,m:MembershipSource,rows:any[]):
    for(const context of contexts){const k=JSON.stringify([keyOf(value),keyOf(context)]);pairs.set(k,{value,context});}}
  }return [...pairs.values()];
 }
-export async function columnSettingsValues(a:BoardArea,field:Field,read:LookupReader,s:AbortSignal,contexts:Map<string,unknown>,section?:Field|null):Promise<{values:KanbanValue[];scopePairs?:{key:string;scope:string}[];scopeField?:Field;scopeValues?:KanbanValue[]}>{
+export async function columnSettingsValues(a:BoardArea,field:Field,read:LookupReader,s:AbortSignal,contexts:Map<string,unknown>,section?:Field|null):Promise<{values:KanbanValue[];scopePairs?:{key:string;scope:string;label?:string}[];scopeField?:Field;scopeValues?:KanbanValue[]}>{
  const f=a.fields.find(f=>f.id===field);if(!f?.lookup)return {values:f?.values||[]};const l=f.lookup;
- const values=await boardScopeValues({...a,scopeField:field},read,s,contexts);if(l.includeEmpty)values.push({key:'',label:'—',value:null});
+ const cm=contextualStatusSource(f);const shared=cm?await read(query(l,[l.key,l.label,cm.contextField,...(l.sort?[l.sort]:[])],contexts),s):undefined;const cv=cm&&shared?contextualValues(a,f,cm,shared):undefined;const values=cv?.values??await boardScopeValues({...a,scopeField:field},read,s,contexts);if(l.includeEmpty)values.push({key:'',label:'—',value:null});
  const m=membershipSource(f);if(!m||(m.primaryContextField!==a.scopeField&&m.primaryContextField!==section))return {values};
- const rows=await read(query(m,membershipFields(m),contexts),s);
- const scopePairs=membershipPairs(a,f,m,rows).map(p=>({key:keyOf(p.value),scope:keyOf(p.context)}));
- if(m.allowEmpty)for(const scope of new Set(scopePairs.map(x=>x.scope)))scopePairs.push({key:'',scope});
+ const rows=shared??await read(query(m,membershipFields(m),contexts),s);
+ const scopePairs=membershipPairs(a,f,m,rows).map(p=>({key:keyOf(p.value),scope:keyOf(p.context),label:cv?.byContext[keyOf(p.context)]?.find(v=>v.key===keyOf(p.value))?.label}));
+ if(m.allowEmpty)for(const scope of new Set(scopePairs.map(x=>x.scope)))scopePairs.push({key:'',scope,label:undefined});
  return {values,scopePairs,scopeField:m.primaryContextField,...(m.primaryContextField!==a.scopeField?{scopeValues:await (async()=>{const v=await boardScopeValues({...a,scopeField:m.primaryContextField},read,s,contexts);const contextField=a.fields.find(f=>f.id===m.primaryContextField);return v.length||contextField?.lookup||contextField?.values?.length?v:[...new Set(scopePairs.map(x=>x.scope))].map(key=>({key,label:key,value:key}));})()}:{})};
 }
 export async function savedSearches(a:BoardArea,read:LookupReader,s:AbortSignal,contexts:Map<string,unknown>):Promise<SavedSearch[]>{const source=a.savedSearch;if(!source)return [];const rows=await read(query({...source,maxRows:source.maxRows??500},[source.key,source.label,source.expression,...(source.sort?[source.sort]:[])],contexts),s);const values=lookupValues(rows,source);const byKey=new Map(rows.map(row=>[keyOf(fieldValue(row,source.key)),row]));return values.map(v=>{try{return {id:v.key,name:v.label,qualification:compileQualification(a,fieldValue(byKey.get(v.key),source.expression))};}catch(e){return {id:v.key,name:v.label,qualification:'',error:e instanceof Error?e.message:String(e)};}});}
@@ -148,7 +168,7 @@ export function applyColumnScope(a:BoardArea,b:KanbanConfiguration,p:BoardPrefer
  const rule=b.membershipRules?.find(r=>r.field===b.grouping.column!.fieldId&&r.contextField===a.scopeField);if(!rule)return b;
  const keys=[...new Set(p.filters.filter(f=>f.field===a.scopeField&&f.qualification===undefined).map(f=>f.value))];if(keys.length!==1)throw Error('Select one scope or group sections by scope');
  const allowed=new Set(rule.pairs.filter(x=>keyOf(x.context)===keys[0]).map(x=>keyOf(x.value)));if(rule.allowEmpty)allowed.add('');
- return {...b,grouping:{...b.grouping,column:{...b.grouping.column,values:b.grouping.column.values.filter(v=>allowed.has(v.key))}}};
+ return {...b,grouping:{...b.grouping,column:{...b.grouping.column,values:contextualColumns(b,b.grouping.column.fieldId,keys[0],b.grouping.column.values.filter(v=>allowed.has(v.key)))}}};
 }
 export async function resolveBoardLookups(a:BoardArea,b:KanbanConfiguration,read:LookupReader,s:AbortSignal,contexts:Map<string,unknown>,boardRows?:any[],displayCache?:DisplayLookupCache,preferences?:BoardPreferences):Promise<KanbanConfiguration>{
  const c=structuredClone(b),rules:TransitionRule[]=[],ruleFields:Field[]=[],memberships:MembershipRule[]=[],updates:DestinationUpdate[]=[],labels:ResolvedValues[]=[];
@@ -166,16 +186,18 @@ export async function resolveBoardLookups(a:BoardArea,b:KanbanConfiguration,read
  const keysFor=(f:Field)=>[...new Set([...(boardRows||[]).map(r=>keyOf(fieldValue(r,f))),...axes.filter(g=>g!.fieldId===f).flatMap(g=>g!.values.map(v=>v.key)),...(preferences?.filters||[]).filter(x=>x.field===f).map(x=>x.value),...(preferences?.quickFilters||[]).filter(x=>x.field===f).map(x=>x.value)])];
  const scoped=new Map<Field,Source[]>(),scopedMembership=new Map<Field,Source[]>();
  for(const f of a.fields){const l=f.lookup,t=f.transitions,m=membershipSource(f);
-  if(l){const sources=l.usedOnly&&boardRows?scopedLookupQueries(l,l.key,l.keyType!,keysFor(f.id)):[l];scoped.set(f.id,sources);for(const source of sources)register(source,[l.key,l.label,...(l.sort?[l.sort]:[]),...(l.updates||[]).map(u=>u.source)],active.has(f.id)||f.id===groupField||!!l.updates?.length);}
+  if(l){const sources=l.usedOnly&&boardRows?scopedLookupQueries(l,l.key,l.keyType!,keysFor(f.id)):[l];scoped.set(f.id,sources);for(const source of sources)register(source,[l.key,l.label,...(l.sort?[l.sort]:[]),...(l.updates||[]).map(u=>u.source),...(contextualStatusSource(f)?[contextualStatusSource(f)!.contextField]:[])],active.has(f.id)||f.id===groupField||!!l.updates?.length);}
   if(active.has(f.id)&&t)register(t,[t.from,t.to,...(t.contextField?[t.contextField]:[])],true);
   if(m&&(active.has(f.id)||active.has(m.primaryContextField))){const indirect=a.fields.some(x=>x.lookup?.updates?.some(u=>u.field===f.id))||c.additionalMoveField?.field===f.id;const sources=!m.additionalValueField&&l?.usedOnly&&boardRows&&l.record===m.record&&l.recordId===m.recordId&&l.key===m.valueField&&!indirect?scopedLookupQueries(m,m.valueField,l.keyType!,keysFor(f.id)):[m];scopedMembership.set(f.id,sources);for(const source of sources)register(source,membershipFields(m),true);}
  }
+ // Avoid serial network round trips across unrelated sources; at most four concurrent native reads.
+ const planned=[...requests.values()];for(let i=0;i<planned.length;i+=4){if(s.aborted)throw Error('Aborted');const settled=await Promise.allSettled(planned.slice(i,i+4).map(entry=>load(entry.source,[])));const failed=settled.find((x):x is PromiseRejectedResult=>x.status==='rejected');if(failed)throw failed.reason;}
  const loadMany=async(sources:Source[],fields:number[])=>{const rows:any[]=[];for(const source of sources){rows.push(...await load(source,fields));if(rows.length>MAX_LOOKUP_ROWS)throw Error('Related lookup row limit exceeded: '+source.record);}return rows;};
- for(const f of a.fields){const g=axes.find(x=>x!.fieldId===f.id);if(f.lookup){const l=f.lookup,rows=await loadMany(scoped.get(f.id)!,[l.key,l.label,...(l.sort?[l.sort]:[]),...(l.updates||[]).map(u=>u.source)]);const found=lookupValues(rows,l,f),wanted=l.usedOnly&&boardRows?new Set(keysFor(f.id)):undefined;const values=wanted?found.filter(v=>wanted.has(v.key)):found;if(values.some(v=>!typedValue(f,v.value)))throw Error('Lookup value type does not match primary field: '+f.label);if(l.includeEmpty)values.push({key:'',label:'—',value:null});labels.push({field:f.id,values});
+ for(const f of a.fields){const g=axes.find(x=>x!.fieldId===f.id);if(f.lookup){const l=f.lookup,rows=await loadMany(scoped.get(f.id)!,[l.key,l.label,...(l.sort?[l.sort]:[]),...(l.updates||[]).map(u=>u.source)]);const cm=contextualStatusSource(f),cv=cm?contextualValues(a,f,cm,rows):undefined;const found=cv?.values??lookupValues(rows,l,f),wanted=l.usedOnly&&boardRows?new Set(keysFor(f.id)):undefined;const values=wanted?found.filter(v=>wanted.has(v.key)):found;if(values.some(v=>!typedValue(f,v.value)))throw Error('Lookup value type does not match primary field: '+f.label);if(l.includeEmpty)values.push({key:'',label:'—',value:null});labels.push({field:f.id,values,...(cv&&cm?{contextField:cm.primaryContextField,byContext:cv.byContext}:{})});
   if(g){const selected=new Map(g.values.map(v=>[v.key,v])),available=new Map(values.map(v=>[v.key,v]));g.values=l.mode==='all'&&(g!==c.grouping.column||!g.values.length||f.membershipFromTransitions)?values:l.mode==='all'?values.filter(v=>selected.has(v.key)).map(v=>({...v,label:selected.get(v.key)!.label})):g.values.map(v=>{const match=available.get(v.key);return match?{...match,label:v.label}:null;}).filter((v):v is KanbanValue=>v!==null);g.strictValues=true;
    if(l.usedOnly&&boardRows)g.observedOnly=true;
    if(g.values.length>100&&!(g===c.grouping.column&&membershipSource(f))){if(!boardRows)throw Error('Large grouping catalogue: load board rows or select a smaller set of columns');const observed=new Set(boardRows.map(r=>keyOf(fieldValue(r,g.fieldId))));const explicit=new Set((g===c.grouping.column?b.grouping.column:g===c.grouping.section?b.grouping.section:b.grouping.swimlane)?.values.map(v=>v.key)||[]);g.values=g.values.filter(v=>observed.has(v.key)||explicit.has(v.key)||v.key==='');g.observedOnly=true;}
-   if(l.updates?.length){const byKey=new Map(rows.map(row=>[keyOf(normalizeNativeValue(lookupMeta(f),fieldValue(row,l.key))),row]));for(const v of g.values){const row=byKey.get(v.key);if(!row)throw Error('Related update requires a destination row');updates.push({field:f.id,key:v.key,updates:l.updates.map(u=>{const target=a.fields.find(x=>x.id===u.field)!,value=normalizeNativeValue(target,fieldValue(row,u.source));if(!scalar(value)||!typedValue(target,value))throw Error('Invalid related update value: '+target.label);return {field:u.field,value};})});}}
+   if(l.updates?.length){const allowed=new Set(g.values.map(v=>v.key));for(const [context,bucket] of cv?.rowsByContext??new Map<string,any[]>([['',rows]])){const byKey=new Map(bucket.map(row=>[keyOf(normalizeNativeValue(lookupMeta(f),fieldValue(row,l.key))),row]));for(const [key,row] of byKey){if(!allowed.has(key))continue;updates.push({field:f.id,key,...(cm?{contextField:cm.primaryContextField,contextKey:context}:{}),updates:l.updates.map(u=>{const target=a.fields.find(x=>x.id===u.field)!,value=normalizeNativeValue(target,fieldValue(row,u.source));if(!scalar(value)||!typedValue(target,value))throw Error('Invalid related update value: '+target.label);return {field:u.field,value};})});}}}
   }
  }
  if(active.has(f.id)&&f.transitions){const t=f.transitions,rows=await load(t,[t.from,t.to,...(t.contextField?[t.contextField]:[])]);ruleFields.push(f.id);for(const row of rows){
@@ -205,12 +227,13 @@ function containsMembership(c:KanbanConfiguration,r:MembershipRule,value:unknown
  const valueKey=key(r.field,value),contextKey=key(r.contextField,context);if(valueKey===undefined||contextKey===undefined)return false;
  let set=membershipIndex.get(r);if(!set){set=new Set(r.pairs.map(p=>JSON.stringify([key(r.field,p.value),key(r.contextField,p.context)])));membershipIndex.set(r,set);}return set.has(JSON.stringify([valueKey,contextKey]));
 }
-export function allowedTransition(c:KanbanConfiguration,field:Field,from:unknown,to:unknown,read:(field:Field)=>unknown):boolean{if(sameValue(c,field,from,to)||!c.transitionFields?.includes(field))return true;return !!c.transitionRules?.some(r=>r.field===field&&sameValue(c,field,r.from,from)&&sameValue(c,field,r.to,to)&&(r.contextField===undefined||sameValue(c,r.contextField,r.context,read(r.contextField))));}
+const transitionIndex=new WeakMap<KanbanConfiguration,Map<Field,Map<string,TransitionRule[]>>>();
+export function allowedTransition(c:KanbanConfiguration,field:Field,from:unknown,to:unknown,read:(field:Field)=>unknown):boolean{if(sameValue(c,field,from,to)||!c.transitionFields?.includes(field))return true;let index=transitionIndex.get(c);if(!index){index=new Map();for(const r of c.transitionRules||[]){const byKey=index.get(r.field)||new Map<string,TransitionRule[]>(),k=JSON.stringify([keyOf(normalizeNativeValue(c.relatedFieldTypes?.[String(r.field)],r.from)),keyOf(normalizeNativeValue(c.relatedFieldTypes?.[String(r.field)],r.to))]);const bucket=byKey.get(k)||[];bucket.push(r);byKey.set(k,bucket);index.set(r.field,byKey);}transitionIndex.set(c,index);}const meta=c.relatedFieldTypes?.[String(field)],k=JSON.stringify([keyOf(normalizeNativeValue(meta,from)),keyOf(normalizeNativeValue(meta,to))]);return !!index.get(field)?.get(k)?.some(r=>sameValue(c,field,r.from,from)&&sameValue(c,field,r.to,to)&&(r.contextField===undefined||sameValue(c,r.contextField,r.context,read(r.contextField))));}
 
 /** Derive every direct assignment before the native record is mutated. No domain-specific fields. */
 export function plannedUpdates(c:KanbanConfiguration,changes:{field:Field;value:unknown}[],read:(field:Field)=>unknown):Map<Field,string|number|boolean|null>{
  const assignments=new Map<Field,string|number|boolean|null>();const put=(field:Field,input:unknown)=>{const meta=c.relatedFieldTypes?.[String(field)],value=normalizeNativeValue(meta,input);if(!safeUpdateField(c,field)||!scalar(value)||meta&&!typedValue(meta,value))throw Error('Invalid move update field or value');if(assignments.has(field)&&assignments.get(field)!==value)throw Error('Conflicting destination updates for field '+field);assignments.set(field,value);};
- for(const change of changes){if(!allowedTransition(c,change.field,read(change.field),change.value,read))throw Error('Transition not permitted');put(change.field,change.value);for(const u of c.destinationUpdates?.find(x=>x.field===change.field&&x.key===keyOf(change.value))?.updates||[])put(u.field,u.value);}
+ for(const change of changes){if(!allowedTransition(c,change.field,read(change.field),change.value,read))throw Error('Transition not permitted');put(change.field,change.value);for(const u of c.destinationUpdates?.find(x=>x.field===change.field&&x.key===keyOf(change.value)&&(x.contextField===undefined||x.contextKey===keyOf(read(x.contextField))))?.updates||[])put(u.field,u.value);}
  if(changes.length&&c.additionalMoveField)put(c.additionalMoveField.field,c.additionalMoveField.value);
  if(c.grouping.section&&assignments.has(c.grouping.section.fieldId)&&keyOf(assignments.get(c.grouping.section.fieldId))!==keyOf(read(c.grouping.section.fieldId)))throw Error('Moving between sections is not permitted');
  // Indirect updates of another mapped transition field must obey that field's rules as well.

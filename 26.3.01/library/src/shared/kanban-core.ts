@@ -1,6 +1,6 @@
 /** Pure board configuration, mapping and validation; independent of Helix. */
 export type Field = number|string;
-export const MAX_BOARD_ROWS=500;
+export const MAX_BOARD_ROWS=5000;
 export const MAX_LOOKUP_ROWS=50000;
 export const DEFAULT_LOOKUP_ROWS=20000;
 export interface KanbanValue {key:string;label:string;value?:string|number|boolean|null}

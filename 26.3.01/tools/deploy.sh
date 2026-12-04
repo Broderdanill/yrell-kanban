@@ -20,7 +20,7 @@ if [[ "$mode" == --upgrade ]];then
 else
  export YK_UPGRADE=0
 fi
-if [[ "${YK_SEED_CASE_DELTA:-0}" != 0 ]];then fail 'Clean 0.9.18 does not support delta seed; use first-deploy with full data';fi
+if [[ "${YK_SEED_CASE_DELTA:-0}" != 0 ]];then fail 'Clean 0.9.19 does not support delta seed; use first-deploy with full data';fi
 if [[ "$SDK_TARGET" == 26.2.01 && "$mode" != --manual ]];then fail 'SDK 26.2.01 is ZIP-only; use build.sh --all';fi
 if [[ "$selection" != --library && "$mode" == --existing ]];then fail 'App --existing export mode is not supported';fi
 if [[ "$selection" != --library && "$mode" == --upgrade ]];then

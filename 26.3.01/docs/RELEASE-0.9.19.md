@@ -1,0 +1,20 @@
+# 0.9.19 — separate case types, status definitions and transitions
+
+## Configuration
+
+1. In Case types and scope, map the primary CaseMode field to its own directory (ID, name, optional qualification). Use that field for section grouping when different workflows are displayed simultaneously.
+2. In Status and workflow, choose the primary status field. Enable moves explicitly when required. Connect Status definitions: Record / AR Form, identity (1 for AR forms, 379 for IS records), status ID, status name and case type ID. Select the corresponding primary case type field. Sorting, qualification and extra destination updates are optional. The status directory and case-type membership share one source read. Empty statuses do not depend on transitions.
+3. Connect Status transitions separately: Record / AR Form, identity, From status, To status, case type ID, and optional qualification. This determines allowed directed moves only. Status and transition case context is the same primary case type field in the simple editor.
+4. Test configuration, Apply and save the view. Reopen the designer and check the values. Related metadata is fetched when the corresponding section opens. The metadata lookup is read-only. Dropdown models are restored with Angular's select value accessor, rather than a mixture of value/selected bindings.
+
+## Compatibility
+
+The previous JSON schema is retained. The simple editor synchronizes the membership mapping from the status source. Non-equivalent custom sources and the older transition-derived membership remain under Advanced / legacy mapping. Saved explicit column subsets, visibility, WIP and filters are not erased; a saved subset can still limit visible source columns. When status IDs repeat across case types, section/column and card labels and additional destination values resolve by both case type and status ID. Cross-section moves remain prohibited. Board-level status filters and visibility are still stored by status ID; if the same ID occurs across multiple case types, those settings apply to the ID in every selected type. Select one CaseMode or use a section grouping matching the status case context. No schema migration or demo seed import is required for a compatible 0.9.18 installation. The existing Case demo already has separate CaseType, CaseTypeStatus and CaseTypeStatusTransition definitions; its app definitions and data are unchanged and both app and library build as 0.9.19. The demo retains the extra base status update.
+
+## Read performance and limits
+
+The default maximum board rows remains 500. In Search and data policy > Area policy and source query > Maximum rows, set a value from 1 to 5,000. Page size remains at most 100. Reads use bounded pagination and a one-row overflow probe rather than silently truncating cases. Status definitions are read once per matching source/qualification/limit (including contextual columns and optional update fields); related sources run in batches of at most four concurrent requests. Transition and contextual membership lookups are indexed. Existing scoped queries and short-lived display-only cache remain in place. The independent manual-order persistence cap remains 500 ranked IDs; WIP limits, related lookup limits and catalogue limits are not changed. Board cards are not virtualized. For very large boards, use a selective base qualification or board filter; browser rendering and server latency depend on the actual environment.
+
+## Validation
+
+Offline tests cover CHAR/INT IDs, repeated IDs in different CaseMode values, scoped labels and updates, empty columns, forbidden and allowed transitions, three independent sources, source read deduplication, 1,250 paginated cards and limit overflow, and real exported Case demo mappings (serialize/reopen/Apply, Board Structure and data policy). Existing 12 demo boards and direct/indirect native move tests remain covered. TypeScript structural compile uses mock SDK declarations; native Maven/Angular compilation, browser-rendered View Designer in Helix and live performance are not verified here. Run both SDK test suites locally and validate deployment on your Helix installation.

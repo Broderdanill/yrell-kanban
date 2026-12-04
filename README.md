@@ -1,6 +1,6 @@
 # Yrell Kanban
 
-**Version 0.9.18 · BMC Helix Innovation Suite · Dual SDK**
+**Version 0.9.19 · BMC Helix Innovation Suite · Dual SDK**
 
 A reusable, native Helix Kanban view component and a separate Case Management reference application. Build simple boards from one form or compose related status, assignment and search data without writing case-specific code in the library.
 
@@ -20,6 +20,7 @@ A reusable, native Helix Kanban view component and a separate Case Management re
 
 - [Board setup and mapping guide](docs/BOARD-CONFIGURATION.md) — start here for Basic, Advanced and Hybrid boards, AR forms, filters and card configuration.
 - [Installation and SDK details](README-SDK.md) — local toolchain and deployment commands.
+- [0.9.19 release notes](26.3.01/docs/RELEASE-0.9.19.md) — simplified contextual status mapping, designer restore and larger boards.
 - [0.9.18 release notes](26.3.01/docs/RELEASE-0.9.18.md) — compact board header and paired package delivery.
 - [0.9.17 release notes](26.3.01/docs/RELEASE-0.9.17.md) — single scrollport and designer-owned scope policy.
 - [0.9.16 release notes](26.3.01/docs/RELEASE-0.9.16.md) — derive workflow columns from both transition endpoints.
@@ -51,11 +52,11 @@ The library is independent of the reference application. The Case demo contains 
 
 Prerequisites: matching proprietary BMC SDK installed locally, Java 17, Maven 3.9.8 recommended, Node 22.23.2, Yarn 1.22.22. Keep the SDKs and generated dependency trees separate.
 
-Extract `Yrell-Kanban-0.9.18-INSTALL.zip` and run the enclosed installer. It installs the source, backs up replaced files and never runs Git or deploys to Helix.
+Extract `Yrell-Kanban-0.9.19-INSTALL.zip` and run the enclosed installer. It installs the source, backs up replaced files and never runs Git or deploys to Helix.
 
 ```bash
-unzip -o ~/Downloads/Yrell-Kanban-0.9.18-INSTALL.zip -d ~/Downloads
-bash ~/Downloads/install-yrell-kanban-0.9.18.sh
+unzip -o ~/Downloads/Yrell-Kanban-0.9.19-INSTALL.zip -d ~/Downloads
+bash ~/Downloads/install-yrell-kanban-0.9.19.sh
 ```
 
 Build from the chosen SDK directory:
@@ -72,7 +73,7 @@ View Designer defines the permitted Area, primary source, relationships, qualifi
 
 The offline suite uses mocked SDK interfaces. Actual SDK compilation, Helix imports, browser rendering, non-admin avatar permissions and multi-user persistence must be verified on a real matching environment before production use.
 
-Generated release ZIPs are stored in `release/<SDK>/0.9.18/` inside each SDK tree. Git is managed by the repository owner; the tooling does not commit, push or modify Git history.
+Generated release ZIPs are stored in `release/<SDK>/0.9.19/` inside each SDK tree. Git is managed by the repository owner; the tooling does not commit, push or modify Git history.
 
 ## Guided View Designer (0.9.15)
 

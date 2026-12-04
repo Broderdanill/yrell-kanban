@@ -3,7 +3,7 @@ const assert=require('node:assert/strict'), fs=require('node:fs'),path=require('
 const [build,root]=process.argv.slice(2);const orig=Module._load;const observable=promise=>({promise:Promise.resolve(promise),pipe(){return this;}});
 class Base{constructor(){this.events=[];this.destroyed$={};}ngOnInit(){}ngOnDestroy(){}notifyPropertyChanged(n,v){this.events.push([n,v]);}}
 const mock={
- '@angular/core':{Component:()=>x=>x,Input:()=>()=>{},ViewChild:()=>()=>{},ChangeDetectionStrategy:{OnPush:1}},'@angular/common':{CommonModule:class{}},
+ '@angular/core':{Component:()=>x=>x,Input:()=>()=>{},ViewChild:()=>()=>{},ChangeDetectionStrategy:{OnPush:1}},'@angular/common':{CommonModule:class{}},'@angular/forms':{FormsModule:class{}},
  '@helix/platform/record/api':{},'@helix/platform/shared/components':{},'@helix/platform/shared/api':{},'@helix/platform/view/api':{RxViewComponent:()=>x=>x},'@helix/platform/view/runtime':{BaseViewComponent:Base},
  'rxjs':{firstValueFrom:x=>x.promise},'rxjs/operators':{timeout:()=>{},takeUntil:()=>{}}
 };Module._load=function(id,...args){return Object.hasOwn(mock,id)?mock[id]:orig.call(this,id,...args)};

@@ -18,8 +18,8 @@ Use the matching SDK archetype, installed in the appropriate Maven repository. `
 ## Install local source
 
 ```bash
-unzip -o ~/Downloads/Yrell-Kanban-0.9.18-INSTALL.zip -d ~/Downloads
-bash ~/Downloads/install-yrell-kanban-0.9.18.sh
+unzip -o ~/Downloads/Yrell-Kanban-0.9.19-INSTALL.zip -d ~/Downloads
+bash ~/Downloads/install-yrell-kanban-0.9.19.sh
 ```
 
 Default existing project directory: `/mnt/storage_disk/projects/git/yrell-kanban`. An alternative existing directory may be passed as the second argument, after the source ZIP path. The installer verifies SHA-256 manifests, backs up replaced source and documents, preserves unrelated root files, `.git`, builds and release artifacts. It does not install SDKs, run Git, build or deploy.
@@ -51,9 +51,9 @@ No network deployment is performed. The deployment script rejects automated depl
 Both packages are produced under the respective SDK tree:
 
 ```text
-release/<SDK>/0.9.18/
-├── com.yrell.kanban.lib-0.9.18.zip
-└── com.yrell.kanban-0.9.18.zip
+release/<SDK>/0.9.19/
+├── com.yrell.kanban.lib-0.9.19.zip
+└── com.yrell.kanban-0.9.19.zip
 ```
 
 These are native deployment ZIPs, unlike the distributed FULL-SOURCE archive. For a fresh install, the app includes the complete Case seed; `YK_SEED_AVATARS=1` additionally includes fictional avatars. Keep this flag consistent for build and deployment. Leave it unset for a deployment without avatar demo data.
@@ -87,7 +87,7 @@ Open the application from the Workspace and select **Case Kanban**. All 12 examp
 
 0.9.17 does not change the 0.9.11 application schema or seed. For an existing 0.9.11 installation, a library-only upgrade is sufficient.
 
-## 0.9.18 paired upgrade (compatible 0.9.17 demo installation)
+## 0.9.19 paired upgrade (compatible 0.9.18 demo installation)
 
 The app schema and seed are unchanged. Verify the currently installed compatible demo definitions and both bundle versions; back up database and custom definitions. Build both native ZIPs, and deploy both in library-first order. No demo seed flags during upgrade. If the deployed app is older or modified incompatibly, review the migration before setting the explicit compatibility acknowledgement.
 

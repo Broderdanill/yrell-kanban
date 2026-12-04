@@ -1,5 +1,6 @@
 import {Field,KanbanConfiguration,KanbanValue,fieldValue,keyOf,groupValues,UNGROUPED_COLUMN,columnKey} from './kanban-core';
 import type {BoardArea,BoardPreferences,BoardFilter} from './board-area';
+import {contextualColumns} from './related-values';
 import {mappedKey,visualColumns} from './board-layout';
 import {ManualOrder,applyOrder,orderCell,rowIdentity,sectionLaneKey} from './manual-order';
 export interface SortPreference {field:Field;direction:'asc'|'desc'}
@@ -22,7 +23,8 @@ export function sortRows(rows:any[],sort:SortPreference|undefined,locale:string)
 export function columnVisibility(p:BoardPreferences|undefined,key:string){return p?.columnVisibility?.find(v=>v.column===key)?.mode??'all';}
 export function sessionCardKey(board:KanbanConfiguration,col:string,id:string){return JSON.stringify([board.boardKey,board.grouping.column?.fieldId,col,id]);}
 export function scopedColumnRule(board:KanbanConfiguration|null){return board?.grouping.column&&(board.grouping.section||board.grouping.swimlane)?board.membershipRules?.find(r=>r.field===board.grouping.column!.fieldId&&r.contextField===(board.grouping.section??board.grouping.swimlane)!.fieldId):undefined;}
-export function scopedColumnKeys(board:KanbanConfiguration|null,lane:string):Set<string>|undefined{const rule=scopedColumnRule(board);if(!rule)return undefined;const keys=new Set(rule.pairs.filter(p=>keyOf(p.context)===lane).map(p=>keyOf(p.value)));if(rule.allowEmpty)keys.add('');return keys;}
+const scopedKeysCache=new WeakMap<import('./related-values').MembershipRule,Map<string,Set<string>>>();
+export function scopedColumnKeys(board:KanbanConfiguration|null,lane:string):Set<string>|undefined{const rule=scopedColumnRule(board);if(!rule)return undefined;let index=scopedKeysCache.get(rule);if(!index){index=new Map();for(const p of rule.pairs){const key=keyOf(p.context),set=index.get(key)||new Set<string>();set.add(keyOf(p.value));if(rule.allowEmpty)set.add('');index.set(key,set);}scopedKeysCache.set(rule,index);}return index.get(lane)??new Set(rule.allowEmpty?['']:[]);}
 export interface BoardSection extends KanbanValue {columns:KanbanValue[];lanes:KanbanValue[];counts:Map<string,number>;wip:Map<string,number>;count:number}
 export interface Projection {unmatchedStatusCards:number;sections:BoardSection[];laneColumns:Map<string,KanbanValue[]>;allColumns:KanbanValue[];base:any[];filtered:any[];columns:KanbanValue[];lanes:KanbanValue[];counts:Map<string,number>;wip:Map<string,number>;cells:Map<string,Map<string,any[]>>;laneCounts:Map<string,number>}
 /** SDK transports may return seconds, milliseconds or an ISO timestamp. Unknown timestamps stay visible. */
@@ -50,7 +52,7 @@ export function projectBoard(rows:any[],board:KanbanConfiguration|null,p:BoardPr
   const baseBy=new Map<string,any[]>(),visibleBy=new Map<string,any[]>();for(const [list,map] of [[out.base,baseBy],[out.filtered,visibleBy]] as const)for(const row of list){const k=sectionKey(row);const bucket=map.get(k)||[];bucket.push(row);map.set(k,bucket);}
   // Selected empty sections and configured status columns remain visible. Avoid multiplying a large directory by every section.
   const sections=groupValues(out.base,section).filter(v=>selected.length?selected.includes(v.key):baseBy.has(v.key)||!!section.values.length&&!section.observedOnly);
-  for(const s of sections){const base=baseBy.get(s.key)||[],filtered=visibleBy.get(s.key)||[];const allowed=scopedColumnKeys(board,s.key);const columns=out.columns.filter(c=>!allowed||allowed.has(c.key));const counts=new Map<string,number>(),wip=new Map<string,number>();for(const row of base){const k=colKey(row);wip.set(k,(wip.get(k)||0)+1);}for(const row of filtered){const k=colKey(row);counts.set(k,(counts.get(k)||0)+1);}
+  for(const s of sections){const base=baseBy.get(s.key)||[],filtered=visibleBy.get(s.key)||[];const allowed=scopedColumnKeys(board,s.key);const available=out.columns.filter(c=>!allowed||allowed.has(c.key));const columns=col&&allowed?contextualColumns(board,col.fieldId,s.key,available):available;const counts=new Map<string,number>(),wip=new Map<string,number>();for(const row of base){const k=colKey(row);wip.set(k,(wip.get(k)||0)+1);}for(const row of filtered){const k=colKey(row);counts.set(k,(counts.get(k)||0)+1);}
    const observed=new Set(base.map(rawLane));const membership=lane&&board.membershipRules?.find(r=>r.field===lane.fieldId&&r.contextField===section.fieldId);const permitted=membership?new Set(membership.pairs.filter(p=>keyOf(p.context)===s.key).map(p=>keyOf(p.value))):undefined;if(permitted&&membership?.allowEmpty)permitted.add('');
    const raw=lane?groupValues(base,lane).filter(v=>observed.has(v.key)||(!lane.observedOnly&&!p?.hideEmptyLanes&&(permitted?permitted.size<=30&&permitted.has(v.key):lane.values.length<=30))):[{key:'__ALL__',label:''}];
    const lanes=raw.map(v=>({...v,key:sectionLaneKey(s.key,v.key)})).filter(v=>!lane||!p?.hideEmptyLanes||out.laneCounts.has(v.key));
@@ -58,5 +60,5 @@ export function projectBoard(rows:any[],board:KanbanConfiguration|null,p:BoardPr
    out.sections.push({...s,columns,lanes,counts,wip,count:filtered.length});out.lanes.push(...lanes);
   }return out;
  }
- out.lanes=lane?groupValues(out.base,lane).filter(v=>!p?.hideEmptyLanes||out.laneCounts.has(v.key)):[{key:'__ALL__',label:''}];const scope=extra?.scopeField??scoped?.contextField;if(scope!==undefined&&lane?.fieldId===scope){const filters=p?.filters.filter(f=>f.qualification===undefined&&f.field===scope)||[];if(filters.length)out.lanes=out.lanes.filter(v=>filters.some(f=>f.value===v.key));}if(scoped){for(const l of out.lanes){const allowed=scopedColumnKeys(board,l.key)!;out.laneColumns.set(l.key,out.columns.filter(c=>allowed.has(c.key)));}}return out;
+ out.lanes=lane?groupValues(out.base,lane).filter(v=>!p?.hideEmptyLanes||out.laneCounts.has(v.key)):[{key:'__ALL__',label:''}];const scope=extra?.scopeField??scoped?.contextField;if(scope!==undefined&&lane?.fieldId===scope){const filters=p?.filters.filter(f=>f.qualification===undefined&&f.field===scope)||[];if(filters.length)out.lanes=out.lanes.filter(v=>filters.some(f=>f.value===v.key));}if(scoped){for(const l of out.lanes){const allowed=scopedColumnKeys(board,l.key)!;out.laneColumns.set(l.key,col?contextualColumns(board,col.fieldId,l.key,out.columns.filter(c=>allowed.has(c.key))):out.columns);}}return out;
 }

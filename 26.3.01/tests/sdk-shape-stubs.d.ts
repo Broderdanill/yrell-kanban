@@ -9,3 +9,5 @@ declare module '@helix/platform/view/api' {export function RxViewComponent(x:any
 declare module '@helix/platform/view/runtime' {import {Observable} from 'rxjs';export interface IViewComponent{}export class BaseViewComponent{destroyed$:Observable<any>;isHidden:boolean;ngOnInit():void;ngOnDestroy():void;notifyPropertyChanged(n:string,v:any):void}}
 declare module '@helix/platform/view/designer' {import {Observable} from 'rxjs';export interface IViewComponentDesignSandbox{destroyed$:Observable<any>;updateInspectorConfig(x:any):void;getComponentPropertyValue(n:string):Observable<any>;setCommonDataDictionary(x:any):void;componentProperties$:Observable<any>;updateComponentProperties(x:any):void}export class ViewDesignerComponentModel{protected expressionConfigurator:{getDataDictionary():any;getOperators():any};constructor(a:any,b:any);getExpressionForProperty(k:string):string}}
 declare module '@helix/platform/shared/components' {export class TextFormControlComponent{} export class ExpressionFormControlComponent{} export class RxDefinitionPickerComponent{} export enum RxDefinitionPickerType{RegularRecord}}
+
+declare module '@angular/forms' {export class FormsModule {}}

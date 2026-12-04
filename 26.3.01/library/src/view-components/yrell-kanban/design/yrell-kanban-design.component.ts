@@ -3,6 +3,7 @@ import {themeColor,appearanceTheme,ThemeField,themeFields} from '../../../shared
 import {personalStorageIssues} from '../../../shared/personal-storage';
 import {storageIssues} from '../../../shared/board-storage';
 import {CommonModule} from '@angular/common';
+import {FormsModule} from '@angular/forms';
 import {Component,Input,ChangeDetectionStrategy,ChangeDetectorRef,OnInit,OnDestroy} from '@angular/core';
 import {firstValueFrom} from 'rxjs';
 import {RxRecordInstanceDataPageService} from '@helix/platform/record/api';
@@ -10,7 +11,7 @@ import {IDataPageParams} from '@helix/platform/shared/api';
 import {fieldsFor,keyOf} from '../../../shared/kanban-core';
 import {resolveBoardLookups,membershipSource} from '../../../shared/related-values';
 import {nativeErrorMessage} from '../../../shared/data-adapters';
-import {requiredQualification,enableGuidedRole,copyStatusMembership} from '../../../shared/designer-guidance';
+import {requiredQualification,enableGuidedRole,copyStatusMembership,isStatusDirectory,syncStatusDirectory} from '../../../shared/designer-guidance';
 import {timeout,takeUntil} from 'rxjs/operators';
 import {YrellKanbanDesignModel} from './yrell-kanban-design.model';
 import {RxRecordDefinitionCacheService} from './sdk-metadata';
@@ -18,7 +19,7 @@ import {NativeLookup,ValueLookup,SavedSearchSource,TransitionSource,MembershipSo
 import {PriorityMapping,PriorityRule,priorityPaths,defaultPriorityRules} from '../../../shared/card-presentation';
 import {AreaField,BoardArea,assertArea} from '../../../shared/board-area';
 import {NativeDraft,NativeField,MappingRole,roles,metadataFields,readNativeArea,draftFrom,roleAllowed,toggleRole,buildNativeArea,extraFieldAllowed,suggestNativeMapping,chooseNativePresentation,chooseNativeGrouping} from '../../../shared/native-mapping';
-@Component({standalone:true,imports:[CommonModule],selector:'com-yrell-kanban-design',changeDetection:ChangeDetectionStrategy.OnPush,
+@Component({standalone:true,imports:[CommonModule,FormsModule],selector:'com-yrell-kanban-design',changeDetection:ChangeDetectionStrategy.OnPush,
  templateUrl:'./yrell-kanban-design.component.html',styleUrls:['./yrell-kanban-design.component.scss']})
 export class YrellKanbanDesignComponent implements OnInit,OnDestroy {
  @Input() model!:YrellKanbanDesignModel;
@@ -31,12 +32,30 @@ export class YrellKanbanDesignComponent implements OnInit,OnDestroy {
  get actionFilterFields(){return this.draft?.fields.filter(f=>f.filter)||[];}
  allowActionField(raw:string){if(raw){try{this.enableRole(raw,'filter');this.error='';}catch(e){this.error=String(e);}}}
  section='data';
+ selectSection(id:string){this.section=id;void this.restoreSecondaryMetadata();}
+ private async restoreSecondaryMetadata(){const d=this.draft,g=this.generation;if(!d||this.destroyed)return;
+  const fields=this.section==='status'?[this.statusMapping]:this.section==='scope'?[this.scopeMapping,this.sectionMapping]:this.section==='assignment'?[this.assignmentGroupMapping,this.assignmentUserMapping]:this.section==='advanced'?d.fields:[];
+  const sources=new Map<string,number>();for(const f of fields)for(const x of [f?.lookup,f?.membership,f?.transitions])if(x?.record?.trim())sources.set(x.record,x.recordId);
+  for(const x of this.section==='relations'?[this.cardRelationDraft]:this.section==='search'?[this.savedSearchDraft]:this.section==='appearance'?[this.avatarDraft||undefined]:[])if(x?.record?.trim())sources.set(x.record,x.recordId);
+  // Read only the active section and reuse metadata already loaded in this designer instance.
+  for(const [record,identity] of sources){if(this.destroyed||g!==this.generation)return;if(this.secondaryMetadata.has(record))continue;await this.loadSecondary(record,identity);}
+ }
+
  readonly sections=[{id:'data',label:'Data source',hint:'Primary form, identity and storage'},{id:'scope',label:'Case types and scope',hint:'Board categories and swimlanes'},{id:'status',label:'Status and workflow',hint:'Status definitions, restrictions and moves'},{id:'assignment',label:'Assignment and users',hint:'Groups, names and personal filters'},{id:'appearance',label:'Card appearance',hint:'Fields, priority, avatars and links'},{id:'actions',label:'Card actions',hint:'Conditional actions in the card menu'},{id:'relations',label:'Related cards',hint:'Related case keys and presentation'},{id:'search',label:'Search and data policy',hint:'Qualifications, saved searches and retention'},{id:'advanced',label:'Advanced settings',hint:'Other field mappings and theme'}];
  private assignmentGroupSelection:number|undefined;
  get assignmentUserId(){return Number(this.presentationValue('assignee'))||this.draft?.myAssigneeField||undefined;}
  get assignmentGroupId(){const id=this.assignmentGroupSelection??this.assignmentUserMapping?.membership?.primaryContextField;return id||undefined;}
  get assignmentUserMapping(){return this.draft?.fields.find(f=>f.id===this.assignmentUserId);}
  get assignmentGroupMapping(){return this.draft?.fields.find(f=>f.id===this.assignmentGroupId);}
+ selectValue(v:unknown):string{return v===undefined||v===null?'':String(v);}
+ statusAdvanced=false;private statusPrimarySelection?:number;
+ simpleStatus(f:AreaField):boolean{return !f.membershipFromTransitions&&(!f.membership||isStatusDirectory(f))&&(!f.lookup||f.lookup.mode==='all'&&!f.lookup.usedOnly)&&(!f.transitions?.primaryContextField||!f.membership||f.transitions.primaryContextField===f.membership.primaryContextField);}
+ statusPrimaryContext(f:AreaField):number|undefined{return this.statusPrimarySelection??(f.membership?.primaryContextField||f.transitions?.primaryContextField||this.draft?.scopeField||this.sectionGrouping||undefined);}
+ setStatusContext(f:AreaField,raw:string){const id=Number(raw)||0;try{const primary=this.statusPrimaryContext(f)||0;if(id&&!primary)throw Error('Select the primary case type field first');syncStatusDirectory(f,id,primary);this.dirty=true;this.error='';}catch(e){this.error=String(e);}}
+ setStatusPrimaryContext(f:AreaField,raw:string){const id=Number(raw)||0;try{if(id){if(id===f.id)throw Error('Case context must differ from status');this.enableRole(raw,'filter');}this.statusPrimarySelection=id;if(!id){delete f.membership;delete f.membershipFromTransitions;if(f.transitions){delete f.transitions.contextField;delete f.transitions.primaryContextField;}}else{if(f.membership)syncStatusDirectory(f,f.membership.contextField,id);if(f.transitions?.contextField)f.transitions.primaryContextField=id;}this.dirty=true;this.error='';}catch(e){this.error=String(e);}}
+ setStatusLookup(f:AreaField,key:string,event:Event,numeric=false){const l=f.lookup;if(!l)return;const m=f.membership;this.setRelated(l,key,event,numeric);if(m)syncStatusDirectory(f,m.contextField,m.primaryContextField);}
+ setStatusTransitionContext(f:AreaField,event:Event){const t=f.transitions;if(!t)return;this.setRelated(t,'contextField',event,true);t.primaryContextField=t.contextField?this.statusPrimaryContext(f)||0:undefined;this.dirty=true;}
+ toggleStatusLookup(f:AreaField){if(f.lookup){delete f.lookup;if(isStatusDirectory(f)||f.membership&&!f.membershipFromTransitions)delete f.membership;}else f.lookup={record:'',recordId:this.draft?.nativeArForm?1:379,key:0,label:0,mode:'all'};this.dirty=true;}
  get statusMapping(){return this.draft?.fields.find(f=>f.id===this.draft?.column);}
  get sectionGrouping(){return this.draft?.sectionField!==undefined?this.draft.sectionField:(this.draft?.lane===this.draft?.scopeField?this.draft?.scopeField:null);}
  get sectionMapping(){return this.draft?.fields.find(f=>f.id===this.sectionGrouping);}
@@ -151,7 +170,7 @@ export class YrellKanbanDesignComponent implements OnInit,OnDestroy {
  setExtraValue(raw:string):void{if(this.draft){this.draft.extraValue=raw;this.dirty=true;}}
  setExtraNull(value:boolean):void{if(this.draft){this.draft.extraNull=value;this.dirty=true;}}
  get scalarFields():NativeField[]{return this.fields.filter(f=>f.scalar);}
- async load():Promise<void>{const n=++this.generation;this.error='';this.message='';this.dirty=false;this.assignmentGroupSelection=this.props.assignmentGroupField!==undefined&&this.props.assignmentGroupField!==''?Number(this.props.assignmentGroupField):undefined;this.testResult='';this.testDetails=[];this.existing=null;this.cardActionDraft=[];this.secondaryMetadata.clear();this.secondaryError='';this.savedSearchDraft=undefined;this.draft=null;this.fields=[];this.loading=false;this.storageWarning='';this.storageInvalid=false;this.personalWarning='';this.personalInvalid=false;
+ async load():Promise<void>{const n=++this.generation;this.error='';this.message='';this.dirty=false;this.assignmentGroupSelection=this.props.assignmentGroupField!==undefined&&this.props.assignmentGroupField!==''?Number(this.props.assignmentGroupField):undefined;this.testResult='';this.testDetails=[];this.existing=null;this.cardActionDraft=[];this.secondaryMetadata.clear();this.secondaryError='';this.savedSearchDraft=undefined;this.draft=null;this.statusPrimarySelection=undefined;this.statusAdvanced=false;this.fields=[];this.loading=false;this.storageWarning='';this.storageInvalid=false;this.personalWarning='';this.personalInvalid=false;
   try{this.existing=readNativeArea(this.props.areaJson);this.cardActionDraft=JSON.parse(JSON.stringify(this.existing?.cardActions||[]));this.avatarDraft=this.existing?.avatarLookup===undefined?undefined:JSON.parse(JSON.stringify(this.existing.avatarLookup));this.priorityDraft=this.existing?.priority?JSON.parse(JSON.stringify(this.existing.priority)):undefined;this.cardRelationDraft=this.existing?.cardRelations?JSON.parse(JSON.stringify(this.existing.cardRelations)):undefined;this.savedSearchDraft=this.existing?.savedSearch?JSON.parse(JSON.stringify(this.existing.savedSearch)):undefined;
    if(this.props.arFormName&&this.props.sourceRecord)throw Error('Choose a regular record or a native AR form, not both');const record=String(this.props.arFormName||this.props.sourceRecord||this.existing?.defaultBoard.dataset.recordDefinition||'');this.arForm=String(this.props.arFormName||'');if(!record){this.message='Choose a Record definition in Component properties, or enter an AR System Form below.';return;}
    this.draft=draftFrom(record,this.props,this.existing);const keep=this.preserveDraft;this.preserveDraft=null;if(keep&&keep.record===record&&(!this.existing||keep.areaKey===this.existing.areaKey))this.draft=keep;if(!this.draft.areaKey){this.generatedKey ||= suggestedAreaKey(record,Array.from(crypto.getRandomValues(new Uint8Array(16)),x=>x.toString(16).padStart(2,'0')).join(''));this.draft.areaKey=this.generatedKey;this.draft.areaName ||= record.split(':').pop()||'Kanban';this.dirty=true;}if(keep)this.dirty=true;this.loading=true;this.cdr.markForCheck();const def=await firstValueFrom(this.metadata.getRecordDefinition(record).pipe(timeout(15000),takeUntil(this.model.designSandbox.destroyed$)));if(this.destroyed||n!==this.generation)return;this.fields=metadataFields(def);if(!this.fields.length)throw Error('No field metadata returned for '+record);if(this.draft.nativeArForm&&!this.fields.some(f=>f.id===1&&f.type==='CharacterFieldDefinition'))throw Error('Native metadata did not expose AR Request ID (1). No REST fallback.');
@@ -159,7 +178,7 @@ export class YrellKanbanDesignComponent implements OnInit,OnDestroy {
    const store=String(this.mappingProps.boardRecordDefinitionName||'').trim();if(!store){this.storageWarning='No board storage selected. Users will see the default board only.';}else{try{if(store===record)throw Error('The source record is not a board storage record. Use built-in storage or select a separate compatible record.');const storage=await firstValueFrom(this.metadata.getRecordDefinition(store).pipe(timeout(15000),takeUntil(this.model.designSandbox.destroyed$)));if(this.destroyed||n!==this.generation)return;const issues=storageIssues(storage);this.storageInvalid=issues.length>0;this.storageWarning=issues.length?'Board storage: '+issues.join('; '):'Board storage field contract verified (permissions not checked).';}catch(e){if(this.destroyed||n!==this.generation)return;this.storageWarning='Could not verify board storage metadata: '+String(e);this.storageInvalid=true;}}
    const personal=String(this.mappingProps.personalRecordDefinitionName||'').trim();if(personal){try{if(personal===record||personal===store)throw Error('Choose a separate preferences record');if(!store)throw Error('Choose a board storage record first');const def=await firstValueFrom(this.metadata.getRecordDefinition(personal).pipe(timeout(15000),takeUntil(this.model.designSandbox.destroyed$)));if(this.destroyed||n!==this.generation)return;const issues=personalStorageIssues(def);this.personalInvalid=issues.length>0;this.personalWarning=issues.length?'Personal preferences: '+issues.join('; '):'Personal preferences field contract verified. Verify Submitter permissions with two ordinary users.';}catch(e){if(this.destroyed||n!==this.generation)return;this.personalInvalid=true;this.personalWarning='Personal preferences: '+String(e);}}else{this.personalWarning='No server preference record selected. Personal choices may be temporary.';}
   }catch(e){if(!this.destroyed&&n===this.generation)this.error=e instanceof Error?e.message:String(e);}
-  finally{if(!this.destroyed&&n===this.generation){this.loading=false;this.cdr.markForCheck();}}
+  finally{if(!this.destroyed&&n===this.generation){this.loading=false;this.cdr.markForCheck();void this.restoreSecondaryMetadata();}}
  }
  arForm='';
  get canStartAr(){return !this.existing&&!this.props.areaJson&&(!this.props.sourceRecord||!!this.props.arFormName);}
