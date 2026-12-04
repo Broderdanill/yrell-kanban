@@ -26,11 +26,13 @@ export function scopedColumnRule(board:KanbanConfiguration|null){return board?.g
 const scopedKeysCache=new WeakMap<import('./related-values').MembershipRule,Map<string,Set<string>>>();
 export function scopedColumnKeys(board:KanbanConfiguration|null,lane:string):Set<string>|undefined{const rule=scopedColumnRule(board);if(!rule)return undefined;let index=scopedKeysCache.get(rule);if(!index){index=new Map();for(const p of rule.pairs){const key=keyOf(p.context),set=index.get(key)||new Set<string>();set.add(keyOf(p.value));if(rule.allowEmpty)set.add('');index.set(key,set);}scopedKeysCache.set(rule,index);}return index.get(lane)??new Set(rule.allowEmpty?['']:[]);}
 export interface BoardSection extends KanbanValue {columns:KanbanValue[];lanes:KanbanValue[];counts:Map<string,number>;wip:Map<string,number>;count:number}
+/** A single speculative render-only move. Never mutate the confirmed row. */
+export interface PendingCardMove {original:any;preview:any}
 export interface Projection {unmatchedStatusCards:number;sections:BoardSection[];laneColumns:Map<string,KanbanValue[]>;allColumns:KanbanValue[];base:any[];filtered:any[];columns:KanbanValue[];lanes:KanbanValue[];counts:Map<string,number>;wip:Map<string,number>;cells:Map<string,Map<string,any[]>>;laneCounts:Map<string,number>}
 /** SDK transports may return seconds, milliseconds or an ISO timestamp. Unknown timestamps stay visible. */
 export function timestampMs(v:unknown):number|undefined{if(v===null||v===undefined||v==='')return undefined;let n=typeof v==='number'?v:typeof v==='string'&&/^\d+(?:\.\d+)?$/.test(v)?Number(v):typeof v==='string'?Date.parse(v):NaN;if(!Number.isFinite(n)||n<=0)return undefined;if(n<1e11)n*=1000;return n;}
 export function recentTerminal(row:any,retention:BoardArea['retention'],days:number|undefined,now=Date.now()):boolean{if(!retention||!days)return true;const k=keyOf(fieldValue(row,retention.terminalField));const terminal=retention.terminalKeys.includes(k)||(retention.minimumStatus!==undefined&&/^-?\d+$/.test(k)&&Number.isSafeInteger(Number(k))&&Number(k)>=retention.minimumStatus);if(!terminal)return true;const time=timestampMs(fieldValue(row,retention.modifiedField));return time===undefined||time>=now-days*86400000;}
-export function projectBoard(rows:any[],board:KanbanConfiguration|null,p:BoardPreferences|undefined,query:string,activeQuick:Set<number>,locale:string,mine?:BoardFilter,qualificationIds?:Set<string>,manualOrder?:ManualOrder,sessionCards?:ReadonlySet<string>,extra?:{scopeField?:Field;retention?:BoardArea['retention'];days?:number;groupField?:Field;groups?:ReadonlySet<string>}):Projection{
+export function projectBoard(rows:any[],board:KanbanConfiguration|null,p:BoardPreferences|undefined,query:string,activeQuick:Set<number>,locale:string,mine?:BoardFilter,qualificationIds?:Set<string>,manualOrder?:ManualOrder,sessionCards?:ReadonlySet<string>,extra?:{scopeField?:Field;retention?:BoardArea['retention'];days?:number;groupField?:Field;groups?:ReadonlySet<string>},pending?:PendingCardMove):Projection{
  const out:Projection={unmatchedStatusCards:0,sections:[],laneColumns:new Map(),base:[],filtered:[],allColumns:[],columns:[],lanes:[],counts:new Map(),wip:new Map(),cells:new Map(),laneCounts:new Map()};if(!board)return out;
  const mode=p?.filterMode??'all';const q=query.trim().toLocaleLowerCase(locale);const quick=p?.quickFilters.filter((_,i)=>activeQuick.has(i))||[];
  const normalFilters=p?.filters.filter(f=>f.field!==extra?.scopeField)||[],scopeFilters=p?.filters.filter(f=>f.field===extra?.scopeField)||[];
@@ -44,8 +46,15 @@ export function projectBoard(rows:any[],board:KanbanConfiguration|null,p:BoardPr
  const hasCustom=quick.some(f=>f.qualification!==undefined||f.savedSearchId!==undefined)||qualificationIds!==undefined;const identity=board.dataset.recordIdField??379;
  out.filtered=sortRows(out.base.filter(r=>(!hasCustom||!!qualificationIds?.has(keyOf(fieldValue(r,identity))))&&(!mine||matchesBoardFilters(r,[mine]))&&(!extra?.groups?.size||extra.groupField!==undefined&&extra.groups.has(keyOf(fieldValue(r,extra.groupField))))&&matchesBoardFilters(r,quick,mode)&&(!q||board.filters.searchFieldIds.some(f=>keyOf(fieldValue(r,f)).toLocaleLowerCase(locale).includes(q)))),p?.sort,locale);
  const col=board.grouping.column,lane=board.grouping.swimlane;const colKey=(r:any)=>col?mappedKey(columnKey(r,board),p?.aliases):UNGROUPED_COLUMN;const rawLane=(r:any)=>lane?keyOf(fieldValue(r,lane.fieldId)):'__ALL__';const sectionKey=(r:any)=>section?keyOf(fieldValue(r,section.fieldId)):'';const laneKey=(r:any)=>section?sectionLaneKey(sectionKey(r),rawLane(r)):rawLane(r);
+ // Apply filters and session visibility to the last confirmed row first. The pending
+ // card stays visible until Helix answers, even if its proposed value leaves the query.
+ out.filtered=out.filtered.filter(r=>{const k=colKey(r),v=columnVisibility(p,k);return v==='all'||(v==='session'&&!!sessionCards?.has(sessionCardKey(board,k,keyOf(fieldValue(r,identity)))));});
+ if(pending&&out.base.includes(pending.original)){
+  out.base=out.base.map(r=>r===pending.original?pending.preview:r);
+  out.filtered=out.filtered.map(r=>r===pending.original?pending.preview:r).filter(r=>columnVisibility(p,colKey(r))!=='hidden');
+ }
  out.allColumns=col?visualColumns(out.base,col,p?.aliases):[{key:UNGROUPED_COLUMN,label:''}];out.columns=out.allColumns.filter(c=>columnVisibility(p,c.key)!=='hidden');
- out.filtered=out.filtered.filter(r=>{const k=colKey(r),v=columnVisibility(p,k);return v==='all'||(v==='session'&&!!sessionCards?.has(sessionCardKey(board,k,keyOf(fieldValue(r,identity)))));});for(const r of out.base){const k=colKey(r);out.wip.set(k,(out.wip.get(k)||0)+1);}
+ for(const r of out.base){const k=colKey(r);out.wip.set(k,(out.wip.get(k)||0)+1);}
  for(const r of out.filtered){const c=colKey(r),l=laneKey(r);out.counts.set(c,(out.counts.get(c)||0)+1);out.laneCounts.set(l,(out.laneCounts.get(l)||0)+1);let cells=out.cells.get(l);if(!cells){cells=new Map();out.cells.set(l,cells);}let cell=cells.get(c);if(!cell){cell=[];cells.set(c,cell);}cell.push(r);}
  if(manualOrder?.length){const order=new Map(manualOrder);for(const [l,cells] of out.cells)for(const [c,cell] of cells)cells.set(c,applyOrder(cell,order.get(orderCell(board,l,c)),r=>rowIdentity(board,r)));}
  if(section){
