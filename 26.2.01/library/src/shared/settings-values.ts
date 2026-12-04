@@ -1,12 +1,12 @@
 import {KanbanValue} from './kanban-core';
-export interface ScopePair {key:string;scope:string;label?:string}
+export interface ScopePair {key:string;scope:string;label?:string;order?:number}
 export interface ValueGroup {key:string;label:string;values:KanbanValue[]}
 /** Scope membership is authoritative; never infer context from names or numeric prefixes. */
 export function scopedSettingsGroups(values:KanbanValue[],pairs:ScopePair[]|undefined,scopes:KanbanValue[],selected:string[],unscopedLabel:string):ValueGroup[]{
  if(!pairs)return [{key:'',label:'',values}];
  const active=scopes.filter(s=>!selected.length||selected.includes(s.key));
  const byScope=new Map<string,Map<string,ScopePair>>();for(const p of pairs){const keys=byScope.get(p.scope)??new Map<string,ScopePair>();keys.set(p.key,p);byScope.set(p.scope,keys);}
- const groups=active.map(s=>({key:s.key,label:s.label,values:values.filter(v=>byScope.get(s.key)?.has(v.key)).map(v=>({...v,label:byScope.get(s.key)?.get(v.key)?.label??v.label}))}));
+ const groups=active.map(s=>({key:s.key,label:s.label,values:values.filter(v=>byScope.get(s.key)?.has(v.key)).sort((a,b)=>(byScope.get(s.key)?.get(a.key)?.order??0)-(byScope.get(s.key)?.get(b.key)?.order??0)).map(v=>({...v,label:byScope.get(s.key)?.get(v.key)?.label??v.label}))}));
  // A missing relationship is not an implicit permission to use a value in every scope.
  if(!scopes.length&&pairs.length)return [{key:'',label:unscopedLabel,values:[]}];
  return groups;

@@ -1,3 +1,4 @@
+import {authoritativeStatus} from './related-values';
 import {CardAction,assertCardActions} from './card-actions';
 import {AvatarMapping,assertAvatarMapping} from './user-avatars';
 import {ManualOrder,decodeOrder} from './manual-order';
@@ -99,10 +100,10 @@ export function assertPreferences(a:BoardArea,p:any):asserts p is BoardPreferenc
  if(p.appearance!==undefined)assertAppearance(a,p.appearance);
  const membership=f&&membershipSource(f);
  if(a.scopeField!==undefined&&membership?.primaryContextField===a.scopeField&&(p.section!=null?p.section!==a.scopeField:p.lane!==a.scopeField)&&new Set(p.filters.filter((x:BoardFilter)=>x.field===a.scopeField&&x.qualification===undefined).map((x:BoardFilter)=>x.value)).size!==1)throw Error('Use the scope field as section (or legacy swimlane), choose a single scope, or use a common column field');
- if(membership&&(membership.primaryContextField===p.lane||membership.primaryContextField===p.section)&&p.aliases?.length)throw Error('Column aliases are not supported for lane-specific columns');
- assertLayout(p.columns,p.aliases,p.wip);
+ if(membership&&(membership.primaryContextField===p.lane||membership.primaryContextField===p.section)&&p.aliases?.length&&!authoritativeStatus(f))throw Error('Column aliases are not supported for lane-specific columns');
+ assertLayout(p.columns,p.aliases,p.wip,authoritativeStatus(f));
  if(p.columnVisibility!==undefined&&(!Array.isArray(p.columnVisibility)||p.columnVisibility.length>100||p.columnVisibility.some((v:any)=>!v||!['session','hidden'].includes(v.mode)||(typeof v.column!=='string'||v.column.length>200||(!f?.lookup||f.lookup.mode!=='all')&&!p.columns.some((c:KanbanValue)=>c.key===v.column))||p.aliases?.some((x:ColumnAlias)=>x.source===v.column))||new Set(p.columnVisibility.map((v:any)=>v.column)).size!==p.columnVisibility.length))throw Error('Invalid column visibility');
- if(p.columns.length&&p.columns.filter((c:KanbanValue)=>!p.aliases?.some((v:ColumnAlias)=>v.source===c.key)).every((c:KanbanValue)=>p.columnVisibility?.some((v:any)=>v.column===c.key&&v.mode==='hidden')))throw Error('At least one column must remain visible');
+ if(!authoritativeStatus(f)&&p.columns.length&&p.columns.filter((c:KanbanValue)=>!p.aliases?.some((v:ColumnAlias)=>v.source===c.key)).every((c:KanbanValue)=>p.columnVisibility?.some((v:any)=>v.column===c.key&&v.mode==='hidden')))throw Error('At least one column must remain visible');
  if(p.moveLane!==undefined&&(typeof p.moveLane!=='boolean'||(p.moveLane&&!canMoveLane(a,p))))throw Error('Lane move not allowed');
  if(!['compact','comfortable'].includes(p.density)||typeof p.hideEmptyLanes!=='boolean'||typeof p.move!=='boolean'||(p.move&&!canWrite(a,p.column)))throw Error('Invalid layout or move permission');
 }
@@ -143,7 +144,7 @@ export function reconcilePreferences(a:BoardArea,input:BoardPreferences):{pref:B
  const f=areaField(a,p.column);
  // The underlying group is unchanged. Reconcile an updated developer-owned value list;
  // do not touch filters, which could otherwise widen the scope of the board.
- if(f?.group&&f.values?.length&&Array.isArray(p.columns)){
+ if(f?.group&&!authoritativeStatus(f)&&f.values?.length&&Array.isArray(p.columns)){
   if(p.columns.some(c=>!c||typeof c.key!=='string'||typeof c.label!=='string')||new Set(p.columns.map(c=>c.key)).size!==p.columns.length)throw Error('Invalid stored columns');
   const allowed=new Set(f.values.map(v=>v.key));
   if(p.columns.some(v=>!allowed.has(v.key))){

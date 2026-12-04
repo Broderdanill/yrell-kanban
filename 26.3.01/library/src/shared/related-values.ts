@@ -127,7 +127,7 @@ function sameValue(c:KanbanConfiguration,field:Field,a:unknown,b:unknown):boolea
 function lookupMeta(f:FieldType):FieldType{return f.character!==undefined||f.numeric||f.integer||f.boolean||f.values?.some(v=>v.value!==null&&v.value!==undefined&&typeof v.value!=='string')?f:{...f,character:true};}
 const equivalentScalar=(a:unknown,b:unknown)=>a===b||(typeof a==='number'&&typeof b==='string'||typeof a==='string'&&typeof b==='number')&&keyOf(a)===keyOf(b);
 const scalar=(v:unknown):v is string|number|boolean|null=>v===null||typeof v==='string'||typeof v==='boolean'||typeof v==='number'&&Number.isFinite(v);
-function sorted(rows:any[],s:NativeLookup){return [...rows].sort((a,b)=>{const x=fieldValue(a,s.sort??s.label),y=fieldValue(b,s.sort??s.label);return typeof x==='number'&&typeof y==='number'?x-y:keyOf(x).localeCompare(keyOf(y),undefined,{numeric:true});});}
+function sorted(rows:any[],s:NativeLookup){return [...rows].sort((a,b)=>{const x=fieldValue(a,s.sort??s.label),y=fieldValue(b,s.sort??s.label);const blank=(v:unknown)=>v===undefined||v===null||v==='';const cmp=blank(x)||blank(y)?Number(blank(x))-Number(blank(y)):typeof x==='number'&&typeof y==='number'?x-y:keyOf(x).localeCompare(keyOf(y),undefined,{numeric:true});return cmp||keyOf(fieldValue(a,s.key)).localeCompare(keyOf(fieldValue(b,s.key)),undefined,{numeric:true})||keyOf(fieldValue(a,s.key)).localeCompare(keyOf(fieldValue(b,s.key)));});}
 export function lookupValues(rows:any[],s:NativeLookup,meta?:FieldType):KanbanValue[]{
  const seen=new Map<string,{value:KanbanValue;row:any}>();for(const row of sorted(rows,s)){const value=normalizeNativeValue(meta?lookupMeta(meta):meta,fieldValue(row,s.key)),label=fieldValue(row,s.label),key=keyOf(value);if(!scalar(value)||!key||typeof label!=='string'||!label.trim()||label.length>120)throw Error('Missing lookup key/label: '+s.record+' [record '+JSON.stringify(keyOf(fieldValue(row,s.recordId)))+'] — key field '+s.key+', label field '+s.label+'; expected non-empty scalar ID and CHAR display name (max 120 characters)');const previous=seen.get(key);if(previous){const updates=(s as ValueLookup).updates||[];if(!s.allowRepeatedKeys||previous.value.label!==label||updates.some(u=>!equivalentScalar(fieldValue(previous.row,u.source),fieldValue(row,u.source))))throw Error('Missing or duplicate lookup key/label (conflicting or non-unique key '+key+'): '+s.record);continue;}seen.set(key,{value:{key,label,value},row});}return [...seen.values()].map(x=>x.value);
 }
@@ -173,7 +173,7 @@ function combinedCatalogue(a:BoardArea,f:AreaField,rows:any[]):any[]{
  }
  const added:any[]=[];for(const {row,value,label} of destinations.values()){
   if(l.updates?.length)throw Error('Destination-only status '+keyOf(value)+' requires a definition row for additional field updates in '+l.record);
-  const item:Record<string,unknown>={[l.key]:value,[l.label]:label,[l.recordId]:fieldValue(row,l.recordId)};if(t.contextField)item[t.contextField]=fieldValue(row,t.contextField);if(l.sort&&!Object.prototype.hasOwnProperty.call(item,l.sort))item[l.sort]=label;added.push(item);
+  const item:Record<string,unknown>={[l.key]:value,[l.label]:label,[l.recordId]:fieldValue(row,l.recordId)};if(t.contextField)item[t.contextField]=fieldValue(row,t.contextField);added.push(item);
  }return [...rows,...added];
 }
 function contextualValues(a:BoardArea,f:AreaField,m:MembershipSource,rows:any[]):{values:KanbanValue[];byContext:Record<string,KanbanValue[]>;rowsByContext:Map<string,any[]>}{
@@ -182,7 +182,7 @@ function contextualValues(a:BoardArea,f:AreaField,m:MembershipSource,rows:any[])
  const byContext:Record<string,KanbanValue[]>=Object.create(null),global=new Map<string,{value:KanbanValue;names:Set<string>}>();
  for(const [context,items] of buckets){const values=lookupValues(items,l,f);byContext[context]=values;for(const v of values){const item=global.get(v.key)||{value:v,names:new Set<string>()};item.names.add(v.label);global.set(v.key,item);}}
  // Global selectors are deliberately neutral for ambiguous IDs; headers/card labels use case context.
- return {values:[...global.values()].map(({value,names})=>({...value,label:names.size===1?value.label:value.key+' (multiple case types)'})),byContext,rowsByContext:buckets};
+ const order=new Map<string,number>();for(const row of sorted(rows,l)){const k=keyOf(normalizeNativeValue(lookupMeta(f),fieldValue(row,l.key)));if(!order.has(k))order.set(k,order.size);}return {values:[...global.values()].sort((a,b)=>(order.get(a.value.key)??Infinity)-(order.get(b.value.key)??Infinity)).map(({value,names})=>({...value,label:names.size===1?value.label:value.key+' (multiple case types)'})),byContext,rowsByContext:buckets};
 }
 const contextualIndexes=new WeakMap<ResolvedValues,Map<string,Map<string,KanbanValue>>>();
 export function contextualValue(c:KanbanConfiguration,field:Field,context:string,key:string):KanbanValue|undefined{
@@ -209,13 +209,14 @@ function membershipPairs(a:BoardArea,f:AreaField,m:MembershipSource,rows:any[]):
    for(const context of contexts){const k=JSON.stringify([keyOf(value),keyOf(context)]);pairs.set(k,{value,context});}}
  }return [...pairs.values()];
 }
-export async function columnSettingsValues(a:BoardArea,field:Field,read:LookupReader,s:AbortSignal,contexts:Map<string,unknown>,section?:Field|null,directory?:AssignmentSnapshot,scopeCatalogue?:KanbanValue[]):Promise<{values:KanbanValue[];scopePairs?:{key:string;scope:string;label?:string}[];scopeField?:Field;scopeValues?:KanbanValue[]}>{
+export async function columnSettingsValues(a:BoardArea,field:Field,read:LookupReader,s:AbortSignal,contexts:Map<string,unknown>,section?:Field|null,directory?:AssignmentSnapshot,scopeCatalogue?:KanbanValue[]):Promise<{values:KanbanValue[];scopePairs?:{key:string;scope:string;label?:string;order?:number}[];scopeField?:Field;scopeValues?:KanbanValue[]}>{
  const f=a.fields.find(f=>f.id===field);if(!f?.lookup)return {values:f?.values||[]};const l=f.lookup;
  if(directory&&a.assignmentDirectory&&(field===a.assignmentDirectory.groupField||field===a.assignmentDirectory.userField)){const x=a.assignmentDirectory,group=field===x.groupField;const values=group?directory.groupValues.slice():directory.userValues.slice();if(l.includeEmpty)values.push({key:'',label:'—',value:null});const m=f.membership;if(!group&&m&&(m.primaryContextField===section||m.primaryContextField===a.scopeField)){const scopePairs=directory.membership.pairs.map(p=>({key:keyOf(p.value),scope:keyOf(p.context)}));return {values,scopePairs,scopeField:m.primaryContextField,scopeValues:directory.groupValues};}return {values};}
  const cm=contextualStatusSource(f);const shared=cm?combinedCatalogue(a,f,await expandCaseWildcards(a,f,await read(query(l,catalogueFields(f),contexts),s),read,s,contexts,scopeCatalogue)):undefined;const cv=cm&&shared?contextualValues(a,f,cm,shared):undefined;const values=cv?.values??await boardScopeValues({...a,scopeField:field},read,s,contexts);if(l.includeEmpty)values.push({key:'',label:'—',value:null});
  const m=membershipSource(f);if(!m||(m.primaryContextField!==a.scopeField&&m.primaryContextField!==section))return {values};
  const rows=shared??await read(query(m,membershipFields(m),contexts),s);
- const scopePairs=membershipPairs(a,f,m,rows).map(p=>({key:keyOf(p.value),scope:keyOf(p.context),label:cv?.byContext[keyOf(p.context)]?.find(v=>v.key===keyOf(p.value))?.label}));
+ const orderIndex=new Map(Object.entries(cv?.byContext??{}).map(([context,vs])=>[context,new Map(vs.map((v,i)=>[v.key,{label:v.label,order:i}]))]));
+ const scopePairs:{key:string;scope:string;label?:string;order?:number}[]=membershipPairs(a,f,m,rows).map(p=>({key:keyOf(p.value),scope:keyOf(p.context),...orderIndex.get(keyOf(p.context))?.get(keyOf(p.value))}));
  if(m.allowEmpty)for(const scope of new Set(scopePairs.map(x=>x.scope)))scopePairs.push({key:'',scope,label:undefined});
  return {values,scopePairs,scopeField:m.primaryContextField,...(m.primaryContextField!==a.scopeField?{scopeValues:await (async()=>{const v=await boardScopeValues({...a,scopeField:m.primaryContextField},read,s,contexts);const contextField=a.fields.find(f=>f.id===m.primaryContextField);return v.length||contextField?.lookup||contextField?.values?.length?v:[...new Set(scopePairs.map(x=>x.scope))].map(key=>({key,label:key,value:key}));})()}:{})};
 }

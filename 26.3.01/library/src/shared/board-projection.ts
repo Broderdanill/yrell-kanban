@@ -1,7 +1,7 @@
 import {Field,KanbanConfiguration,KanbanValue,fieldValue,keyOf,groupValues,UNGROUPED_COLUMN,columnKey} from './kanban-core';
 import type {BoardArea,BoardPreferences,BoardFilter} from './board-area';
 import {contextualColumns} from './related-values';
-import {mappedKey,visualColumns} from './board-layout';
+import {mappedKey,visualColumns,groupedLabels} from './board-layout';
 import {ManualOrder,applyOrder,orderCell,rowIdentity,sectionLaneKey} from './manual-order';
 export interface SortPreference {field:Field;direction:'asc'|'desc'}
 export type FilterMode='all'|'anyPerField';
@@ -53,7 +53,7 @@ export function projectBoard(rows:any[],board:KanbanConfiguration|null,p:BoardPr
   const baseBy=new Map<string,any[]>(),visibleBy=new Map<string,any[]>();for(const [list,map] of [[out.base,baseBy],[out.filtered,visibleBy]] as const)for(const row of list){const k=sectionKey(row);const bucket=map.get(k)||[];bucket.push(row);map.set(k,bucket);}
   // Selected empty sections and configured status columns remain visible. Avoid multiplying a large directory by every section.
   const sections=groupValues(out.base,section).filter(v=>selected.length?selected.includes(v.key):baseBy.has(v.key)||!!section.values.length&&!section.observedOnly);
-  for(const s of sections){const base=baseBy.get(s.key)||[],filtered=visibleBy.get(s.key)||[];const allowed=scopedColumnKeys(board,s.key);const available=out.columns.filter(c=>!allowed||allowed.has(c.key));const columns=col&&allowed?contextualColumns(board,col.fieldId,s.key,available):available;const counts=new Map<string,number>(),wip=new Map<string,number>();for(const row of base){const k=colKey(row);wip.set(k,(wip.get(k)||0)+1);}for(const row of filtered){const k=colKey(row);counts.set(k,(counts.get(k)||0)+1);}
+  for(const s of sections){const base=baseBy.get(s.key)||[],filtered=visibleBy.get(s.key)||[];const allowed=scopedColumnKeys(board,s.key);const available=out.columns.filter(c=>!allowed||allowed.has(c.key));const columns=col&&allowed?groupedLabels(contextualColumns(board,col.fieldId,s.key,available),p?.aliases):available;const counts=new Map<string,number>(),wip=new Map<string,number>();for(const row of base){const k=colKey(row);wip.set(k,(wip.get(k)||0)+1);}for(const row of filtered){const k=colKey(row);counts.set(k,(counts.get(k)||0)+1);}
    const observed=new Set(base.map(rawLane));const membership=lane&&board.membershipRules?.find(r=>r.field===lane.fieldId&&r.contextField===section.fieldId);const permitted=membership?new Set(membership.pairs.filter(p=>keyOf(p.context)===s.key).map(p=>keyOf(p.value))):undefined;if(permitted&&membership?.allowEmpty)permitted.add('');
    const raw=lane?groupValues(base,lane).filter(v=>observed.has(v.key)||(!lane.observedOnly&&!p?.hideEmptyLanes&&(permitted?permitted.size<=30&&permitted.has(v.key):lane.values.length<=30))):[{key:'__ALL__',label:''}];
    const lanes=raw.map(v=>({...v,key:sectionLaneKey(s.key,v.key)})).filter(v=>!lane||!p?.hideEmptyLanes||out.laneCounts.has(v.key));
@@ -61,5 +61,5 @@ export function projectBoard(rows:any[],board:KanbanConfiguration|null,p:BoardPr
    out.sections.push({...s,columns,lanes,counts,wip,count:filtered.length});out.lanes.push(...lanes);
   }return out;
  }
- out.lanes=lane?groupValues(out.base,lane).filter(v=>!p?.hideEmptyLanes||out.laneCounts.has(v.key)):[{key:'__ALL__',label:''}];const scope=extra?.scopeField??scoped?.contextField;if(scope!==undefined&&lane?.fieldId===scope){const filters=p?.filters.filter(f=>f.qualification===undefined&&f.field===scope)||[];if(filters.length)out.lanes=out.lanes.filter(v=>filters.some(f=>f.value===v.key));}if(scoped){for(const l of out.lanes){const allowed=scopedColumnKeys(board,l.key)!;out.laneColumns.set(l.key,col?contextualColumns(board,col.fieldId,l.key,out.columns.filter(c=>allowed.has(c.key))):out.columns);}}return out;
+ out.lanes=lane?groupValues(out.base,lane).filter(v=>!p?.hideEmptyLanes||out.laneCounts.has(v.key)):[{key:'__ALL__',label:''}];const scope=extra?.scopeField??scoped?.contextField;if(scope!==undefined&&lane?.fieldId===scope){const filters=p?.filters.filter(f=>f.qualification===undefined&&f.field===scope)||[];if(filters.length)out.lanes=out.lanes.filter(v=>filters.some(f=>f.value===v.key));}if(scoped){for(const l of out.lanes){const allowed=scopedColumnKeys(board,l.key)!;out.laneColumns.set(l.key,col?groupedLabels(contextualColumns(board,col.fieldId,l.key,out.columns.filter(c=>allowed.has(c.key))),p?.aliases):out.columns);}}return out;
 }
