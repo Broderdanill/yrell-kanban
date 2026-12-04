@@ -1,12 +1,18 @@
 import {KanbanConfiguration,KanbanValue,fieldValue,keyOf,Field,MAX_LOOKUP_ROWS,DEFAULT_LOOKUP_ROWS} from './kanban-core';
-import type {BoardArea,BoardPreferences,BoardFilter} from './board-area';
+import type {BoardArea,BoardPreferences,BoardFilter,AreaField} from './board-area';
 import {compileQualification} from './qualification';
 import {resolveContext} from './context-values';
 import {linkFields} from './card-presentation';
 export interface NativeLookup {record:string;recordId:1|379;key:number;label:number;qualification?:string;sort?:number;maxRows?:number;allowRepeatedKeys?:boolean}
 export interface RelatedUpdate {field:number;source:number}
 export interface ValueLookup extends NativeLookup {mode:'all'|'selected';usedOnly?:boolean;keyType?:'text'|'number';includeEmpty?:boolean;updates?:RelatedUpdate[]}
-export interface MembershipSource {record:string;recordId:1|379;valueField:number;contextField:number;primaryContextField:number;qualification?:string;allowEmpty?:boolean;maxRows?:number;contextDelimiter?:string}
+export interface MembershipSource {record:string;recordId:1|379;valueField:number;additionalValueField?:number;contextField:number;primaryContextField:number;qualification?:string;allowEmpty?:boolean;maxRows?:number;contextDelimiter?:string}
+/** Derive membership dynamically from the same qualified transition rows; do not create reverse transitions. */
+export function membershipSource(f:AreaField):MembershipSource|undefined{
+ if(!f.membershipFromTransitions)return f.membership;
+ const t=f.transitions;if(!t||!t.contextField||!t.primaryContextField)throw Error('Derive statuses from transitions requires both case context fields: '+f.label);
+ return {record:t.record,recordId:t.recordId,valueField:t.from,additionalValueField:t.to,contextField:t.contextField,primaryContextField:t.primaryContextField,qualification:t.qualification,maxRows:t.maxRows,allowEmpty:false};
+}
 export interface MembershipRule {field:Field;contextField:Field;allowEmpty:boolean;pairs:{value:unknown;context:unknown}[]}
 export interface DestinationUpdate {field:Field;key:string;updates:{field:Field;value:string|number|boolean|null}[]}
 export interface ResolvedValues {field:Field;values:KanbanValue[]}
@@ -33,7 +39,9 @@ export function assertRelated(a:BoardArea){
  for(const f of a.fields){
   if(f.lookup){const l=f.lookup;assertLookup(l);if(l.usedOnly!==undefined&&typeof l.usedOnly!=='boolean'||l.keyType!==undefined&&!['text','number'].includes(l.keyType)||l.usedOnly&&!l.keyType)throw Error('Used-only lookup requires source key type: '+f.label);if(!['all','selected'].includes(l.mode)||!(f.group||f.lane||f.card||f.filter||f.labelRole||f.assignee)||l.includeEmpty!==undefined&&typeof l.includeEmpty!=='boolean')throw Error('Invalid related value mapping');if(l.updates!==undefined&&(!Array.isArray(l.updates)||l.updates.length>8||!f.write||new Set(l.updates.map(u=>u.field)).size!==l.updates.length||l.updates.some(u=>!u||!id(u.source)||!safeUpdateField(a.defaultBoard,u.field)||u.field===f.id||!a.fields.some(x=>x.id===u.field))))throw Error('Invalid related update mapping');}
   if(f.transitions){const t=f.transitions;assertSource(t);if(!f.write||!id(t.from)||!id(t.to)||(t.contextField===undefined)!==(t.primaryContextField===undefined)||t.contextField!==undefined&&(!id(t.contextField)||!a.fields.some(x=>x.id===t.primaryContextField)))throw Error('Invalid transition field mapping');}
-  if(f.membership){const m=f.membership;assertSource(m);if(!id(m.valueField)||!id(m.contextField)||!id(m.primaryContextField)||m.primaryContextField===f.id||!a.fields.some(x=>x.id===m.primaryContextField)||m.allowEmpty!==undefined&&typeof m.allowEmpty!=='boolean'||m.contextDelimiter!==undefined&&(typeof m.contextDelimiter!=='string'||!m.contextDelimiter.length||m.contextDelimiter.length>8))throw Error('Invalid membership mapping');}
+  if(f.membershipFromTransitions&&f.lookup?.usedOnly)throw Error('Derived status columns require all status definitions; disable Load only values used on the board: '+f.label);
+  if(f.membershipFromTransitions!==undefined&&typeof f.membershipFromTransitions!=='boolean'||f.membershipFromTransitions&&f.membership)throw Error('Invalid membership source mode: '+f.label);
+  const m=membershipSource(f);if(m){assertSource(m);if(!id(m.valueField)||m.additionalValueField!==undefined&&(!id(m.additionalValueField)||m.additionalValueField===m.valueField)||!id(m.contextField)||!id(m.primaryContextField)||m.primaryContextField===f.id||!a.fields.some(x=>x.id===m.primaryContextField)||m.allowEmpty!==undefined&&typeof m.allowEmpty!=='boolean'||m.contextDelimiter!==undefined&&(typeof m.contextDelimiter!=='string'||!m.contextDelimiter.length||m.contextDelimiter.length>8))throw Error('Invalid membership mapping');}
  }
 }
 /** A bounded cache of completed display-only reads. Never shared between components or sessions. */
@@ -87,21 +95,32 @@ const equivalentScalar=(a:unknown,b:unknown)=>a===b||(typeof a==='number'&&typeo
 const scalar=(v:unknown):v is string|number|boolean|null=>v===null||typeof v==='string'||typeof v==='boolean'||typeof v==='number'&&Number.isFinite(v);
 function sorted(rows:any[],s:NativeLookup){return [...rows].sort((a,b)=>{const x=fieldValue(a,s.sort??s.label),y=fieldValue(b,s.sort??s.label);return typeof x==='number'&&typeof y==='number'?x-y:keyOf(x).localeCompare(keyOf(y),undefined,{numeric:true});});}
 export function lookupValues(rows:any[],s:NativeLookup,meta?:FieldType):KanbanValue[]{
- const seen=new Map<string,{value:KanbanValue;row:any}>();for(const row of sorted(rows,s)){const value=normalizeNativeValue(meta?lookupMeta(meta):meta,fieldValue(row,s.key)),label=fieldValue(row,s.label),key=keyOf(value);if(!scalar(value)||!key||typeof label!=='string'||!label.trim()||label.length>120)throw Error('Missing lookup key/label: '+s.record);const previous=seen.get(key);if(previous){const updates=(s as ValueLookup).updates||[];if(!s.allowRepeatedKeys||previous.value.label!==label||s.sort!==undefined&&!equivalentScalar(fieldValue(previous.row,s.sort),fieldValue(row,s.sort))||updates.some(u=>!equivalentScalar(fieldValue(previous.row,u.source),fieldValue(row,u.source))))throw Error('Missing or duplicate lookup key/label (conflicting or non-unique key '+key+'): '+s.record);continue;}seen.set(key,{value:{key,label,value},row});}return [...seen.values()].map(x=>x.value);
+ const seen=new Map<string,{value:KanbanValue;row:any}>();for(const row of sorted(rows,s)){const value=normalizeNativeValue(meta?lookupMeta(meta):meta,fieldValue(row,s.key)),label=fieldValue(row,s.label),key=keyOf(value);if(!scalar(value)||!key||typeof label!=='string'||!label.trim()||label.length>120)throw Error('Missing lookup key/label: '+s.record+' [record '+JSON.stringify(keyOf(fieldValue(row,s.recordId)))+'] — key field '+s.key+', label field '+s.label+'; expected non-empty scalar ID and CHAR display name (max 120 characters)');const previous=seen.get(key);if(previous){const updates=(s as ValueLookup).updates||[];if(!s.allowRepeatedKeys||previous.value.label!==label||s.sort!==undefined&&!equivalentScalar(fieldValue(previous.row,s.sort),fieldValue(row,s.sort))||updates.some(u=>!equivalentScalar(fieldValue(previous.row,u.source),fieldValue(row,u.source))))throw Error('Missing or duplicate lookup key/label (conflicting or non-unique key '+key+'): '+s.record);continue;}seen.set(key,{value:{key,label,value},row});}return [...seen.values()].map(x=>x.value);
 }
 /** Read only the optional catalogue scope source, without fetching cases or other lookups. */
 export async function boardScopeValues(a:BoardArea,read:LookupReader,s:AbortSignal,contexts:Map<string,unknown>):Promise<KanbanValue[]>{
  const f=a.fields.find(f=>f.id===a.scopeField);if(!f)return [];const l=f.lookup;if(!l)return f.values||[];
  const rows=await read(query(l,[l.key,l.label,...(l.sort?[l.sort]:[])],contexts),s);const values=lookupValues(rows,l,f);if(values.some(v=>!typedValue(f,v.value)))throw Error('Scope value type does not match primary field');return values;
 }
-export async function columnSettingsValues(a:BoardArea,field:Field,read:LookupReader,s:AbortSignal,contexts:Map<string,unknown>):Promise<{values:KanbanValue[];scopePairs?:{key:string;scope:string}[]}>{
+function membershipFields(m:MembershipSource):number[]{return [m.valueField,...(m.additionalValueField?[m.additionalValueField]:[]),m.contextField];}
+function membershipPairs(a:BoardArea,f:AreaField,m:MembershipSource,rows:any[]):MembershipRule['pairs']{
+ const meta=a.fields.find(x=>x.id===m.primaryContextField),pairs=new Map<string,{value:unknown;context:unknown}>();
+ for(const row of rows){const diagnostic=(role:string,field:number,raw:unknown)=>'Invalid membership '+role+': '+m.record+' [record '+JSON.stringify(keyOf(fieldValue(row,m.recordId)))+'] field '+field+' = '+(raw===undefined?'undefined':JSON.stringify(raw)?.slice(0,160))+'; primary field '+(role==='context'?meta?.label:f.label);
+  const rawContext=fieldValue(row,m.contextField);let contexts:unknown[];try{contexts=membershipContexts(rawContext,meta,m.contextDelimiter);}catch{throw Error(diagnostic('context',m.contextField,rawContext));}
+  // Delimited User Group List may legitimately be empty. A missing scalar context cannot authorize a destination.
+  if(!contexts.length){if(rawContext===undefined)throw Error(diagnostic('context',m.contextField,rawContext));continue;}
+  for(const field of [m.valueField,...(m.additionalValueField?[m.additionalValueField]:[])]){const raw=fieldValue(row,field),value=normalizeNativeValue(lookupMeta(f),raw);if(!scalar(value)||!typedValue(f,value))throw Error(diagnostic('row',field,raw));if(value===null||value==='')continue;
+   for(const context of contexts){const k=JSON.stringify([keyOf(value),keyOf(context)]);pairs.set(k,{value,context});}}
+ }return [...pairs.values()];
+}
+export async function columnSettingsValues(a:BoardArea,field:Field,read:LookupReader,s:AbortSignal,contexts:Map<string,unknown>,section?:Field|null):Promise<{values:KanbanValue[];scopePairs?:{key:string;scope:string}[];scopeField?:Field;scopeValues?:KanbanValue[]}>{
  const f=a.fields.find(f=>f.id===field);if(!f?.lookup)return {values:f?.values||[]};const l=f.lookup;
  const values=await boardScopeValues({...a,scopeField:field},read,s,contexts);if(l.includeEmpty)values.push({key:'',label:'—',value:null});
- const m=f.membership;if(!m||m.primaryContextField!==a.scopeField)return {values};
- const rows=await read(query(m,[m.valueField,m.contextField],contexts),s);const scopeMeta=a.fields.find(f=>f.id===a.scopeField);
- const scopePairs=rows.flatMap(row=>{const key=keyOf(normalizeNativeValue(lookupMeta(f),fieldValue(row,m.valueField)));return membershipContexts(fieldValue(row,m.contextField),scopeMeta,m.contextDelimiter).map(scope=>({key,scope:keyOf(scope)}));});
+ const m=membershipSource(f);if(!m||(m.primaryContextField!==a.scopeField&&m.primaryContextField!==section))return {values};
+ const rows=await read(query(m,membershipFields(m),contexts),s);
+ const scopePairs=membershipPairs(a,f,m,rows).map(p=>({key:keyOf(p.value),scope:keyOf(p.context)}));
  if(m.allowEmpty)for(const scope of new Set(scopePairs.map(x=>x.scope)))scopePairs.push({key:'',scope});
- return {values,scopePairs};
+ return {values,scopePairs,scopeField:m.primaryContextField,...(m.primaryContextField!==a.scopeField?{scopeValues:await (async()=>{const v=await boardScopeValues({...a,scopeField:m.primaryContextField},read,s,contexts);const contextField=a.fields.find(f=>f.id===m.primaryContextField);return v.length||contextField?.lookup||contextField?.values?.length?v:[...new Set(scopePairs.map(x=>x.scope))].map(key=>({key,label:key,value:key}));})()}:{})};
 }
 export async function savedSearches(a:BoardArea,read:LookupReader,s:AbortSignal,contexts:Map<string,unknown>):Promise<SavedSearch[]>{const source=a.savedSearch;if(!source)return [];const rows=await read(query({...source,maxRows:source.maxRows??500},[source.key,source.label,source.expression,...(source.sort?[source.sort]:[])],contexts),s);const values=lookupValues(rows,source);const byKey=new Map(rows.map(row=>[keyOf(fieldValue(row,source.key)),row]));return values.map(v=>{try{return {id:v.key,name:v.label,qualification:compileQualification(a,fieldValue(byKey.get(v.key),source.expression))};}catch(e){return {id:v.key,name:v.label,qualification:'',error:e instanceof Error?e.message:String(e)};}});}
 export function savedQuickFilters(filters:BoardFilter[],searches:SavedSearch[]):BoardFilter[]{return filters.map(f=>{if(f.savedSearchId===undefined)return f;const selected=searches.find(x=>x.id===f.savedSearchId);if(!selected||selected.error||!selected.qualification)throw Error('Saved quick search unavailable: '+(f.label||f.savedSearchId));return {...f,qualification:selected.qualification};});}
@@ -133,8 +152,11 @@ export function applyColumnScope(a:BoardArea,b:KanbanConfiguration,p:BoardPrefer
 }
 export async function resolveBoardLookups(a:BoardArea,b:KanbanConfiguration,read:LookupReader,s:AbortSignal,contexts:Map<string,unknown>,boardRows?:any[],displayCache?:DisplayLookupCache,preferences?:BoardPreferences):Promise<KanbanConfiguration>{
  const c=structuredClone(b),rules:TransitionRule[]=[],ruleFields:Field[]=[],memberships:MembershipRule[]=[],updates:DestinationUpdate[]=[],labels:ResolvedValues[]=[];
- c.relatedFieldTypes=Object.fromEntries(a.fields.map(f=>[String(f.id),{numeric:f.numeric,integer:f.integer,boolean:f.boolean,character:(f.lookup||f.transitions||f.membership?lookupMeta(f).character:f.character),values:f.values}]));
+ c.relatedFieldTypes=Object.fromEntries(a.fields.map(f=>[String(f.id),{numeric:f.numeric,integer:f.integer,boolean:f.boolean,character:(f.lookup||f.transitions||f.membership||f.membershipFromTransitions?lookupMeta(f).character:f.character),values:f.values}]));
  const axes=[c.grouping.column,c.grouping.swimlane,c.grouping.section].filter(Boolean);const active=new Set(axes.map(g=>g!.fieldId));
+ // A destination can update other fields. Their restrictions must not be bypassed just because they are not axes.
+ if(c.additionalMoveField)active.add(c.additionalMoveField.field);for(let changed=true;changed;){changed=false;for(const f of a.fields)if(active.has(f.id))for(const u of f.lookup?.updates||[])if(!active.has(u.field)){active.add(u.field);changed=true;}}
+
  type Source={record:string;recordId:1|379;qualification?:string;maxRows?:number};
  const requests=new Map<string,{source:Source;fields:Set<number>;fresh:boolean;pending?:Promise<any[]>}>();
  const sourceKey=(source:Source)=>JSON.stringify(query(source,[],contexts).dataset);
@@ -143,16 +165,16 @@ export async function resolveBoardLookups(a:BoardArea,b:KanbanConfiguration,read
  const groupField=a.fields.find(f=>f.id===a.myAssigneeField)?.membership?.primaryContextField;
  const keysFor=(f:Field)=>[...new Set([...(boardRows||[]).map(r=>keyOf(fieldValue(r,f))),...axes.filter(g=>g!.fieldId===f).flatMap(g=>g!.values.map(v=>v.key)),...(preferences?.filters||[]).filter(x=>x.field===f).map(x=>x.value),...(preferences?.quickFilters||[]).filter(x=>x.field===f).map(x=>x.value)])];
  const scoped=new Map<Field,Source[]>(),scopedMembership=new Map<Field,Source[]>();
- for(const f of a.fields){const l=f.lookup,t=f.transitions,m=f.membership;
+ for(const f of a.fields){const l=f.lookup,t=f.transitions,m=membershipSource(f);
   if(l){const sources=l.usedOnly&&boardRows?scopedLookupQueries(l,l.key,l.keyType!,keysFor(f.id)):[l];scoped.set(f.id,sources);for(const source of sources)register(source,[l.key,l.label,...(l.sort?[l.sort]:[]),...(l.updates||[]).map(u=>u.source)],active.has(f.id)||f.id===groupField||!!l.updates?.length);}
   if(active.has(f.id)&&t)register(t,[t.from,t.to,...(t.contextField?[t.contextField]:[])],true);
-  if(m&&(active.has(f.id)||active.has(m.primaryContextField))){const indirect=a.fields.some(x=>x.lookup?.updates?.some(u=>u.field===f.id))||c.additionalMoveField?.field===f.id;const sources=l?.usedOnly&&boardRows&&l.record===m.record&&l.recordId===m.recordId&&l.key===m.valueField&&!indirect?scopedLookupQueries(m,m.valueField,l.keyType!,keysFor(f.id)):[m];scopedMembership.set(f.id,sources);for(const source of sources)register(source,[m.valueField,m.contextField],true);}
+  if(m&&(active.has(f.id)||active.has(m.primaryContextField))){const indirect=a.fields.some(x=>x.lookup?.updates?.some(u=>u.field===f.id))||c.additionalMoveField?.field===f.id;const sources=!m.additionalValueField&&l?.usedOnly&&boardRows&&l.record===m.record&&l.recordId===m.recordId&&l.key===m.valueField&&!indirect?scopedLookupQueries(m,m.valueField,l.keyType!,keysFor(f.id)):[m];scopedMembership.set(f.id,sources);for(const source of sources)register(source,membershipFields(m),true);}
  }
  const loadMany=async(sources:Source[],fields:number[])=>{const rows:any[]=[];for(const source of sources){rows.push(...await load(source,fields));if(rows.length>MAX_LOOKUP_ROWS)throw Error('Related lookup row limit exceeded: '+source.record);}return rows;};
  for(const f of a.fields){const g=axes.find(x=>x!.fieldId===f.id);if(f.lookup){const l=f.lookup,rows=await loadMany(scoped.get(f.id)!,[l.key,l.label,...(l.sort?[l.sort]:[]),...(l.updates||[]).map(u=>u.source)]);const found=lookupValues(rows,l,f),wanted=l.usedOnly&&boardRows?new Set(keysFor(f.id)):undefined;const values=wanted?found.filter(v=>wanted.has(v.key)):found;if(values.some(v=>!typedValue(f,v.value)))throw Error('Lookup value type does not match primary field: '+f.label);if(l.includeEmpty)values.push({key:'',label:'—',value:null});labels.push({field:f.id,values});
-  if(g){const selected=new Map(g.values.map(v=>[v.key,v])),available=new Map(values.map(v=>[v.key,v]));g.values=l.mode==='all'&&(g!==c.grouping.column||!g.values.length)?values:l.mode==='all'?values.filter(v=>selected.has(v.key)).map(v=>({...v,label:selected.get(v.key)!.label})):g.values.map(v=>{const match=available.get(v.key);return match?{...match,label:v.label}:null;}).filter((v):v is KanbanValue=>v!==null);g.strictValues=true;
+  if(g){const selected=new Map(g.values.map(v=>[v.key,v])),available=new Map(values.map(v=>[v.key,v]));g.values=l.mode==='all'&&(g!==c.grouping.column||!g.values.length||f.membershipFromTransitions)?values:l.mode==='all'?values.filter(v=>selected.has(v.key)).map(v=>({...v,label:selected.get(v.key)!.label})):g.values.map(v=>{const match=available.get(v.key);return match?{...match,label:v.label}:null;}).filter((v):v is KanbanValue=>v!==null);g.strictValues=true;
    if(l.usedOnly&&boardRows)g.observedOnly=true;
-   if(g.values.length>100){if(!boardRows)throw Error('Large grouping catalogue: load board rows or select a smaller set of columns');const observed=new Set(boardRows.map(r=>keyOf(fieldValue(r,g.fieldId))));const explicit=new Set((g===c.grouping.column?b.grouping.column:g===c.grouping.section?b.grouping.section:b.grouping.swimlane)?.values.map(v=>v.key)||[]);g.values=g.values.filter(v=>observed.has(v.key)||explicit.has(v.key)||v.key==='');g.observedOnly=true;}
+   if(g.values.length>100&&!(g===c.grouping.column&&membershipSource(f))){if(!boardRows)throw Error('Large grouping catalogue: load board rows or select a smaller set of columns');const observed=new Set(boardRows.map(r=>keyOf(fieldValue(r,g.fieldId))));const explicit=new Set((g===c.grouping.column?b.grouping.column:g===c.grouping.section?b.grouping.section:b.grouping.swimlane)?.values.map(v=>v.key)||[]);g.values=g.values.filter(v=>observed.has(v.key)||explicit.has(v.key)||v.key==='');g.observedOnly=true;}
    if(l.updates?.length){const byKey=new Map(rows.map(row=>[keyOf(normalizeNativeValue(lookupMeta(f),fieldValue(row,l.key))),row]));for(const v of g.values){const row=byKey.get(v.key);if(!row)throw Error('Related update requires a destination row');updates.push({field:f.id,key:v.key,updates:l.updates.map(u=>{const target=a.fields.find(x=>x.id===u.field)!,value=normalizeNativeValue(target,fieldValue(row,u.source));if(!scalar(value)||!typedValue(target,value))throw Error('Invalid related update value: '+target.label);return {field:u.field,value};})});}}
   }
  }
@@ -160,14 +182,16 @@ export async function resolveBoardLookups(a:BoardArea,b:KanbanConfiguration,read
   const from=transitionValue(row,t,t.from,'From',lookupMeta(f),f.label),to=transitionValue(row,t,t.to,'To',lookupMeta(f),f.label);
   const primaryContext=a.fields.find(x=>x.id===t.primaryContextField),context=t.contextField?transitionValue(row,t,t.contextField,'Context',primaryContext,primaryContext?.label??String(t.primaryContextField)):undefined;
   rules.push({field:f.id,from,to,contextField:t.primaryContextField,context});}}
- if(f.membership&&(active.has(f.id)||active.has(f.membership.primaryContextField))){const m=f.membership,rows=await loadMany(scopedMembership.get(f.id)!,[m.valueField,m.contextField]);memberships.push({field:f.id,contextField:m.primaryContextField,allowEmpty:!!m.allowEmpty,pairs:rows.flatMap(row=>{const value=normalizeNativeValue(lookupMeta(f),fieldValue(row,m.valueField));if(!scalar(value)||!typedValue(f,value))throw Error('Invalid membership row');return membershipContexts(fieldValue(row,m.contextField),a.fields.find(x=>x.id===m.primaryContextField),m.contextDelimiter).map(context=>({value,context}));})});}
+ const m=membershipSource(f);if(m&&(active.has(f.id)||active.has(m.primaryContextField))){const rows=await loadMany(scopedMembership.get(f.id)!,membershipFields(m));memberships.push({field:f.id,contextField:m.primaryContextField,allowEmpty:!!m.allowEmpty,pairs:membershipPairs(a,f,m,rows)});}
  }
- c.transitionFields=ruleFields;c.transitionRules=rules;c.membershipRules=memberships.map(r=>({...r,pairs:[...new Map(r.pairs.map(p=>[JSON.stringify([keyOf(p.value),keyOf(p.context)]),p])).values()]}));c.destinationUpdates=updates;c.relatedLabels=labels;return c;
+ c.transitionFields=ruleFields;c.transitionRules=rules;c.membershipRules=memberships.map(r=>({...r,pairs:[...new Map(r.pairs.map(p=>[JSON.stringify([keyOf(p.value),keyOf(p.context)]),p])).values()]}));c.destinationUpdates=updates;c.relatedLabels=labels;
+ const column=c.grouping.column,rule=column&&memberships.find(r=>r.field===column.fieldId);if(column&&rule&&column.values.length>100){const available=new Set(column.values.map(v=>v.key)),counts=new Map<string,Set<string>>();for(const pair of rule.pairs){if(!available.has(keyOf(pair.value)))continue;const k=keyOf(pair.context),set=counts.get(k)||new Set<string>();set.add(keyOf(pair.value));counts.set(k,set);}for(const [context,keys] of counts){if(keys.size+(rule.allowEmpty&&available.has('')?1:0)>100)throw Error('More than 100 available columns for context '+context+'; narrow the status source qualification');}}
+ return c;
 }
 /** Include source record and field in invalid transition diagnostics. */
 function transitionValue(row:any,source:TransitionSource,field:number,role:string,meta:FieldType|undefined,label:string):unknown{
  const raw=fieldValue(row,field),value=normalizeNativeValue(meta,raw);
- if(!scalar(value)||meta&&!typedValue(meta,value)){
+ if(!scalar(value)||meta&&!typedValue(meta,value)||role==='Context'&&(value===null||value==='')){
   const describe=(x:unknown)=>x===undefined?'undefined':x===null?'null':typeof x==='string'?JSON.stringify(x.slice(0,120)):typeof x==='number'||typeof x==='boolean'?String(x):'['+typeof x+']';
   const expected=meta?.integer?'INT':meta?.numeric?'numeric':meta?.character?'CHAR':meta?.boolean?'boolean':'scalar';
   throw Error('Invalid transition row: '+source.record+' [record '+describe(fieldValue(row,source.recordId))+'] '+role+' field '+field+' = '+describe(raw)+' ('+typeof raw+'); expected '+expected+' compatible with '+label);

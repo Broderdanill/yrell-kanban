@@ -10,7 +10,7 @@ const signal=new AbortController().signal;
  const {pref,adjusted}=reconcilePreferences(a,old);assert(adjusted);assert.equal(pref.section,scope);assert.equal(pref.lane,null);assert.deepEqual(pref.filters,old.filters);assert.deepEqual(pref.columns,old.columns);
  const oldKey=orderCell(effectiveBoard(a,old),'1','101');assert.equal(orderCell(effectiveBoard(a,pref),sectionLaneKey('1','__ALL__'),'101'),oldKey);
  const p={...pref,lane:group,moveLane:false,filters:[{field:scope,value:'1'},{field:scope,value:'3'}],filterMode:'anyPerField'};
- assertPreferences(a,p);assert.throws(()=>assertPreferences(a,{...p,lane:scope}),/overlaps/);
+ assertPreferences(a,p);const {singleScopeValid,assertArea}=get('board-area');assert.equal(singleScopeValid(a,p),true);const locked={...a,singleScope:true};assertArea(locked);assert.equal(singleScopeValid(locked,p),false);assert.equal(singleScopeValid(locked,{...p,filters:[]}),false);assert.equal(singleScopeValid(locked,{...p,filters:[p.filters[0]]}),true);assertPreferences(locked,p);assert.throws(()=>assertPreferences(a,{...p,lane:scope}),/overlaps/);
  const {query,fixtures}=require('./case-move-fixture.cjs')(root);const b=applyColumnScope(a,await resolveBoardLookups(a,effectiveBoard(a,p),async q=>query(q),signal,{},fixtures.Case,undefined,p),p);
  assert(fieldsFor(b).includes(scope));const result=projectBoard(fixtures.Case,b,p,'',new Set(),'sv-SE',undefined,undefined,undefined,undefined,{scopeField:scope});
  assert.deepEqual(result.sections.map(s=>s.key),['1','3']);assert.equal(result.sections[0].columns.length,7);assert.equal(result.sections[1].columns.length,7);assert(result.sections[0].columns.every(c=>+c.key>=100&&+c.key<200));assert(result.sections[1].columns.every(c=>+c.key>=300&&+c.key<400));

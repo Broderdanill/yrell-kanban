@@ -26,6 +26,7 @@ node "$ROOT/tests/area.test.cjs" "$TMP" "$ROOT" || exit 1
 node "$ROOT/tests/related-values.test.cjs" "$TMP" "$ROOT" || exit 1
 node "$ROOT/tests/large-directory.test.cjs" "$TMP" "$ROOT" || exit 1
 node "$ROOT/tests/mixed-rule-types.test.cjs" "$TMP" "$ROOT" || exit 1
+node "$ROOT/tests/derived-status.test.cjs" "$TMP" "$ROOT" || exit 1
 node "$ROOT/tests/context-navigation.test.cjs" "$TMP" "$ROOT" || exit 1
 node "$ROOT/tests/presentation.test.cjs" "$TMP" "$ROOT" || exit 1
 node "$ROOT/tests/release098.test.cjs" "$TMP" "$ROOT" || exit 1

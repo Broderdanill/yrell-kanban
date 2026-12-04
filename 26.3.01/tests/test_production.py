@@ -9,7 +9,7 @@ class Production(unittest.TestCase):
   target=(ROOT/'config/sdk-target.txt').read_text().strip()
   node={'26.2.01':'22.23.2','26.3.01':'22.23.2'}[target]
   p=self.shell(target,'printf "%s\\n" "$SDK_VERSION" "$NODE_VERSION" "$RELEASE_DIR" "$(project_path library)" "$MAVEN_REPO"');self.assertEqual(p.returncode,0,p.stderr)
-  lines=p.stdout.splitlines();self.assertEqual(lines[:2],[target+'-SNAPSHOT',node]);self.assertTrue(lines[2].endswith(f'/release/{target}/0.9.15'));self.assertIn(f'/.sdk-build/{target}-0.9.15/',lines[3]);self.assertTrue(lines[4].endswith('yrell-kanban-26.2.01' if target=='26.2.01' else 'repository'))
+  lines=p.stdout.splitlines();self.assertEqual(lines[:2],[target+'-SNAPSHOT',node]);self.assertTrue(lines[2].endswith(f'/release/{target}/0.9.18'));self.assertIn(f'/.sdk-build/{target}-0.9.18/',lines[3]);self.assertTrue(lines[4].endswith('yrell-kanban-26.2.01' if target=='26.2.01' else 'repository'))
  def test_other_target_rejected(self):
   target=(ROOT/'config/sdk-target.txt').read_text().strip();other='26.2.01' if target=='26.3.01' else '26.3.01'
   self.assertNotEqual(self.shell(other,'echo BAD').returncode,0)
@@ -22,7 +22,7 @@ class Production(unittest.TestCase):
  def test_pom_wrong_sdk_rejected(self):
   with tempfile.TemporaryDirectory() as t:
    p=Path(t);(p/'pom.xml').write_text('<project><properties><rx-sdk.bundleId>com.yrell.kanban.lib</rx-sdk.bundleId><rx-sdk.version>26.3.01-SNAPSHOT</rx-sdk.version><rx-sdk.bundleIsApplication>false</rx-sdk.bundleIsApplication></properties></project>')
-   cmd=['python3',str(ROOT/'tools/configure-project.py'),t,'library','0.9.15']
+   cmd=['python3',str(ROOT/'tools/configure-project.py'),t,'library','0.9.18']
    self.assertEqual(subprocess.run(cmd+['26.3.01-SNAPSHOT'],capture_output=True).returncode,0)
    self.assertNotEqual(subprocess.run(cmd+['26.2.01-SNAPSHOT'],capture_output=True).returncode,0)
  def test_latest_same_sdk_lock_preferred(self):
@@ -60,6 +60,12 @@ class Production(unittest.TestCase):
     newest.unlink();newest.symlink_to(foreign);self.assertEqual(selected(),str(oldest))
     newest.unlink();newest.write_text('latest same SDK')
    self.assertEqual(selected(),str(newest))
+ def test_app_upgrade_requires_compatibility_and_no_seeds(self):
+  if (ROOT/'config/sdk-target.txt').read_text().strip()!='26.3.01':return
+  env={**os.environ,'YK_COMPATIBLE_APP_UPGRADE':'0','YK_SEED_CASE_DEMO':'0','YK_SEED_AVATARS':'0','YK_SEED_CASE_DELTA':'0'}
+  cmd=['bash',str(ROOT/'deploy.sh'),'--all','--upgrade','--reactor']
+  p=subprocess.run(cmd,env=env,capture_output=True,text=True);self.assertNotEqual(p.returncode,0);self.assertIn('YK_COMPATIBLE_APP_UPGRADE=1',p.stdout+p.stderr)
+  p=subprocess.run(cmd,env={**env,'YK_COMPATIBLE_APP_UPGRADE':'1','YK_SEED_CASE_DEMO':'1'},capture_output=True,text=True);self.assertNotEqual(p.returncode,0);self.assertIn('must not import demo seeds',p.stdout+p.stderr)
  def test_default_target_matches_nvmrc(self):
   target=(ROOT/'config/sdk-target.txt').read_text().strip();self.assertIn(target,['26.2.01','26.3.01']);self.assertEqual((ROOT/'.nvmrc').read_text().strip(),{'26.2.01':'22.23.2','26.3.01':'22.23.2'}[target])
 if __name__=='__main__':unittest.main(verbosity=2)

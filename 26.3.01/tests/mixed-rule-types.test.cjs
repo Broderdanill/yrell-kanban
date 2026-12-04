@@ -14,7 +14,7 @@ const resolve=(a,r)=>resolveBoardLookups(a,base,async q=>r[q.dataset.recordDefin
  // Every independent combination of primary status/context and the five related key types.
  for(let mask=0;mask<128;mask++){
   const b=Array.from({length:7},(_,i)=>!!(mask&(1<<i))),[st,ct,ss,cs,fr,to,rc]=b;
-  const a=makeArea(st,ct),r=records(ss,cs,fr,to,rc),c=await resolve(a,r);
+  const a=makeArea(st,ct),r=records(ss,cs,fr,to,rc),c=await resolve(a,r);const derived=structuredClone(a);delete derived.fields[0].membership;derived.fields[0].membershipFromTransitions=true;const dc=await resolve(derived,r);assert.equal(dc.membershipRules[0].pairs.length,2);assert.equal(plannedUpdates(dc,[{field:status,value:val(200,!st)}],f=>f===status?val(100,st):val(4,ct)).get(status),val(200,st));assert(!allowedTransition(dc,status,200,100,()=>val(4,ct)));
   const row={1:'card',8:'Case',10:val(100,st),11:val(4,ct)};
   const target=c.grouping.column.values.find(v=>v.key==='200').value;
   assert.equal(target,val(200,st));

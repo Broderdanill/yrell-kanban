@@ -20,9 +20,13 @@ if [[ "$mode" == --upgrade ]];then
 else
  export YK_UPGRADE=0
 fi
-if [[ "${YK_SEED_CASE_DELTA:-0}" != 0 ]];then fail 'Clean 0.9.15 does not support delta seed; use first-deploy with full data';fi
+if [[ "${YK_SEED_CASE_DELTA:-0}" != 0 ]];then fail 'Clean 0.9.18 does not support delta seed; use first-deploy with full data';fi
 if [[ "$SDK_TARGET" == 26.2.01 && "$mode" != --manual ]];then fail 'SDK 26.2.01 is ZIP-only; use build.sh --all';fi
-if [[ "$selection" != --library && "$mode" != --first-deploy && "$mode" != --manual ]];then fail 'Clean 0.9.15 application must be installed with --first-deploy after removing the old app; no in-place upgrade';fi
+if [[ "$selection" != --library && "$mode" == --existing ]];then fail 'App --existing export mode is not supported';fi
+if [[ "$selection" != --library && "$mode" == --upgrade ]];then
+ [[ "${YK_COMPATIBLE_APP_UPGRADE:-0}" == 1 ]] || fail 'App upgrade requires YK_COMPATIBLE_APP_UPGRADE=1 after verifying the installed compatible 0.9.17 demo schema and backing up the server'
+ [[ "${YK_SEED_CASE_DEMO:-0}" == 0 && "${YK_SEED_AVATARS:-0}" == 0 ]] || fail 'Application upgrade must not import demo seeds'
+fi
 preflight
 # Build before password prompt, then validate the actual artifacts.
 unset HELIX_PASSWORD
