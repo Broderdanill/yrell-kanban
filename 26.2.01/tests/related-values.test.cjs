@@ -51,7 +51,7 @@ await test('AR User Group List is split into whole numeric IDs and intersected w
  assert.deepEqual(membershipContexts(['001','1'],{},';'),['001','1']);assert.deepEqual(membershipContexts(null,{numeric:true},';'),[]);
  assert.throws(()=>membershipContexts('10000;invalid;',{numeric:true,integer:true},';'),/Invalid membership/);
  const a=config('shared'),assignee=a.fields.find(f=>f.id===a.myAssigneeField),group=a.fields.find(f=>f.id===assignee.membership.primaryContextField);
- delete a.assignmentDirectory; // exercise independent generic membership mapping, not unified directory
+ delete a.assignmentDirectory; delete a.restrictBoardEditors; // exercise independent generic membership mapping, not unified directory
  assignee.membership={record:'User',recordId:1,valueField:101,contextField:104,primaryContextField:group.id,contextDelimiter:';',qualification:"'101' != $NULL$"};
  group.lookup={record:'Group',recordId:1,key:105,label:106,mode:'all',qualification:"'105' >= 10000"};assertArea(a);
  const read=async q=>{assert.equal(q.dataset.recordIdField,1);if(q.dataset.recordDefinition==='User'){assert(q.dataset.qualification.includes("'101' = $USER$"));return [{104:'1;299982;10000;111021;'}];}assert.equal(q.dataset.recordDefinition,'Group');assert.equal(q.dataset.qualification,"'105' >= 10000");return [{105:10000,106:'Support'},{105:100000,106:'Not a member'},{105:111021,106:'Operations'}];};

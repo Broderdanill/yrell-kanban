@@ -42,3 +42,13 @@ export function boardQualification(area:BoardArea,base:string|undefined,filters:
 }
 export function needsBoardFilter(area:BoardArea|null,p:BoardPreferencesLike|undefined):boolean{return !!area?.requireBoardFilter&&!p?.filters.length&&!p?.savedSearchId&&p?.groupKeys===undefined;}
 type BoardPreferencesLike={filters:BoardFilter[];savedSearchId?:string;groupKeys?:string[]};
+
+/** Restrict native case reads to the accessible, qualified reference catalogue, independently of observed cards. */
+export function caseCatalogueQualification(area:BoardArea,base:string|undefined,keys:readonly string[],selected:readonly string[]=[]):string{
+ const field=area.fields.find(f=>f.id===area.scopeField);if(!field||!field.lookup||typeof field.id!=='number'||area.defaultBoard.dataset.adapter!=='HELIX_RECORD')return base||'';
+ const wanted=new Set(selected),values=[...new Set(keys)].filter(k=>k!=='%'&&k!==''&&(!wanted.size||wanted.has(k)));
+ const terms=values.map(value=>boardQualification(area,undefined,[{field:field.id,value}]));
+ const name="'"+field.id+"'",q=terms.length?terms.join(' OR '):name+' = $NULL$ AND '+name+' != $NULL$';
+ if(q.length>10000)throw Error('Case type qualification too long; narrow the case type source qualification');
+ return [base,q].filter(Boolean).map(v=>'('+v+')').join(' AND ');
+}

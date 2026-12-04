@@ -475,5 +475,6 @@
       }
     ],
     "seedMyGroups": true
-  }
+  },
+  "restrictBoardEditors": true
 }
