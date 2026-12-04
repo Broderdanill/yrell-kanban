@@ -7,12 +7,12 @@ def csvrows(n):
 def data(n):return ET.fromstring(''.join(re.findall(r'^   data           : (.*)$',(REC/(n+'.data')).read_text(),re.M)).replace('\x01','\n'))
 class CaseDemo(unittest.TestCase):
  def test_counts_xml_and_csv(self):
-  self.assertEqual(len(NAMES),18);self.assertEqual(sum(COUNTS.values()),3561)
+  self.assertEqual(len(NAMES),17);self.assertEqual(sum(COUNTS.values()),3561)
   for n in NAMES:
    self.assertEqual(len(data(n)),COUNTS[n],n)
    if n!='CaseBoard':self.assertEqual(len(csvrows(n)),COUNTS[n],n)
  def test_case_references_and_base_status(self):
-  cases=csvrows('Case');types={r['CaseTypeId'] for r in csvrows('CaseType')};statuses={r['CaseTypeStatusId']:r for r in csvrows('CaseTypeStatus')};priorities={r['CasePriorityId']:r for r in csvrows('CasePriority')};groups={r['CaseAssignmentGroupId']:r for r in csvrows('CaseAssignmentGroup')};members={(r['LoginId'],r['CaseAssignmentGroupId']) for r in csvrows('CaseAssignmentMembership')};base={'0':'New','1':'Assigned','2':'Fixed','3':'Rejected','4':'Closed'}
+  cases=csvrows('Case');types={r['CaseTypeId'] for r in csvrows('CaseType')};statuses={r['CaseTypeStatusId']:r for r in csvrows('CaseStatusWorkflow') if not r['ToStatus']};priorities={r['CasePriorityId']:r for r in csvrows('CasePriority')};groups={r['CaseAssignmentGroupId']:r for r in csvrows('CaseAssignmentGroup')};members={(r['LoginId'],r['CaseAssignmentGroupId']) for r in csvrows('CaseAssignmentMembership')};base={'0':'New','1':'Assigned','2':'Fixed','3':'Rejected','4':'Closed'}
   for c in cases:
    t=c['CaseTypeId'];self.assertIn(t,types);self.assertEqual(statuses[c['CaseTypeStatusId']]['CaseTypeId'],t);self.assertEqual(priorities[c['CasePriorityId']]['CaseTypeId'],t);self.assertEqual(c['Status'],base[statuses[c['CaseTypeStatusId']]['BaseStatus']]);g=c['CaseAssignmentGroupId'];self.assertEqual(groups[g]['GroupLevel'],'3');self.assertEqual(groups[groups[g]['ParentGroupId']]['GroupLevel'],'2');self.assertEqual(groups[groups[groups[g]['ParentGroupId']]['ParentGroupId']]['GroupLevel'],'1');
    if c['AssigneeLoginId']:self.assertIn((c['AssigneeLoginId'],g),members)
@@ -21,8 +21,26 @@ class CaseDemo(unittest.TestCase):
    for r in csvrows(n):self.assertIn(r['CaseId'],ids)
   for r in csvrows('CaseRelation'):
    if r['RelatedCaseId']:self.assertIn(r['RelatedCaseId'],ids)
-  for r in csvrows('CaseTypeStatusTransition'):
-   self.assertEqual(statuses[r['FromStatusId']]['CaseTypeId'],r['CaseTypeId']);self.assertEqual(statuses[r['ToStatusId']]['CaseTypeId'],r['CaseTypeId'])
+  for r in csvrows('CaseStatusWorkflow'):
+   if not r['ToStatus']:continue
+   self.assertEqual(statuses[r['CaseTypeStatusId']]['CaseTypeId'],r['CaseTypeId']);self.assertEqual(statuses[r['ToStatus']]['CaseTypeId'],r['CaseTypeId'])
+ def test_combined_workflow_seed(self):
+  from collections import Counter
+  rows=csvrows('CaseStatusWorkflow');definitions=[r for r in rows if not r['ToStatus']];moves=[r for r in rows if r['ToStatus']]
+  self.assertEqual((len(rows),len(definitions),len(moves)),(110,35,75));self.assertEqual(len({r['WorkflowRowId'] for r in rows}),110)
+  self.assertTrue(any(n>1 for n in Counter((r['CaseTypeId'],r['CaseTypeStatusId']) for r in moves).values()))
+  self.assertEqual(len({(r['CaseTypeId'],r['CaseTypeStatusId'],r['ToStatus']) for r in moves}),75)
+  model=json.loads((DEMO/'model.json').read_text())['CaseStatusWorkflow'];schema={f['name']:f['id'] for f in model}
+  xml=data('CaseStatusWorkflow');self.assertEqual(len({r.find('f379_ID').text for r in xml}),110);self.assertEqual(len({r.find('f1_Display_ID').text for r in xml}),110)
+  def xmlval(row,name):
+   fid=schema[name];return row.find(f'f{fid//1000}_{fid%1000:03d}_{name}').text or ''
+  self.assertEqual([{n:xmlval(x,n) for n in schema} for x in xml],[{n:r[n] for n in schema} for r in rows])
+  d=json.loads('\n'.join(re.findall(r'^   definition     : (.*)$',(REC/'CaseStatusWorkflow.def').read_text(),re.M)))
+  self.assertEqual([x['indexFieldIds'] for x in d['indexDefinitions'] if x['unique']],[[536870921]])
+  for old in ['CaseTypeStatus','CaseTypeStatusTransition']:
+   self.assertFalse((REC/(old+'.def')).exists());self.assertFalse((AR/(old+'.csv')).exists())
+  mapping=ET.fromstring(''.join(re.findall(r'^   data-mapping   : (.*)$',(REC/'CaseStatusWorkflow.data').read_text(),re.M)).replace('\x01','\n'))
+  mapped={int(x.attrib['arFieldId']) for x in mapping.iter() if x.tag.endswith('fieldMapping')};self.assertTrue(set(schema.values())<=mapped)
  def test_dice_demo(self):
   users=[r for r in csvrows("CaseAssignmentUser") if r["LoginId"]=="dice"];self.assertEqual(len(users),1);self.assertEqual(users[0]["Enabled"],"Y")
   memberships={r["CaseAssignmentGroupId"] for r in csvrows("CaseAssignmentMembership") if r["LoginId"]=="dice" and r["Enabled"]=="Y"};self.assertEqual(len(memberships),10)
@@ -73,5 +91,5 @@ class CaseDemo(unittest.TestCase):
     dest=Path(t)/'db/record';dest.mkdir(parents=True)
     for p in REC.iterdir():shutil.copy2(p,dest/p.name)
     subprocess.run(['python3',str(ROOT/'tools/stage-demo-seeds.py'),t],env={**os.environ,'YK_UPGRADE':upgrade,'YK_SEED_CASE_DEMO':seed,'YK_SEED_CASE_DELTA':'0'},check=True)
-    self.assertEqual(len(list(dest.glob('*.def'))),19);self.assertEqual({p.stem for p in dest.glob('*.data')},{p.stem for p in REC.glob('*.data')} if upgrade=='0' else set(NAMES) if seed=='1' else set());self.assertEqual({p.stem for p in dest.glob('*.data')},{p.stem for p in dest.glob('*.options')})
+    self.assertEqual(len(list(dest.glob('*.def'))),18);self.assertEqual({p.stem for p in dest.glob('*.data')},{p.stem for p in REC.glob('*.data')} if upgrade=='0' else set(NAMES) if seed=='1' else set());self.assertEqual({p.stem for p in dest.glob('*.data')},{p.stem for p in dest.glob('*.options')})
 if __name__=='__main__':unittest.main(verbosity=2)

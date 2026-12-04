@@ -1,0 +1,11 @@
+# 0.9.21 — unified assignment directory
+
+Fresh deployment of both bundles. Configure **Assignment and users** with one native AR Form (including a join form) or Innovation Studio record. Map the primary assigned group and assigned user fields, source native unique row ID, login name, full name, and ordered group ID/name pairs (1–32 levels). Use a qualification to exclude inactive entries. The deepest populated level on each row represents direct membership; ancestors are visible groups but do not imply membership. Include a row with blank login for groups without users if those groups must be selectable. Use a unique native row ID, not a group ID or login. Repeated memberships and group IDs are deduplicated; conflicting names/paths or gaps in hierarchy levels raise an error.
+
+The directory is fetched paginated and indexed once per component lifetime/configuration and resolved qualification, plus a native current-user query against the same source. Board changes, card filtering and refresh reuse the in-memory directory. Reload the page to refresh directory changes. No persistent browser storage for the directory. Directory cap defaults to 20,000 rows, configurable up to 50,000; overflow raises an error instead of silently omitting memberships.
+
+Optional **Default new boards to my groups** creates an editable native group restriction in Filters, combined with other qualifications by AND, before card pagination. Selected groups are ORed. Empty enabled selection fails closed; disable the restriction explicitly to search all groups. Up to 500 group values and 10,000 qualification characters are supported. This is a convenience filter, not an authorization boundary; server permissions remain authoritative.
+
+Demo CaseAssignmentMembership contains flattened join-shaped test rows, three group levels and full names. The same record is mapped for both group and person. It is an editable stand-alone demo record, not a native live join; changes to separate reference tables do not synchronize into it. In production map your native join directly. No migration of old demo boards/records is supplied. Status workflow from 0.9.20 remains unchanged.
+
+Local TypeScript and fixture tests are not a native Helix SDK build or deployment. Validate real join performance and view rendering on the target server.

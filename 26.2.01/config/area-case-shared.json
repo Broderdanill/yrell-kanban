@@ -81,7 +81,7 @@
       "numeric": true,
       "integer": true,
       "lookup": {
-        "record": "com.yrell.kanban:CaseTypeStatus",
+        "record": "com.yrell.kanban:CaseStatusWorkflow",
         "recordId": 379,
         "key": 536870913,
         "label": 536870916,
@@ -93,19 +93,22 @@
             "field": 7,
             "source": 536870917
           }
-        ]
+        ],
+        "allowRepeatedKeys": true
       },
       "transitions": {
-        "record": "com.yrell.kanban:CaseTypeStatusTransition",
+        "record": "com.yrell.kanban:CaseStatusWorkflow",
         "recordId": 379,
-        "to": 536870916,
+        "to": 536870922,
         "contextField": 536870914,
         "primaryContextField": 536870916,
-        "qualification": "'536870917' = \"Y\"",
-        "from": 536870915
+        "qualification": "'536870919' = \"Y\"",
+        "from": 536870913,
+        "toLabel": 536870923,
+        "combined": true
       },
       "membership": {
-        "record": "com.yrell.kanban:CaseTypeStatus",
+        "record": "com.yrell.kanban:CaseStatusWorkflow",
         "recordId": 379,
         "valueField": 536870913,
         "contextField": 536870914,
@@ -173,21 +176,13 @@
       "numeric": true,
       "integer": true,
       "lookup": {
-        "record": "com.yrell.kanban:CaseAssignmentGroup",
+        "record": "com.yrell.kanban:CaseAssignmentMembership",
         "recordId": 379,
-        "key": 536870913,
-        "label": 536870914,
+        "qualification": "'536870916' = \"Y\"",
+        "key": 536870915,
+        "label": 536870921,
         "mode": "all",
-        "qualification": "'536870917' = \"Y\" AND '536870916' = 3",
-        "sort": 536870914
-      },
-      "membership": {
-        "record": "com.yrell.kanban:CaseTypeAssignmentGroup",
-        "recordId": 379,
-        "valueField": 536870915,
-        "contextField": 536870914,
-        "primaryContextField": 536870916,
-        "qualification": "'536870916' = \"Y\""
+        "allowRepeatedKeys": true
       }
     },
     {
@@ -200,23 +195,23 @@
       "assignee": true,
       "write": true,
       "lookup": {
-        "record": "com.yrell.kanban:CaseAssignmentUser",
+        "record": "com.yrell.kanban:CaseAssignmentMembership",
         "recordId": 379,
-        "key": 536870913,
-        "label": 536870914,
+        "qualification": "'536870916' = \"Y\"",
+        "key": 536870914,
+        "label": 536870922,
         "mode": "all",
-        "qualification": "'536870915' = \"Y\"",
-        "sort": 536870914,
+        "allowRepeatedKeys": true,
         "includeEmpty": true
       },
       "membership": {
         "record": "com.yrell.kanban:CaseAssignmentMembership",
         "recordId": 379,
+        "qualification": "'536870916' = \"Y\"",
         "valueField": 536870914,
         "contextField": 536870915,
         "primaryContextField": 536870919,
-        "allowEmpty": true,
-        "qualification": "'536870916' = \"Y\""
+        "allowEmpty": true
       }
     },
     {
@@ -455,5 +450,29 @@
         "color": "#47769a"
       }
     ]
+  },
+  "assignmentDirectory": {
+    "record": "com.yrell.kanban:CaseAssignmentMembership",
+    "recordId": 379,
+    "qualification": "'536870916' = \"Y\"",
+    "groupField": 536870919,
+    "userField": 536870920,
+    "login": 536870914,
+    "fullName": 536870922,
+    "levels": [
+      {
+        "key": 536870917,
+        "label": 536870918
+      },
+      {
+        "key": 536870919,
+        "label": 536870920
+      },
+      {
+        "key": 536870915,
+        "label": 536870921
+      }
+    ],
+    "seedMyGroups": true
   }
 }

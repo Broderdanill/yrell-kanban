@@ -44,7 +44,7 @@ begin view definition
    definition     :           "type": "VISIBLE"
    definition     :         }
    definition     :       ],
-   definition     :       "layout": "{\"outlets\":[{\"name\":\"DEFAULT\",\"columns\":[{\"children\":[\"06d55654-36bc-566c-a155-236bca9787ec\",\"155e04d2-cf2d-5177-b569-47491e84c1c0\",\"ebe08c83-1b7f-59aa-808f-61d93c2840d5\",\"099f82ca-07f2-5af6-9f29-2f12a6f58882\",\"e555e5a2-a5bc-5594-bacb-eb2565e61194\",\"bf307f06-2694-5dab-9923-4ee4dcda417d\",\"b56fc77c-39ae-5537-8554-0e6382f7205c\",\"29ebc7be-e2a5-53f0-8b02-49faf3dbcb06\",\"29c93f50-20ba-5735-a110-747deb7ba83b\",\"613fd59b-5dda-5088-a74b-fc3a0688a91d\",\"d728e021-a8d8-56b2-836a-406758eb2ae2\",\"4614661f-d21f-5656-81e7-92be376d037d\",\"a32cc2c0-d6bb-5036-95ba-e00b24d39faf\",\"35481c9a-e4a0-54cc-bb6f-d4180993ab4e\",\"e1a8df8a-ef83-5928-9eca-7352a1c0341b\",\"f643997c-b684-519a-906e-603a46707ab5\"]}]}]}",
+   definition     :       "layout": "{\"outlets\":[{\"name\":\"DEFAULT\",\"columns\":[{\"children\":[\"06d55654-36bc-566c-a155-236bca9787ec\",\"155e04d2-cf2d-5177-b569-47491e84c1c0\",\"c4877b73-fddd-5cde-9c5f-7d4693aeda88\",\"e555e5a2-a5bc-5594-bacb-eb2565e61194\",\"bf307f06-2694-5dab-9923-4ee4dcda417d\",\"b56fc77c-39ae-5537-8554-0e6382f7205c\",\"29ebc7be-e2a5-53f0-8b02-49faf3dbcb06\",\"29c93f50-20ba-5735-a110-747deb7ba83b\",\"613fd59b-5dda-5088-a74b-fc3a0688a91d\",\"d728e021-a8d8-56b2-836a-406758eb2ae2\",\"4614661f-d21f-5656-81e7-92be376d037d\",\"a32cc2c0-d6bb-5036-95ba-e00b24d39faf\",\"35481c9a-e4a0-54cc-bb6f-d4180993ab4e\",\"e1a8df8a-ef83-5928-9eca-7352a1c0341b\",\"f643997c-b684-519a-906e-603a46707ab5\"]}]}]}",
    definition     :       "componentDefinitions": [
    definition     :         {
    definition     :           "resourceType": "com.bmc.arsys.rx.services.view.domain.ContainerViewComponentDefinition",
@@ -197,12 +197,12 @@ begin view definition
    definition     :           "lastUpdateTime": 1793354213993,
    definition     :           "lastChangedBy": "ARSERVER",
    definition     :           "owner": "com.yrell",
-   definition     :           "name": "ebe08c83-1b7f-59aa-808f-61d93c2840d5",
+   definition     :           "name": "c4877b73-fddd-5cde-9c5f-7d4693aeda88",
    definition     :           "tags": null,
    definition     :           "description": null,
    definition     :           "overlayGroupId": "1",
    definition     :           "internal": false,
-   definition     :           "guid": "ebe08c83-1b7f-59aa-808f-61d93c2840d5",
+   definition     :           "guid": "c4877b73-fddd-5cde-9c5f-7d4693aeda88",
    definition     :           "type": "rx-action-button",
    definition     :           "propertiesByName": {
    definition     :             "availableOnDevices": "[\"desktop\",\"tablet\",\"mobile\"]",
@@ -210,7 +210,7 @@ begin view definition
    definition     :             "recordDefinitionName": null,
    definition     :             "tooltip": null,
    definition     :             "icon": null,
-   definition     :             "label": "CaseTypeStatus",
+   definition     :             "label": "CaseStatusWorkflow",
    definition     :             "displayMode": "standard",
    definition     :             "iconAlignment": "left",
    definition     :             "size": "default",
@@ -230,100 +230,27 @@ begin view definition
    definition     :               "type": "VISIBLE"
    definition     :             }
    definition     :           ],
-   definition     :           "layout": "{\"outlets\":[{\"name\":\"DEFAULT\",\"columns\":[{\"children\":[\"356985e2-0d0e-59e5-a879-bb25aa45508e\"]}]}]}",
+   definition     :           "layout": "{\"outlets\":[{\"name\":\"DEFAULT\",\"columns\":[{\"children\":[\"c74b9f4c-d576-519d-ad67-c721c7993c5d\"]}]}]}",
    definition     :           "componentDefinitions": [
    definition     :             {
    definition     :               "resourceType": "com.bmc.arsys.rx.services.view.domain.ViewComponentDefinition",
    definition     :               "lastUpdateTime": 1793354213993,
    definition     :               "lastChangedBy": "ARSERVER",
    definition     :               "owner": "com.yrell",
-   definition     :               "name": "356985e2-0d0e-59e5-a879-bb25aa45508e",
+   definition     :               "name": "c74b9f4c-d576-519d-ad67-c721c7993c5d",
    definition     :               "tags": null,
    definition     :               "description": null,
    definition     :               "overlayGroupId": "1",
    definition     :               "internal": false,
-   definition     :               "guid": "356985e2-0d0e-59e5-a879-bb25aa45508e",
+   definition     :               "guid": "c74b9f4c-d576-519d-ad67-c721c7993c5d",
    definition     :               "type": "rx-action",
    definition     :               "propertiesByName": {
-   definition     :                 "presentation.title": "CaseTypeStatus",
+   definition     :                 "presentation.title": "CaseStatusWorkflow",
    definition     :                 "presentation.launchBehavior": "sameWindow",
    definition     :                 "presentation.type": "fullWidth",
    definition     :                 "name": "rxOpenViewAction",
    definition     :                 "index": "0",
-   definition     :                 "viewDefinitionName": "8d4fed17-57d5-5f5f-97c8-9c324076048f"
-   definition     :               },
-   definition     :               "permissions": [
-   definition     :                 {
-   definition     :                   "ownerId": {
-   definition     :                     "value": 1,
-   definition     :                     "type": "GROUP",
-   definition     :                     "name": "Administrator"
-   definition     :                   },
-   definition     :                   "type": "VISIBLE"
-   definition     :                 }
-   definition     :               ]
-   definition     :             }
-   definition     :           ]
-   definition     :         },
-   definition     :         {
-   definition     :           "resourceType": "com.bmc.arsys.rx.services.view.domain.ContainerViewComponentDefinition",
-   definition     :           "lastUpdateTime": 1793354213993,
-   definition     :           "lastChangedBy": "ARSERVER",
-   definition     :           "owner": "com.yrell",
-   definition     :           "name": "099f82ca-07f2-5af6-9f29-2f12a6f58882",
-   definition     :           "tags": null,
-   definition     :           "description": null,
-   definition     :           "overlayGroupId": "1",
-   definition     :           "internal": false,
-   definition     :           "guid": "099f82ca-07f2-5af6-9f29-2f12a6f58882",
-   definition     :           "type": "rx-action-button",
-   definition     :           "propertiesByName": {
-   definition     :             "availableOnDevices": "[\"desktop\",\"tablet\",\"mobile\"]",
-   definition     :             "hidden": "0",
-   definition     :             "recordDefinitionName": null,
-   definition     :             "tooltip": null,
-   definition     :             "icon": null,
-   definition     :             "label": "CaseTypeStatusTransition",
-   definition     :             "displayMode": "standard",
-   definition     :             "iconAlignment": "left",
-   definition     :             "size": "default",
-   definition     :             "recordInstance": null,
-   definition     :             "style": "secondary",
-   definition     :             "disabled": "0",
-   definition     :             "styles": null,
-   definition     :             "fieldId": null
-   definition     :           },
-   definition     :           "permissions": [
-   definition     :             {
-   definition     :               "ownerId": {
-   definition     :                 "value": 1,
-   definition     :                 "type": "GROUP",
-   definition     :                 "name": "Administrator"
-   definition     :               },
-   definition     :               "type": "VISIBLE"
-   definition     :             }
-   definition     :           ],
-   definition     :           "layout": "{\"outlets\":[{\"name\":\"DEFAULT\",\"columns\":[{\"children\":[\"e8f7aec6-b78d-56b7-99d5-03752286a789\"]}]}]}",
-   definition     :           "componentDefinitions": [
-   definition     :             {
-   definition     :               "resourceType": "com.bmc.arsys.rx.services.view.domain.ViewComponentDefinition",
-   definition     :               "lastUpdateTime": 1793354213993,
-   definition     :               "lastChangedBy": "ARSERVER",
-   definition     :               "owner": "com.yrell",
-   definition     :               "name": "e8f7aec6-b78d-56b7-99d5-03752286a789",
-   definition     :               "tags": null,
-   definition     :               "description": null,
-   definition     :               "overlayGroupId": "1",
-   definition     :               "internal": false,
-   definition     :               "guid": "e8f7aec6-b78d-56b7-99d5-03752286a789",
-   definition     :               "type": "rx-action",
-   definition     :               "propertiesByName": {
-   definition     :                 "presentation.title": "CaseTypeStatusTransition",
-   definition     :                 "presentation.launchBehavior": "sameWindow",
-   definition     :                 "presentation.type": "fullWidth",
-   definition     :                 "name": "rxOpenViewAction",
-   definition     :                 "index": "0",
-   definition     :                 "viewDefinitionName": "7cba7ade-531f-5b41-8c7f-ae7c59a89f7b"
+   definition     :                 "viewDefinitionName": "e6857b69-8aed-535a-ae13-c37ad2992558"
    definition     :               },
    definition     :               "permissions": [
    definition     :                 {

@@ -65,92 +65,6 @@
         "required": false
       }
     ],
-    "CaseTypeStatus": [
-      {
-        "id": 536870913,
-        "name": "CaseTypeStatusId",
-        "type": "INTEGER",
-        "required": true
-      },
-      {
-        "id": 536870914,
-        "name": "CaseTypeId",
-        "type": "INTEGER",
-        "required": false
-      },
-      {
-        "id": 536870915,
-        "name": "StatusValue",
-        "type": "INTEGER",
-        "required": false
-      },
-      {
-        "id": 536870916,
-        "name": "StatusName",
-        "type": "CHARACTER",
-        "maxLength": 120,
-        "required": false
-      },
-      {
-        "id": 536870917,
-        "name": "BaseStatus",
-        "type": "INTEGER",
-        "required": false
-      },
-      {
-        "id": 536870918,
-        "name": "SortOrder",
-        "type": "INTEGER",
-        "required": false
-      },
-      {
-        "id": 536870919,
-        "name": "Enabled",
-        "type": "CHARACTER",
-        "maxLength": 1,
-        "required": false
-      },
-      {
-        "id": 536870920,
-        "name": "Color",
-        "type": "CHARACTER",
-        "maxLength": 7,
-        "required": false
-      }
-    ],
-    "CaseTypeStatusTransition": [
-      {
-        "id": 536870913,
-        "name": "TransitionId",
-        "type": "INTEGER",
-        "required": true
-      },
-      {
-        "id": 536870914,
-        "name": "CaseTypeId",
-        "type": "INTEGER",
-        "required": false
-      },
-      {
-        "id": 536870915,
-        "name": "FromStatusId",
-        "type": "INTEGER",
-        "required": false
-      },
-      {
-        "id": 536870916,
-        "name": "ToStatusId",
-        "type": "INTEGER",
-        "required": false
-      },
-      {
-        "id": 536870917,
-        "name": "Enabled",
-        "type": "CHARACTER",
-        "maxLength": 1,
-        "required": false
-      }
-    ],
     "CaseRelationType": [
       {
         "id": 536870913,
@@ -654,6 +568,78 @@
         "type": "CHARACTER",
         "maxLength": 1,
         "required": false
+      }
+    ],
+    "CaseStatusWorkflow": [
+      {
+        "id": 536870913,
+        "name": "CaseTypeStatusId",
+        "type": "INTEGER",
+        "required": true
+      },
+      {
+        "id": 536870914,
+        "name": "CaseTypeId",
+        "type": "INTEGER",
+        "required": false
+      },
+      {
+        "id": 536870915,
+        "name": "StatusValue",
+        "type": "INTEGER",
+        "required": false
+      },
+      {
+        "id": 536870916,
+        "name": "StatusName",
+        "type": "CHARACTER",
+        "maxLength": 120,
+        "required": false
+      },
+      {
+        "id": 536870917,
+        "name": "BaseStatus",
+        "type": "INTEGER",
+        "required": false
+      },
+      {
+        "id": 536870918,
+        "name": "SortOrder",
+        "type": "INTEGER",
+        "required": false
+      },
+      {
+        "id": 536870919,
+        "name": "Enabled",
+        "type": "CHARACTER",
+        "maxLength": 1,
+        "required": false
+      },
+      {
+        "id": 536870920,
+        "name": "Color",
+        "type": "CHARACTER",
+        "maxLength": 7,
+        "required": false
+      },
+      {
+        "id": 536870921,
+        "name": "WorkflowRowId",
+        "type": "INTEGER",
+        "required": true
+      },
+      {
+        "id": 536870922,
+        "name": "ToStatus",
+        "type": "INTEGER",
+        "required": false
+      },
+      {
+        "id": 536870923,
+        "name": "ToStatusName",
+        "type": "CHARACTER",
+        "required": false,
+        "maxLength": 120
       }
     ]
   }

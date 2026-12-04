@@ -9,12 +9,12 @@ export function copyStatusMembership(l:ValueLookup,primaryContextField:number):M
 export function requiredQualification(base:string|undefined,ids:(number|undefined)[]):string{const clauses=[...new Set(ids.filter((x):x is number=>typeof x==='number'&&Number.isSafeInteger(x)&&x>0))].map(id=>`'${id}' != $NULL$`);const old=(base||'').trim();const suffix=clauses.join(' AND ');if(!suffix||old===suffix||old.endsWith(') AND '+suffix))return old;return [old?'('+old+')':'',suffix].filter(Boolean).join(' AND ');}
 
 /** Simple status configuration: definitions and membership are one native source. */
-export function isStatusDirectory(f:AreaField):boolean{
- const l=f.lookup,m=f.membership;return !!l&&!!m&&!f.membershipFromTransitions&&!m.contextDelimiter&&!m.additionalValueField&&!m.allowEmpty&&l.record===m.record&&l.recordId===m.recordId&&l.key===m.valueField&&(l.qualification||'')===(m.qualification||'')&&l.maxRows===m.maxRows;
-}
 export function syncStatusDirectory(f:AreaField,sourceContext:number,primaryContext:number):void{
  if(!f.lookup)throw Error('Connect the status definitions first');const l=f.lookup;
- if(!sourceContext){delete f.membership;delete f.membershipFromTransitions;return;}
- f.membership={...copyStatusMembership(l,primaryContext),contextField:sourceContext};delete f.membershipFromTransitions;l.mode='all';delete l.usedOnly;delete l.keyType;delete l.includeEmpty;
+ if(!sourceContext){delete f.membership;return;}
+ f.membership={...copyStatusMembership(l,primaryContext),contextField:sourceContext};l.mode='all';delete l.usedOnly;delete l.keyType;delete l.includeEmpty;
  if(f.transitions?.contextField)f.transitions.primaryContextField=primaryContext;
 }
+
+/** Keep the combined transition mapping tied to the status source. */
+export function syncCombinedStatus(f:AreaField):void{const l=f.lookup,t=f.transitions;if(!l||!t?.combined)return;l.allowRepeatedKeys=true;Object.assign(t,{record:l.record,recordId:l.recordId,from:l.key,qualification:l.qualification,maxRows:l.maxRows,contextField:f.membership?.contextField,primaryContextField:f.membership?.primaryContextField});}

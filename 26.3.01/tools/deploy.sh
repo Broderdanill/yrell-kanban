@@ -20,12 +20,11 @@ if [[ "$mode" == --upgrade ]];then
 else
  export YK_UPGRADE=0
 fi
-if [[ "${YK_SEED_CASE_DELTA:-0}" != 0 ]];then fail 'Clean 0.9.19 does not support delta seed; use first-deploy with full data';fi
+if [[ "${YK_SEED_CASE_DELTA:-0}" != 0 ]];then fail 'Clean 0.9.21 does not support delta seed; use first-deploy with full data';fi
 if [[ "$SDK_TARGET" == 26.2.01 && "$mode" != --manual ]];then fail 'SDK 26.2.01 is ZIP-only; use build.sh --all';fi
 if [[ "$selection" != --library && "$mode" == --existing ]];then fail 'App --existing export mode is not supported';fi
 if [[ "$selection" != --library && "$mode" == --upgrade ]];then
- [[ "${YK_COMPATIBLE_APP_UPGRADE:-0}" == 1 ]] || fail 'App upgrade requires YK_COMPATIBLE_APP_UPGRADE=1 after verifying the installed compatible 0.9.17 demo schema and backing up the server'
- [[ "${YK_SEED_CASE_DEMO:-0}" == 0 && "${YK_SEED_AVATARS:-0}" == 0 ]] || fail 'Application upgrade must not import demo seeds'
+ fail '0.9.21 demo requires a clean first-deploy; back up and remove old demo app manually first'
 fi
 preflight
 # Build before password prompt, then validate the actual artifacts.
@@ -53,7 +52,7 @@ fi
 printf '\nTarget: %s\nSDK target: %s\nUser: %s\nBundles: %s\nMode: %s\n' "$HELIX_URL" "$SDK_TARGET" "$HELIX_USERNAME" "${kinds[*]}" "$mode"
 if [[ "$mode" == --existing ]];then
  info 'Existing mode exports definitions first; only use for compatible split installation after independent server backup. New app definitions are not merged automatically.'
-elif [[ "$mode" == --upgrade ]];then info 'Upgrade: existing split bundles only. Backup database and export custom definitions first. Deploy reviewed source. Old demo seed data omitted. No undeploy or deletion.'
+elif [[ "$mode" == --upgrade ]];then info 'Upgrade: existing split bundles only. Backup database and export custom definitions first. Old demo seed data omitted. No undeploy or deletion.'
 else info 'First deploy: selected bundles must not exist. No automatic undeploy or deletion.';fi
 if [[ "$trace" == yes ]];then
  [[ "$HELIX_URL" == http://* ]] || fail '--trace supports isolated HTTP sandboxes only'

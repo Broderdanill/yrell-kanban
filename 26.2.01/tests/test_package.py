@@ -25,7 +25,7 @@ class Checks(unittest.TestCase):
   self.assertLess(html.index('Card appearance'),html.index('Advanced: allowed board fields'))
   self.assertIn('setEasyRole(r.role',html);self.assertLess(model.index("label:'Data source'"),model.index("label:'Board area'"))
  def test_records(self):
-  records=list((ROOT/'app/definitions/db/record').glob('*.def'));self.assertEqual(len(records),19)
+  records=list((ROOT/'app/definitions/db/record').glob('*.def'));self.assertEqual(len(records),18)
   for p in records:
    data=json.loads('\n'.join(re.findall(r'^   definition     : (.*)$',p.read_text(),re.M)));self.assertTrue(data['name'].startswith('com.yrell.kanban:'));self.assertEqual(p.with_suffix('.data').is_file(),p.stem!='YK User Preferences');self.assertEqual(p.with_suffix('.options').is_file(),p.stem!='YK User Preferences')
  def test_personal_preferences_record_contract(self):
@@ -63,7 +63,7 @@ class Checks(unittest.TestCase):
     r=subprocess.run(['python3',str(ROOT/'tools/verify-package.py'),str(p),'library','0.7.6'],capture_output=True,text=True);self.assertEqual(r.returncode==0,complete)
   self.assertIn('Library storage definition staging failed',(ROOT/'tools/build.sh').read_text())
  def test_views(self):
-  p=ROOT/'app/definitions/db/view';self.assertEqual(len(list(p.glob('*.def'))),54);self.assertIn('com-yrell-kanban-board',(p/'Case Kanban.def').read_text());self.assertNotIn('Case Kanban Shared', (p/'Case Kanban.def').read_text())
+  p=ROOT/'app/definitions/db/view';self.assertEqual(len(list(p.glob('*.def'))),51);self.assertIn('com-yrell-kanban-board',(p/'Case Kanban.def').read_text());self.assertNotIn('Case Kanban Shared', (p/'Case Kanban.def').read_text())
  def test_scoped_views_and_shell_links(self):
   def definition(p):return json.loads('\n'.join(re.findall(r'^   definition     : (.*)$',p.read_text(),re.M)))
   def walk(d):
@@ -132,6 +132,7 @@ class Checks(unittest.TestCase):
    def handle_endtag(self,tag):
     if not self.stack or self.stack.pop()!=tag:raise AssertionError('Unbalanced template: '+tag)
   p=P();p.feed((ROOT/'library/src/view-components/yrell-kanban/runtime/yrell-kanban.component.html').read_text());self.assertEqual(p.stack,[])
+  p=P();p.feed((ROOT/'library/src/view-components/yrell-kanban/design/yrell-kanban-design.component.html').read_text());self.assertEqual(p.stack,[])
  def test_upgrade_package_rejects_seed_files(self):
   with tempfile.TemporaryDirectory() as t:
    p=Path(t)/'test.zip';j=io.BytesIO()

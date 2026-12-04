@@ -1,91 +1,91 @@
-Status,MembershipId,LoginId,CaseAssignmentGroupId,Enabled
-New,1,demo.1.01,1101,Y
-New,2,demo.1.01,1102,Y
-New,3,demo.1.02,1102,Y
-New,4,demo.1.03,1103,Y
-New,5,demo.1.04,1104,Y
-New,6,demo.1.04,1105,Y
-New,7,demo.1.05,1105,Y
-New,8,demo.1.06,1106,Y
-New,9,demo.1.07,1101,Y
-New,10,demo.1.07,1102,Y
-New,11,demo.1.08,1102,Y
-New,12,demo.1.09,1103,Y
-New,13,demo.1.10,1104,Y
-New,14,demo.1.10,1105,Y
-New,15,demo.1.11,1105,Y
-New,16,demo.1.12,1106,N
-New,17,demo.2.01,2101,Y
-New,18,demo.2.01,2102,Y
-New,19,demo.2.02,2102,Y
-New,20,demo.2.03,2103,Y
-New,21,demo.2.04,2104,Y
-New,22,demo.2.04,2105,Y
-New,23,demo.2.05,2105,Y
-New,24,demo.2.06,2106,Y
-New,25,demo.2.07,2101,Y
-New,26,demo.2.07,2102,Y
-New,27,demo.2.08,2102,Y
-New,28,demo.2.09,2103,Y
-New,29,demo.2.10,2104,Y
-New,30,demo.2.10,2105,Y
-New,31,demo.2.11,2105,Y
-New,32,demo.2.12,2106,N
-New,33,demo.3.01,3101,Y
-New,34,demo.3.01,3102,Y
-New,35,demo.3.02,3102,Y
-New,36,demo.3.03,3103,Y
-New,37,demo.3.04,3104,Y
-New,38,demo.3.04,3105,Y
-New,39,demo.3.05,3105,Y
-New,40,demo.3.06,3106,Y
-New,41,demo.3.07,3101,Y
-New,42,demo.3.07,3102,Y
-New,43,demo.3.08,3102,Y
-New,44,demo.3.09,3103,Y
-New,45,demo.3.10,3104,Y
-New,46,demo.3.10,3105,Y
-New,47,demo.3.11,3105,Y
-New,48,demo.3.12,3106,N
-New,49,demo.4.01,4101,Y
-New,50,demo.4.01,4102,Y
-New,51,demo.4.02,4102,Y
-New,52,demo.4.03,4103,Y
-New,53,demo.4.04,4104,Y
-New,54,demo.4.04,4105,Y
-New,55,demo.4.05,4105,Y
-New,56,demo.4.06,4106,Y
-New,57,demo.4.07,4101,Y
-New,58,demo.4.07,4102,Y
-New,59,demo.4.08,4102,Y
-New,60,demo.4.09,4103,Y
-New,61,demo.4.10,4104,Y
-New,62,demo.4.10,4105,Y
-New,63,demo.4.11,4105,Y
-New,64,demo.4.12,4106,N
-New,65,demo.5.01,5101,Y
-New,66,demo.5.01,5102,Y
-New,67,demo.5.02,5102,Y
-New,68,demo.5.03,5103,Y
-New,69,demo.5.04,5104,Y
-New,70,demo.5.04,5105,Y
-New,71,demo.5.05,5105,Y
-New,72,demo.5.06,5106,Y
-New,73,demo.5.07,5101,Y
-New,74,demo.5.07,5102,Y
-New,75,demo.5.08,5102,Y
-New,76,demo.5.09,5103,Y
-New,77,demo.5.10,5104,Y
-New,78,demo.5.10,5105,Y
-New,79,demo.5.11,5105,Y
-New,80,demo.5.12,5106,N
-New,901101,dice,1101,Y
-New,901102,dice,1102,Y
-New,902101,dice,2101,Y
-New,902102,dice,2102,Y
-New,903101,dice,3101,Y
-New,903102,dice,3102,Y
-New,904101,dice,4101,Y
-New,904102,dice,4102,Y
-New,905101,dice,5101,Y
-New,905102,dice,5102,Y
+Status,MembershipId,LoginId,CaseAssignmentGroupId,Enabled,GroupLevel1Id,GroupLevel1Name,GroupLevel2Id,GroupLevel2Name,GroupLevel3Name,FullName
+New,1,demo.1.01,1101,Y,1000,IT,1010,IT – Verksamhet,Helix,Anna Andersson
+New,2,demo.1.01,1102,Y,1000,IT,1010,IT – Verksamhet,Integration,Anna Andersson
+New,3,demo.1.02,1102,Y,1000,IT,1010,IT – Verksamhet,Integration,Erik Berg
+New,4,demo.1.03,1103,Y,1000,IT,1010,IT – Verksamhet,Webb,Lisa Carlsson
+New,5,demo.1.04,1104,Y,1000,IT,1020,IT – Support,Serverdrift,Johan Dahl
+New,6,demo.1.04,1105,Y,1000,IT,1020,IT – Support,Databas,Johan Dahl
+New,7,demo.1.05,1105,Y,1000,IT,1020,IT – Support,Databas,Robin Ek
+New,8,demo.1.06,1106,Y,1000,IT,1020,IT – Support,Nätverk,Sam Fors
+New,9,demo.1.07,1101,Y,1000,IT,1010,IT – Verksamhet,Helix,Kim Gustafsson
+New,10,demo.1.07,1102,Y,1000,IT,1010,IT – Verksamhet,Integration,Kim Gustafsson
+New,11,demo.1.08,1102,Y,1000,IT,1010,IT – Verksamhet,Integration,Alex Holm
+New,12,demo.1.09,1103,Y,1000,IT,1010,IT – Verksamhet,Webb,Maja Isaksson
+New,13,demo.1.10,1104,Y,1000,IT,1020,IT – Support,Serverdrift,Elin Johansson
+New,14,demo.1.10,1105,Y,1000,IT,1020,IT – Support,Databas,Elin Johansson
+New,15,demo.1.11,1105,Y,1000,IT,1020,IT – Support,Databas,Oskar Karlsson
+New,16,demo.1.12,1106,N,1000,IT,1020,IT – Support,Nätverk,Nora Lund
+New,17,demo.2.01,2101,Y,2000,HR,2010,HR – Verksamhet,Personalärenden,Anna Berg
+New,18,demo.2.01,2102,Y,2000,HR,2010,HR – Verksamhet,Rekrytering,Anna Berg
+New,19,demo.2.02,2102,Y,2000,HR,2010,HR – Verksamhet,Rekrytering,Erik Carlsson
+New,20,demo.2.03,2103,Y,2000,HR,2010,HR – Verksamhet,Lön,Lisa Dahl
+New,21,demo.2.04,2104,Y,2000,HR,2020,HR – Support,Kompetens,Johan Ek
+New,22,demo.2.04,2105,Y,2000,HR,2020,HR – Support,Arbetsmiljö,Johan Ek
+New,23,demo.2.05,2105,Y,2000,HR,2020,HR – Support,Arbetsmiljö,Robin Fors
+New,24,demo.2.06,2106,Y,2000,HR,2020,HR – Support,HR Support,Sam Gustafsson
+New,25,demo.2.07,2101,Y,2000,HR,2010,HR – Verksamhet,Personalärenden,Kim Holm
+New,26,demo.2.07,2102,Y,2000,HR,2010,HR – Verksamhet,Rekrytering,Kim Holm
+New,27,demo.2.08,2102,Y,2000,HR,2010,HR – Verksamhet,Rekrytering,Alex Isaksson
+New,28,demo.2.09,2103,Y,2000,HR,2010,HR – Verksamhet,Lön,Maja Johansson
+New,29,demo.2.10,2104,Y,2000,HR,2020,HR – Support,Kompetens,Elin Karlsson
+New,30,demo.2.10,2105,Y,2000,HR,2020,HR – Support,Arbetsmiljö,Elin Karlsson
+New,31,demo.2.11,2105,Y,2000,HR,2020,HR – Support,Arbetsmiljö,Oskar Lund
+New,32,demo.2.12,2106,N,2000,HR,2020,HR – Support,HR Support,Nora Andersson
+New,33,demo.3.01,3101,Y,3000,Ekonomi,3010,Ekonomi – Verksamhet,Redovisning,Anna Carlsson
+New,34,demo.3.01,3102,Y,3000,Ekonomi,3010,Ekonomi – Verksamhet,Kundreskontra,Anna Carlsson
+New,35,demo.3.02,3102,Y,3000,Ekonomi,3010,Ekonomi – Verksamhet,Kundreskontra,Erik Dahl
+New,36,demo.3.03,3103,Y,3000,Ekonomi,3010,Ekonomi – Verksamhet,Leverantörer,Lisa Ek
+New,37,demo.3.04,3104,Y,3000,Ekonomi,3020,Ekonomi – Support,Lönerevision,Johan Fors
+New,38,demo.3.04,3105,Y,3000,Ekonomi,3020,Ekonomi – Support,Budget,Johan Fors
+New,39,demo.3.05,3105,Y,3000,Ekonomi,3020,Ekonomi – Support,Budget,Robin Gustafsson
+New,40,demo.3.06,3106,Y,3000,Ekonomi,3020,Ekonomi – Support,Inköp,Sam Holm
+New,41,demo.3.07,3101,Y,3000,Ekonomi,3010,Ekonomi – Verksamhet,Redovisning,Kim Isaksson
+New,42,demo.3.07,3102,Y,3000,Ekonomi,3010,Ekonomi – Verksamhet,Kundreskontra,Kim Isaksson
+New,43,demo.3.08,3102,Y,3000,Ekonomi,3010,Ekonomi – Verksamhet,Kundreskontra,Alex Johansson
+New,44,demo.3.09,3103,Y,3000,Ekonomi,3010,Ekonomi – Verksamhet,Leverantörer,Maja Karlsson
+New,45,demo.3.10,3104,Y,3000,Ekonomi,3020,Ekonomi – Support,Lönerevision,Elin Lund
+New,46,demo.3.10,3105,Y,3000,Ekonomi,3020,Ekonomi – Support,Budget,Elin Lund
+New,47,demo.3.11,3105,Y,3000,Ekonomi,3020,Ekonomi – Support,Budget,Oskar Andersson
+New,48,demo.3.12,3106,N,3000,Ekonomi,3020,Ekonomi – Support,Inköp,Nora Berg
+New,49,demo.4.01,4101,Y,4000,Fastighet,4010,Fastighet – Verksamhet,Drift,Anna Dahl
+New,50,demo.4.01,4102,Y,4000,Fastighet,4010,Fastighet – Verksamhet,Underhåll,Anna Dahl
+New,51,demo.4.02,4102,Y,4000,Fastighet,4010,Fastighet – Verksamhet,Underhåll,Erik Ek
+New,52,demo.4.03,4103,Y,4000,Fastighet,4010,Fastighet – Verksamhet,Lokalservice,Lisa Fors
+New,53,demo.4.04,4104,Y,4000,Fastighet,4020,Fastighet – Support,Projekt,Johan Gustafsson
+New,54,demo.4.04,4105,Y,4000,Fastighet,4020,Fastighet – Support,Besiktning,Johan Gustafsson
+New,55,demo.4.05,4105,Y,4000,Fastighet,4020,Fastighet – Support,Besiktning,Robin Holm
+New,56,demo.4.06,4106,Y,4000,Fastighet,4020,Fastighet – Support,Energi,Sam Isaksson
+New,57,demo.4.07,4101,Y,4000,Fastighet,4010,Fastighet – Verksamhet,Drift,Kim Johansson
+New,58,demo.4.07,4102,Y,4000,Fastighet,4010,Fastighet – Verksamhet,Underhåll,Kim Johansson
+New,59,demo.4.08,4102,Y,4000,Fastighet,4010,Fastighet – Verksamhet,Underhåll,Alex Karlsson
+New,60,demo.4.09,4103,Y,4000,Fastighet,4010,Fastighet – Verksamhet,Lokalservice,Maja Lund
+New,61,demo.4.10,4104,Y,4000,Fastighet,4020,Fastighet – Support,Projekt,Elin Andersson
+New,62,demo.4.10,4105,Y,4000,Fastighet,4020,Fastighet – Support,Besiktning,Elin Andersson
+New,63,demo.4.11,4105,Y,4000,Fastighet,4020,Fastighet – Support,Besiktning,Oskar Berg
+New,64,demo.4.12,4106,N,4000,Fastighet,4020,Fastighet – Support,Energi,Nora Carlsson
+New,65,demo.5.01,5101,Y,5000,Säkerhet,5010,Säkerhet – Verksamhet,Incident,Anna Ek
+New,66,demo.5.01,5102,Y,5000,Säkerhet,5010,Säkerhet – Verksamhet,Behörighet,Anna Ek
+New,67,demo.5.02,5102,Y,5000,Säkerhet,5010,Säkerhet – Verksamhet,Behörighet,Erik Fors
+New,68,demo.5.03,5103,Y,5000,Säkerhet,5010,Säkerhet – Verksamhet,Risk,Lisa Gustafsson
+New,69,demo.5.04,5104,Y,5000,Säkerhet,5020,Säkerhet – Support,Kontroll,Johan Holm
+New,70,demo.5.04,5105,Y,5000,Säkerhet,5020,Säkerhet – Support,Utredning,Johan Holm
+New,71,demo.5.05,5105,Y,5000,Säkerhet,5020,Säkerhet – Support,Utredning,Robin Isaksson
+New,72,demo.5.06,5106,Y,5000,Säkerhet,5020,Säkerhet – Support,Compliance,Sam Johansson
+New,73,demo.5.07,5101,Y,5000,Säkerhet,5010,Säkerhet – Verksamhet,Incident,Kim Karlsson
+New,74,demo.5.07,5102,Y,5000,Säkerhet,5010,Säkerhet – Verksamhet,Behörighet,Kim Karlsson
+New,75,demo.5.08,5102,Y,5000,Säkerhet,5010,Säkerhet – Verksamhet,Behörighet,Alex Lund
+New,76,demo.5.09,5103,Y,5000,Säkerhet,5010,Säkerhet – Verksamhet,Risk,Maja Andersson
+New,77,demo.5.10,5104,Y,5000,Säkerhet,5020,Säkerhet – Support,Kontroll,Elin Berg
+New,78,demo.5.10,5105,Y,5000,Säkerhet,5020,Säkerhet – Support,Utredning,Elin Berg
+New,79,demo.5.11,5105,Y,5000,Säkerhet,5020,Säkerhet – Support,Utredning,Oskar Carlsson
+New,80,demo.5.12,5106,N,5000,Säkerhet,5020,Säkerhet – Support,Compliance,Nora Dahl
+New,901101,dice,1101,Y,1000,IT,1010,IT – Verksamhet,Helix,dice (Sandbox)
+New,901102,dice,1102,Y,1000,IT,1010,IT – Verksamhet,Integration,dice (Sandbox)
+New,902101,dice,2101,Y,2000,HR,2010,HR – Verksamhet,Personalärenden,dice (Sandbox)
+New,902102,dice,2102,Y,2000,HR,2010,HR – Verksamhet,Rekrytering,dice (Sandbox)
+New,903101,dice,3101,Y,3000,Ekonomi,3010,Ekonomi – Verksamhet,Redovisning,dice (Sandbox)
+New,903102,dice,3102,Y,3000,Ekonomi,3010,Ekonomi – Verksamhet,Kundreskontra,dice (Sandbox)
+New,904101,dice,4101,Y,4000,Fastighet,4010,Fastighet – Verksamhet,Drift,dice (Sandbox)
+New,904102,dice,4102,Y,4000,Fastighet,4010,Fastighet – Verksamhet,Underhåll,dice (Sandbox)
+New,905101,dice,5101,Y,5000,Säkerhet,5010,Säkerhet – Verksamhet,Incident,dice (Sandbox)
+New,905102,dice,5102,Y,5000,Säkerhet,5010,Säkerhet – Verksamhet,Behörighet,dice (Sandbox)

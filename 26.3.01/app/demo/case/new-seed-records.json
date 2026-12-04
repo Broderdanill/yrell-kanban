@@ -1,8 +1,6 @@
 [
   "CaseType",
   "CaseTypeFlag",
-  "CaseTypeStatus",
-  "CaseTypeStatusTransition",
   "CaseRelationType",
   "CasePriority",
   "CaseAssignmentGroup",
@@ -16,5 +14,6 @@
   "CaseWorklog",
   "CaseHistory",
   "CaseSavedSearch",
-  "CaseBoard"
+  "CaseBoard",
+  "CaseStatusWorkflow"
 ]

@@ -1,8 +1,6 @@
 {
   "CaseType": 5,
   "CaseTypeFlag": 20,
-  "CaseTypeStatus": 35,
-  "CaseTypeStatusTransition": 75,
   "CaseRelationType": 5,
   "CasePriority": 20,
   "CaseAssignmentGroup": 45,
@@ -16,5 +14,6 @@
   "CaseWorklog": 900,
   "CaseHistory": 1500,
   "CaseSavedSearch": 13,
-  "CaseBoard": 12
+  "CaseBoard": 12,
+  "CaseStatusWorkflow": 110
 }

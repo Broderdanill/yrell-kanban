@@ -23,9 +23,11 @@ export function combinedQualification(area:BoardArea,base:string|undefined,filte
 }
 
 /** Native simple board filters must narrow the query before pagination/row limits. */
-export function boardQualification(area:BoardArea,base:string|undefined,filters:BoardFilter[],mode:'all'|'anyPerField'='all'):string{
+export function boardQualification(area:BoardArea,base:string|undefined,filters:BoardFilter[],mode:'all'|'anyPerField'='all',groupKeys?:string[]):string{
  if(area.defaultBoard.dataset.adapter!=='HELIX_RECORD')return combinedQualification(area,base,filters);
  const groups=new Map<number,string[]>(),clauses:string[]=[];
+ if(groupKeys!==undefined){const f=area.fields.find(f=>f.id===area.assignmentDirectory?.groupField);if(!f||typeof f.id!=='number'||!f.filter||!Array.isArray(groupKeys)||groupKeys.length>500)throw Error('Invalid assignment group selection');const field="'"+f.id+"'";const terms=[...new Set(groupKeys)].map(k=>{if(typeof k!=='string'||!k||k.length>200||/["\\\x00-\x1f\x7f]/.test(k))throw Error('Invalid assignment group ID');if(f.numeric){if(!/^-?\d+(?:\.\d+)?$/.test(k)||!Number.isFinite(Number(k)))throw Error('Invalid numeric group ID');return field+' = '+Number(k);}return field+' = "'+k+'"';});const q=terms.length?'('+terms.join(' OR ')+')':'('+field+' = $NULL$ AND '+field+' != $NULL$)';if(q.length>10000)throw Error('Group qualification too long; select fewer groups');clauses.push(q);}
+
  for(const f of filters){if(f.qualification!==undefined){clauses.push(compileQualification(area,f.qualification));continue;}
   const field=area.fields.find(x=>x.id===f.field&&x.filter);if(!field||typeof field.id!=='number'||typeof f.value!=='string')throw Error('Filter field not allowed');
   if(/["\\\x00-\x1f\x7f]/.test(f.value))throw Error('Use a supported qualification for filter values containing quotes or escapes');
@@ -38,5 +40,5 @@ export function boardQualification(area:BoardArea,base:string|undefined,filters:
  for(const group of groups.values())clauses.push(group.length>1?'('+group.join(' OR ')+')':group[0]);
  return [...(base?.trim()?[base]:[]),...clauses].map(q=>'('+q+')').join(' AND ')||'';
 }
-export function needsBoardFilter(area:BoardArea|null,p:BoardPreferencesLike|undefined):boolean{return !!area?.requireBoardFilter&&!p?.filters.length&&!p?.savedSearchId;}
-type BoardPreferencesLike={filters:BoardFilter[];savedSearchId?:string};
+export function needsBoardFilter(area:BoardArea|null,p:BoardPreferencesLike|undefined):boolean{return !!area?.requireBoardFilter&&!p?.filters.length&&!p?.savedSearchId&&p?.groupKeys===undefined;}
+type BoardPreferencesLike={filters:BoardFilter[];savedSearchId?:string;groupKeys?:string[]};

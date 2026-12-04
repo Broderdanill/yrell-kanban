@@ -1,7 +1,7 @@
 begin container
    name           : com.yrell.kanban
    type           : 2
-   num-references : 314
+   num-references : 297
    timestamp      : 1794830000
    owner          : com.yrell
    last-changed   : ARSERVER
@@ -160,7 +160,7 @@ reference {
 reference {
    type           : 14
    datatype       : 1
-   value          : 4\31\com.yrell.kanban:CaseTypeStatus\
+   value          : 4\35\com.yrell.kanban:CaseStatusWorkflow\
 }
 reference {
    type           : 32833
@@ -180,47 +180,7 @@ reference {
 reference {
    type           : 2
    datatype       : 0
-   object         : com.yrell.kanban:CaseTypeStatus
-}
-reference {
-   type           : 32839
-   datatype       : 1
-   value          : 2\2\
-}
-reference {
-   type           : 32839
-   datatype       : 1
-   value          : 2\2\
-}
-reference {
-   type           : 32847
-   datatype       : 1
-   value          : 0\
-}
-reference {
-   type           : 14
-   datatype       : 1
-   value          : 4\41\com.yrell.kanban:CaseTypeStatusTransition\
-}
-reference {
-   type           : 32833
-   datatype       : 1
-   value          : 0\
-}
-reference {
-   type           : 32841
-   datatype       : 1
-   value          : 4\4\379;\
-}
-reference {
-   type           : 32842
-   datatype       : 1
-   value          : 2\128\
-}
-reference {
-   type           : 2
-   datatype       : 0
-   object         : com.yrell.kanban:CaseTypeStatusTransition
+   object         : com.yrell.kanban:CaseStatusWorkflow
 }
 reference {
    type           : 32839
@@ -885,7 +845,7 @@ reference {
 reference {
    type           : 16
    datatype       : 1
-   value          : 4\38\com.yrell.kanban:CaseTypeStatus Create\
+   value          : 4\42\com.yrell.kanban:CaseStatusWorkflow Create\
 }
 reference {
    type           : 32839
@@ -900,7 +860,7 @@ reference {
 reference {
    type           : 16
    datatype       : 1
-   value          : 4\36\com.yrell.kanban:CaseTypeStatus Edit\
+   value          : 4\40\com.yrell.kanban:CaseStatusWorkflow Edit\
 }
 reference {
    type           : 32839
@@ -915,52 +875,7 @@ reference {
 reference {
    type           : 16
    datatype       : 1
-   value          : 4\36\com.yrell.kanban:CaseTypeStatus List\
-}
-reference {
-   type           : 32839
-   datatype       : 1
-   value          : 2\2\
-}
-reference {
-   type           : 32849
-   datatype       : 1
-   value          : 0\
-}
-reference {
-   type           : 16
-   datatype       : 1
-   value          : 4\48\com.yrell.kanban:CaseTypeStatusTransition Create\
-}
-reference {
-   type           : 32839
-   datatype       : 1
-   value          : 2\2\
-}
-reference {
-   type           : 32849
-   datatype       : 1
-   value          : 0\
-}
-reference {
-   type           : 16
-   datatype       : 1
-   value          : 4\46\com.yrell.kanban:CaseTypeStatusTransition Edit\
-}
-reference {
-   type           : 32839
-   datatype       : 1
-   value          : 2\2\
-}
-reference {
-   type           : 32849
-   datatype       : 1
-   value          : 0\
-}
-reference {
-   type           : 16
-   datatype       : 1
-   value          : 4\46\com.yrell.kanban:CaseTypeStatusTransition List\
+   value          : 4\40\com.yrell.kanban:CaseStatusWorkflow List\
 }
 reference {
    type           : 32839

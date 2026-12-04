@@ -103,13 +103,14 @@
       "numeric": true,
       "integer": true,
       "lookup": {
-        "record": "com.yrell.kanban:CaseTypeStatus",
+        "record": "com.yrell.kanban:CaseStatusWorkflow",
         "recordId": 379,
         "key": 536870913,
         "label": 536870916,
         "mode": "all",
         "qualification": "'536870919' = \"Y\"",
-        "sort": 536870918
+        "sort": 536870918,
+        "allowRepeatedKeys": true
       }
     },
     {

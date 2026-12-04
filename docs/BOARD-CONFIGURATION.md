@@ -1,6 +1,6 @@
-# Current status mapping (0.9.19)
+# Current status mapping (0.9.20)
 
-See [0.9.19 release notes](../26.3.01/docs/RELEASE-0.9.19.md) for the recommended three-source configuration. Earlier transition-derived instructions below are for Advanced / legacy mapping only.
+See [unified status workflow](../26.3.01/docs/RELEASE-0.9.20.md). The active status configuration is a single source.
 
 # Board configuration guide
 
@@ -47,7 +47,7 @@ In **Related values and saved searches (optional)** expand the relevant mapped f
 | Primary Case field | Related source | Technical key | Display name |
 | --- | --- | --- | --- |
 | CaseTypeId | CaseType | CaseTypeId | CaseTypeName |
-| CaseTypeStatusId | CaseTypeStatus | CaseTypeStatusId | StatusName |
+| CaseTypeStatusId | CaseStatusWorkflow | CaseTypeStatusId | StatusName |
 | CasePriorityId | CasePriority | CasePriorityId | PriorityName |
 | CaseAssignmentGroupId | CaseAssignmentGroup | CaseAssignmentGroupId | GroupName |
 | AssigneeLoginId | CaseAssignmentUser | LoginId | FullName |
@@ -55,7 +55,7 @@ In **Related values and saved searches (optional)** expand the relevant mapped f
 The table uses business field names; select actual fields and IDs from the metadata, not guessed IDs. The source definitions in `app/definitions/db/record` and the schema in `app/demo/case/developer-studio/field-schema.json` are the reference for the demo. In an existing application, use your own field names and native identifiers.
 
 - Use **All matching values** for a status flow owned by the source. Use **Explicit saved values** when the application should select only a defined subset. Configure the sort field for stable order.
-- To limit status values to a case type, use **Restrict by related values** on the status field. Map the related status key, related CaseTypeId and primary CaseTypeId. Set the **Board scope** to CaseTypeId.
+- To limit status values to a case type, map the optional Case type ID (source) and Case type field on primary form under **Status and workflow**. Set Section grouping to that field or restrict the board to one matching case type.
 - In Board settings select one or several types. Use CaseTypeId as section grouping and CaseTypeStatusId as columns for independent status flows. Optionally select a separate inner swimlane field. If choosing type-specific statuses without section grouping (or legacy scope lanes), select exactly one type. Alternatively use common base status across types; the supplied all-types base-status board is read-only.
 - Source-owned columns are grouped by scope and can be hidden or shown, but not renamed/reordered/deleted as arbitrary manual values. Keep at least one visible column in each selected scope.
 
@@ -72,7 +72,7 @@ The table uses business field names; select actual fields and IDs from the metad
 
 ## 4. Moves, transitions and membership
 
-Enable the relevant field's write role in View Designer. In the status field's related settings, configure transition source `CaseTypeStatusTransition`, source From/To fields, and matching primary/related case-type context fields. Without configured transitions, moves use the basic grouping rules. With them, only matching moves are permitted.
+Enable the relevant field's write role in View Designer. Under **Status and workflow**, connect `CaseStatusWorkflow`, map CaseTypeStatusId and StatusName, and optionally enable **Enforce status transitions** with ToStatus and ToStatusName. Without configured transitions, moves use the basic grouping rules. With them, only matching moves are permitted.
 
 Additional related-source field mappings can update another writable primary field, such as the base Status, from the destination status record. **Additional field on move** also supports one fixed value or an explicit null. No `zzKanbanUpdate` fields are required. The source application remains responsible for authorization, business rules and follow-on changes.
 
@@ -186,30 +186,23 @@ Unassigned cards no longer render an empty question-mark avatar. A configured as
 See [release notes and configuration examples](../26.3.01/docs/RELEASE-0.9.15.md). Under **Case types and scope → Board structure** choose Section grouping (usually the scope field), then an optional separate default swimlane field. Board owners can override both in **Structure**. Sections are not writable drop destinations; the status and assignment movement rules still apply. The selected CaseMode/CaseType scope and section grouping are independent.
 
 
-# Appendix: 0.9.16 — derive available statuses from transition rules
+# 0.9.20 — Unified status source
 
-This library-only update adds an opt-in alternative to separate status membership mappings. Existing mappings and persisted boards are not automatically replaced. No app record definitions or seed files have changed.
-
-## Configure a workflow
-
-1. In **Case types and scope**, choose the primary field that identifies the workflow (for example `IDCaseType`) as Section grouping. Board scope may use the same field or a different case category. Existing boards must also select the correct section in Structure. A warning and a shortcut in Status and workflow help align the default section with the status context.
-2. In **Status and workflow**, select the primary status field. Enable moving between columns explicitly if desired. Connect display values to `DynStatus`: its technical ID, display name, optional sort and qualification. Use All matching values and leave Load only values used on the board disabled.
-3. Configure **Allowed transitions** with `DynStatusTransition`, native identity (1 for AR forms, 379 for IS records), From status, To status, rule context in the source and corresponding primary case field. Exclude incomplete records with qualification as appropriate. Repeated rows are allowed.
-4. Return to **Available statuses per case type** and choose **Derive available statuses from transitions** (or **Replace separate restriction with statuses from transitions** when a separate mapping exists). This explicitly replaces the old separate restriction. The membership is derived from the same qualification and context dynamically; no extra fields or separate source configuration are needed. Both endpoints contribute to the available status set, without adding reverse transitions. A standalone status that has no qualified transition must use a separate membership mapping instead.
-5. Run Test configuration (read-only sample), inspect the sample available IDs by context, then Apply mapping and save the view. In a saved board, check Structure and Column grouping. Set visibility as required. The sample reads at most 99 rows per source and does not prove that the entire live catalogue is valid.
-
-## Comparison and validation
-
-- INT/INT, INT/CHAR, CHAR/INT and CHAR/CHAR are supported. Normalize to the primary field metadata; CHAR values are exact and preserve leading zeros, case and whitespace. INT values can consume integer-compatible numeric strings, including surrounding whitespace. No semantic conversion from a display name to an ID occurs.
-- Status membership deduplicates pairs and uses both endpoints when derived. Directional transitions remain directional. The transition and derived membership runtime query share a single qualified, paginated source read. The source qualification remains authoritative; this is not server-side per-CaseType query scoping.
-- Missing lookup key/label and malformed membership diagnostics include source record and field identifiers; empty scoped transition context is rejected. Blank membership values do not create an implicit permission. The board reports cases with no valid status membership in a scoped section, rather than silently excluding them.
-- Indirect destination updates cannot bypass restrictions simply because the target field is not a grouping axis.
-- A catalogue with more than 100 statuses across several contexts no longer loses empty status columns due to the global grouping threshold. Workflows with over 100 available columns in one context in a large catalogue fail with an explicit diagnostic. Related row limits remain 20,000 by default / 50,000 maximum. Settings still render at most 100 results at once with search. Board rows remain separately bounded.
-- Derived mode with All matching values reads all status definitions, including newly available values not present in legacy saved column snapshots. Existing column visibility settings are retained. The horizontal scroll track uses the widest open section rather than the sum of all workflow columns.
-- If section grouping differs from the status context and the board is not restricted to a single matching scope, the component cannot infer which CaseType belongs to which CaseMode. Use the same context field for section grouping or a separate membership source that matches the actual section. The designer indicates the mismatch. Board scope and section grouping may be different if the status context matches the section.
-- No change to native RecordInstance write sequence, relations, card actions or theme variables. Server-side validation remains required for business-critical transitions.
-
+Use one form for definition rows and transition rows. Multiple matching rows may share the same technical status ID and name. Map ToStatus only when transitions are enforced; leave ToStatus empty for isolated or terminal definitions. See the release notes for the four combinations, conflict rules and optional additional updates.
 
 ## Single case type per board (0.9.17)
 
 View Designer → Case types and scope → **Require exactly one case type per board**. Default off. Board settings require one explicit scope; existing boards remain readable until explicitly saved.
+
+
+# 0.9.21 — unified assignment directory
+
+Fresh deployment of both bundles. Configure **Assignment and users** with one native AR Form (including a join form) or Innovation Studio record. Map the primary assigned group and assigned user fields, source native unique row ID, login name, full name, and ordered group ID/name pairs (1–32 levels). Use a qualification to exclude inactive entries. The deepest populated level on each row represents direct membership; ancestors are visible groups but do not imply membership. Include a row with blank login for groups without users if those groups must be selectable. Use a unique native row ID, not a group ID or login. Repeated memberships and group IDs are deduplicated; conflicting names/paths or gaps in hierarchy levels raise an error.
+
+The directory is fetched paginated and indexed once per component lifetime/configuration and resolved qualification, plus a native current-user query against the same source. Board changes, card filtering and refresh reuse the in-memory directory. Reload the page to refresh directory changes. No persistent browser storage for the directory. Directory cap defaults to 20,000 rows, configurable up to 50,000; overflow raises an error instead of silently omitting memberships.
+
+Optional **Default new boards to my groups** creates an editable native group restriction in Filters, combined with other qualifications by AND, before card pagination. Selected groups are ORed. Empty enabled selection fails closed; disable the restriction explicitly to search all groups. Up to 500 group values and 10,000 qualification characters are supported. This is a convenience filter, not an authorization boundary; server permissions remain authoritative.
+
+Demo CaseAssignmentMembership contains flattened join-shaped test rows, three group levels and full names. The same record is mapped for both group and person. It is an editable stand-alone demo record, not a native live join; changes to separate reference tables do not synchronize into it. In production map your native join directly. No migration of old demo boards/records is supplied. Status workflow from 0.9.20 remains unchanged.
+
+Local TypeScript and fixture tests are not a native Helix SDK build or deployment. Validate real join performance and view rendering on the target server.

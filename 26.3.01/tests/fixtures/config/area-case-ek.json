@@ -78,7 +78,7 @@
       "numeric": true,
       "integer": true,
       "lookup": {
-        "record": "com.yrell.kanban:CaseTypeStatus",
+        "record": "com.yrell.kanban:CaseStatusWorkflow",
         "recordId": 379,
         "key": 536870913,
         "label": 536870916,
@@ -90,16 +90,27 @@
             "field": 7,
             "source": 536870917
           }
-        ]
+        ],
+        "allowRepeatedKeys": true
       },
       "transitions": {
-        "record": "com.yrell.kanban:CaseTypeStatusTransition",
+        "record": "com.yrell.kanban:CaseStatusWorkflow",
         "recordId": 379,
-        "to": 536870916,
+        "to": 536870922,
         "contextField": 536870914,
         "primaryContextField": 536870916,
-        "qualification": "'536870917' = \"Y\" AND '536870914' = 3",
-        "from": 536870915
+        "qualification": "'536870919' = \"Y\" AND '536870914' = 3",
+        "from": 536870913,
+        "toLabel": 536870923,
+        "combined": true
+      },
+      "membership": {
+        "record": "com.yrell.kanban:CaseStatusWorkflow",
+        "recordId": 379,
+        "valueField": 536870913,
+        "contextField": 536870914,
+        "primaryContextField": 536870916,
+        "qualification": "'536870919' = \"Y\" AND '536870914' = 3"
       }
     },
     {
