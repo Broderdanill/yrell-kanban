@@ -1,16 +1,18 @@
 import {Field,KanbanConfiguration,KanbanValue,fieldValue,keyOf,groupValues,UNGROUPED_COLUMN,columnKey} from './kanban-core';
 import type {BoardArea,BoardPreferences,BoardFilter} from './board-area';
 import {contextualColumns} from './related-values';
-import {mappedKey,visualColumns,groupedLabels} from './board-layout';
+import {visualColumns,groupedLabels} from './board-layout';
 import {ManualOrder,applyOrder,orderCell,rowIdentity,sectionLaneKey} from './manual-order';
 export interface SortPreference {field:Field;direction:'asc'|'desc'}
 export type FilterMode='all'|'anyPerField';
-export function matchesBoardFilters(row:any, filters:BoardFilter[], mode:FilterMode='all'):boolean {
- filters=filters.filter(f=>f.qualification===undefined&&f.savedSearchId===undefined);
- if(mode==='all')return filters.every(f=>keyOf(fieldValue(row,f.field))===f.value);
- const groups=new Map<Field,Set<string>>();for(const f of filters){let values=groups.get(f.field);if(!values){values=new Set();groups.set(f.field,values);}values.add(f.value);}
- for(const [field,values] of groups)if(!values.has(keyOf(fieldValue(row,field))))return false;return true;
+export function compileBoardFilters(filters:BoardFilter[],mode:FilterMode='all'):(row:any)=>boolean {
+ const local=filters.filter(f=>f.qualification===undefined&&f.savedSearchId===undefined);
+ if(!local.length)return ()=>true;
+ if(mode==='all')return row=>local.every(f=>keyOf(fieldValue(row,f.field))===f.value);
+ const groups=new Map<Field,Set<string>>();for(const f of local){let values=groups.get(f.field);if(!values){values=new Set();groups.set(f.field,values);}values.add(f.value);}
+ return row=>{for(const [field,values] of groups)if(!values.has(keyOf(fieldValue(row,field))))return false;return true;};
 }
+export function matchesBoardFilters(row:any,filters:BoardFilter[],mode:FilterMode='all'):boolean{return compileBoardFilters(filters,mode)(row);}
 export function sortableFields(a:BoardArea):Field[]{return [...new Set([a.defaultBoard.dataset.idFieldId,a.defaultBoard.dataset.titleFieldId,...a.fields.filter(f=>!f.avatar&&(f.card||f.filter||f.group||f.lane||f.assignee||f.labelRole)).map(f=>f.id)])];}
 export function sortRows(rows:any[],sort:SortPreference|undefined,locale:string):any[]{
  if(!sort)return rows;
@@ -36,27 +38,29 @@ export function projectBoard(rows:any[],board:KanbanConfiguration|null,p:BoardPr
  const out:Projection={unmatchedStatusCards:0,sections:[],laneColumns:new Map(),base:[],filtered:[],allColumns:[],columns:[],lanes:[],counts:new Map(),wip:new Map(),cells:new Map(),laneCounts:new Map()};if(!board)return out;
  const mode=p?.filterMode??'all';const q=query.trim().toLocaleLowerCase(locale);const quick=p?.quickFilters.filter((_,i)=>activeQuick.has(i))||[];
  const normalFilters=p?.filters.filter(f=>f.field!==extra?.scopeField)||[],scopeFilters=p?.filters.filter(f=>f.field===extra?.scopeField)||[];
- out.base=(p?rows.filter(r=>matchesBoardFilters(r,normalFilters,mode)&&matchesBoardFilters(r,scopeFilters,'anyPerField')):rows).filter(r=>[board.grouping.column,board.grouping.swimlane,board.grouping.section].every(g=>!g||g.labelFieldId===undefined||fieldValue(r,g.fieldId)!==undefined));
- const scopeRule=scopedColumnRule(board);if(scopeRule){const byContext=new Map<string,Set<string>>();for(const pair of scopeRule.pairs){const k=keyOf(pair.context),set=byContext.get(k)||new Set<string>();set.add(keyOf(pair.value));byContext.set(k,set);}out.unmatchedStatusCards=out.base.filter(r=>{const key=keyOf(fieldValue(r,scopeRule.field));return !(scopeRule.allowEmpty&&key==='')&&!byContext.get(keyOf(fieldValue(r,scopeRule.contextField)))?.has(key);}).length;}
+ const matchesNormal=compileBoardFilters(normalFilters,mode),matchesScope=compileBoardFilters(scopeFilters,'anyPerField'),matchesQuick=compileBoardFilters(quick,mode),matchesMine=compileBoardFilters(mine?[mine]:[]);
+ out.base=(p?rows.filter(r=>matchesNormal(r)&&matchesScope(r)):rows).filter(r=>[board.grouping.column,board.grouping.swimlane,board.grouping.section].every(g=>!g||g.labelFieldId===undefined||fieldValue(r,g.fieldId)!==undefined));
+ const scopeRule=scopedColumnRule(board);const matchesScoped=(r:any)=>!scopeRule||!!scopedColumnKeys(board,keyOf(fieldValue(r,scopeRule.contextField)))?.has(keyOf(fieldValue(r,scopeRule.field)));if(scopeRule)out.unmatchedStatusCards=out.base.reduce((n,r)=>n+Number(!matchesScoped(r)),0);
  const configured=board.grouping.column; if(configured){const keys=new Set(configured.values.map(v=>v.key));out.base=out.base.filter(r=>fieldValue(r,configured.fieldId)!==undefined&&keys.has(columnKey(r,board)));}
  const strictLane=board.grouping.swimlane;if(strictLane?.strictValues){const keys=new Set(strictLane.values.map(v=>v.key));out.base=out.base.filter(r=>fieldValue(r,strictLane.fieldId)!==undefined&&keys.has(keyOf(fieldValue(r,strictLane.fieldId))));}
  const section=board.grouping.section;if(section){const keys=new Set(section.values.map(v=>v.key));out.base=out.base.filter(r=>fieldValue(r,section.fieldId)!==undefined&&(!section.strictValues||keys.has(keyOf(fieldValue(r,section.fieldId)))));}
- const scoped=scopedColumnRule(board);if(scoped){const allowed=new Map<string,Set<string>>();for(const pair of scoped.pairs){const k=keyOf(pair.context);let set=allowed.get(k);if(!set){set=new Set();allowed.set(k,set);}set.add(keyOf(pair.value));}out.base=out.base.filter(r=>{const col=keyOf(fieldValue(r,scoped.field));return (scoped.allowEmpty&&col==='')||!!allowed.get(keyOf(fieldValue(r,scoped.contextField)))?.has(col);});}
+ const scoped=scopeRule;if(scoped)out.base=out.base.filter(matchesScoped);
  out.base=out.base.filter(r=>recentTerminal(r,extra?.retention,extra?.days));
  const hasCustom=quick.some(f=>f.qualification!==undefined||f.savedSearchId!==undefined)||qualificationIds!==undefined;const identity=board.dataset.recordIdField??379;
- out.filtered=sortRows(out.base.filter(r=>(!hasCustom||!!qualificationIds?.has(keyOf(fieldValue(r,identity))))&&(!mine||matchesBoardFilters(r,[mine]))&&(!extra?.groups?.size||extra.groupField!==undefined&&extra.groups.has(keyOf(fieldValue(r,extra.groupField))))&&matchesBoardFilters(r,quick,mode)&&(!q||board.filters.searchFieldIds.some(f=>keyOf(fieldValue(r,f)).toLocaleLowerCase(locale).includes(q)))),p?.sort,locale);
- const col=board.grouping.column,lane=board.grouping.swimlane;const colKey=(r:any)=>col?mappedKey(columnKey(r,board),p?.aliases):UNGROUPED_COLUMN;const rawLane=(r:any)=>lane?keyOf(fieldValue(r,lane.fieldId)):'__ALL__';const sectionKey=(r:any)=>section?keyOf(fieldValue(r,section.fieldId)):'';const laneKey=(r:any)=>section?sectionLaneKey(sectionKey(r),rawLane(r)):rawLane(r);
+ out.filtered=sortRows(out.base.filter(r=>(!hasCustom||!!qualificationIds?.has(keyOf(fieldValue(r,identity))))&&matchesMine(r)&&(!extra?.groups?.size||extra.groupField!==undefined&&extra.groups.has(keyOf(fieldValue(r,extra.groupField))))&&matchesQuick(r)&&(!q||board.filters.searchFieldIds.some(f=>keyOf(fieldValue(r,f)).toLocaleLowerCase(locale).includes(q)))),p?.sort,locale);
+ const aliases=new Map<string,string>(),visibility=new Map<string,string>();for(const alias of p?.aliases??[])if(!aliases.has(alias.source))aliases.set(alias.source,alias.target);for(const item of p?.columnVisibility??[])if(!visibility.has(item.column))visibility.set(item.column,item.mode);const modeFor=(key:string)=>visibility.get(key)??'all';
+ const col=board.grouping.column,lane=board.grouping.swimlane;const colKey=(r:any)=>{const key=columnKey(r,board);return col?aliases.get(key)??key:UNGROUPED_COLUMN;};const rawLane=(r:any)=>lane?keyOf(fieldValue(r,lane.fieldId)):'__ALL__';const sectionKey=(r:any)=>section?keyOf(fieldValue(r,section.fieldId)):'';const laneKey=(r:any)=>section?sectionLaneKey(sectionKey(r),rawLane(r)):rawLane(r);
  // Apply filters and session visibility to the last confirmed row first. The pending
  // card stays visible until Helix answers, even if its proposed value leaves the query.
- out.filtered=out.filtered.filter(r=>{const k=colKey(r),v=columnVisibility(p,k);return v==='all'||(v==='session'&&!!sessionCards?.has(sessionCardKey(board,k,keyOf(fieldValue(r,identity)))));});
+ out.filtered=out.filtered.filter(r=>{const k=colKey(r),v=modeFor(k);return v==='all'||(v==='session'&&!!sessionCards?.has(sessionCardKey(board,k,keyOf(fieldValue(r,identity)))));});
  if(pending&&out.base.includes(pending.original)){
   out.base=out.base.map(r=>r===pending.original?pending.preview:r);
-  out.filtered=out.filtered.map(r=>r===pending.original?pending.preview:r).filter(r=>columnVisibility(p,colKey(r))!=='hidden');
+  out.filtered=out.filtered.map(r=>r===pending.original?pending.preview:r).filter(r=>modeFor(colKey(r))!=='hidden');
  }
- out.allColumns=col?visualColumns(out.base,col,p?.aliases):[{key:UNGROUPED_COLUMN,label:''}];out.columns=out.allColumns.filter(c=>columnVisibility(p,c.key)!=='hidden');
+ out.allColumns=col?visualColumns(out.base,col,p?.aliases):[{key:UNGROUPED_COLUMN,label:''}];out.columns=out.allColumns.filter(c=>modeFor(c.key)!=='hidden');
  for(const r of out.base){const k=colKey(r);out.wip.set(k,(out.wip.get(k)||0)+1);}
  for(const r of out.filtered){const c=colKey(r),l=laneKey(r);out.counts.set(c,(out.counts.get(c)||0)+1);out.laneCounts.set(l,(out.laneCounts.get(l)||0)+1);let cells=out.cells.get(l);if(!cells){cells=new Map();out.cells.set(l,cells);}let cell=cells.get(c);if(!cell){cell=[];cells.set(c,cell);}cell.push(r);}
- if(manualOrder?.length){const order=new Map(manualOrder);for(const [l,cells] of out.cells)for(const [c,cell] of cells)cells.set(c,applyOrder(cell,order.get(orderCell(board,l,c)),r=>rowIdentity(board,r)));}
+
  if(section){
   const selected=p?.filters.filter(f=>f.field===section.fieldId&&f.qualification===undefined&&f.savedSearchId===undefined).map(f=>f.value)||[];
   const baseBy=new Map<string,any[]>(),visibleBy=new Map<string,any[]>();for(const [list,map] of [[out.base,baseBy],[out.filtered,visibleBy]] as const)for(const row of list){const k=sectionKey(row);const bucket=map.get(k)||[];bucket.push(row);map.set(k,bucket);}
@@ -68,7 +72,13 @@ export function projectBoard(rows:any[],board:KanbanConfiguration|null,p:BoardPr
    const lanes=raw.map(v=>({...v,key:sectionLaneKey(s.key,v.key)})).filter(v=>!lane||!p?.hideEmptyLanes||out.laneCounts.has(v.key));
    for(const l of lanes)out.laneColumns.set(l.key,columns);
    out.sections.push({...s,columns,lanes,counts,wip,count:filtered.length});out.lanes.push(...lanes);
-  }return out;
+  }return orderProjection(out,board,manualOrder);
  }
- out.lanes=lane?groupValues(out.base,lane).filter(v=>!p?.hideEmptyLanes||out.laneCounts.has(v.key)):[{key:'__ALL__',label:''}];const scope=extra?.scopeField??scoped?.contextField;if(scope!==undefined&&lane?.fieldId===scope){const filters=p?.filters.filter(f=>f.qualification===undefined&&f.field===scope)||[];if(filters.length)out.lanes=out.lanes.filter(v=>filters.some(f=>f.value===v.key));}if(scoped){for(const l of out.lanes){const allowed=scopedColumnKeys(board,l.key)!;out.laneColumns.set(l.key,col?groupedLabels(contextualColumns(board,col.fieldId,l.key,out.columns.filter(c=>allowed.has(c.key))),p?.aliases):out.columns);}}return out;
+ out.lanes=lane?groupValues(out.base,lane).filter(v=>!p?.hideEmptyLanes||out.laneCounts.has(v.key)):[{key:'__ALL__',label:''}];const scope=extra?.scopeField??scoped?.contextField;if(scope!==undefined&&lane?.fieldId===scope){const filters=p?.filters.filter(f=>f.qualification===undefined&&f.field===scope)||[];if(filters.length)out.lanes=out.lanes.filter(v=>filters.some(f=>f.value===v.key));}if(scoped){for(const l of out.lanes){const allowed=scopedColumnKeys(board,l.key)!;out.laneColumns.set(l.key,col?groupedLabels(contextualColumns(board,col.fieldId,l.key,out.columns.filter(c=>allowed.has(c.key))),p?.aliases):out.columns);}}return orderProjection(out,board,manualOrder);
+}
+/** Only copy affected cell arrays, not filters, status indexes or counts. The source projection stays immutable. */
+export function orderProjection(out:Projection,board:KanbanConfiguration|null,manualOrder?:ManualOrder):Projection{
+ if(!board||!manualOrder?.length)return out;const order=new Map(manualOrder),cells=new Map(out.cells);let changed=false;
+ for(const [lane,columns] of out.cells){let copy:Map<string,any[]>|undefined;for(const [column,rows] of columns){const ranks=order.get(orderCell(board,lane,column));if(!ranks?.length||rows.length<2)continue;if(!copy)copy=new Map(columns);copy.set(column,applyOrder(rows,ranks,r=>rowIdentity(board,r)));}if(copy){cells.set(lane,copy);changed=true;}}
+ return changed?{...out,cells}:out;
 }

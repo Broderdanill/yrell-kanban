@@ -18,8 +18,8 @@ Use the matching SDK archetype, installed in the appropriate Maven repository. `
 ## Install local source
 
 ```bash
-unzip -o ~/Downloads/Yrell-Kanban-0.9.27-INSTALL.zip -d ~/Downloads
-bash ~/Downloads/install-yrell-kanban-0.9.27.sh
+unzip -o ~/Downloads/Yrell-Kanban-0.9.28-INSTALL.zip -d ~/Downloads
+bash ~/Downloads/install-yrell-kanban-0.9.28.sh
 ```
 
 Default existing project directory: `/mnt/storage_disk/projects/git/yrell-kanban`. An alternative existing directory may be passed as the second argument, after the source ZIP path. The installer verifies SHA-256 manifests, backs up replaced source and documents, preserves unrelated root files, `.git`, builds and release artifacts. It does not install SDKs, run Git, build or deploy.
@@ -51,9 +51,9 @@ No network deployment is performed. The deployment script rejects automated depl
 Both packages are produced under the respective SDK tree:
 
 ```text
-release/<SDK>/0.9.27/
-├── com.yrell.kanban.lib-0.9.27.zip
-└── com.yrell.kanban-0.9.27.zip
+release/<SDK>/0.9.28/
+├── com.yrell.kanban.lib-0.9.28.zip
+└── com.yrell.kanban-0.9.28.zip
 ```
 
 These are native deployment ZIPs, unlike the distributed FULL-SOURCE archive. For a fresh install, the app includes the complete Case seed; `YK_SEED_AVATARS=1` additionally includes fictional avatars. Keep this flag consistent for build and deployment. Leave it unset for a deployment without avatar demo data.
@@ -81,6 +81,6 @@ The script prompts for confirmation and password; it does not delete bundles. `-
 
 Open the application from the Workspace and select **Case Kanban**. All 12 example boards appear in one catalogue. Follow the [setup guide](docs/BOARD-CONFIGURATION.md#acceptance-checklist) to test permissions, card movement, personal preferences, relations and images. The offline tests do not establish native SDK build or deployment success.
 
-## Clean installation required for 0.9.27
+## Clean installation required for 0.9.28
 
 The reference application no longer contains the old status and transition forms. Do not upgrade the old demo in place. The installer only changes local source and does not delete anything on the server. Back up the sandbox before removing the old demo application and library. For other applications, review the status mapping before replacing the library; old separate-status configurations are not a supported migration path.
