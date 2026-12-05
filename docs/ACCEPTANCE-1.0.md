@@ -1,4 +1,4 @@
-# Release acceptance matrix — 0.9.38 toward 1.0
+# Release acceptance matrix — 0.9.39 toward 1.0
 
 This is a checklist for actual Helix deployment, not a claim that the tests below already passed on a server.
 
@@ -24,7 +24,7 @@ For browser diagnostics use DevTools Network and Performance. Record the board, 
 **Design acceptance:** compare against [DESIGN-SYSTEM.md](DESIGN-SYSTEM.md). Verify flat tabs, no card shadows, consistent tags and controls, clear focus, dark/custom colors, native app labels and settings without nested panels.
 
 
-## RC entry gate (0.9.38)
+## RC entry gate (0.9.39)
 
 | Scenario | Required result in native Helix |
 | --- | --- |
@@ -56,3 +56,7 @@ Release candidate sign-off requires a successful native build/deploy for the tar
 - In a single session, save settings twice, reorder a card within one column twice and reload. No false conflict. Confirm incremented versions and persistence.
 - In a second session, edit the board after opening settings; verify stale write rejection. Test missing field access, archive and an uncertain result.
 - If SDK metadata differs, the fallback must issue only a bounded DataPage read for the exact board record ID, not re-read case data. Conflict diagnostics must contain field names, never field contents.
+
+## 0.9.39 reorder acceptance
+
+Run the SDK release-specific sandbox tests in `docs/RELEASE-0.9.39.md` in each SDK tree. Verify the same displayed and committed slot on nested card content and gaps; no save in the original slot; edge scrolling starts and stops cleanly. Test filtered subsets and paging without fetching hidden cards during drag. Chromium mock-boundary tests do not replace native Helix acceptance.

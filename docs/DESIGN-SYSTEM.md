@@ -62,3 +62,5 @@ Selected tabs use a separate 2px pseudo-element, independent of hover and focus.
 
 ### 0.9.33 workspace surfaces
 The default light canvas is white (#FFFFFF), matching the native light shell. Keep padding and column contrast; explicit board colors and dark mode are unchanged. The active navigation underline is independent of focus.
+
+**0.9.39 in-column reorder:** one hit surface for the entire lane/column, 3px accent insertion line, no geometry change, 6px hysteresis. The line indicates the destination; users need not hit the line. Keep the current cross-column drag affordance unchanged. Edge scrolling uses the existing scrollport and stops with the drag.

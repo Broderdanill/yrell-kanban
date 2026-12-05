@@ -76,3 +76,7 @@ Follow the marker and branding runtime checklist in `RELEASE-0.7.2.md`, includin
 
 ### 0.9.38 persistence hotfix
 Verify repeated board saves and manual reorders in one session, then a genuine competing update in another session. Check version increment and persisted order after refresh. See the root acceptance matrix for additional checks.
+
+### 0.9.39 reorder acceptance
+
+See [release-specific verification](RELEASE-0.9.39.md#sandbox-acceptance). Run `node` geometry/runtime tests through `bash test.sh`; with local TypeScript, Playwright and Chromium installed, run `python3 tests/reorder-browser.py`.

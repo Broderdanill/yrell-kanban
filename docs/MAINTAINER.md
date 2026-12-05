@@ -61,3 +61,7 @@ The primary board uses BoardPager and NativeAdapter.readPage. Reference catalogu
 0.9.37 adds Template Key to the board storage snapshot and makes unreadable template metadata read-only for board administration. The direct REST probe optionally checks concurrent same-version writes; it does not install a server policy.
 
 0.9.38: `boardConflict` compares scalar values from native field instances. If the RecordInstance comparison fails, it verifies the complete expected snapshot via one bounded DataPage lookup qualified by field 379. Explicitly inconsistent ID/JSON/version in the write carrier is not accepted. The fallback handles SDK representation differences without suppressing actual conflicts. This remains a non-atomic client-side check; no server authorization policy is installed.
+
+### 0.9.39 — reorder hit testing
+
+`shared/reorder-geometry.ts` supplies canonical midpoint slots, adjacent-boundary hysteresis and scrollport/edge helpers. Runtime owns one transient drag preview per cell. `queueReorder` coalesces later dragovers into one animation frame; `previewReorder` caches DOM identities, binary-searches live geometry and paints only changed anchors. `onDrop` commits the rendered anchor or revalidates the live geometry if it changed; the existing `reorderVisible` and `setManualOrder` own persistence. `clearReorderPreview` cancels the frame and removes references on drop, cancellation, board departure or teardown. No API read or Angular CD in the reorder frame. See SDK `tests/reorder-browser.py` for the real DOM/mocked SDK test.
