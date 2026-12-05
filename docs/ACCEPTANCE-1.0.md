@@ -1,4 +1,4 @@
-# Release acceptance matrix — 0.9.37 toward 1.0
+# Release acceptance matrix — 0.9.38 toward 1.0
 
 This is a checklist for actual Helix deployment, not a claim that the tests below already passed on a server.
 
@@ -24,7 +24,7 @@ For browser diagnostics use DevTools Network and Performance. Record the board, 
 **Design acceptance:** compare against [DESIGN-SYSTEM.md](DESIGN-SYSTEM.md). Verify flat tabs, no card shadows, consistent tags and controls, clear focus, dark/custom colors, native app labels and settings without nested panels.
 
 
-## RC entry gate (0.9.37)
+## RC entry gate (0.9.38)
 
 | Scenario | Required result in native Helix |
 | --- | --- |
@@ -50,3 +50,9 @@ Release candidate sign-off requires a successful native build/deploy for the tar
 - Verify catalogue display and edit controls with Template Key visible/unreadable. Change Template Key on the server after opening the settings; save/archive/manual ordering must reject stale metadata. After saving, verify CUSTOM.
 - Use the disposable authorization probe with `--check-concurrent-writes` and review actual server responses and persisted state. Do not mark the gate passed based on offline mock results.
 - Stop incrementing pre-RC versions just to repeat the server gate: gather actual native SDK build, live security and performance evidence before deciding RC status.
+
+## 0.9.38 hotfix acceptance
+
+- In a single session, save settings twice, reorder a card within one column twice and reload. No false conflict. Confirm incremented versions and persistence.
+- In a second session, edit the board after opening settings; verify stale write rejection. Test missing field access, archive and an uncertain result.
+- If SDK metadata differs, the fallback must issue only a bounded DataPage read for the exact board record ID, not re-read case data. Conflict diagnostics must contain field names, never field contents.

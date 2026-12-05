@@ -19,6 +19,27 @@ export function nextBoardVersion(value:unknown):number {
 /** Optimistic stale-read detection, NOT atomic authorization or compare-and-swap.
  * Include record identity and persisted metadata, not just the editable JSON. */
 export interface BoardWriteSnapshot {id?:string;key:string;raw?:string;version?:number;storageScope?:string;storageName?:string;storageTemplate?:string;}
+/** SDK field accessors may return a field instance rather than its scalar value.
+ * Do not stringify arbitrary objects or turn missing values into empty strings. */
+export function boardFieldScalar(value:unknown):unknown {
+ if(value!==null&&typeof value==='object'&&Object.prototype.hasOwnProperty.call(value,'value'))return (value as {value:unknown}).value;
+ return value;
+}
+export function boardSnapshotDifferences(read:(field:number)=>unknown,old:BoardWriteSnapshot,enabled='Y'):string[] {
+ const mismatches:string[]=[];
+ const compare=(label:string,field:number,expected:unknown)=>{
+  try{if(boardFieldScalar(read(field))!==expected)mismatches.push(label);}catch{mismatches.push(label);}
+ };
+ if(!old.id)mismatches.push('ID');else compare('ID',BOARD_FIELDS.id,old.id);
+ compare('Board Key',BOARD_FIELDS.key,old.key);
+ if(typeof old.raw!=='string')mismatches.push('Board JSON');else compare('Board JSON',BOARD_FIELDS.json,old.raw);
+ compare('Enabled',BOARD_FIELDS.enabled,enabled);
+ try{if(boardVersion(boardFieldScalar(read(BOARD_FIELDS.version)))!==boardVersion(old.version))mismatches.push('Version');}catch{mismatches.push('Version');}
+ if(old.storageScope!==undefined)compare('Area',BOARD_FIELDS.scope,old.storageScope);
+ if(old.storageName!==undefined)compare('Name',BOARD_FIELDS.name,old.storageName);
+ if(old.storageTemplate!==undefined)compare('Template Key',BOARD_FIELDS.template,old.storageTemplate);
+ return mismatches;
+}
 export function boardSnapshotMatches(read:(field:number)=>unknown,old:BoardWriteSnapshot,enabled='Y'):boolean {
- try{return !!old.id&&typeof old.raw==='string'&&read(BOARD_FIELDS.id)===old.id&&read(BOARD_FIELDS.key)===old.key&&read(BOARD_FIELDS.json)===old.raw&&read(BOARD_FIELDS.enabled)===enabled&&boardVersion(read(BOARD_FIELDS.version))===boardVersion(old.version)&&(old.storageScope===undefined||read(BOARD_FIELDS.scope)===old.storageScope)&&(old.storageName===undefined||read(BOARD_FIELDS.name)===old.storageName)&&(old.storageTemplate===undefined||read(BOARD_FIELDS.template)===old.storageTemplate);}catch{return false;}
+ return boardSnapshotDifferences(read,old,enabled).length===0;
 }

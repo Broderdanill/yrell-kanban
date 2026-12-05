@@ -73,3 +73,6 @@ See `RELEASE-0.7.1.md` for the required two-user permission tests, native query 
 
 ## 0.7.3
 Follow the marker and branding runtime checklist in `RELEASE-0.7.2.md`, including a repeated move after server workflow resets the marker, both host themes, and unchanged behavior when the optional settings are absent. Also follow the new mapping designer checklist in `RELEASE-0.7.3.md`.
+
+### 0.9.38 persistence hotfix
+Verify repeated board saves and manual reorders in one session, then a genuine competing update in another session. Check version increment and persisted order after refresh. See the root acceptance matrix for additional checks.
