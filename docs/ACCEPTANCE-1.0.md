@@ -1,11 +1,11 @@
-# Release acceptance matrix — 0.9.32 toward 1.0
+# Release acceptance matrix — 0.9.37 toward 1.0
 
 This is a checklist for actual Helix deployment, not a claim that the tests below already passed on a server.
 
 | Area | Verify on the native SDK/server |
 | --- | --- |
 | Build | Both packages for SDK 26.2.01 and 26.3.01; confirm bundle versions, generated view component and library-first deployment. |
-| Catalogue | 12 demo boards; favorites, recent, search, sorting, create, edit, archive; normal-user read permissions. |
+| Catalogue | 13 demo boards; favorites, recent, search, sorting, create, edit, archive; normal-user read permissions. |
 | CaseMode | Active catalogue independent of loaded cards; ID/name mapping; empty type/status columns; exact and shared `%` definitions. |
 | Tabs | Fresh user defaults to tabs; explicit Sections survives reopening; type choice retained; narrow toolbar falls back; single type has no tabs. |
 | Scroll | IT board at 150/230/300px and narrow browser: all columns reachable with native horizontal scroll; vertical scroll remains native. Dispatcher, sections, tabs, no-section single lane, fullscreen; no clipped final column. Return to another Helix view and verify host styles are restored. |
@@ -22,3 +22,31 @@ This is a checklist for actual Helix deployment, not a claim that the tests belo
 For browser diagnostics use DevTools Network and Performance. Record the board, filters, visible rows, rendered mode, native response times and slowest data source. Do not log full sensitive qualifications or record values. Passing offline tests does not establish server-side authorization, native compilation or production performance.
 
 **Design acceptance:** compare against [DESIGN-SYSTEM.md](DESIGN-SYSTEM.md). Verify flat tabs, no card shadows, consistent tags and controls, clear focus, dark/custom colors, native app labels and settings without nested panels.
+
+
+## RC entry gate (0.9.37)
+
+| Scenario | Required result in native Helix |
+| --- | --- |
+| Initial paging | `CASE.SHARED-PAGING`, 5 cards per column; request bounded by the transport page cap. No full-selection primary query or count-all. |
+| Load more | Identity-only request at the preceding offset, followed by the same column qualification and next page. Counters retain `+` while more data is known. |
+| Concurrent changes | User B deletes/moves/inserts a card before or at the boundary while user A loads more. If checked IDs differ, keep confirmed rows, show refresh guidance, prevent further move/order until refresh. Changes outside the checked boundary may remain undetected. |
+| Manual order | Native sort differs from browser numeric collation (e.g. CASE-1, CASE-10, CASE-2); move a visible card and load another page; verify ranks and reload. Test 500-ID limit. |
+| Resource limits | Set technical cap small; exercise tabs, merged columns, discovery, swimlanes and repeated Load more. No request exceeds configured transport size; cap is visible and no confirmed cards are evicted. |
+| Cancellation | Search while a slow read runs, switch board, destroy view, revoke access; stale pages/avatars must not overwrite new results. |
+| Authorization | Complete the direct native API tests in SERVER-AUTHORIZATION.md with non-admin users; client tests alone do not satisfy this gate. |
+
+Release candidate sign-off requires a successful native build/deploy for the target SDK, live paging/drag/sort checks, permission tests and a reviewed performance trace. This source release is a pre-RC stabilization build, not a production release.
+
+## 0.9.36 additional checks
+
+- Verify an ordinary reader with permitted server access sees shared boards; missing/invalid Version is reported as an incompatible board rather than assumed to be 1. Check old board data before upgrading.
+- Confirm save, archive and manual reorder reject stale identity, JSON, scope, name or version. After a successful write, verify persisted ID, raw JSON and incremented version. Test an error/timeout in settings: previous loaded cards remain behind the dialog, error is shown inside it, uncertain writes cannot be repeated without refresh.
+- Run the opt-in disposable sandbox AR REST authorization probe documented in SERVER-AUTHORIZATION.md, followed by equivalent native IS API tests and the remaining manual security matrix. Do not call a generic HTTP failure a permission pass.
+- Record evidence for actual native build, live performance with ordinary accounts and server authorization. No production/RC sign-off until the deployment owner has confirmed these gates.
+
+## 0.9.37 additions
+
+- Verify catalogue display and edit controls with Template Key visible/unreadable. Change Template Key on the server after opening the settings; save/archive/manual ordering must reject stale metadata. After saving, verify CUSTOM.
+- Use the disposable authorization probe with `--check-concurrent-writes` and review actual server responses and persisted state. Do not mark the gate passed based on offline mock results.
+- Stop incrementing pre-RC versions just to repeat the server gate: gather actual native SDK build, live security and performance evidence before deciding RC status.

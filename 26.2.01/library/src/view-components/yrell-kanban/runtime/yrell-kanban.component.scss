@@ -461,3 +461,7 @@
 
 .yk-root .yk-catalogue-entry>button.yk-star:not(:disabled):hover,.yk-root .yk-catalogue-entry>button.yk-catalogue-row:not(:disabled):hover,.yk-root .yk-catalogue-entry>button.yk-catalogue-row:focus-visible{background:transparent;}
 .yk-root .yk-notice-anchor .yk-operation-status{border-inline-start:3px solid var(--color-danger,#b92d3c);}
+
+/* A bounded discovery stream is shared across dynamically detected columns. */
+.yk-page-footer { display:flex; align-items:center; gap:8px; padding:8px 0; flex-wrap:wrap; }
+.yk-page-footer .yk-load-more { width:auto; }

@@ -23,7 +23,7 @@ export function draftFrom(record:string,props:any,existing:BoardArea|null):Nativ
  const num=(x:any)=>Number.isSafeInteger(Number(x))&&Number(x)>0?Number(x):null;
  const key=num(props.keyField),title=num(props.titleField),column=num(props.columnField);
  if(record&&props.areaKey&&key&&title&&(column||props.fieldMap)){const a=simpleArea(props.areaKey,record,String(key),String(title),String(column??''),props.fieldMap||'',props.columnValues||'');return {...draftFrom(record,{},a),link:props.cardLinkTemplate||'',allowLaneMove:String(props.allowLaneMove)==='true'};}
- return {record,nativeArForm:!!props.arFormName,areaKey:String(props.areaKey||''),key,title,column,lane:null,fields:[],titleMaxLength:titleLength(),link:String(props.cardLinkTemplate||''),allowLaneMove:String(props.allowLaneMove)==='true',areaName:String(props.areaKey||''),qualification:'',pageSize:100,maxRows:500,readOnly:false,allowCreate:true,allowEdit:true,allowArchive:false};
+ return {record,nativeArForm:!!props.arFormName,areaKey:String(props.areaKey||''),key,title,column,lane:null,fields:[],titleMaxLength:titleLength(),link:String(props.cardLinkTemplate||''),allowLaneMove:String(props.allowLaneMove)==='true',areaName:String(props.areaKey||''),qualification:'',pageSize:100,maxRows:5000,readOnly:false,allowCreate:true,allowEdit:true,allowArchive:false};
 }
 export function roleAllowed(field:NativeField,role:MappingRole):boolean{if(role==='write')return field.writable;if(role==='avatar')return field.type==='CharacterFieldDefinition';return field.scalar;}
 export function toggleRole(d:NativeDraft,field:NativeField,role:MappingRole,enabled:boolean):void{

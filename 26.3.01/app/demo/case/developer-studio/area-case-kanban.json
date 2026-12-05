@@ -11,7 +11,7 @@
       "idFieldId": 536870914,
       "titleFieldId": 536870915,
       "pageSize": 100,
-      "maxRows": 500,
+      "maxRows": 5000,
       "recordIdField": 1
     },
     "grouping": {

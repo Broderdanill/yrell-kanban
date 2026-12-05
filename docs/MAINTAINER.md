@@ -24,9 +24,9 @@ The library (`com.yrell.kanban.lib`) is independent of the reference app (`com.y
 
 1. Resolve the Area; obtain current-user membership, qualified scope catalogue and saved-search metadata. Saved-search reads run independently of the membership/scope chain. A scope backed by the directory must wait for membership.
 2. Load the catalogue and personal preferences. Do not load case records for a catalogue-only view.
-3. For an opened board, combine the fixed Area qualification with saved search, selected CaseMode and board group/filter restrictions. Read paginated cases through the user's native Helix session. Only mapped fields are requested. The card limit defaults to 500 and can be configured up to 5,000; manual rank storage remains limited to 500 IDs.
+3. For an opened board, combine the fixed Area qualification with saved search, selected CaseMode and board group/filter restrictions. Read paginated cases through the user's native Helix session. Only mapped fields are requested. The default is 50 cards per column per load, with a separate developer technical cap of 5,000 for new areas. Existing configured caps are retained; manual rank storage remains limited to 500 IDs.
 4. Fetch necessary display references, status rules, relations and assignment data in scoped/bounded queries. Group/user directory search is explicit and permission-aware, not an unrestricted initial fetch.
-5. Project the immutable confirmed row snapshot into sections/lanes/columns. Projection caches are keyed by row/config/filter identity. Manual ranking reuses the base projection; only affected cell arrays are replaced. Status and membership lookups use indexed technical IDs. Tab mode renders only the selected section and uses a stable array identity; it never creates a new API query.
+5. Project the immutable confirmed row snapshot into sections/lanes/columns. Projection caches are keyed by row/config/filter identity. Manual ranking reuses the base projection; only affected cell arrays are replaced. Status and membership lookups use indexed technical IDs. Tab mode renders only the selected section and uses a stable array identity; a first visit to an unloaded tab may create bounded page queries, while already loaded tabs reuse their rows.
 6. Dragover handling runs outside Angular; DOM markers do not modify the row snapshot. A move creates a preview overlay, then performs native validation and save. On success the authoritative state is reloaded; on failure the preview is removed, with reconciliation for uncertain server responses. Successful moves are silent. Only one mutation at a time; no automatic database rollback write.
 
 ## Performance invariants
@@ -40,7 +40,7 @@ The library (`com.yrell.kanban.lib`) is independent of the reference app (`com.y
 
 ## Safety and authorization
 
-Server record access is authoritative. Client editing-group checks are helpful but do not prevent direct API writes; add server-side workflow/permissions before production, checking the existing groups on the board before changing JSON, ordering, Enabled or groups. Native saved searches require a trusted writable source and are always combined with fixed restrictions. Keep developer qualifications and per-card workflow on the server. Avoid putting passwords or sensitive data in logs, cache diagnostics or test fixtures.
+Server record access is authoritative. Follow [SERVER-AUTHORIZATION.md](SERVER-AUTHORIZATION.md) before production. Client editing-group checks are helpful but do not prevent direct API writes; add server-side workflow/permissions before production, checking the existing groups on the board before changing JSON, ordering, Enabled or groups. Native saved searches require a trusted writable source and are always combined with fixed restrictions. Keep developer qualifications and per-card workflow on the server. Avoid putting passwords or sensitive data in logs, cache diagnostics or test fixtures.
 
 ## Testing
 
@@ -49,3 +49,13 @@ Run `bash test.sh` in each SDK tree. It uses Python fixture tests, strict TypeSc
 ## Visual design
 
 Follow [DESIGN-SYSTEM.md](DESIGN-SYSTEM.md). Keep both component token blocks and SDK trees synchronized. Do not change scroll geometry to achieve cosmetic effects.
+
+## Server paging
+
+The primary board uses BoardPager and NativeAdapter.readPage. Reference catalogues retain separately bounded readers. Read SERVER-PAGING.md before changing paging, ordering, filtering, or relation hydration. Do not reintroduce a full primary list() call to discover columns or count rows. BoardPager checks the previous boundary and lookahead before advancing; it rejects concurrent operations and waits for pending batch reads to settle on error. Use server order for manual ranking in paged mode. Avatar enrichment is guarded by a monotonically increasing request sequence so a slower earlier page cannot replace newer avatar state.
+
+## Board persistence and server authorization (0.9.36)
+
+`shared/board-storage.ts` defines the persisted field contract and strict version/snapshot helpers. The runtime compares the native record identity, key, raw JSON, Enabled, version and known persisted metadata before updating. Confirm the same identity and incremented version after writes. A client-side read before write is not atomic; native server enforcement remains mandatory. Settings-specific errors use a separate path so they do not reset confirmed case paging. The opt-in `tools/verify-board-authorization.py` tests selected AR REST paths; see SERVER-AUTHORIZATION.md. Keep it separate from deployment and ordinary offline tests (which use fakes only).
+
+0.9.37 adds Template Key to the board storage snapshot and makes unreadable template metadata read-only for board administration. The direct REST probe optionally checks concurrent same-version writes; it does not install a server policy.

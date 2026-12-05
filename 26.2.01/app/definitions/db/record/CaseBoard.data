@@ -180,7 +180,7 @@ begin schema data
    data           : CASE.SHARED-PAGING","name":"Prestandatest – stegvis visning","column":536870917,"lane":536870916,"columns":[],"cards":[536870916,536870917,5
    data           : 36870918,536870919,536870920,536870924],"filters":[],"quickFilters":[{"field":536870920,"value":"","label":"Ej tilldelade"},{"field":0,"valu
    data           : e":"","savedSearchId":"ACTIVE","label":"Aktiva ärenden"}],"density":"comfortable","hideEmptyLanes":false,"move":true,"moveLane":false,"filte
-   data           : rMode":"anyPerField","columnVisibility":[],"description":"Test av stegvis visning med 35 initiala kort. Ladda fler i varje kolumn.","editorG
-   data           : roupKeys":["1101"],"initialCards":35,"sort":{"field":536870914,"direction":"asc"}}</f536870_917_Board_JSON>        <f536870_918_Version>1</
+   data           : rMode":"anyPerField","columnVisibility":[],"description":"Serverpaginering: 5 kort per kolumn. Ladda fler hämtar nästa sida.","editorG
+   data           : roupKeys":["1101"],"initialCards":5,"sort":{"field":536870914,"direction":"asc"}}</f536870_917_Board_JSON>        <f536870_918_Version>1</
    data           : f536870_918_Version>        <f536870_919_Enabled>Y</f536870_919_Enabled>    </entryItem>    </entryList>
 end

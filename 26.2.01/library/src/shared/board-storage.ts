@@ -5,3 +5,20 @@ export function storageIssues(def:any):string[]{
  const expected:[number,string,string][]=[[379,'ID','CharacterFieldDefinition'],[8,'Description','CharacterFieldDefinition'],[BOARD_FIELDS.key,'Board Key','CharacterFieldDefinition'],[BOARD_FIELDS.name,'Name','CharacterFieldDefinition'],[BOARD_FIELDS.template,'Template Key','CharacterFieldDefinition'],[BOARD_FIELDS.scope,'Area','CharacterFieldDefinition'],[BOARD_FIELDS.json,'Board JSON','CharacterFieldDefinition'],[BOARD_FIELDS.version,'Version','IntegerFieldDefinition'],[BOARD_FIELDS.enabled,'Enabled','CharacterFieldDefinition']];
  return expected.flatMap(([id,name,type])=>{const f=def.fieldDefinitions.find((x:any)=>Number(x?.id)===id);return !f?[`${name} (${id}): missing`]:String(f.resourceType||'').split('.').pop()!==type?[`${name} (${id}): expected ${type}`]:[];});
 }
+
+/** Board version is a required native integer. Missing values (e.g. field access
+ * denied) must never be treated as version 1. AR Integer fields are signed 32-bit. */
+export function boardVersion(value:unknown):number {
+ const n=typeof value==='number'?value:typeof value==='string'&&/^[1-9]\d*$/.test(value)?Number(value):NaN;
+ if(!Number.isSafeInteger(n)||n<1||n>2147483647)throw Error('Missing or invalid board version');
+ return n;
+}
+export function nextBoardVersion(value:unknown):number {
+ const n=boardVersion(value);if(n===2147483647)throw Error('Board version limit reached');return n+1;
+}
+/** Optimistic stale-read detection, NOT atomic authorization or compare-and-swap.
+ * Include record identity and persisted metadata, not just the editable JSON. */
+export interface BoardWriteSnapshot {id?:string;key:string;raw?:string;version?:number;storageScope?:string;storageName?:string;storageTemplate?:string;}
+export function boardSnapshotMatches(read:(field:number)=>unknown,old:BoardWriteSnapshot,enabled='Y'):boolean {
+ try{return !!old.id&&typeof old.raw==='string'&&read(BOARD_FIELDS.id)===old.id&&read(BOARD_FIELDS.key)===old.key&&read(BOARD_FIELDS.json)===old.raw&&read(BOARD_FIELDS.enabled)===enabled&&boardVersion(read(BOARD_FIELDS.version))===boardVersion(old.version)&&(old.storageScope===undefined||read(BOARD_FIELDS.scope)===old.storageScope)&&(old.storageName===undefined||read(BOARD_FIELDS.name)===old.storageName)&&(old.storageTemplate===undefined||read(BOARD_FIELDS.template)===old.storageTemplate);}catch{return false;}
+}

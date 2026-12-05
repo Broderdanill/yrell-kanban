@@ -6,6 +6,7 @@ python3 "$ROOT/tests/test_design_system.py" || exit 1
 python3 "$ROOT/tests/test_case_demo.py" || exit 1
 python3 "$ROOT/tests/test_hotfix.py" || exit 1
 python3 "$ROOT/tests/test_production.py" || exit 1
+python3 "$ROOT/tests/test_board_authorization_probe.py" || exit 1
 # Use the official SDK installed TypeScript if available; otherwise a local tsc.
 source "$ROOT/tools/common.sh" || exit 1
 TSC="$(project_path library)/bundle/src/main/webapp/node_modules/.bin/tsc"
@@ -20,6 +21,7 @@ TMP="$(mktemp -d)" || exit 1
 trap 'rm -rf -- "$TMP"' EXIT
 "$TSC" --strict --target ES2022 --module commonjs --lib ES2022,DOM --outDir "$TMP" "$ROOT"/library/src/shared/*.ts || exit 1
 node "$ROOT/tests/card-window.test.cjs" "$TMP" || exit 1
+node "$ROOT/tests/server-paging.test.cjs" "$TMP" || exit 1
 node "$ROOT/tests/core.test.cjs" "$TMP" "$ROOT" || exit 1
 node "$ROOT/tests/move-theme.test.cjs" "$TMP" "$ROOT" || exit 1
 node "$ROOT/tests/personal-storage.test.cjs" "$TMP" "$ROOT" || exit 1

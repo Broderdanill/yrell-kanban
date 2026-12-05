@@ -201,5 +201,5 @@ Demo CaseAssignmentMembership contains flattened join-shaped test rows, three gr
 
 Local TypeScript and fixture tests are not a native Helix SDK build or deployment. Validate real join performance and view rendering on the target server.
 
-## Initial visible cards (0.9.33)
-Set the initial display budget and default card sort under Columns. Load more reveals additional cards per cell from the bounded native result. The View Designer maximum rows still limits server reads. Manual order overrides the default sort until explicitly reset.
+## Server-side card paging (0.9.35)
+Set cards per load and column and default card sort under Columns. Load more requests the next bounded native page for the column and section (shared by swimlanes). The View Designer technical maximum limits the number of loaded primary records. Manual order overrides the default sort for loaded cards until explicitly reset. The pager verifies the previous page boundary before appending. If the selection changed, refresh before continuing. See [SERVER-PAGING.md](SERVER-PAGING.md).
