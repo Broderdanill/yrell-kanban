@@ -64,7 +64,7 @@ begin view definition
    definition     :             "recordDefinitionName": null,
    definition     :             "tooltip": null,
    definition     :             "icon": null,
-   definition     :             "label": "Save",
+   definition     :             "label": "Spara",
    definition     :             "displayMode": "standard",
    definition     :             "iconAlignment": "left",
    definition     :             "size": "default",
@@ -139,7 +139,7 @@ begin view definition
    definition     :             "recordDefinitionName": null,
    definition     :             "tooltip": null,
    definition     :             "icon": null,
-   definition     :             "label": "Cancel",
+   definition     :             "label": "Avbryt",
    definition     :             "displayMode": "standard",
    definition     :             "iconAlignment": "left",
    definition     :             "size": "default",
@@ -278,7 +278,7 @@ begin view definition
    definition     :             "tooltip": null,
    definition     :             "disabled": "0",
    definition     :             "enableMultiSelection": null,
-   definition     :             "label": "LoginId",
+   definition     :             "label": "Login Name",
    definition     :             "value": null,
    definition     :             "additionalQueryCriteria": null,
    definition     :             "fieldId": "536870914"
@@ -308,7 +308,7 @@ begin view definition
    definition     :           "type": "rx-integer-field",
    definition     :           "propertiesByName": {
    definition     :             "fieldId": "536870915",
-   definition     :             "label": "CaseAssignmentGroupId",
+   definition     :             "label": "Tilldelningsgrupp-ID",
    definition     :             "value": null,
    definition     :             "tooltip": null,
    definition     :             "disabled": "0",
@@ -345,7 +345,7 @@ begin view definition
    definition     :             "tooltip": null,
    definition     :             "disabled": "0",
    definition     :             "enableMultiSelection": null,
-   definition     :             "label": "Enabled",
+   definition     :             "label": "Aktiv",
    definition     :             "value": null,
    definition     :             "additionalQueryCriteria": null,
    definition     :             "fieldId": "536870916"
@@ -549,7 +549,7 @@ begin view definition
    definition     :             "tooltip": null,
    definition     :             "disabled": "0",
    definition     :             "enableMultiSelection": null,
-   definition     :             "label": "FullName",
+   definition     :             "label": "Fullständigt namn",
    definition     :             "value": null,
    definition     :             "additionalQueryCriteria": null,
    definition     :             "fieldId": "536870922"

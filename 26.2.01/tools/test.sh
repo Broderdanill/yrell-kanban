@@ -2,6 +2,7 @@
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd -P)" || exit 1
 for f in "$ROOT/install.sh" "$ROOT"/tools/*.sh;do bash -n "$f" || exit 1;done
 python3 "$ROOT/tests/test_package.py" || exit 1
+python3 "$ROOT/tests/test_design_system.py" || exit 1
 python3 "$ROOT/tests/test_case_demo.py" || exit 1
 python3 "$ROOT/tests/test_hotfix.py" || exit 1
 python3 "$ROOT/tests/test_production.py" || exit 1
@@ -18,6 +19,7 @@ if [[ -z "$TSC" ]];then echo '[YK] No local TypeScript compiler. Build library f
 TMP="$(mktemp -d)" || exit 1
 trap 'rm -rf -- "$TMP"' EXIT
 "$TSC" --strict --target ES2022 --module commonjs --lib ES2022,DOM --outDir "$TMP" "$ROOT"/library/src/shared/*.ts || exit 1
+node "$ROOT/tests/card-window.test.cjs" "$TMP" || exit 1
 node "$ROOT/tests/core.test.cjs" "$TMP" "$ROOT" || exit 1
 node "$ROOT/tests/move-theme.test.cjs" "$TMP" "$ROOT" || exit 1
 node "$ROOT/tests/personal-storage.test.cjs" "$TMP" "$ROOT" || exit 1

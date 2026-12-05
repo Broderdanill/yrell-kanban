@@ -36,7 +36,7 @@ export type ColorMode='light'|'dark';
 /** Legacy automatic appearance falls back to light while the host shell is not theme-aware. */
 export function colorMode(v:unknown):ColorMode{return v==='dark'?'dark':'light';}
 export const darkTheme:Record<string,string>={'--yk-surface':'#252b34','--yk-canvas':'#1c2129','--yk-muted':'#2e3642','--yk-track':'#222933','--yk-soft':'#343d49','--yk-card-bg':'#303844','--yk-card-fg':'#e0e5ed','--yk-border':'#414b59','--yk-canvas-fg':'#e0e5ed','--yk-track-fg':'#e0e5ed','--yk-text':'#e0e5ed','--yk-accent':'#a5a5e0','--yk-link':'#b0c1ef','--yk-canvas-link':'#b0c1ef','--yk-card-link':'#b0c1ef','--yk-primary-fg':'#20232d','--yk-filter-bg':'#303844','--yk-filter-fg':'#e0e5ed','--yk-filter-active-bg':'#a5a5e0','--yk-filter-active-fg':'#20232d','--yk-button-bg':'#a5a5e0','--yk-button-fg':'#20232d','--yk-danger':'#f1a2a3','--primary-fg-color':'#e0e5ed','--primary-bg-color':'#252b34','--secondary-bg-color':'#2e3642','--color-border':'#414b59','--color-primary':'#a5a5e0','--color-danger':'#f1a2a3'};
-export const lightTheme:Record<string,string>={'--yk-surface':'#ffffff','--yk-canvas':'#f6f7f9','--yk-muted':'#eef1f5','--yk-track':'#e9edf2','--yk-soft':'#f0f2f5','--yk-card-bg':'#ffffff','--yk-card-fg':'#253045','--yk-border':'#d8dde6','--yk-canvas-fg':'#253045','--yk-track-fg':'#253045','--yk-accent':'#3266a8','--yk-link':'#3266a8','--yk-primary-fg':'#ffffff','--primary-fg-color':'#253045','--primary-bg-color':'#ffffff','--secondary-bg-color':'#eef1f5','--color-border':'#d8dde6','--color-primary':'#3266a8'};
+export const lightTheme:Record<string,string>={'--yk-surface':'#ffffff','--yk-canvas':'#ffffff','--yk-muted':'#f3f4f6','--yk-track':'#eaedf1','--yk-soft':'#f0f2f4','--yk-card-bg':'#ffffff','--yk-card-fg':'#273241','--yk-border':'#d8dde4','--yk-canvas-fg':'#273241','--yk-track-fg':'#273241','--yk-accent':'#3266a8','--yk-link':'#3266a8','--yk-primary-fg':'#ffffff','--primary-fg-color':'#273241','--primary-bg-color':'#ffffff','--secondary-bg-color':'#f3f4f6','--color-border':'#d8dde4','--color-primary':'#3266a8'};
 
 /** Component-only palette. Keep configured action colors in dark mode, but use dark surfaces. */
 export function appearanceTheme(p:ThemeSettings|undefined,mode:ColorMode):Record<string,string>{
@@ -46,6 +46,7 @@ export function appearanceTheme(p:ThemeSettings|undefined,mode:ColorMode):Record
  v['--yk-accent']=readableAccent(accent,canvas);
  v['--yk-link']=v['--yk-canvas-link']=readableAccent(accent,canvas);
  v['--yk-card-link']=readableAccent(accent,card);
+ v['--yk-role-parent']=readableAccent(dark?'#a1bbdb':'#466f9e',card);v['--yk-role-task']=readableAccent(dark?'#b0bfd0':'#687a91',card);
  const active=themeColor(p?.themeFilterActive)??primary??(dark?'#44546f':'#3266a8');
  v['--yk-filter-active-bg']=active;v['--yk-filter-active-fg']=foreground(active);
  const hover=themeColor(p?.themeFilter)??v['--yk-soft'];

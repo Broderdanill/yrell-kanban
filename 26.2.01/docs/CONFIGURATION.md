@@ -1,3 +1,5 @@
-# Current configuration (0.9.20)
+# Current configuration — 0.9.32
 
-See [the unified status workflow](RELEASE-0.9.20.md) and [repository board setup](../../docs/BOARD-CONFIGURATION.md). The four sample Area JSON files in `examples/` exercise scoped/shared status definitions with or without transitions. Do not follow the older separate-source status instructions.
+Use the [repository configuration guide](../../docs/BOARD-CONFIGURATION.md), [maintainer guide](../../docs/MAINTAINER.md) and [1.0 acceptance matrix](../../docs/ACCEPTANCE-1.0.md). The examples in `examples/` exercise the unified status source. Older versioned documents are historical; they are not current installation instructions.
+
+See [Design system](DESIGN-SYSTEM.md) for visual conventions.

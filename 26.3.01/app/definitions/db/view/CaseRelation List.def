@@ -64,7 +64,7 @@ begin view definition
    definition     :             "recordDefinitionName": null,
    definition     :             "tooltip": null,
    definition     :             "icon": "plus",
-   definition     :             "label": "Ny post",
+   definition     :             "label": "Skapa post",
    definition     :             "displayMode": "standard",
    definition     :             "iconAlignment": "left",
    definition     :             "size": "default",

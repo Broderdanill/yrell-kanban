@@ -65,9 +65,13 @@ export function projectBoard(rows:any[],board:KanbanConfiguration|null,p:BoardPr
   const selected=p?.filters.filter(f=>f.field===section.fieldId&&f.qualification===undefined&&f.savedSearchId===undefined).map(f=>f.value)||[];
   const baseBy=new Map<string,any[]>(),visibleBy=new Map<string,any[]>();for(const [list,map] of [[out.base,baseBy],[out.filtered,visibleBy]] as const)for(const row of list){const k=sectionKey(row);const bucket=map.get(k)||[];bucket.push(row);map.set(k,bucket);}
   // Selected empty sections and configured status columns remain visible. Avoid multiplying a large directory by every section.
-  const sections=groupValues(out.base,section).filter(v=>selected.length?selected.includes(v.key):baseBy.has(v.key)||!!section.values.length&&!section.observedOnly);
+  const selectedKeys=new Set(selected);
+  const sections=groupValues(out.base,section).filter(v=>selectedKeys.size?selectedKeys.has(v.key):baseBy.has(v.key)||!!section.values.length&&!section.observedOnly);
+  // Index membership pairs once rather than scan the directory for every section.
+  const membership=lane&&board.membershipRules?.find(r=>r.field===lane.fieldId&&r.contextField===section.fieldId);
+  const permittedByContext=new Map<string,Set<string>>();if(membership)for(const pair of membership.pairs){const key=keyOf(pair.context),values=permittedByContext.get(key)||new Set<string>();values.add(keyOf(pair.value));permittedByContext.set(key,values);}
   for(const s of sections){const base=baseBy.get(s.key)||[],filtered=visibleBy.get(s.key)||[];const allowed=scopedColumnKeys(board,s.key);const available=out.columns.filter(c=>!allowed||allowed.has(c.key));const columns=col&&allowed?groupedLabels(contextualColumns(board,col.fieldId,s.key,available),p?.aliases):available;const counts=new Map<string,number>(),wip=new Map<string,number>();for(const row of base){const k=colKey(row);wip.set(k,(wip.get(k)||0)+1);}for(const row of filtered){const k=colKey(row);counts.set(k,(counts.get(k)||0)+1);}
-   const observed=new Set(base.map(rawLane));const membership=lane&&board.membershipRules?.find(r=>r.field===lane.fieldId&&r.contextField===section.fieldId);const permitted=membership?new Set(membership.pairs.filter(p=>keyOf(p.context)===s.key).map(p=>keyOf(p.value))):undefined;if(permitted&&membership?.allowEmpty)permitted.add('');
+   const observed=new Set(base.map(rawLane));const permitted=membership?permittedByContext.get(s.key)??new Set<string>():undefined;if(permitted&&membership?.allowEmpty)permitted.add('');
    const raw=lane?groupValues(base,lane).filter(v=>observed.has(v.key)||(!lane.observedOnly&&!p?.hideEmptyLanes&&(permitted?permitted.size<=30&&permitted.has(v.key):lane.values.length<=30))):[{key:'__ALL__',label:''}];
    const lanes=raw.map(v=>({...v,key:sectionLaneKey(s.key,v.key)})).filter(v=>!lane||!p?.hideEmptyLanes||out.laneCounts.has(v.key));
    for(const l of lanes)out.laneColumns.set(l.key,columns);

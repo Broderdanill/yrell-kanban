@@ -68,7 +68,7 @@ begin view definition
    definition     :             "recordDefinitionName": null,
    definition     :             "tooltip": null,
    definition     :             "icon": null,
-   definition     :             "label": "Save",
+   definition     :             "label": "Spara",
    definition     :             "displayMode": "standard",
    definition     :             "iconAlignment": "left",
    definition     :             "size": "default",
@@ -143,7 +143,7 @@ begin view definition
    definition     :             "recordDefinitionName": null,
    definition     :             "tooltip": null,
    definition     :             "icon": null,
-   definition     :             "label": "Cancel",
+   definition     :             "label": "Avbryt",
    definition     :             "displayMode": "standard",
    definition     :             "iconAlignment": "left",
    definition     :             "size": "default",
@@ -286,7 +286,7 @@ begin view definition
    definition     :             "tooltip": null,
    definition     :             "disabled": "0",
    definition     :             "enableMultiSelection": null,
-   definition     :             "label": "CaseNumber",
+   definition     :             "label": "Ärendenummer",
    definition     :             "value": null,
    definition     :             "additionalQueryCriteria": null,
    definition     :             "fieldId": "536870914"
@@ -321,7 +321,7 @@ begin view definition
    definition     :             "tooltip": null,
    definition     :             "disabled": "0",
    definition     :             "enableMultiSelection": null,
-   definition     :             "label": "Summary",
+   definition     :             "label": "Sammanfattning",
    definition     :             "value": null,
    definition     :             "additionalQueryCriteria": null,
    definition     :             "fieldId": "536870915"
@@ -351,7 +351,7 @@ begin view definition
    definition     :           "type": "rx-integer-field",
    definition     :           "propertiesByName": {
    definition     :             "fieldId": "536870916",
-   definition     :             "label": "CaseTypeId",
+   definition     :             "label": "Ärendetyp-ID",
    definition     :             "value": null,
    definition     :             "tooltip": null,
    definition     :             "disabled": "0",
@@ -383,7 +383,7 @@ begin view definition
    definition     :           "type": "rx-integer-field",
    definition     :           "propertiesByName": {
    definition     :             "fieldId": "536870917",
-   definition     :             "label": "CaseTypeStatusId",
+   definition     :             "label": "Status-ID",
    definition     :             "value": null,
    definition     :             "tooltip": null,
    definition     :             "disabled": "0",
@@ -447,7 +447,7 @@ begin view definition
    definition     :           "type": "rx-integer-field",
    definition     :           "propertiesByName": {
    definition     :             "fieldId": "536870919",
-   definition     :             "label": "CaseAssignmentGroupId",
+   definition     :             "label": "Tilldelningsgrupp-ID",
    definition     :             "value": null,
    definition     :             "tooltip": null,
    definition     :             "disabled": "0",
@@ -484,7 +484,7 @@ begin view definition
    definition     :             "tooltip": null,
    definition     :             "disabled": "0",
    definition     :             "enableMultiSelection": null,
-   definition     :             "label": "AssigneeLoginId",
+   definition     :             "label": "Ansvarig (Login Name)",
    definition     :             "value": null,
    definition     :             "additionalQueryCriteria": null,
    definition     :             "fieldId": "536870920"
@@ -624,7 +624,7 @@ begin view definition
    definition     :             "tooltip": null,
    definition     :             "disabled": "0",
    definition     :             "enableMultiSelection": null,
-   definition     :             "label": "CaseRole",
+   definition     :             "label": "Ärenderoll",
    definition     :             "value": null,
    definition     :             "additionalQueryCriteria": null,
    definition     :             "fieldId": "536870924"

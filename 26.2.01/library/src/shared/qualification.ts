@@ -15,9 +15,30 @@ export function compileQualification(area:BoardArea,raw:string):string{
  const expr=(d:number):string=>{let v=and(d);while(peek()==='OR'){take();v+=' OR '+and(d);}return v;};
  const result=expr(0);if(i!==tokens.length)throw Error('Unexpected qualification token');if(result.length>400)throw Error('Normalized qualification exceeds 400 characters');return result;
 }
+
+/** Native stored expressions only. Helix parses/evaluates the qualification with the current session.
+ * Check lexical boundaries before composing with mandatory AND scopes; this is not an AR grammar parser.
+ * Interactive user-authored qualifications still go through compileQualification. */
+export function compileSavedQualification(area:BoardArea,raw:unknown):string{
+ if(!area.savedSearch?.nativeQualification)return compileQualification(area,raw as string);
+ if(area.defaultBoard.dataset.adapter!=='HELIX_RECORD'||typeof raw!=='string'||!raw.trim()||raw.length>10000||/[\x00-\x08\x0b\x0c\x0e-\x1f\x7f]/.test(raw))throw Error('Invalid native saved qualification (max 10000 characters)');
+ const text=raw.trim();let quote='',depth=0;
+ for(let i=0;i<text.length;i++){
+  const c=text[i];
+  if(quote){if(c==='\\'){if(++i>=text.length)throw Error('Incomplete escape in saved qualification');continue;}if(c===quote){if(text[i+1]===quote)i++;else quote='';}continue;}
+  if(c==='"'||c==="'"){quote=c;continue;}
+  if(c==='('){if(++depth>100)throw Error('Saved qualification nesting limit');}
+  else if(c===')'){if(--depth<0)throw Error('Unbalanced saved qualification');}
+  else if(c===';'||text.startsWith('--',i)||text.startsWith('/*',i)||text.startsWith('*/',i)||c==='\\')throw Error('Unsupported qualification boundary or escape');
+ }
+ if(quote||depth!==0)throw Error('Unbalanced saved qualification');
+ // Preserve mapped labels for existing simple searches where possible.
+ try{return compileQualification(area,text);}catch{return text;}
+}
+
 export function filterIdentity(f:BoardFilter):string{return f.savedSearchId!==undefined?'S:'+f.savedSearchId:f.qualification!==undefined?'Q:'+f.qualification:JSON.stringify([f.field,f.value]);}
 export function combinedQualification(area:BoardArea,base:string|undefined,filters:BoardFilter[]):string{
- const custom=filters.filter(f=>f.qualification!==undefined).map(f=>compileQualification(area,f.qualification!));
+ const custom=filters.filter(f=>f.qualification!==undefined).map(f=>f.savedSearchId!==undefined?compileSavedQualification(area,f.qualification):compileQualification(area,f.qualification!));
  if(!custom.length)return base||'';
  return [...(base?.trim()?[base]:[]),...custom].map(q=>'('+q+')').join(' AND ');
 }

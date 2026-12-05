@@ -368,25 +368,31 @@
         "incoming": "",
         "outgoingIcon": "branch",
         "progress": true,
-        "display": "expand"
+        "display": "expand",
+        "outgoingRole": "parent"
       },
       {
         "key": "Moder",
         "outgoing": "Moderärende",
         "incoming": "",
         "outgoingIcon": "layers",
-        "display": "inline"
+        "display": "inline",
+        "outgoingRole": "task"
       },
       {
         "key": "Relaterat",
         "outgoing": "Relaterade ärenden",
         "incoming": "",
         "outgoingIcon": "link",
-        "display": "expand"
+        "display": "expand",
+        "outgoingRole": "none"
       }
     ],
     "mode": "perRecord",
-    "matchKeyType": "text"
+    "matchKeyType": "text",
+    "roleField": 536870924,
+    "parentRoleValue": "Moderärende",
+    "taskRoleValue": "Uppdrag"
   },
   "scopeField": 536870916,
   "myAssigneeField": 536870920,
@@ -413,7 +419,8 @@
     "key": 536870913,
     "label": 536870914,
     "expression": 536870915,
-    "qualification": "'536870918' = \"Y\" AND '536870917' = \"com.yrell.kanban:Case\" AND ('536870916' = \"DEMO_SHARED\" OR '536870916' = $USER$)"
+    "qualification": "'536870918' = \"Y\" AND '536870917' = \"com.yrell.kanban:Case\" AND ('536870916' = \"DEMO_SHARED\" OR '536870916' = $USER$)",
+    "nativeQualification": true
   },
   "linkTemplate": "/helix/index.html#/com.yrell.kanban/view/com.yrell.kanban:Case%20Edit?RecordId={recordId}",
   "priority": {

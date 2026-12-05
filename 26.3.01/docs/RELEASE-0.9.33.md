@@ -1,0 +1,5 @@
+# 0.9.33 — incremental rendering and interaction fixes
+
+The new board preference `initialCards` limits the initial number of rendered cards across cells. Load more reveals up to 100 additional already loaded cards per cell. All counts, filters, relation calculations and manual ranks continue to use the complete bounded native selection. This is presentation pagination, not database pagination. The View Designer maximum rows remains a hard query limit (1–5000); exceeding it still requires a narrower qualification or higher configured limit. No claim of unbounded database paging is made. The Paging demo uses existing cases and an initial budget of 35. Native SDK/deployment validation remains required.
+
+Default card sort is now in Columns, ascending/descending with mapped fields; manual order can be reset explicitly. Active tab indicator is independent of focus; notices use a zero-height sticky rail; drag highlighting is unchanged. The unbranded light workspace matches the native surface; outer Helix padding and native theme behavior need live verification. Server-side editing group enforcement remains an integration task.

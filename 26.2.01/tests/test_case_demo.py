@@ -7,7 +7,7 @@ def csvrows(n):
 def data(n):return ET.fromstring(''.join(re.findall(r'^   data           : (.*)$',(REC/(n+'.data')).read_text(),re.M)).replace('\x01','\n'))
 class CaseDemo(unittest.TestCase):
  def test_counts_xml_and_csv(self):
-  self.assertEqual(len(NAMES),17);self.assertEqual(sum(COUNTS.values()),3561)
+  self.assertEqual(len(NAMES),17);self.assertEqual(sum(COUNTS.values()),3562)
   for n in NAMES:
    self.assertEqual(len(data(n)),COUNTS[n],n)
    if n!='CaseBoard':self.assertEqual(len(csvrows(n)),COUNTS[n],n)
@@ -75,8 +75,8 @@ class CaseDemo(unittest.TestCase):
   for row in data('CaseBoard'):
    pref=json.loads(next(e.text for e in row if e.tag.endswith('Board_JSON')));boards.append(pref)
    self.assertEqual(pref['areaKey'],'CASE.SHARED');self.assertEqual(next(e.text for e in row if e.tag.endswith('Dataset_Record')),'area:CASE.SHARED');self.assertEqual(next(e.text for e in row if e.tag.endswith('Board_Key')),pref['boardKey'])
-  self.assertEqual(len(boards),12);self.assertEqual(len({p['boardKey'] for p in boards}),12)
-  self.assertEqual({p['boardKey'].split('CASE.SHARED-')[1] for p in boards},{'ALL','IT','HR','EK','FA','SA','IT-EK','BASE','DISPATCH','HYBRID','IT-HIGH','BASIC'})
+  self.assertEqual(len(boards),13);self.assertEqual(len({p['boardKey'] for p in boards}),13)
+  self.assertEqual({p['boardKey'].split('CASE.SHARED-')[1] for p in boards},{'ALL','IT','HR','EK','FA','SA','IT-EK','BASE','DISPATCH','HYBRID','IT-HIGH','BASIC','PAGING'})
   self.assertFalse((DEMO/'upgrade-seeds').exists())
  def test_avatar_demo_and_descriptions(self):
   import base64

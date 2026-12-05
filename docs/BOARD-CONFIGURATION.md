@@ -1,12 +1,8 @@
-# Current status mapping (0.9.20)
+# Board configuration guide — 0.9.32
 
-See [unified status workflow](../26.3.01/docs/RELEASE-0.9.20.md). The active status configuration is a single source.
+[Project overview](../README.md) · [Installation](../README-SDK.md) · [Maintainer guide](MAINTAINER.md) · [Release acceptance](ACCEPTANCE-1.0.md)
 
-# Board configuration guide
-
-**0.9.13:** The View Designer now uses eight guided sections. See [the new configuration workflow](../26.3.01/docs/RELEASE-0.9.13.md) for the corresponding controls. The following reference describes the underlying mapping concepts retained for compatibility.
-
-[Back to project overview](../README.md) · [Installation](../README-SDK.md) · [0.9.8 release notes](../26.3.01/docs/RELEASE-0.9.8.md)
+This is the current configuration reference. Older versioned release notes are historical. The library is generic; the demo is a separate example. All mappings refer to the current native form metadata.
 
 ## 1. Configuration layers
 
@@ -23,7 +19,7 @@ A board may use manual values for one dimension and a related lookup for another
 
 1. In Innovation Studio, open a view in View Designer and add **Yrell Kanban**.
 2. Select a primary Record Definition in the Inspector, or leave it empty and use **AR System Form** in the mapping canvas. Enter the exact AR form name and load its fields. Native record identity is 379 for Innovation Studio and Request ID 1 for AR forms; confirm metadata and permissions.
-3. Choose **Show data mapping**. Select card ID (display key), card title and **Group columns by**. Optionally select **Group swimlanes by**. Technical native identity is separate from the displayed card ID.
+3. Choose **Show configuration**. Select card ID (display key), card title and **Group columns by**. Optionally select **Group swimlanes by**. Technical native identity is separate from the displayed card ID.
 4. For manual columns enter one value/label pair per line under **Default columns**, or use Selection metadata. For example:
 
    ```text
@@ -35,29 +31,29 @@ A board may use manual values for one dimension and a related lookup for another
    Use the numeric enum value for a Selection field. Empty configured columns remain valid destinations. Unknown values do not create new columns.
 5. Under **Card appearance**, map optional fields. In **Card movement**, explicitly allow writable grouping fields to be changed. Choose **Filters and extra card fields** for allowed board filter and card roles.
 6. Choose storage and display mode. **Use built-in storage** is the simplest option for saved boards; **Board catalogue** lists boards in the same Area. A **Single board** may use a configured board key. A standalone board can use default configuration without a storage form.
-7. Under **Area policy and source query**, configure a fixed qualification and creation/edit/archive permissions as needed. Use **Apply mapping**, save the Helix view and open it in runtime.
+7. Under **Area policy and source query**, configure a fixed qualification and creation/edit/archive permissions as needed. Use **Apply**, save the Helix view and open it in runtime.
 8. Create a board in the catalogue. Give it a name and optional description. Select columns, lanes, extra card fields and filters, then save.
 
 For shared boards, all users must have appropriate access to the board storage record. Personal preferences do not grant rights to modify a shared board.
 
 ## 3. Related values and scope (Case example)
 
-In **Related values and saved searches (optional)** expand the relevant mapped field. Load metadata for the secondary Record or AR Form, then choose key, label, sort and qualification. Technical keys are written back; labels are for display only. Do not use names as keys where distinct records may share a name.
+In the relevant View Designer section (Case types and scope, Status and workflow, Assignment and users, or advanced related values), expand the mapped field. Load metadata for the secondary Record or AR Form, then choose key, label, sort and qualification. Technical keys are written back; labels are for display only. Do not use names as keys where distinct records may share a name.
 
 | Primary Case field | Related source | Technical key | Display name |
 | --- | --- | --- | --- |
 | CaseTypeId | CaseType | CaseTypeId | CaseTypeName |
 | CaseTypeStatusId | CaseStatusWorkflow | CaseTypeStatusId | StatusName |
 | CasePriorityId | CasePriority | CasePriorityId | PriorityName |
-| CaseAssignmentGroupId | CaseAssignmentGroup | CaseAssignmentGroupId | GroupName |
-| AssigneeLoginId | CaseAssignmentUser | LoginId | FullName |
+| CaseAssignmentGroupId | CaseAssignmentMembership (shared directory) | Group level IDs | Group level names |
+| AssigneeLoginId | CaseAssignmentMembership (shared directory) | Login name | Full name |
 
-The table uses business field names; select actual fields and IDs from the metadata, not guessed IDs. The source definitions in `app/definitions/db/record` and the schema in `app/demo/case/developer-studio/field-schema.json` are the reference for the demo. In an existing application, use your own field names and native identifiers.
+For CaseMode, map a reference catalogue independent of board cards; set its source qualification to exclude inactive types and include only accessible rows. It is also used to scope the primary native query. The table uses business field names; select actual fields and IDs from the metadata, not guessed IDs. The source definitions in `app/definitions/db/record` and the schema in `app/demo/case/developer-studio/field-schema.json` are the reference for the demo. In an existing application, use your own field names and native identifiers.
 
 - Use **All matching values** for a status flow owned by the source. Use **Explicit saved values** when the application should select only a defined subset. Configure the sort field for stable order.
 - To limit status values to a case type, map the optional Case type ID (source) and Case type field on primary form under **Status and workflow**. Set Section grouping to that field or restrict the board to one matching case type.
 - In Board settings select one or several types. Use CaseTypeId as section grouping and CaseTypeStatusId as columns for independent status flows. Optionally select a separate inner swimlane field. If choosing type-specific statuses without section grouping (or legacy scope lanes), select exactly one type. Alternatively use common base status across types; the supplied all-types base-status board is read-only.
-- Source-owned columns are grouped by scope and can be hidden or shown, but not renamed/reordered/deleted as arbitrary manual values. Keep at least one visible column in each selected scope.
+- Source-owned columns are grouped by scope and can be hidden or shown, but not arbitrarily reordered or deleted. Keep at least one visible column in each selected scope. Under Columns, grouped status columns can merge several IDs under a custom label; select a destination ID for drops. Reordering within a merged column does not change the existing status.
 
 ### Example board combinations
 
@@ -90,7 +86,7 @@ For standard Helix `User` records, typical mappings are Request ID 1, Login Name
 - Under **Personal filters**, map the assignee field to the existing `$USER$` context to enable **Mine**. My groups uses the assignee membership configuration and allowed group lookup. Select one or multiple groups in the toolbar menu.
 - Inactive quick filters appear as text links; active ones gain an outline. **Show more** expands overflowing filters and indicates hidden active choices.
 
-Always test qualifications with real field metadata. Only the supported parser syntax is available; arbitrary Helix functions are not supported. Missing required context, missing saved search or incomplete lookup data must be addressed rather than broadening the query. Server-side record access remains the actual security boundary.
+Always test qualifications with real field metadata. Manually entered filters use the restricted parser. For trusted saved-search sources only, enable **Allow native AR qualifications from this saved search source** to pass stored AR qualification text to Helix. It is AND-combined with the fixed Area and board restrictions. Serialized ARQualifierStruct values are not supported; EXTERNAL() expressions requiring a workflow field context must be tested separately. Restrict write access to the saved-search source. Missing required context, missing saved search or incomplete lookup data must be addressed rather than broadening the query. Server-side record access remains the actual security boundary.
 
 ## 6. Card presentation
 
@@ -117,7 +113,7 @@ The optional name is presentation only. Grouping fields, mapped priority and ass
 
 ### Relationships
 
-Choose **Related cards → Per card – explicit relation rows**. Map the current card key on the primary form, the field that matches it in the relation form (e.g. ToRID), the related key (e.g. FromRID) and RelationTypeName. Map each exact type name to a display label, icon and compact or expandable style. The own-card type is a separate primary card field, not derived from relations. See [the full mapping example](../26.3.01/docs/RELEASE-0.9.11.md). Legacy inferred-direction mappings remain supported. Links use the configured card URL and the related native record ID. Relations are read-only. Progress reflects accessible related records; it is not an authoritative total when permissions hide some records.
+Choose **Related cards → Per card – explicit relation rows**. Map the current card key on the primary form, the field that matches it in the relation form (e.g. ToRID), the related key (e.g. FromRID) and RelationTypeName. Map each exact type name to a display label, icon and compact or expandable style. Map the optional own-role field and parent/task/combined values; outgoing and incoming relation role mappings can also identify the role. Generic relations never create a role marker. Parent/task cards display a compact symbol and edge; ordinary cards remain unmarked. See [the full mapping example](../26.3.01/docs/RELEASE-0.9.11.md). Legacy inferred-direction mappings remain supported. Links use the configured card URL and the related native record ID. Relations are read-only. Progress reflects accessible related records; it is not an authoritative total when permissions hide some records.
 
 ### Completed-card retention
 
@@ -137,11 +133,11 @@ Verify the owner-only write permission with two ordinary users on your actual se
 
 Dragging a card within the same cell persists its rank in the board's stored configuration (up to 500 ranked IDs). It does not change the Case record. The reset-to-default button is removed. New/unranked cards still use the configured base sort. The board must be writable and stale/uncertain writes require refresh. Read/compare/save/read is optimistic conflict detection, not an atomic server lock.
 
-Under `...` → **View → Appearance**, choose Light or Dark. Light is the default; stored System/auto preferences are interpreted as Light. Dark is scoped to Kanban; the Helix shell remains unchanged. Use Fullscreen for an entirely dark workspace. Quick filters use text links and a filled selection from the configured theme; the Filter color is used for hover. This is a personal preference scoped to the user/Area, not a change to the shared board or the surrounding Helix application. Favorites and display settings are also personal.
+Under `...` → **View → Appearance**, choose Light or Dark. Light is the default; stored System/auto preferences are interpreted as Light. Dark is scoped to Kanban; the Helix shell remains unchanged. Use Fullscreen for an entirely dark workspace. Quick filters use text links and a filled selection from the configured theme; the Filter color is used for hover. This is a personal preference scoped to the user/Area, not a change to the shared board or the surrounding Helix application. Favorites and display settings are also personal. Case-type tabs are the default when a board has multiple sections grouped by the CaseMode field. Existing explicit Sections preferences remain intact. Change via `… → Visning → Visa ärendetyper som`. Tabs stay on the existing title row, fall back to a compact selector, and render only the active type without new API reads. Single-type and unsectioned boards do not show unnecessary tabs. The native enclosing view owns both scroll axes; see the maintainer guide for host layout constraints.
 
 ## 9. Acceptance checklist
 
-Run this on a matching Helix SDK/server after the offline suite:
+Run this on a matching Helix SDK/server after the offline suite. Use the detailed [1.0 acceptance matrix](ACCEPTANCE-1.0.md) as the release gate:
 
 - Open **Case Kanban**; verify all twelve boards are in the same catalogue. Search a description and create a board with a description.
 - Select IT and Economy, verify independently scoped status columns and filters, hide/show a column, and verify hiding every column in a scope is blocked.
@@ -164,9 +160,7 @@ See [release notes and configuration example](../26.3.01/docs/RELEASE-0.9.10.md)
 Map the technical IDs, not their labels. From/To and rule context can be either CHAR or INT; normalization follows the primary field metadata. Numeric text with surrounding whitespace is accepted for numeric primary fields; character keys stay exact (including leading zeros). See [release notes](../26.3.01/docs/RELEASE-0.9.12.md).
 
 
-# 0.9.14 — Conditional card actions
-
-Library-only upgrade from 0.9.13; no new records or seed changes.
+# Conditional card actions
 
 ## View Designer → Card actions
 
@@ -181,28 +175,31 @@ The old move/reorder menu is removed. Drag-and-drop and shared manual card order
 
 Unassigned cards no longer render an empty question-mark avatar. A configured assignee must have a nonblank identity; image-only layouts may show a valid explicit image. The card-layout preview uses the same visibility rule.
 
-# 0.9.15 — Board structure
+# Board structure
 
 See [release notes and configuration examples](../26.3.01/docs/RELEASE-0.9.15.md). Under **Case types and scope → Board structure** choose Section grouping (usually the scope field), then an optional separate default swimlane field. Board owners can override both in **Structure**. Sections are not writable drop destinations; the status and assignment movement rules still apply. The selected CaseMode/CaseType scope and section grouping are independent.
 
 
-# 0.9.20 — Unified status source
+# Unified status source
 
-Use one form for definition rows and transition rows. Multiple matching rows may share the same technical status ID and name. Map ToStatus only when transitions are enforced; leave ToStatus empty for isolated or terminal definitions. See the release notes for the four combinations, conflict rules and optional additional updates.
+Use one form for definition rows and transition rows, separate from the CaseMode catalogue. Configure **Include shared case type rows (%)** if shared definitions/transitions must apply to every eligible CaseMode. Exact type-specific definitions take precedence for labels and update fields. With wildcard disabled, match the exact type only. Multiple matching rows may share the same technical status ID and name. Map ToStatus only when transitions are enforced; leave ToStatus empty for isolated or terminal definitions. See the release notes for the four combinations, conflict rules and optional additional updates.
 
-## Single case type per board (0.9.17)
+## Single case type per board
 
 View Designer → Case types and scope → **Require exactly one case type per board**. Default off. Board settings require one explicit scope; existing boards remain readable until explicitly saved.
 
 
-# 0.9.21 — unified assignment directory
+# Unified assignment directory
 
 Fresh deployment of both bundles. Configure **Assignment and users** with one native AR Form (including a join form) or Innovation Studio record. Map the primary assigned group and assigned user fields, source native unique row ID, login name, full name, and ordered group ID/name pairs (1–32 levels). Use a qualification to exclude inactive entries. The deepest populated level on each row represents direct membership; ancestors are visible groups but do not imply membership. Include a row with blank login for groups without users if those groups must be selectable. Use a unique native row ID, not a group ID or login. Repeated memberships and group IDs are deduplicated; conflicting names/paths or gaps in hierarchy levels raise an error.
 
-The directory is fetched paginated and indexed once per component lifetime/configuration and resolved qualification, plus a native current-user query against the same source. Board changes, card filtering and refresh reuse the in-memory directory. Reload the page to refresh directory changes. No persistent browser storage for the directory. Directory cap defaults to 20,000 rows, configurable up to 50,000; overflow raises an error instead of silently omitting memberships.
+The directory is never fetched in full during normal startup. First query the current user, then fetch board-relevant users and group IDs in bounded native batches. Group and person searches query the same source on demand. The in-memory query cache is bounded to 32 entries / 10,000 rows and a 120-second TTL; directory and search limits are separate from the card limit. Missing full name falls back to login; incomplete hierarchy does not grant a membership. Conflicting hierarchies raise an error. No persistent browser storage for the directory.
 
-Optional **Default new boards to my groups** creates an editable native group restriction in Filters, combined with other qualifications by AND, before card pagination. Selected groups are ORed. Empty enabled selection fails closed; disable the restriction explicitly to search all groups. Up to 500 group values and 10,000 qualification characters are supported. This is a convenience filter, not an authorization boundary; server permissions remain authoritative.
+Optional **Default new boards to my groups** creates an editable native group restriction in Filters, combined with other qualifications by AND, before card pagination. Selected groups are ORed. Empty enabled selection fails closed; disable the restriction explicitly to search all groups. Up to 500 group values and 10,000 qualification characters are supported. The base group restriction is independent of the editing groups. With editing-group policy enabled, a new board initially selects the first own group (natural ID order) for editing; all users with server read permission may view the board. Only a member of an existing editing group can edit/archive through the client. The client also rechecks membership before writing. Production must implement equivalent server-side validation of existing editing groups; otherwise direct API writes may bypass the client. Neither the base filter nor the UI is an authorization boundary.
 
 Demo CaseAssignmentMembership contains flattened join-shaped test rows, three group levels and full names. The same record is mapped for both group and person. It is an editable stand-alone demo record, not a native live join; changes to separate reference tables do not synchronize into it. In production map your native join directly. No migration of old demo boards/records is supplied. Status workflow from 0.9.20 remains unchanged.
 
 Local TypeScript and fixture tests are not a native Helix SDK build or deployment. Validate real join performance and view rendering on the target server.
+
+## Initial visible cards (0.9.33)
+Set the initial display budget and default card sort under Columns. Load more reveals additional cards per cell from the bounded native result. The View Designer maximum rows still limits server reads. Manual order overrides the default sort until explicitly reset.

@@ -1,0 +1,51 @@
+# Maintainer guide — 0.9.32
+
+## Boundaries
+
+The library (`com.yrell.kanban.lib`) is independent of the reference app (`com.yrell.kanban`). Both SDK source trees use the same runtime/shared implementation; SDK-specific tooling selects the correct native SDK. Do not mix generated dependencies, alter Git automatically, or put Case-specific business rules in the library.
+
+## Source map
+
+| Path under `library/src` | Responsibility |
+| --- | --- |
+| `view-components/yrell-kanban/design/` | Designer controls, metadata mapping, validation and serialized Area configuration |
+| `view-components/yrell-kanban/runtime/` | Runtime presentation, native data orchestration, event handlers, optimistic overlays and personal settings |
+| `shared/board-area.ts` | Area and board preferences contracts, policy and effective board |
+| `shared/qualification.ts` | Restricted filter grammar, native saved-search composition and scope |
+| `shared/data-adapters.ts` | Native pagination, data field selection, move validation and transport |
+| `shared/related-values.ts` | Status catalogue, lookup and membership indexes, relation batches, directory queries |
+| `shared/board-projection.ts` | Pure filtering, section/lane/column projection, WIP and counts, manual-order overlay |
+| `shared/manual-order.ts` | Cell identity, rank merge and sorting |
+| `shared/section-navigation.ts` | Personal display preference, active tab, overflow partition |
+| `shared/native-scroll.ts` | Temporary lease on the existing native scroll owner and safe layout wrappers |
+| `shared/personal-storage.ts` | Personal records and validation |
+
+## Read and render lifecycle
+
+1. Resolve the Area; obtain current-user membership, qualified scope catalogue and saved-search metadata. Saved-search reads run independently of the membership/scope chain. A scope backed by the directory must wait for membership.
+2. Load the catalogue and personal preferences. Do not load case records for a catalogue-only view.
+3. For an opened board, combine the fixed Area qualification with saved search, selected CaseMode and board group/filter restrictions. Read paginated cases through the user's native Helix session. Only mapped fields are requested. The card limit defaults to 500 and can be configured up to 5,000; manual rank storage remains limited to 500 IDs.
+4. Fetch necessary display references, status rules, relations and assignment data in scoped/bounded queries. Group/user directory search is explicit and permission-aware, not an unrestricted initial fetch.
+5. Project the immutable confirmed row snapshot into sections/lanes/columns. Projection caches are keyed by row/config/filter identity. Manual ranking reuses the base projection; only affected cell arrays are replaced. Status and membership lookups use indexed technical IDs. Tab mode renders only the selected section and uses a stable array identity; it never creates a new API query.
+6. Dragover handling runs outside Angular; DOM markers do not modify the row snapshot. A move creates a preview overlay, then performs native validation and save. On success the authoritative state is reloaded; on failure the preview is removed, with reconciliation for uncertain server responses. Successful moves are silent. Only one mutation at a time; no automatic database rollback write.
+
+## Performance invariants
+
+- Preserve OnPush and stable `trackBy` identities. Keep template getters cheap and cache only against stable snapshot identities. Invalidate when rows, board mapping, Area or filter state changes.
+- Use map/set membership and batched reads; no per-card record requests during initial render. Directory read cache is local to the component (120 s, max 32 query results and 10,000 rows); display lookups use a separate short-lived cache. No directory browser storage. Clear caches when changing Area/session and verify access on the server.
+- Keep drag indicators and pending states out of document flow. Do not add a per-frame full DOM measurement, a global scroll listener or an internal scroll container for the board.
+- `native-scroll.ts` walks ancestors once when the board element is attached. It uses the existing vertical scroll owner, temporarily enables horizontal overflow if hidden, and releases non-scrolling clipping wrappers only when safe. Inline styles are reference counted and restored on teardown. Body/html locks and intentionally clipping vertical containers are not overridden. The actual Helix host must allow native overflow; if a custom host uses fixed/paint-contained wrappers, verify and configure that host. The horizontal scrollbar may be at the bottom of a long native page.
+- The flat board sets a single min-width for header/body tracks. Sections have their own width and clip sticky paint at section boundaries. The sticky mask covers the actual scroll owner's padding rather than a fixed arbitrary strip. No new internal scrollport is created. Fullscreen uses the native root scrollport.
+- Before optimization, measure network request counts, native server latency, JS scripting/layout, heap and rendered nodes separately. A projection benchmark is not an end-to-end render or database benchmark. Virtual rendering is not implemented; 5,000 DOM cards may still be costly in Sections mode.
+
+## Safety and authorization
+
+Server record access is authoritative. Client editing-group checks are helpful but do not prevent direct API writes; add server-side workflow/permissions before production, checking the existing groups on the board before changing JSON, ordering, Enabled or groups. Native saved searches require a trusted writable source and are always combined with fixed restrictions. Keep developer qualifications and per-card workflow on the server. Avoid putting passwords or sensitive data in logs, cache diagnostics or test fixtures.
+
+## Testing
+
+Run `bash test.sh` in each SDK tree. It uses Python fixture tests, strict TypeScript with mock SDK shapes and runtime regression tests; it does not compile against the proprietary SDK. For real browser geometry, install Playwright + Pillow and Chromium, then run `python3 tests/board-scroll-browser.py` (override `CHROMIUM_BIN` if needed). The browser fixture uses actual component CSS and compiled native-scroll helper, not the live Angular/Helix shell. Use the [acceptance matrix](ACCEPTANCE-1.0.md) after native builds. Prefer regression tests before changes to projection or permissions.
+
+## Visual design
+
+Follow [DESIGN-SYSTEM.md](DESIGN-SYSTEM.md). Keep both component token blocks and SDK trees synchronized. Do not change scroll geometry to achieve cosmetic effects.
