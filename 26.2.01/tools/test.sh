@@ -20,6 +20,8 @@ if [[ -z "$TSC" ]];then echo '[YK] No local TypeScript compiler. Build library f
 TMP="$(mktemp -d)" || exit 1
 trap 'rm -rf -- "$TMP"' EXIT
 "$TSC" --strict --target ES2022 --module commonjs --lib ES2022,DOM --outDir "$TMP" "$ROOT"/library/src/shared/*.ts || exit 1
+node "$ROOT/tests/performance-diagnostics.test.cjs" "$TMP" || exit 1
+node "$ROOT/tests/paging-benchmark.test.cjs" "$TMP" || exit 1
 node "$ROOT/tests/reorder-geometry.test.cjs" "$TMP" || exit 1
 node "$ROOT/tests/card-window.test.cjs" "$TMP" || exit 1
 node "$ROOT/tests/server-paging.test.cjs" "$TMP" || exit 1

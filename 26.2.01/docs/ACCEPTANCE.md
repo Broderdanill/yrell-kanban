@@ -80,3 +80,7 @@ Verify repeated board saves and manual reorders in one session, then a genuine c
 ### 0.9.39 reorder acceptance
 
 See [release-specific verification](RELEASE-0.9.39.md#sandbox-acceptance). Run `node` geometry/runtime tests through `bash test.sh`; with local TypeScript, Playwright and Chromium installed, run `python3 tests/reorder-browser.py`.
+
+### 0.9.40 reorder acceptance
+
+Repeat the 0.9.39 acceptance cases and the new [0.9.40 checks](RELEASE-0.9.40.md#sandbox-acceptance). In particular, move quickly then release without pausing, alternate up/down, test source/target card bodies and empty column space, and wait for the pending save state to finish before the next reorder. The indicator must say “Drop here” for a changed slot and “Same position” for a no-op.

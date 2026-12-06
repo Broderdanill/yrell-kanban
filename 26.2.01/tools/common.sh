@@ -1,7 +1,8 @@
 #!/usr/bin/env bash
 # Source only from child scripts.
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd -P)" || exit 1
-VERSION=0.9.39
+VERSION=0.9.41
+RELEASE_LABEL=1.0.0-rc.1 # Source distribution label; native bundle version remains numeric.
 # This directory is pinned to exactly one SDK. Reject an inherited wrong target.
 SDK_TARGET="$(cat "$ROOT/config/sdk-target.txt")"
 [[ -z "${YK_SDK_TARGET:-}" || "$YK_SDK_TARGET" == "$SDK_TARGET" ]] || {

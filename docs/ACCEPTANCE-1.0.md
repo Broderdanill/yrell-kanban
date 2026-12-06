@@ -1,4 +1,4 @@
-# Release acceptance matrix — 0.9.39 toward 1.0
+# Release acceptance matrix — 1.0.0-rc.1
 
 This is a checklist for actual Helix deployment, not a claim that the tests below already passed on a server.
 
@@ -24,7 +24,7 @@ For browser diagnostics use DevTools Network and Performance. Record the board, 
 **Design acceptance:** compare against [DESIGN-SYSTEM.md](DESIGN-SYSTEM.md). Verify flat tabs, no card shadows, consistent tags and controls, clear focus, dark/custom colors, native app labels and settings without nested panels.
 
 
-## RC entry gate (0.9.39)
+## Live production sign-off gate (paging and authorization)
 
 | Scenario | Required result in native Helix |
 | --- | --- |
@@ -36,14 +36,14 @@ For browser diagnostics use DevTools Network and Performance. Record the board, 
 | Cancellation | Search while a slow read runs, switch board, destroy view, revoke access; stale pages/avatars must not overwrite new results. |
 | Authorization | Complete the direct native API tests in SERVER-AUTHORIZATION.md with non-admin users; client tests alone do not satisfy this gate. |
 
-Release candidate sign-off requires a successful native build/deploy for the target SDK, live paging/drag/sort checks, permission tests and a reviewed performance trace. This source release is a pre-RC stabilization build, not a production release.
+Production sign-off requires a successful native build/deploy for each supported target, live paging/drag/sort checks, permission tests and a reviewed performance trace. RC.1 is a sandbox acceptance candidate, not approved for production.
 
 ## 0.9.36 additional checks
 
 - Verify an ordinary reader with permitted server access sees shared boards; missing/invalid Version is reported as an incompatible board rather than assumed to be 1. Check old board data before upgrading.
 - Confirm save, archive and manual reorder reject stale identity, JSON, scope, name or version. After a successful write, verify persisted ID, raw JSON and incremented version. Test an error/timeout in settings: previous loaded cards remain behind the dialog, error is shown inside it, uncertain writes cannot be repeated without refresh.
 - Run the opt-in disposable sandbox AR REST authorization probe documented in SERVER-AUTHORIZATION.md, followed by equivalent native IS API tests and the remaining manual security matrix. Do not call a generic HTTP failure a permission pass.
-- Record evidence for actual native build, live performance with ordinary accounts and server authorization. No production/RC sign-off until the deployment owner has confirmed these gates.
+- Record evidence for actual native build, live performance with ordinary accounts and server authorization. No production sign-off until the deployment owner has confirmed these gates.
 
 ## 0.9.37 additions
 
@@ -60,3 +60,18 @@ Release candidate sign-off requires a successful native build/deploy for the tar
 ## 0.9.39 reorder acceptance
 
 Run the SDK release-specific sandbox tests in `docs/RELEASE-0.9.39.md` in each SDK tree. Verify the same displayed and committed slot on nested card content and gaps; no save in the original slot; edge scrolling starts and stops cleanly. Test filtered subsets and paging without fetching hidden cards during drag. Chromium mock-boundary tests do not replace native Helix acceptance.
+
+## 0.9.40 reorder acceptance
+
+Run the SDK [release checks](../26.3.01/docs/RELEASE-0.9.40.md) in both SDK trees. Verify rapid consecutive pointer events before a frame, nested content, footer drops, repeated up/down moves, original-position no-op feedback, and the pending save toolbar/cursor. No new data reads while dragging. The user must verify real native Helix behavior; mock-boundary Chromium tests alone are insufficient.
+
+## RC.1 additional gates
+
+- Build and verify both native packages with version 0.9.41, with matching app dependency; do not deploy 26.2.01 from the automated script. Confirm clean install and source rollback, and rehearse server rollback from backup. No automatic deletion.
+- Run all offline checks and three Chromium scripts for both SDKs; see RC-RESULTS.md for evidence and outstanding items.
+- Enable diagnostics as documented in PERFORMANCE.md, exercise cold/warm reads, load-more and reorder; disable and reload. Confirm no new log output with identifiers or record data. Capture a sanitized performance trace, including heap after repeated board switches.
+- Accessibility: test keyboard focus, menus, visible focus, contrast in all themes, browser zoom 125/150/200%, long labels, and availability of an alternative to drag for each required operation. Do not claim conformance if any essential action is inaccessible.
+- Review generated Yarn/Maven dependencies with the actual installed SDK and organizational vulnerability tooling. Fix material findings or document an explicit release exception.
+- Verify server policy with two ordinary accounts (native IS and exposed AR paths), simultaneous same-version saves, and group membership revocation. No 1.0 production approval before passing these tests.
+
+Record SDK/bundle version, tester, date, evidence, result (PASS/FAIL/NOT RUN), defect and disposition for each live check. Do not mark the gate passed merely because a mock test passed.

@@ -33,7 +33,7 @@ Use two ordinary accounts A and B with disjoint direct group membership, and one
 
 Also test row and field restrictions for assignment directory, saved searches and case records, and prove that the two accounts never share cached catalogue results. Do not expose real personal data or full qualifications in collected test logs.
 
-**Status in 0.9.36:** client checks strengthened and a direct AR REST test tool supplied; actual native server enforcement and atomic concurrency verification remain open. This is a mandatory production/RC acceptance gate. The source-only offline tests cannot establish it.
+**Status in 0.9.36:** client checks strengthened and a direct AR REST test tool supplied; actual native server enforcement and atomic concurrency verification remain open. This is a mandatory production acceptance gate. The source-only offline tests cannot establish it.
 
 ## Native implementation choices
 
@@ -86,3 +86,7 @@ The runtime in 0.9.36 also rejects missing/invalid versions, checks record ident
 The probe now additionally tests an unauthorized direct Board Key change. Add `--check-concurrent-writes` to the documented command to send two distinct valid writes using the same authorized session and expected version. This is intentionally opt-in and mutates the disposable board. One response must be HTTP 204, the other HTTP 409 or a configured, independently verified AR conflict code, and the persisted row must exactly match the winning update. Two successes fail the check. Other errors are inconclusive. The two requests are dispatched concurrently by the client but the server may serialize them; this is a useful negative test, not proof of transaction atomicity for all schedules. Also test separate authorized sessions, membership revocation, create/delete and native IS API paths.
 
 The runtime compares Template Key as part of its pre/post-write metadata. An unreadable template field prevents definition edits but not board viewing or permitted case updates. This is still a client check. No verified dynamic server policy is supplied.
+
+## RC.1 disposition
+
+The RC is a sandbox test candidate. The server policy is still not implemented or verified in this source distribution. No production sign-off before all native negative and concurrency tests pass.

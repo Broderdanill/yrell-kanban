@@ -465,3 +465,21 @@
 /* A bounded discovery stream is shared across dynamically detected columns. */
 .yk-page-footer { display:flex; align-items:center; gap:8px; padding:8px 0; flex-wrap:wrap; }
 .yk-page-footer .yk-load-more { width:auto; }
+
+/* 0.9.40: internal drag events target the stationary card/cell rather than
+   interactive descendants (including disabled buttons). No geometry changes. */
+.yk-root .yk-board.yk-drag-active .yk-card > *,
+.yk-root .yk-board.yk-drag-active .yk-card > * *,
+.yk-root .yk-board.yk-drag-active .yk-column > button{pointer-events:none;}
+.yk-root .yk-board.yk-order-saving .yk-card{cursor:wait;}
+/* The insertion line is independent of box-shadow, focus and card role. The
+   compact label and line are painted over the gap, never occupy layout space. */
+.yk-root .yk-card.yk-drop-before::before,.yk-root .yk-card.yk-drop-after::after{height:4px;left:-1px;right:-1px;z-index:5;}
+.yk-root .yk-card.yk-drop-before::after,.yk-root .yk-card.yk-drop-after::before,.yk-root .yk-card.yk-drop-stay::after{
+ content:attr(data-yk-drop-label);position:absolute;left:50%;transform:translateX(-50%);z-index:6;pointer-events:none;white-space:nowrap;
+ font-size:11px;font-weight:600;line-height:16px;padding:1px 7px;border-radius:var(--yk-radius-tag);background:var(--yk-accent);color:var(--yk-primary-fg,#fff);box-shadow:0 0 0 1px var(--yk-surface);}
+.yk-root .yk-card.yk-drop-before::after{top:-12px;}
+.yk-root .yk-card.yk-drop-after::before{bottom:-12px;}
+.yk-root .yk-card.yk-drop-stay::after{top:50%;transform:translate(-50%,-50%);background:var(--yk-surface);color:var(--yk-card-fg,var(--yk-canvas-fg));border:1px solid var(--yk-border);}
+
+.yk-root .yk-order-saving-status{color:var(--yk-canvas-fg);font-weight:500;white-space:nowrap;}

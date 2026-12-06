@@ -1,4 +1,4 @@
-# Board configuration guide — 0.9.32
+# Board configuration guide — 1.0 RC (includes historical notes)
 
 [Project overview](../README.md) · [Installation](../README-SDK.md) · [Maintainer guide](MAINTAINER.md) · [Release acceptance](ACCEPTANCE-1.0.md)
 

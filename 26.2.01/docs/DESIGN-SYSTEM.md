@@ -56,3 +56,7 @@ Section background is a 75/25 canvas/track mix. Dark mode uses the existing dedi
 3. In native Helix check light/dark, custom branding, 150/170/230/300px widths, sections/tabs/swimlanes, catalogue, settings, designer, native demo create/edit/list screens, focus and error states. Confirm no change in API counts, card movement, geometry or scroll owner. Check the acceptance matrix before 1.0.
 
 Native SDK compilation and visual acceptance in Helix are required separately. Platform-owned controls may differ by SDK/Helix theme.
+
+### In-column reorder
+
+**In-column reorder (0.9.40):** one hit surface for the entire lane/column, 4px accent insertion line with localized “Drop here” label, no geometry change, 6px hysteresis. The original slot is explicitly labelled “Same position”. Overlay markers are pointer-transparent; interactive card descendants are pointer-transparent only during internal dragging. Keep the current cross-column drag affordance unchanged. Edge scrolling uses the existing scrollport and stops with the drag. While a board-order save is pending, use the existing toolbar count slot for “Saving card order…” and a wait cursor, not a new layout row or success toast.
