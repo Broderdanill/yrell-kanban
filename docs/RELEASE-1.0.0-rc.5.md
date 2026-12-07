@@ -1,0 +1,14 @@
+# Yrell Kanban 1.0.0-rc.5 (native 0.9.45)
+
+Based on RC.4. The reported hard freeze is not reproduced in a native Helix browser. RC.4 calls the SDK record-definition cache, not DataPage, on Load relation fields. The internals of that proprietary SDK call have not been verified. This release offers a path that does not invoke that call for a relation-only source.
+
+- Related cards: always editable positive numeric field IDs for current-card match, related-card key and relation type. No metadata is required for these three fields. Configure exact IDs and types from Developer Studio. Structural validation remains mandatory; source-field/type validation runs when metadata exists. A metadata failure on a relation-only source is non-blocking for manual mapping. If the same form also serves a different configured source, that source still requires metadata.
+- Relation-only metadata is not automatically fetched on opening the designer, navigating, or refreshing all required form metadata. The explicit optional button remains, with SDK observable timeout and console messages before/after. A blocked main thread cannot be interrupted by an observable timeout. Avoid the optional button in the affected environment.
+- Optional metadata selector uses at most 40 matching definitions per selector, plain native select/change events rather than ngModel, and stable cached search results. The primary key selector also no longer uses ngModel. No selection of a relation row is required.
+- Test configuration in Related cards performs structural and available metadata validation only; it does not read rows from relation or unrelated sources. Native runtime queries and persisted schema are unchanged. Per-card runtime mode scopes relation reads to current-card keys; legacy mode is not similarly scoped and is unsuitable for very large relation sources. Verify indexes and use explicit per-card mode for large forms.
+
+## Verification
+Both SDK trees compile strictly against mock SDK shapes. Relation designer regression tests cover manual Apply without metadata, zero DataPage reads during relation configuration tests, no automatic relation-only loads, optional failure, validation of known missing field IDs, 40-result bound, and previous RC.4 tests. Actual Angular rendering and SDK cache internals, native builds/deployment and performance with the real join are not verified here.
+
+## Test in Helix
+Upgrade the existing library after backup. Reopen Innovation Studio. In Related cards do not click Load relation fields (optional). Enter the numeric IDs from Developer Studio; configure primary key, source identity, match type and relation type rules. Test configuration, Apply, save, reopen, and check runtime with a narrowly filtered board. Verify the current-card match field is indexed and matches the primary key type. The optional button can be tested separately on a small metadata source, but is unnecessary for manual mapping.

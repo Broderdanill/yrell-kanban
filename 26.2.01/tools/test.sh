@@ -32,6 +32,9 @@ node "$ROOT/tests/default-storage.test.cjs" "$TMP" "$ROOT" || exit 1
 node "$ROOT/tests/area.test.cjs" "$TMP" "$ROOT" || exit 1
 node "$ROOT/tests/release0923.test.cjs" "$TMP" "$ROOT" || exit 1
 node "$ROOT/tests/related-values.test.cjs" "$TMP" "$ROOT" || exit 1
+node "$ROOT/tests/custom-card-roles.test.cjs" "$TMP" "$ROOT" || exit 1
+node "$ROOT/tests/primary-card-roles.test.cjs" "$TMP" "$ROOT" || exit 1
+node "$ROOT/tests/bidirectional-relations.test.cjs" "$TMP" "$ROOT" || exit 1
 node "$ROOT/tests/large-directory.test.cjs" "$TMP" "$ROOT" || exit 1
 node "$ROOT/tests/assignment-directory.test.cjs" "$TMP" "$ROOT" || exit 1
 node "$ROOT/tests/mixed-rule-types.test.cjs" "$TMP" "$ROOT" || exit 1

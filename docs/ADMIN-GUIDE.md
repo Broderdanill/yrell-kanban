@@ -9,3 +9,8 @@ The primary data source uses bounded DataPage calls. Page size is per column per
 ## Required security configuration
 
 Follow [SERVER-AUTHORIZATION.md](SERVER-AUTHORIZATION.md) for the actual storage form/record definition. Enforce row/field permissions and allowed write rules on the server for boards, cases, saved qualifications, directory and user preferences. Protect the old board's editor group membership and version atomically on write. Client UI flags and preflight checks are not a security boundary. The RC contains an executable test probe but does not install a verified dynamic authorization workflow. Restrict shared editing through server permissions until the policy has passed negative tests. Run tests with at least two ordinary users; administrators are not sufficient for RLS testing.
+
+
+## Custom card roles (RC.6)
+
+See [release instructions](RELEASE-1.0.0-rc.6.md) for per-type own labels, separate display labels, exact own-field rules and shared reverse-relation disambiguation.

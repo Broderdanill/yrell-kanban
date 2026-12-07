@@ -1,4 +1,28 @@
+## 1.0.0-rc.8 (0.9.48)
+
+- Recommended one-sided per-card lookup; authoritative primary-form header roles; explicit opt-in for relation-derived fallback. RC.7 modes retained for compatibility. Reuse 0.9.47 dependency lock.
+
+## 1.0.0-rc.7 (0.9.47)
+
+- Selective bidirectional card relations, separate From/To role labels, icons, presentation and progress. Existing modes preserved.
+
+# 1.0.0-rc.6 (0.9.46)
+
+- Configurable own-card labels and icons from relation types or exact primary-field rules. Existing relation queries and RC.5 manual mapping retained.
+
 # Changelog
+
+## 1.0.0-rc.5 (native bundle 0.9.45)
+
+Related cards: direct field IDs without metadata, optional bounded field picker, no automatic relation-only metadata requests, and a metadata-only configuration test. See [release notes](RELEASE-1.0.0-rc.5.md).
+
+## 1.0.0-rc.4 (native bundle 0.9.44)
+
+Related cards designer: stable relation-field rows and options, metadata loading feedback, source-specific remapping, and linear metadata deduplication. See [release notes](RELEASE-1.0.0-rc.4.md).
+
+## 1.0.0-rc.3 (native bundle 0.9.43)
+
+View Designer schema refresh and explicit repair of obsolete field mappings. See [release notes](RELEASE-1.0.0-rc.3.md).
 
 ## 1.0.0-rc.2 (native bundle 0.9.42)
 

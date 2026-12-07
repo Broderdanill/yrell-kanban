@@ -483,3 +483,8 @@
 .yk-root .yk-card.yk-drop-stay::after{top:50%;transform:translate(-50%,-50%);background:var(--yk-surface);color:var(--yk-card-fg,var(--yk-canvas-fg));border:1px solid var(--yk-border);}
 
 .yk-root .yk-order-saving-status{color:var(--yk-canvas-fg);font-weight:500;white-space:nowrap;}
+
+/* Custom roles are neutral and preserve the original compact card header. */
+.yk-root .yk-card[data-yk-role=custom]{--yk-role-edge:var(--yk-role-parent);}
+.yk-root .yk-own-relation-role.yk-custom-role{flex:0 1 auto;color:var(--yk-role-parent);max-width:55%;}
+.yk-root .yk-own-relation-role.yk-custom-role .yk-role-label{display:inline;}

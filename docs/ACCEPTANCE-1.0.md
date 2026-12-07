@@ -1,4 +1,4 @@
-# Release acceptance matrix — 1.0.0-rc.2
+# Release acceptance matrix — 1.0.0-rc.5
 
 This is a checklist for actual Helix deployment, not a claim that the tests below already passed on a server.
 
@@ -67,7 +67,7 @@ Run the SDK [release checks](../26.3.01/docs/RELEASE-0.9.40.md) in both SDK tree
 
 ## RC.2 additional gates
 
-- Build and verify both native packages with version 0.9.42, with matching app dependency; do not deploy 26.2.01 from the automated script. Confirm clean install and source rollback, and rehearse server rollback from backup. No automatic deletion.
+- Build and verify both native packages with version 0.9.45, with matching app dependency; do not deploy 26.2.01 from the automated script. Confirm clean install and source rollback, and rehearse server rollback from backup. No automatic deletion.
 - Run all offline checks and three Chromium scripts for both SDKs; see RC-RESULTS.md for evidence and outstanding items.
 - Enable diagnostics as documented in PERFORMANCE.md, exercise cold/warm reads, load-more and reorder; disable and reload. Confirm no new log output with identifiers or record data. Capture a sanitized performance trace, including heap after repeated board switches.
 - Accessibility: test keyboard focus, menus, visible focus, contrast in all themes, browser zoom 125/150/200%, long labels, and availability of an alternative to drag for each required operation. Do not claim conformance if any essential action is inaccessible.
