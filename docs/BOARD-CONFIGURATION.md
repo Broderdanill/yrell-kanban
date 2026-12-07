@@ -203,3 +203,9 @@ Local TypeScript and fixture tests are not a native Helix SDK build or deploymen
 
 ## Server-side card paging (0.9.35)
 Set cards per load and column and default card sort under Columns. Load more requests the next bounded native page for the column and section (shared by swimlanes). The View Designer technical maximum limits the number of loaded primary records. Manual order overrides the default sort for loaded cards until explicitly reset. The pager verifies the previous page boundary before appending. If the selection changed, refresh before continuing. See [SERVER-PAGING.md](SERVER-PAGING.md).
+
+## RC.2: join-backed status catalogues
+
+Map the primary status field (e.g. IDStatus) as the column/write target and IDCaseMode as the primary case-type context. Map the source status ID, label and source CaseMode separately, then optional destination status. Multiple identical status definitions and multiple transitions are allowed in a CaseMode. Status names may differ across CaseModes. A genuine conflicting name or mapped extra update within one context remains invalid. A field used as another grouping axis stays visible but disabled with an explanation.
+
+Native Administrator (AR group 1) may edit existing shared boards regardless of their editor groups, subject to native permissions and explicit area capabilities. See SERVER-AUTHORIZATION.md.

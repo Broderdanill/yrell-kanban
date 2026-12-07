@@ -10,7 +10,7 @@ export function requiredQualification(base:string|undefined,ids:(number|undefine
 
 /** Simple status configuration: definitions and membership are one native source. */
 export function syncStatusDirectory(f:AreaField,sourceContext:number,primaryContext:number):void{
- if(!f.lookup)throw Error('Connect the status definitions first');const l=f.lookup;l.statusCatalogue=true;l.mode='all';delete l.usedOnly;delete l.keyType;
+ if(!f.lookup)throw Error('Connect the status definitions first');const l=f.lookup;l.allowRepeatedKeys=true;l.statusCatalogue=true;l.mode='all';delete l.usedOnly;delete l.keyType;
  if(!sourceContext){delete f.membership;return;}
  f.membership={...copyStatusMembership(l,primaryContext),contextField:sourceContext};l.mode='all';delete l.usedOnly;delete l.keyType;delete l.includeEmpty;
  if(f.transitions?.contextField)f.transitions.primaryContextField=primaryContext;

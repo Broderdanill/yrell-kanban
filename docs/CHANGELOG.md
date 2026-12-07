@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.0-rc.2 (native bundle 0.9.42)
+
+View Designer restoration and metadata race fixes; explicit status/CaseMode field selection; duplicate join status rows and contextual diagnostics; native AR Administrator override for shared board editor groups. See [release notes](RELEASE-1.0.0-rc.2.md). Native verification remains open.
+
 ## 1.0.0-rc.1 (native bundle 0.9.41)
 
 See [release notes](RELEASE-1.0.0-rc.1.md). Opt-in diagnostics, reduced move logging, teardown cleanup, bounded benchmark and release documentation. No schema or drag-and-drop changes. Native security and live acceptance pending.

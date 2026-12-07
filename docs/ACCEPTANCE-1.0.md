@@ -1,4 +1,4 @@
-# Release acceptance matrix — 1.0.0-rc.1
+# Release acceptance matrix — 1.0.0-rc.2
 
 This is a checklist for actual Helix deployment, not a claim that the tests below already passed on a server.
 
@@ -36,7 +36,7 @@ For browser diagnostics use DevTools Network and Performance. Record the board, 
 | Cancellation | Search while a slow read runs, switch board, destroy view, revoke access; stale pages/avatars must not overwrite new results. |
 | Authorization | Complete the direct native API tests in SERVER-AUTHORIZATION.md with non-admin users; client tests alone do not satisfy this gate. |
 
-Production sign-off requires a successful native build/deploy for each supported target, live paging/drag/sort checks, permission tests and a reviewed performance trace. RC.1 is a sandbox acceptance candidate, not approved for production.
+Production sign-off requires a successful native build/deploy for each supported target, live paging/drag/sort checks, permission tests and a reviewed performance trace. RC.2 is a sandbox acceptance candidate, not approved for production.
 
 ## 0.9.36 additional checks
 
@@ -65,9 +65,9 @@ Run the SDK release-specific sandbox tests in `docs/RELEASE-0.9.39.md` in each S
 
 Run the SDK [release checks](../26.3.01/docs/RELEASE-0.9.40.md) in both SDK trees. Verify rapid consecutive pointer events before a frame, nested content, footer drops, repeated up/down moves, original-position no-op feedback, and the pending save toolbar/cursor. No new data reads while dragging. The user must verify real native Helix behavior; mock-boundary Chromium tests alone are insufficient.
 
-## RC.1 additional gates
+## RC.2 additional gates
 
-- Build and verify both native packages with version 0.9.41, with matching app dependency; do not deploy 26.2.01 from the automated script. Confirm clean install and source rollback, and rehearse server rollback from backup. No automatic deletion.
+- Build and verify both native packages with version 0.9.42, with matching app dependency; do not deploy 26.2.01 from the automated script. Confirm clean install and source rollback, and rehearse server rollback from backup. No automatic deletion.
 - Run all offline checks and three Chromium scripts for both SDKs; see RC-RESULTS.md for evidence and outstanding items.
 - Enable diagnostics as documented in PERFORMANCE.md, exercise cold/warm reads, load-more and reorder; disable and reload. Confirm no new log output with identifiers or record data. Capture a sanitized performance trace, including heap after repeated board switches.
 - Accessibility: test keyboard focus, menus, visible focus, contrast in all themes, browser zoom 125/150/200%, long labels, and availability of an alternative to drag for each required operation. Do not claim conformance if any essential action is inaccessible.
@@ -75,3 +75,9 @@ Run the SDK [release checks](../26.3.01/docs/RELEASE-0.9.40.md) in both SDK tree
 - Verify server policy with two ordinary accounts (native IS and exposed AR paths), simultaneous same-version saves, and group membership revocation. No 1.0 production approval before passing these tests.
 
 Record SDK/bundle version, tester, date, evidence, result (PASS/FAIL/NOT RUN), defect and disposition for each live check. Do not mark the gate passed merely because a mock test passed.
+
+## RC.2 targeted acceptance
+
+- AR join with repeated IDStatus rows and distinct destinations; two CaseModes with the same status ID and different names. Verify correct labels, no duplicate columns and valid moves. Verify a real conflicting label within one context is reported.
+- Open, apply, save, close and reopen View Designer repeatedly. Switch between status, scope and assignment metadata; verify both primary/source CaseMode mappings, status destination, appearance and other configured IDs survive.
+- Native Administrator (group 1) outside the board's editor groups can edit existing shared board settings and reorder; archive only where allowed. Ordinary reader and similarly named application group remain restricted. Test revoked membership, missing permissions, and direct native write policy separately.

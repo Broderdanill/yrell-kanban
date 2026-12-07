@@ -87,6 +87,10 @@ The probe now additionally tests an unauthorized direct Board Key change. Add `-
 
 The runtime compares Template Key as part of its pre/post-write metadata. An unreadable template field prevents definition edits but not board viewing or permitted case updates. This is still a client check. No verified dynamic server policy is supplied.
 
-## RC.1 disposition
+## Native Administrator exception (RC.2)
+
+For shared boards restricted by `editorGroupKeys`, a verified native AR Administrator (group ID 1) may edit existing boards even without membership in their application assignment groups. The runtime reads only the current authenticated user's Group List (User field 104, qualification `'101' = $USER$`, max two rows); it requires exactly one row and a complete semicolon-delimited ID 1, never a business group name or a configured login. No admin exception is granted on unreadable or ambiguous results. Recheck before writing. Explicit area capabilities, required metadata, version checks, validation of new editor groups, native permissions and owner-only built-in board storage remain in effect. User personal preferences are unaffected. Implement the corresponding trusted Administrator exception in the server write policy; a browser check is not server enforcement. Test an Administrator outside the editor group, a reader with an assignment group named Administrator, and revoked Administrator membership. Verify native AR User access and field representation on the actual server.
+
+## RC.2 disposition
 
 The RC is a sandbox test candidate. The server policy is still not implemented or verified in this source distribution. No production sign-off before all native negative and concurrency tests pass.

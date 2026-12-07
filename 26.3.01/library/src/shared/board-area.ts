@@ -19,7 +19,7 @@ export function singleScopeValid(a:BoardArea,p:BoardPreferences):boolean{
  return !a.singleScope||a.scopeField===undefined||p.filters.filter(f=>f.field===a.scopeField&&f.qualification===undefined&&f.savedSearchId===undefined).length===1;
 }
 export function validEditorGroups(keys:unknown):keys is string[]{return Array.isArray(keys)&&keys.length>0&&keys.length<=100&&keys.every(k=>typeof k==='string'&&!!k&&k.length<=200&&!/["\\\x00-\x1f\x7f]/.test(k))&&new Set(keys).size===keys.length;}
-export function boardEditorAllowed(a:BoardArea,p:BoardPreferences|undefined,mine:readonly string[]):boolean{if(!a.restrictBoardEditors)return true;if(!validEditorGroups(p?.editorGroupKeys))return false;const groups=new Set(mine);return p!.editorGroupKeys!.some(k=>groups.has(k));}
+export function boardEditorAllowed(a:BoardArea,p:BoardPreferences|undefined,mine:readonly string[],nativeAdministrator=false):boolean{if(nativeAdministrator||!a.restrictBoardEditors)return true;if(!validEditorGroups(p?.editorGroupKeys))return false;const groups=new Set(mine);return p!.editorGroupKeys!.some(k=>groups.has(k));}
 const copy=<T>(v:T):T=>JSON.parse(JSON.stringify(v));
 export function areaField(a:BoardArea,id:Field|null){return a.fields.find(f=>f.id===id);}
 export function assertArea(a:any):asserts a is BoardArea{

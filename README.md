@@ -1,6 +1,6 @@
 # Yrell Kanban
 
-**1.0.0-rc.1 (Helix bundle 0.9.41) · BMC Helix Innovation Suite · Dual SDK**
+**1.0.0-rc.2 (Helix bundle 0.9.42) · BMC Helix Innovation Suite · Dual SDK**
 
 A reusable, native Helix Kanban view component and a separate Case Management reference application. Build simple boards from one form or compose related status, assignment and search data without writing case-specific code in the library.
 
@@ -18,7 +18,7 @@ A reusable, native Helix Kanban view component and a separate Case Management re
 
 ## Documentation
 
-- [Release candidate and sign-off](docs/RELEASE-1.0.0-rc.1.md) — scope, version mapping and known blockers.
+- [Release candidate and sign-off](docs/RELEASE-1.0.0-rc.2.md) — scope, version mapping and known blockers.
 - [Installation](README-SDK.md) — toolchain, build, deployment and rollback.
 - [Quick start](docs/QUICK-START.md) and [User guide](docs/USER-GUIDE.md).
 - [Administrator guide](docs/ADMIN-GUIDE.md) and [Board configuration](docs/BOARD-CONFIGURATION.md) — detailed mapping and rules.
@@ -54,11 +54,11 @@ The library is independent of the reference application. The Case demo contains 
 
 Prerequisites: matching proprietary BMC SDK installed locally, Java 17, Maven 3.9.8 recommended, Node 22.23.2, Yarn 1.22.22. Keep the SDKs and generated dependency trees separate.
 
-Extract `Yrell-Kanban-1.0.0-rc.1-INSTALL.zip` and run the enclosed installer. It installs the source, backs up replaced files and never runs Git or deploys to Helix.
+Extract `Yrell-Kanban-1.0.0-rc.2-INSTALL.zip` and run the enclosed installer. It installs the source, backs up replaced files and never runs Git or deploys to Helix.
 
 ```bash
-unzip -o ~/Downloads/Yrell-Kanban-1.0.0-rc.1-INSTALL.zip -d ~/Downloads
-bash ~/Downloads/install-yrell-kanban-1.0.0-rc.1.sh
+unzip -o ~/Downloads/Yrell-Kanban-1.0.0-rc.2-INSTALL.zip -d ~/Downloads
+bash ~/Downloads/install-yrell-kanban-1.0.0-rc.2.sh
 ```
 
 Build from the chosen SDK directory:
@@ -67,7 +67,7 @@ Build from the chosen SDK directory:
 bash doctor.sh && bash test.sh && YK_UPGRADE=0 YK_SEED_AVATARS=1 bash build.sh --all
 ```
 
-Omit `YK_SEED_AVATARS=1` if you do not want fictional profile pictures. The Case seed is included on a fresh install. See the [installation guide](README-SDK.md) before deploying. **RC.1 requires a fresh demo install, not an in-place upgrade.** For a clean install: Build and back up first; remove the previous app before its library, and install the new library before the app. Never remove a library that is in use by other applications.
+Omit `YK_SEED_AVATARS=1` if you do not want fictional profile pictures. The Case seed is included on a fresh install. See the [installation guide](README-SDK.md) before deploying. **RC.2 requires a fresh demo install, not an in-place upgrade.** For a clean install: Build and back up first; remove the previous app before its library, and install the new library before the app. Never remove a library that is in use by other applications.
 
 ## Architecture and security
 
@@ -75,7 +75,7 @@ View Designer defines the permitted Area, primary source, relationships, qualifi
 
 The offline suite uses mocked SDK interfaces. Actual SDK compilation, Helix imports, browser rendering, non-admin avatar permissions and multi-user persistence must be verified on a real matching environment before production use.
 
-Generated release ZIPs are stored in `release/<SDK>/0.9.41/` inside each SDK tree. Git is managed by the repository owner; the tooling does not commit, push or modify Git history.
+Generated release ZIPs are stored in `release/<SDK>/0.9.42/` inside each SDK tree. Git is managed by the repository owner; the tooling does not commit, push or modify Git history.
 
 ## Guided View Designer (0.9.15)
 
