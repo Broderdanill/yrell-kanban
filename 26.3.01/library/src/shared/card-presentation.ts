@@ -5,7 +5,7 @@ export const DEFAULT_TITLE_LENGTH=120;
 export function validTitleLength(v:unknown):v is number{return typeof v==='number'&&Number.isInteger(v)&&(v===0||(v>=10&&v<=2000));}
 export function titleLength(override?:number,defaultValue?:number):number{return validTitleLength(override)?override:validTitleLength(defaultValue)?defaultValue:DEFAULT_TITLE_LENGTH;}
 /** Presentation only: retain the entire source value for filters and selection. */
-export function truncateTitle(value:string,limit:number):string{if(!validTitleLength(limit)||limit===0)return value;const chars=Array.from(value);return chars.length<=limit?value:chars.slice(0,limit-1).join('').trimEnd()+'…';}
+export function truncateTitle(value:string,limit:number):string{if(!validTitleLength(limit)||limit===0)return value;if(value.length<=limit)return value;const chars=Array.from(value);return chars.length<=limit?value:chars.slice(0,limit-1).join('').trimEnd()+'…';}
 export function validColor(s:unknown):s is string{return typeof s==='string'&&/^#[0-9a-f]{6}$/i.test(s);}
 const palette=['#0c66e4','#00875a','#6554c0','#b65c02','#ae2e24','#006c80','#44546f'];
 export function colorFor(value:unknown,rules:CardAppearance['colors']=[]):string|null{const k=keyOf(value);if(!k)return null;const rule=matchingRule(k,rules);if(rule&&validColor(rule.color))return rule.color;let h=0;for(const c of k)h=(Math.imul(h,31)+c.charCodeAt(0))>>>0;return palette[h%palette.length];}
@@ -77,6 +77,15 @@ export function visibleCardFields(fields:Field[],a:CardAppearance,column:Field|n
 export function visibleCardLabel(a:CardAppearance,column:Field|null|undefined,lane:Field|null|undefined,priority:Field|null,identity?:Field|null):Field|null{return a.label!==null&&![column,lane,a.assignee,a.avatar,priority,...(a.assignee!==null?[identity]:[])].includes(a.label)?a.label:null;}
 
 /** Per-board presentation of a selected extra field. Missing settings keep the legacy neutral badge. */
-export type ExtraFieldMode='badge'|'text'|'field';
+export type ExtraFieldMode='badge'|'text'|'field'|'tags';
 export interface ExtraFieldDisplay {field:Field;mode:ExtraFieldMode;label?:string}
 export function extraFieldDisplay(field:Field,defaultLabel:string,settings:readonly ExtraFieldDisplay[]|undefined){const config=settings?.find(x=>x.field===field);return {mode:config?.mode??'badge',label:config?.label?.trim()||defaultLabel};}
+
+/** Presentation only. Preserve case and order, ignore empty tokens and exact duplicates.
+ * Bound the number of DOM elements while exposing the total unique count. */
+export const MAX_VISIBLE_TAGS=20;
+export function splitCardTags(value:string):{tags:string[];remaining:number}{
+ const seen=new Set<string>(),tags:string[]=[];
+ for(const part of value.split(';')){const tag=part.trim();if(!tag||seen.has(tag))continue;seen.add(tag);if(tags.length<MAX_VISIBLE_TAGS)tags.push(tag);}
+ return {tags,remaining:seen.size-tags.length};
+}
