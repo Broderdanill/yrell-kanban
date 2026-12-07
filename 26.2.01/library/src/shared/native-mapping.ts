@@ -9,13 +9,14 @@ export interface NativeDraft {restrictBoardEditors?:boolean;lockColumnGrouping?:
 const clone=<T>(v:T):T=>JSON.parse(JSON.stringify(v));
 export function metadataFields(def:any):NativeField[]{
  const fs=def?.fieldDefinitions;if(!Array.isArray(fs))throw Error('Record definition did not return fieldDefinitions');
+ const seen=new Set<number>();
  return fs.filter((f:any)=>f&&Number.isSafeInteger(Number(f.id))&&Number(f.id)>0&&typeof f.name==='string'&&f.name.trim()).map((f:any):NativeField=>{
   const type=String(f.resourceType||'').split('.').pop()||'Unknown';
   const scalar=/^(Character|Selection|Integer|Real|Decimal|Date|Time|DateTime|Boolean|Currency)FieldDefinition$/.test(type);
   const writable=/^(Character|Selection|Integer|Real|Decimal|Boolean)FieldDefinition$/.test(type)&&String(f.fieldOption).toUpperCase()!=='SYSTEM'&&!f.fieldMapping&&!f.readOnly&&Number(f.id)!==1&&Number(f.id)!==379;
   const values:KanbanValue[]=type==='SelectionFieldDefinition'&&f.optionNamesById&&typeof f.optionNamesById==='object'?Object.entries(f.optionNamesById).filter(([k,v])=>/^\d+$/.test(k)&&Number.isSafeInteger(Number(k))&&typeof v==='string'&&v.trim()).map(([k,v])=>({key:keyOf(Number(k)),label:String(v),value:Number(k)})):[];
   return {id:Number(f.id),label:f.name,type,scalar,writable,values};
- }).filter((f:NativeField,i:number,a:NativeField[])=>a.findIndex(x=>x.id===f.id)===i).sort((a:NativeField,b:NativeField)=>a.label.localeCompare(b.label)||a.id-b.id);
+ }).filter((f:NativeField)=>{if(seen.has(f.id))return false;seen.add(f.id);return true;}).sort((a:NativeField,b:NativeField)=>a.label.localeCompare(b.label)||a.id-b.id);
 }
 export function readNativeArea(raw:unknown):BoardArea|null{if(typeof raw!=='string'||!raw.trim())return null;const a=JSON.parse(raw);assertArea(a);return a;}
 export function draftFrom(record:string,props:any,existing:BoardArea|null):NativeDraft{

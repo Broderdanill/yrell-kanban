@@ -54,4 +54,5 @@ mapfile -d '' sources < <(find "$ROOT/library/src" -name '*.ts' -print0)
 "$TSC" --strict --target ES2022 --module commonjs --lib ES2022,DOM --experimentalDecorators --rootDir "$ROOT/library/src" --outDir "$TMP/component" "$ROOT/tests/sdk-shape-stubs.d.ts" "${sources[@]}" || exit 1
 echo "[YK] Runtime and designer TypeScript structural check PASS (mock SDK shapes)"
 
+node "$ROOT/tests/relation-designer.test.cjs" "$TMP/component" "$ROOT" || exit 1
 node "$ROOT/tests/runtime-state.test.cjs" "$TMP/component" "$ROOT" || exit 1

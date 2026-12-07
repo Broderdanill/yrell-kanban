@@ -36,7 +36,9 @@ export class YrellKanbanDesignComponent implements OnInit,OnDestroy {
  private allSecondarySources():Map<string,number>{const d=this.draft,sources=new Map<string,number>();if(!d)return sources;
   const add=(x:{record:string;recordId:number}|undefined|false)=>{if(x&&x.record?.trim())sources.set(x.record,x.recordId);};
   add(d.assignmentDirectory);for(const f of d.fields){if(d.assignmentDirectory&&(f.id===d.assignmentDirectory.groupField||f.id===d.assignmentDirectory.userField))continue;add(f.lookup);add(f.membership);add(f.transitions);}
-  add(this.cardRelationDraft);add(this.savedSearchDraft);add(this.avatarDraft);return sources;}
+  // Relation-only metadata is opt-in. Never load a potentially expensive join merely
+  // because the view was reopened or the user navigated between sections.
+  add(this.savedSearchDraft);add(this.avatarDraft);return sources;}
  private async restoreSecondaryMetadata(){const g=this.generation;if(!this.draft||this.destroyed)return;
   await Promise.all([...this.allSecondarySources()].map(([record,identity])=>this.loadSecondary(record,identity)));if(!this.destroyed&&g===this.generation)this.cdr.markForCheck();
  }
@@ -96,7 +98,7 @@ export class YrellKanbanDesignComponent implements OnInit,OnDestroy {
  addRequiredQualification(source:{qualification?:string},ids:(number|undefined)[]){source.qualification=requiredQualification(source.qualification,ids);this.dirty=true;this.testResult='';}
  testRunning=false;testResult='';testFailed=false;testDetails:string[]=[];private testFingerprint='';private testSection='';get currentTest(){return this.testSection===this.section&&this.testFingerprint===JSON.stringify(this.draft);}
  async testConfiguration(){const d=this.draft;if(!d||this.testRunning||!this.mappingReady)return;const n=this.generation,section=this.section;const fingerprint=JSON.stringify(d);this.testFingerprint=fingerprint;this.testSection=section;this.testRunning=true;this.testResult='';this.testDetails=[];this.testFailed=false;this.cdr.markForCheck();
-  try{const a=buildNativeArea(d,this.fields,this.baseForDraft());const status=a.fields.find(f=>f.id===d.column);if(status?.lookup&&status.id!==d.assignmentDirectory?.groupField&&status.id!==d.assignmentDirectory?.userField){status.lookup.allowRepeatedKeys=true;status.lookup.statusCatalogue=true;status.lookup.mode='all';delete status.lookup.usedOnly;delete status.lookup.keyType;}const ids=section==='status'?[d.column]:section==='scope'?[d.scopeField]:section==='assignment'?[this.assignmentGroupId,this.assignmentUserId]:a.fields.map(f=>f.id);const chosen=a.fields.filter(f=>ids.includes(f.id as number)&&(f.lookup||f.transitions||f.membership));if(!chosen.length){this.testResult='No related source configured in this section. Native selection values require no source test.';return;}
+  try{const a=buildNativeArea(d,this.fields,this.baseForDraft());const status=a.fields.find(f=>f.id===d.column);if(status?.lookup&&status.id!==d.assignmentDirectory?.groupField&&status.id!==d.assignmentDirectory?.userField){status.lookup.allowRepeatedKeys=true;status.lookup.statusCatalogue=true;status.lookup.mode='all';delete status.lookup.usedOnly;delete status.lookup.keyType;}if(section==='relations'){this.applyRelationMapping(a);assertArea(a);this.verifySecondary(a);const r=a.cardRelations;this.testResult=r?(this.secondaryMetadata.has(r.record)?'Relation field mappings verified against loaded metadata. No records read.':'Relation field IDs and configuration structurally valid. Source metadata not loaded; verify IDs and types in Developer Studio. No records read.'):'Related cards disabled. No records read.';return;}const ids=section==='status'?[d.column]:section==='scope'?[d.scopeField]:section==='assignment'?[this.assignmentGroupId,this.assignmentUserId]:a.fields.map(f=>f.id);const chosen=a.fields.filter(f=>ids.includes(f.id as number)&&(f.lookup||f.transitions||f.membership));if(!chosen.length){this.testResult='No related source configured in this section. Native selection values require no source test.';return;}
    const controller=new AbortController();let limited=false;const details:string[]=[];let checked=0;let failed=0;
    // One small native DataPage per source; no native save/getNew methods are used.
    const cache=new Map<string,any[]>();const read:import('../../../shared/related-values').LookupReader=async cfg=>{if(this.destroyed||this.generation!==n)throw Error('Configuration changed');const size=Math.min(99,cfg.dataset.maxRows);const params={recorddefinition:cfg.dataset.recordDefinition,queryExpression:cfg.dataset.qualification,propertySelection:fieldsFor(cfg),pageSize:size,startIndex:0,sortBy:[String(cfg.dataset.recordIdField??379)]} as unknown as IDataPageParams;const key=JSON.stringify(params);if(cache.has(key))return cache.get(key)!;if(cache.size>=20)throw Error('Sample limit reached: test a smaller section');const response:any=await firstValueFrom(this.pages.post({params}).pipe(timeout(15000),takeUntil(this.model.designSandbox.destroyed$)));if(this.destroyed||this.generation!==n)throw Error('Configuration changed');if(!Array.isArray(response?.data)||response.data.length>size)throw Error('Invalid source page: '+cfg.dataset.recordDefinition);if(response.data.length===size)limited=true;cache.set(key,response.data);details.push(`${cfg.dataset.recordDefinition}: ${response.data.length} sampled rows${response.data.length===size?' (more may exist)':''}`);return response.data;};
@@ -125,18 +127,44 @@ export class YrellKanbanDesignComponent implements OnInit,OnDestroy {
  removeCardRelationType(i:number){this.cardRelationDraft?.types.splice(i,1);this.dirty=true;}
  setRelationType(i:number,k:'key'|'outgoing'|'incoming'|'progress'|'outgoingIcon'|'incomingIcon'|'display'|'outgoingRole'|'incomingRole',e:Event){const t=this.cardRelationDraft?.types[i];if(t){if((k==='outgoingIcon'||k==='incomingIcon')&&!(e.target as HTMLInputElement).value){delete t[k];this.dirty=true;return;}(t as any)[k]=k==='progress'?(e.target as HTMLInputElement).checked:(e.target as HTMLInputElement).value;this.dirty=true;}}
  relationIconOptions=(Object.keys(relationIcons) as RelationIcon[]).map(key=>({key,label:key,path:relationIcons[key]}));
- get relationFields(){const direct=this.cardRelationDraft?.mode==='perRecord';return [{key:'from',label:direct?'Match current card in relation field':'Source card key'},{key:'to',label:direct?'Related card key':'Target card key'},{key:'type',label:'Relation type field (e.g. RelationTypeName)'}] as const;}
+ // Keep both row descriptors and their keys stable across Angular checks. Recreating
+ // these objects destroys the ngModel selects, whose registration schedules another check.
+ private readonly directRelationFields=[{key:'from',label:'Match current card in relation field'},{key:'to',label:'Related card key'},{key:'type',label:'Relation type field (e.g. RelationTypeName)'}] as const;
+ private readonly legacyRelationFields=[{key:'from',label:'Source card key'},{key:'to',label:'Target card key'},{key:'type',label:'Relation type field (e.g. RelationTypeName)'}] as const;
+ get relationFields(){return this.cardRelationDraft?.mode==='perRecord'?this.directRelationFields:this.legacyRelationFields;}
+ trackRelationField(_index:number,field:{key:string}){return field.key;}
+ trackNativeField(_index:number,field:NativeField){return field.id;}
+ private readonly emptySecondaryFields:NativeField[]=[];
+ relationMetadataLoading(record:string,recordId:number){return this.secondaryPending.has(JSON.stringify([record,recordId]));}
+ relationMetadataError(record:string){return this.secondaryFailures.get(record)||'';}
+ relationFieldSearch='';
+ private relationOptionCache?:{fields:NativeField[];query:string;matches:NativeField[]};
+ relationOptions(record:string):NativeField[]{const fields=this.relatedMetadata(record),query=this.relationFieldSearch.trim().toLowerCase(),cached=this.relationOptionCache;if(cached&&cached.fields===fields&&cached.query===query)return cached.matches;
+  const matches:NativeField[]=[];for(const f of fields){if(!query||f.label.toLowerCase().includes(query)||String(f.id).includes(query)){matches.push(f);if(matches.length===40)break;}}this.relationOptionCache={fields,query,matches};return matches;}
+ relationFieldName(record:string,id:number){return this.relatedMetadata(record).find(f=>f.id===id)?.label||'';}
+ setRelationFieldId(rel:CardRelationSource,key:'from'|'to'|'type',raw:string){rel[key]=Number(raw)||0;this.dirty=true;this.testResult='';}
+ async loadRelationMetadata(rel:CardRelationSource){const record=rel.record.trim(),identity=rel.recordId;if(!record||this.destroyed)return;
+  // This method deliberately has no DataPage dependency. Yield once so the browser
+  // can paint the event before invoking the SDK metadata service.
+  console.info('[YK designer] relation field definitions requested',record);await new Promise<void>(resolve=>setTimeout(resolve,0));
+  if(this.destroyed||this.cardRelationDraft!==rel||rel.record.trim()!==record||rel.recordId!==identity)return;
+  await this.loadSecondary(record,identity,true);
+  if(!this.destroyed)console.info('[YK designer] relation field definitions finished',record,this.relatedMetadata(record).length,this.relationMetadataError(record)?'error':'');
+ }
+ /** Changing a relation source must not retain field IDs or a qualification for the old form. */
+ setRelationRecord(rel:CardRelationSource,event:Event){const record=(event.target as HTMLInputElement).value.trim();if(record===rel.record)return;rel.record=record;rel.from=0;rel.to=0;rel.type=0;this.relationFieldSearch='';delete rel.qualification;this.dirty=true;this.testResult='';}
+
 
  private secondaryMetadata=new Map<string,NativeField[]>();
  // Share only identical in-flight metadata requests. Different sources must never be dropped.
  private secondaryPending=new Map<string,Promise<void>>();private secondaryFailures=new Map<string,string>();get secondaryError(){return [...this.secondaryFailures].filter(([r])=>this.allSecondarySources().has(r)).map(([r,msg])=>r+': '+msg).join('; ');}
  get secondaryLoading(){return this.secondaryPending.size>0;}
- relatedMetadata(record:string){return this.secondaryMetadata.get(record)||[];}
+ relatedMetadata(record:string){return this.secondaryMetadata.get(record)||this.emptySecondaryFields;}
  hasSecondaryField(record:string,id:number){return this.relatedMetadata(record).some(f=>f.id===id);}
  async loadSecondary(record:string,recordId:number,refresh=false){
   if(!record.trim()||this.destroyed)return;
   const generation=this.generation,key=JSON.stringify([record,recordId]);
-  const pending=this.secondaryPending.get(key);if(pending)return pending;if(refresh){this.secondaryMetadata.delete(record);this.secondaryFailures.delete(record);}
+  const pending=this.secondaryPending.get(key);if(pending)return pending;if(!refresh&&this.secondaryMetadata.has(record)){const cached=this.secondaryMetadata.get(record)!;if(cached.some(f=>f.id===recordId)){this.secondaryFailures.delete(record);return;}}if(refresh){this.secondaryMetadata.delete(record);this.secondaryFailures.delete(record);}
   const operation=(async()=>{try{
    const fields=(!refresh?this.secondaryMetadata.get(record):undefined)??metadataFields(await firstValueFrom(this.metadata.getRecordDefinition(record).pipe(timeout(15000),takeUntil(this.model.designSandbox.destroyed$))));
    if(this.destroyed||generation!==this.generation)return;
