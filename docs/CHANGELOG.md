@@ -1,3 +1,19 @@
+## 1.0.0-rc.14 (0.9.54)
+
+- Configurable display names for mapped fields; native and previous names remain valid in interactive qualifications. Automatic opt-in label and tag colors with explicit overrides.
+
+## 1.0.0-rc.13 (0.9.53)
+
+- Theme-aware card hover, paint-only; existing drag, cursor and link behavior retained.
+
+## 1.0.0-rc.12 (0.9.52)
+
+- Plain card titles and four-direction drag cursor; consistent drag eligibility.
+
+## 1.0.0-rc.11 (0.9.51)
+
+- Console-only catalogue diagnostics; stable card search focus, 700 ms debounce and immediate Enter/clear.
+
 ## 1.0.0-rc.10 (0.9.50)
 
 - Semicolon-separated additional card tags, paged relation target reuse, lower projection and lookup allocation, dependency lock selection. See [release notes](RELEASE-1.0.0-rc.10.md).

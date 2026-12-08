@@ -42,6 +42,7 @@ node "$ROOT/tests/contextual-status.test.cjs" "$TMP" "$ROOT" || exit 1
 node "$ROOT/tests/combined-workflow.test.cjs" "$TMP" "$ROOT" || exit 1
 node "$ROOT/tests/context-navigation.test.cjs" "$TMP" "$ROOT" || exit 1
 node "$ROOT/tests/presentation.test.cjs" "$TMP" "$ROOT" || exit 1
+node "$ROOT/tests/display-names-colors.test.cjs" "$TMP" || exit 1
 node "$ROOT/tests/tags-performance.test.cjs" "$TMP" "$ROOT" || exit 1
 node "$ROOT/tests/release098.test.cjs" "$TMP" "$ROOT" || exit 1
 node "$ROOT/tests/card-actions.test.cjs" "$TMP" "$ROOT" || exit 1

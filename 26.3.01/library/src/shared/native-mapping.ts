@@ -31,7 +31,20 @@ export function toggleRole(d:NativeDraft,field:NativeField,role:MappingRole,enab
  if(enabled&&!roleAllowed(field,role))throw Error('Role is not supported for this field');
  let f=d.fields.find(x=>x.id===field.id);if(!f){if(!enabled)return;f={id:field.id,label:field.label};if(field.values.length)f.values=clone(field.values);d.fields.push(f);}
  f[role]=enabled;
- if(!enabled&&!roles.some(r=>f![r])&&f.id!==d.column&&f.id!==d.lane){if(!d.fields.some(x=>x.groupLabelField===f!.id))d.fields=d.fields.filter(x=>x!==f);}if(!f.group&&!f.lane)delete f.groupLabelField;
+ if(!enabled&&!roles.some(r=>f![r])&&f.id!==d.column&&f.id!==d.lane){if(!d.fields.some(x=>x.groupLabelField===f!.id)&&!(f.nativeName&&f.label!==f.nativeName&&(f.id===d.key||f.id===d.title)))d.fields=d.fields.filter(x=>x!==f);}if(!f.group&&!f.lane)delete f.groupLabelField;
+}
+/** User-facing label only; keep historical names for existing qualifications. */
+export function setNativeFieldLabel(d:NativeDraft,field:NativeField,raw:string):void{
+ const label=raw.trim()||field.label;
+ if(!field.scalar||(raw.trim()&&/^\d+$/.test(label)&&label!==String(field.id))||label.length>120||/[\x00-\x1f\x7f]/.test(label))throw Error('Display name must be at most 120 characters without control characters');
+ let f=d.fields.find(x=>x.id===field.id);const fresh=!f;
+ if(!f){if(label===field.label)return;if(d.fields.length>=40)throw Error('Maximum 40 mapped fields');f={id:field.id,label:field.label};}
+ if(f.label===label)return;
+ const previous=[...new Set([...(f.labelAliases||[]),f.label,...(f.nativeName?[f.nativeName]:[])])].filter(x=>x!==label&&x!==field.label);
+ if(previous.length>50||previous.some(x=>x.length>200))throw Error('Too many previous display names; use field IDs in qualifications');
+ const names=(x:AreaField)=>[x.label,x.nativeName,...(x.labelAliases||[])].filter(Boolean).map(v=>v!.toLowerCase());
+ if(d.fields.some(x=>x!==f&&names(x).includes(label.toLowerCase())))throw Error('Display name conflicts with another mapped field: '+label);
+ f.label=label;f.nativeName=field.label;if(previous.length)f.labelAliases=previous;else delete f.labelAliases;if(fresh)d.fields.push(f);
 }
 /** Suggestions only for an unmapped new record; no implicit write permission. */
 export function suggestNativeMapping(d:NativeDraft,metadata:NativeField[]):boolean{
@@ -83,7 +96,7 @@ export function buildNativeArea(d:NativeDraft,metadata:NativeField[],existing:Bo
  const fields=clone(d.fields);for(const f of fields){const m=find(Number(f.id));if((f.group||f.lane)&&m&&m.type!=='SelectionFieldDefinition')delete f.values;}for(const f of [...fields]){if(f.groupLabelField===undefined)continue;const m=find(Number(f.groupLabelField));if(!m||!['CharacterFieldDefinition','SelectionFieldDefinition'].includes(m.type)||m.id===f.id||(!f.group&&!f.lane))throw Error('Grouping label must be a separate Character or Selection field');if(!fields.some(x=>x.id===m.id))fields.push({id:m.id,label:m.label,...(m.values.length?{values:clone(m.values)}:{})});}for(const id of linkFields(d.link,true)){const m=find(Number(id));if(!m?.scalar)throw Error('URL field unavailable or not scalar: '+id);if(!fields.some(f=>f.id===id))fields.push({id:m.id,label:m.label});}if(d.refreshValues){for(const f of fields){const m=find(Number(f.id));if(m?.type==='SelectionFieldDefinition'&&m.values.length)f.values=clone(m.values);}}const missing=fields.filter(f=>typeof f.id!=='number'||!find(f.id)?.scalar);if(missing.length)throw Error('Primary fields missing from metadata: '+missing.map(f=>f.label+' ('+f.id+')').join(', ')+'. Remap or remove obsolete mappings.');
  const ensure=(id:number,role:'group'|'lane')=>{let f=fields.find(x=>x.id===id);const m=find(id)!;if(!f){f={id,label:m.label,values:clone(m.values)};fields.push(f);}f[role]=true;return f;};
  const col=d.column?ensure(d.column,'group'):null;if(col?.lookup&&col.id!==d.assignmentDirectory?.groupField&&col.id!==d.assignmentDirectory?.userField){const l=col.lookup;l.allowRepeatedKeys=true;l.statusCatalogue=true;l.mode='all';delete l.usedOnly;delete l.keyType;}if(col&&find(d.column)?.type==='SelectionFieldDefinition'&&(!existing||d.refreshValues||!col.values?.length)&&find(d.column)!.values.length)col.values=clone(find(d.column)!.values);if(d.lane!==null&&d.lane===d.column)throw Error('Column and swimlane must be different');const lane=d.lane?ensure(d.lane,'lane'):null;if(lane&&find(Number(lane.id))?.type==='SelectionFieldDefinition'&&!lane.values?.length)lane.values=clone(find(Number(lane.id))!.values);
- for(const f of fields){const m=find(Number(f.id))!;if(/^(Integer|Real|Decimal|Selection|Currency)FieldDefinition$/.test(m.type))f.numeric=true;else delete f.numeric;if(m.type==='BooleanFieldDefinition')f.boolean=true;else delete f.boolean;if(m.type==='IntegerFieldDefinition')f.integer=true;else delete f.integer;if(m.type==='CharacterFieldDefinition')f.character=true;else delete f.character;for(const r of roles)if(f[r]&&!roleAllowed(m,r)){
+ for(const f of fields){const m=find(Number(f.id))!;if(f.nativeName&&f.nativeName!==m.label&&f.nativeName!==f.label){const aliases=[...new Set([...(f.labelAliases||[]),f.nativeName])];if(aliases.length>50||aliases.some(x=>x.length>200))throw Error('Too many historical field names: '+f.label);f.labelAliases=aliases;}f.nativeName=m.label;if(/^(Integer|Real|Decimal|Selection|Currency)FieldDefinition$/.test(m.type))f.numeric=true;else delete f.numeric;if(m.type==='BooleanFieldDefinition')f.boolean=true;else delete f.boolean;if(m.type==='IntegerFieldDefinition')f.integer=true;else delete f.integer;if(m.type==='CharacterFieldDefinition')f.character=true;else delete f.character;for(const r of roles)if(f[r]&&!roleAllowed(m,r)){
   // Preserve existing developer configuration on legacy fields; never grant a new unsupported role.
   if(!existing?.fields.find(x=>x.id===f.id)?.[r])throw Error('Unsupported '+r+' role: '+f.label);
  }if(f.write&&!f.group&&!f.lane)throw Error('Write requires a column or swimlane role: '+f.label);}

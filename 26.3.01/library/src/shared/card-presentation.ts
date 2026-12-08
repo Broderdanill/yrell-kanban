@@ -71,8 +71,10 @@ export const defaultPriorityRules=():PriorityRule[]=>[
  {value:'Mycket låg',match:'exact',icon:'lowest',color:'#47769a'}];
 export function priorityFor(mapping:PriorityMapping|undefined,raw:unknown,label:string){if(!mapping)return null;const value=mapping.matchAgainst==='label'?label:keyOf(raw);if(!value)return null;const rule=matchingRule(value,mapping.rules);return rule?{path:priorityPaths[rule.icon],color:rule.color,label:label||value}:null;}
 export function matchingRule<T extends {value:string;match?:'exact'|'prefix'}>(value:string,rules:readonly T[]):T|undefined{let prefix:T|undefined;for(const rule of rules){if(rule.match!=='prefix'&&rule.value===value)return rule;if(rule.match==='prefix'&&rule.value&&value.startsWith(rule.value)&&(!prefix||rule.value.length>prefix.value.length))prefix=rule;}return prefix;}
-/** Color is opt-in. Unlike legacy colorFor, do not invent colors for unconfigured values. */
+/** Color is opt-in. Explicit rules remain available for neutral-by-default card edges. */
 export function explicitColor(value:unknown,rules:CardAppearance['colors']=[]):string|null{const k=keyOf(value);const r=k?matchingRule(k,rules):undefined;return r&&validColor(r.color)?r.color:null;}
+/** Enabling colored labels opts into the stable palette; explicit per-field rules win. */
+export function labelAppearanceColor(a:CardAppearance,field:Field,value:unknown):string|null{return a.coloredLabels?colorFor(value,rulesForField(a,field)):null;}
 export function visibleCardFields(fields:Field[],a:CardAppearance,column:Field|null|undefined,lane:Field|null|undefined,priority:Field|null,identity?:Field|null):Field[]{return [...new Set(fields)].filter(f=>![a.label,a.assignee,a.avatar,column,lane,priority,...(a.assignee!==null?[identity]:[])].includes(f));}
 export function visibleCardLabel(a:CardAppearance,column:Field|null|undefined,lane:Field|null|undefined,priority:Field|null,identity?:Field|null):Field|null{return a.label!==null&&![column,lane,a.assignee,a.avatar,priority,...(a.assignee!==null?[identity]:[])].includes(a.label)?a.label:null;}
 

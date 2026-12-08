@@ -8,7 +8,7 @@ export function compileQualification(area:BoardArea,raw:string):string{
  let pos=0;const text=raw.trim();while(pos<text.length){lex.lastIndex=pos;const m=lex.exec(text);if(!m)throw Error('Unsupported qualification syntax near '+text.slice(pos,pos+24));if(/[\r\n\t]/.test(m[1]))throw Error('Line breaks and tabs are not allowed inside literals');tokens.push(m[1]);pos=lex.lastIndex;if(tokens.length>100)throw Error('Qualification too complex');}
  let i=0;const peek=()=>tokens[i]?.toUpperCase();const take=()=>tokens[i++];
  const atom=(depth:number):string=>{if(depth>12)throw Error('Qualification nesting limit');if(peek()==='NOT'){take();return 'NOT '+atom(depth+1);}if(peek()==='('){take();const e=expr(depth+1);if(take()!==')')throw Error('Missing closing parenthesis');return '('+e+')';}
- const field=take();if(!field?.startsWith("'"))throw Error('Expected a quoted filter field name or ID');const name=field.slice(1,-1);const fields=area.fields.filter(f=>f.filter&&typeof f.id==='number'&&(/^[0-9]+$/.test(name)?String(f.id)===name:f.label.toLowerCase()===name.toLowerCase()));if(fields.length!==1)throw Error('Qualification field not allowed or ambiguous: '+name);
+ const field=take();if(!field?.startsWith("'"))throw Error('Expected a quoted filter field name or ID');const name=field.slice(1,-1);const fields=area.fields.filter(f=>f.filter&&typeof f.id==='number'&&(/^[0-9]+$/.test(name)?String(f.id)===name:[f.label,f.nativeName,...(f.labelAliases||[])].some(n=>n?.toLowerCase()===name.toLowerCase())));if(fields.length!==1)throw Error('Qualification field not allowed or ambiguous: '+name);
  let op=take()?.toUpperCase();if(op==='NOT'&&peek()==='LIKE'){take();op='NOT LIKE';}if(!['=','!=','<>','>','<','>=','<=','LIKE','NOT LIKE'].includes(op))throw Error('Expected a comparison operator');if(op==='<>')op='!=';
  const v=take();if(!v||!(/^"[^"\\]*"$/.test(v)||/^-?\d+(?:\.\d+)?$/.test(v)||/^\$(USER|NULL)\$$/i.test(v)||contextToken.test(v)))throw Error('Expected a quoted value, number, $USER$ or $NULL$');return "'"+fields[0].id+"' "+op+' '+(v.startsWith('$')?v.toUpperCase():v);};
  const and=(d:number):string=>{let v=atom(d);while(peek()==='AND'){take();v+=' AND '+atom(d);}return v;};
@@ -16,6 +16,11 @@ export function compileQualification(area:BoardArea,raw:string):string{
  const result=expr(0);if(i!==tokens.length)throw Error('Unexpected qualification token');if(result.length>400)throw Error('Normalized qualification exceeds 400 characters');return result;
 }
 
+/** Presentation only; never change the stored or executed expression. */
+export function qualificationDisplay(area:BoardArea,raw:string):string{
+ let normalized:string;try{normalized=compileQualification(area,raw);}catch{return raw;}
+ return normalized.replace(/"[^"\\]*"|'[^'\\]*'/g,token=>{if(!/^'\d+'$/.test(token))return token;const f=area.fields.find(x=>x.filter&&String(x.id)===token.slice(1,-1));return f&&!/['"\\]/.test(f.label)?"'"+f.label+"'":token;});
+}
 /** Native stored expressions only. Helix parses/evaluates the qualification with the current session.
  * Check lexical boundaries before composing with mandatory AND scopes; this is not an AR grammar parser.
  * Interactive user-authored qualifications still go through compileQualification. */

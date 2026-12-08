@@ -16,6 +16,20 @@ const fixturePage=fn=>async(c,s,size,start,q,sort,selection)=>otherColumn(q)?[]:
 const newComponent=(pages={post:()=>observable({data:[row]})},records={},rawFixture=false)=>{const c=new YrellKanbanComponent({...pages,post:arg=>arg?.params?.recorddefinition==='com.yrell.kanban.lib:YK User Avatar'?observable({data:[]}) :!rawFixture&&arg?.params?.recorddefinition===board.dataset.recordDefinition&&!arg.params.queryExpression?.includes("'379' =")&&otherColumn(arg.params.queryExpression)?observable({data:[]}):!rawFixture&&arg?.params?.recorddefinition===board.dataset.recordDefinition&&arg.params.queryExpression?.includes('LIKE')?observable(pages.post(arg).promise.then(res=>({...res,data:res.data.filter(r=>[...arg.params.queryExpression.matchAll(/'([0-9]+)' LIKE "%([^"%]+)%"/g)].some(m=>String(r[m[1]]??'').includes(m[2])))}))):pages.post(arg)},records,{markForCheck(){}});c.settings={...settings};return c;};
 let n=0;async function test(name,fn){await fn();n++;console.log('PASS',name)}
 (async()=>{
+ await test('search debounces applied query, Enter flushes once and keeps input enabled during filter loading',()=>{
+  const c=newComponent();c.setBoard(item);c.pager={};let requests=0;c.reloadQualifications=()=>{requests++;c.loading=true;c.filterLoading=true;};
+  const timers=new Map();let seq=0;const oldSet=global.setTimeout,oldClear=global.clearTimeout;
+  global.setTimeout=(fn,ms)=>{assert.equal(ms,700);timers.set(++seq,fn);return seq;};global.clearTimeout=id=>timers.delete(id);
+  const fire=()=>{const [id,fn]=timers.entries().next().value;timers.delete(id);fn();};const enter={isComposing:false,preventDefault(){},stopPropagation(){}};
+  try{c.api.setSearch('a');c.api.setSearch('ab');assert.equal(c.searchInput,'ab');assert.equal(c.query,'');assert.equal(requests,0);assert.equal(timers.size,1);fire();assert.equal(c.query,'ab');assert.equal(requests,1);assert.equal(c.searchDisabled,false);
+   c.api.setSearch('abc');c.submitSearch(enter);assert.equal(c.query,'abc');assert.equal(requests,2);assert.equal(timers.size,0);c.submitSearch(enter);assert.equal(requests,2);
+   c.clearSearch();assert.equal(c.query,'');assert.equal(requests,3);c.api.setSearch('old');c.setBoard({...item,key:'other'});assert.equal(c.searchInput,'');assert.equal(timers.size,0);
+   c.api.setSearch('pending');c.ngOnDestroy();assert.equal(timers.size,0);
+  }finally{global.setTimeout=oldSet;global.clearTimeout=oldClear;}
+ });
+ await test('search template keeps focusable input during filtered loading and hides catalogue diagnostics',()=>{
+  const html=fs.readFileSync(path.join(root,'library/src/view-components/yrell-kanban/runtime/yrell-kanban.component.html'),'utf8');assert.match(html,/#cardSearch[^>]*\[disabled\]="searchDisabled"[^>]*\(keydown.enter\)="submitSearch\(\$event\)"/);assert(!html.includes('catalogWarning'));assert(html.includes('*ngIf="error&&!draft"'));
+ });
  await test('designer retains status/context fields on re-open and explains occupied grouping fields',async()=>{
   const m=require(path.join(build,'shared/native-mapping.js'));const a=JSON.parse(fs.readFileSync(path.join(root,'config/area-case-shared.json'),'utf8'));
   const raw=fs.readFileSync(path.join(root,'app/definitions/db/record/Case.def'),'utf8');const def=JSON.parse(raw.split('\n').filter(l=>l.startsWith('   definition     : ')).map(l=>l.slice('   definition     : '.length)).join('\n'));

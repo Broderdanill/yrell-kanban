@@ -122,7 +122,7 @@ class Checks(unittest.TestCase):
  def test_toolbar_count_and_static_title(self):
   base=ROOT/'library/src/view-components/yrell-kanban/runtime';html=(base/'yrell-kanban.component.html').read_text();css=(base/'yrell-kanban.component.scss').read_text()
   meta=html.split('<div class="yk-toolbar-meta">',1)[1].split('</div>',1)[0];self.assertLess(meta.index('yk-filter-status'),meta.index('yk-count'))
-  self.assertIn('.yk-toolbar-meta .yk-count{margin-left:0}',css);self.assertIn('button.yk-card-title:not(:disabled):hover',css);self.assertNotIn('.yk-root .yk-card-title:hover',css)
+  self.assertIn('.yk-toolbar-meta .yk-count{margin-left:0}',css);self.assertNotIn('button.yk-card-title:not(:disabled):hover',css);self.assertIn('<div class="yk-card-title" [title]="fullTitle(item)">',html);self.assertNotIn('class="yk-card-title" (click)',html);self.assertIn('[attr.draggable]="canStartCardDrag?',html);self.assertIn('cursor:move;',css);self.assertIn('.yk-root .yk-card a[href]',css)
  def test_runtime_template_balanced(self):
   from html.parser import HTMLParser
   class P(HTMLParser):

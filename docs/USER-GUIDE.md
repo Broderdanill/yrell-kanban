@@ -23,3 +23,6 @@ See [configuration](BOARD-CONFIGURATION.md) and [troubleshooting](TROUBLESHOOTIN
 ## RC.10 — tags and performance
 
 See [RC.10 release notes](RELEASE-1.0.0-rc.10.md) for the new Tags display mode and the bounded relation target reuse.
+
+### Card search (RC.11)
+Type a search and pause for 700 ms, or press Enter to search immediately. Clear applies immediately. The search remains editable while results load. Technical warnings about other incompatible boards are in the browser console.
