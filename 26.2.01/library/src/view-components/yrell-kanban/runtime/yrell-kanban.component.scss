@@ -488,3 +488,17 @@
 .yk-root .yk-card[data-yk-role=custom]{--yk-role-edge:var(--yk-role-parent);}
 .yk-root .yk-own-relation-role.yk-custom-role{flex:0 1 auto;color:var(--yk-role-parent);max-width:55%;}
 .yk-root .yk-own-relation-role.yk-custom-role .yk-role-label{display:inline;}
+
+/* Explicit header presentation is independent of relation groups and card width.
+ * Auto retains the historical responsive/combined-role treatment. */
+.yk-root .yk-own-relation-role[data-yk-role-display="icon"]{flex:0 0 auto;max-width:none;}
+.yk-root .yk-own-relation-role[data-yk-role-display="icon"] .yk-role-label{display:none;}
+.yk-root .yk-own-relation-role[data-yk-role-display="text"] svg{display:none;}
+.yk-root .yk-own-relation-role[data-yk-role-display="text"],
+.yk-root .yk-own-relation-role[data-yk-role-display="iconText"]{flex:0 1 auto;max-width:55%;}
+.yk-root .yk-own-relation-role[data-yk-role-display="text"] .yk-role-label,
+.yk-root .yk-own-relation-role[data-yk-role-display="iconText"] .yk-role-label{display:inline;}
+
+/* Neutral, wrapping individual tags; cap DOM count in splitCardTags. */
+.yk-root .yk-card .yk-badges .yk-extra-tag{display:inline-block;max-width:100%;min-width:0;box-sizing:border-box;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;background:var(--yk-soft,var(--yk-muted));color:inherit;border:0;font-weight:400;}
+.yk-root .yk-card .yk-badges .yk-extra-tag-more{font-weight:500;}

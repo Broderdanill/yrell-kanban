@@ -213,3 +213,11 @@ Native Administrator (AR group 1) may edit existing shared boards regardless of 
 ### RC.5: configuring large relation joins without metadata
 
 Enter the three numeric source field IDs directly. Load relation fields (optional) is not required, and does not request records. Test configuration under Related cards only validates structure and available metadata. Use per-card explicit relation rows for large sources; runtime queries remain separate. Verify all IDs and data types in Developer Studio when metadata is not loaded.
+
+### Own-card header role display (RC.9)
+
+Under Related cards → Own card role, Header role display controls the role marker next to the card ID. Choose Icon + text, Icon only, Text only, or Automatic (legacy responsive behavior). This does not change relation groups or data fetching.
+
+## RC.10 — tags and performance
+
+See [RC.10 release notes](RELEASE-1.0.0-rc.10.md) for the new Tags display mode and the bounded relation target reuse.

@@ -19,3 +19,7 @@ Relations identify parent/task roles only when configured. Ordinary cards have n
 Shared settings include column values, merged columns, sorting, filters, editing groups and layout within the designer's allowed configuration. Manual order is saved separately from base sort; reset manual order to restore the default. Personal settings include favorites, tabs/sections, widths, appearance and refresh. Shared edits affect other readers; personal preferences do not. If saving reports a conflict, refresh and reapply the intended change.
 
 See [configuration](BOARD-CONFIGURATION.md) and [troubleshooting](TROUBLESHOOTING.md).
+
+## RC.10 — tags and performance
+
+See [RC.10 release notes](RELEASE-1.0.0-rc.10.md) for the new Tags display mode and the bounded relation target reuse.

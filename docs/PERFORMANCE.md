@@ -27,3 +27,7 @@ Run `bash test.sh` in either SDK source tree; it includes `paging-benchmark.test
 Use DevTools Network and Performance with an ordinary user and realistic RLS. Record cold and warm opens, first and repeated tab visits, Ladda fler, textsökning, dragging and reorder. Collect the number of primary page calls separately from reference queries, response bytes, latency, scripting/layout/paint and retained heap. Repeat after changing boards and destroying the view. Measure on 100/500/5,000/25,000/100,000 matching server rows; do not render all records at once. For cached tab switches and drag, expect zero new primary queries. For visual updates aim for <100 ms on a normal board; this is a target, not a measured SLA. Compare against 0.9.40 using the same browser, data, device and user. Record median and p95 over repeated trials. Review database indexes and execution plans for qualification plus stable sort (including RLS), and avoid count-all queries.
 
 See [SERVER-PAGING.md](SERVER-PAGING.md), [MAINTAINER.md](MAINTAINER.md) and [acceptance](ACCEPTANCE-1.0.md). No claim of live performance or absence of memory leaks until these tests have been run.
+
+## RC.10 — tags and performance
+
+See [RC.10 release notes](RELEASE-1.0.0-rc.10.md) for the new Tags display mode and the bounded relation target reuse.

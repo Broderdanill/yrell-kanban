@@ -1,3 +1,11 @@
+## 1.0.0-rc.10 (0.9.50)
+
+- Semicolon-separated additional card tags, paged relation target reuse, lower projection and lookup allocation, dependency lock selection. See [release notes](RELEASE-1.0.0-rc.10.md).
+
+## 1.0.0-rc.9 (0.9.49)
+
+- Configurable own-card header role presentation: icon + text, icon only, text only, or automatic legacy behavior. No changes to relations or data fetching.
+
 ## 1.0.0-rc.8 (0.9.48)
 
 - Recommended one-sided per-card lookup; authoritative primary-form header roles; explicit opt-in for relation-derived fallback. RC.7 modes retained for compatibility. Reuse 0.9.47 dependency lock.

@@ -39,13 +39,14 @@ export function projectBoard(rows:any[],board:KanbanConfiguration|null,p:BoardPr
  const mode=p?.filterMode??'all';const q=query.trim().toLocaleLowerCase(locale);const quick=p?.quickFilters.filter((_,i)=>activeQuick.has(i))||[];
  const normalFilters=p?.filters.filter(f=>f.field!==extra?.scopeField)||[],scopeFilters=p?.filters.filter(f=>f.field===extra?.scopeField)||[];
  const matchesNormal=compileBoardFilters(normalFilters,mode),matchesScope=compileBoardFilters(scopeFilters,'anyPerField'),matchesQuick=compileBoardFilters(quick,mode),matchesMine=compileBoardFilters(mine?[mine]:[]);
- out.base=(p?rows.filter(r=>matchesNormal(r)&&matchesScope(r)):rows).filter(r=>[board.grouping.column,board.grouping.swimlane,board.grouping.section].every(g=>!g||g.labelFieldId===undefined||fieldValue(r,g.fieldId)!==undefined));
+ const labelAxes=[board.grouping.column,board.grouping.swimlane,board.grouping.section].filter(g=>g&&g.labelFieldId!==undefined);
+ out.base=rows.filter(r=>(!p||matchesNormal(r)&&matchesScope(r))&&labelAxes.every(g=>fieldValue(r,g!.fieldId)!==undefined));
  const scopeRule=scopedColumnRule(board);const matchesScoped=(r:any)=>!scopeRule||!!scopedColumnKeys(board,keyOf(fieldValue(r,scopeRule.contextField)))?.has(keyOf(fieldValue(r,scopeRule.field)));if(scopeRule)out.unmatchedStatusCards=out.base.reduce((n,r)=>n+Number(!matchesScoped(r)),0);
  const configured=board.grouping.column; if(configured){const keys=new Set(configured.values.map(v=>v.key));out.base=out.base.filter(r=>fieldValue(r,configured.fieldId)!==undefined&&keys.has(columnKey(r,board)));}
  const strictLane=board.grouping.swimlane;if(strictLane?.strictValues){const keys=new Set(strictLane.values.map(v=>v.key));out.base=out.base.filter(r=>fieldValue(r,strictLane.fieldId)!==undefined&&keys.has(keyOf(fieldValue(r,strictLane.fieldId))));}
  const section=board.grouping.section;if(section){const keys=new Set(section.values.map(v=>v.key));out.base=out.base.filter(r=>fieldValue(r,section.fieldId)!==undefined&&(!section.strictValues||keys.has(keyOf(fieldValue(r,section.fieldId)))));}
  const scoped=scopeRule;if(scoped)out.base=out.base.filter(matchesScoped);
- out.base=out.base.filter(r=>recentTerminal(r,extra?.retention,extra?.days));
+ if(extra?.retention&&extra.days){const now=Date.now();out.base=out.base.filter(r=>recentTerminal(r,extra.retention,extra.days,now));}
  const hasCustom=quick.some(f=>f.qualification!==undefined||f.savedSearchId!==undefined)||qualificationIds!==undefined;const identity=board.dataset.recordIdField??379;
  out.filtered=extra?.serverFiltered?out.base.slice():sortRows(out.base.filter(r=>(!hasCustom||!!qualificationIds?.has(keyOf(fieldValue(r,identity))))&&matchesMine(r)&&(!extra?.groups?.size||extra.groupField!==undefined&&extra.groups.has(keyOf(fieldValue(r,extra.groupField))))&&matchesQuick(r)&&(!q||board.filters.searchFieldIds.some(f=>keyOf(fieldValue(r,f)).toLocaleLowerCase(locale).includes(q)))),p?.sort,locale);
  const aliases=new Map<string,string>(),visibility=new Map<string,string>();for(const alias of p?.aliases??[])if(!aliases.has(alias.source))aliases.set(alias.source,alias.target);for(const item of p?.columnVisibility??[])if(!visibility.has(item.column))visibility.set(item.column,item.mode);const modeFor=(key:string)=>visibility.get(key)??'all';
